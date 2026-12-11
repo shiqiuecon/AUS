@@ -26,7 +26,9 @@
     .format p{margin:0 0 9px}
     .format a{display:block;margin-top:7px}
     @media(max-width:520px){.case-formats{grid-template-columns:1fr}}
-  </style>
+  .semester{background:#eff4f8;border-left:3px solid #204565;color:#173650;margin:22px 0 26px;padding:16px 18px}
+    .semester h2{margin:0 0 7px}.semester nav{display:flex;flex-wrap:wrap;gap:6px 20px}.semester a{color:#174665;padding:4px 0}
+    </style>
   <script src="collaboration/config.js?v=mizan-phone-04d248dc75af"></script><script src="collaboration/runtime.js?v=mizan-phone-04d248dc75af"></script>
   <script src="collaboration/assets/mizan-qr.js" defer></script>
   <script src="collaboration/assets/mizan-check-in.js?v=mizan-phone-04d248dc75af" defer></script>
@@ -37,21 +39,26 @@
 <body>
   <main>
     <section class="case" aria-labelledby="case-title" data-case-copy>
-      <p class="course">QBA201 · Team case</p>
+      <p class="course">QBA201 · Business analytics</p>
       <h1 id="case-title">Mizan Market</h1>
       <p class="intro" aria-hidden="true">A grocery delivery company must decide whether to buy software that could cut costs. Can it save enough and still send orders out on time?</p>
+      <section class="semester" aria-labelledby="semester-title">
+        <h2 id="semester-title">Semester project</h2>
+        <p>Join the operations team for ten assignments. Analyze deliveries, test the software and advise the board. Your work carries over between classes.</p>
+        <nav aria-label="Semester project"><a href="semester/?mode=join&amp;v=semester-ef1f3fea5c3d">Join a team</a><a href="semester/?mode=login&amp;v=semester-ef1f3fea5c3d">Resume work</a><a href="semester/?mode=instructor&amp;v=semester-ef1f3fea5c3d">Instructor dashboard</a></nav>
+      </section>
+      <h2 id="timed-case">In-class case · 60 or 75 minutes</h2>
       <section class="live-check-in" data-current-check-in aria-labelledby="live-check-in-heading" hidden>
         <img data-current-qr alt="QR code for the open Mizan Market section" width="144" height="144">
         <div><h2 id="live-check-in-heading">Check-in is open</h2><p>Scan with your phone camera.</p><a data-current-link>Check in on this device</a></div>
       </section>
-      <h2>How the activity works</h2>
       <ol>
         <li><strong>Check in.</strong> Every student checks in on their own device and joins a team. Choose one team leader; the leader covers unclaimed roles.</li>
         <li><strong>Analyze.</strong> Start with your assigned task. Open Team to see roles, and use Team messages to share findings.</li>
         <li><strong>Decide.</strong> In Round 3, answer the team MCQs, vote on your own device, then choose a board recommendation combining your team’s evidence, cash and remaining risk. Your team leader saves the shared answers.</li>
       </ol>
       <p><strong>Arriving late?</strong> After teams are locked, check in as an observer of an existing team. You can read released material and shared work. Observers do not submit answers, vote or receive the team bonus.</p>
-      <a class="primary check-in-fallback" href="collaboration/lobby.html?classroom=mizan&amp;v=mizan-phone-04d248dc75af">Check in and join a team</a>
+      <a class="primary check-in-fallback" href="collaboration/lobby.html?classroom=mizan&amp;v=mizan-phone-04d248dc75af">Check in for the in-class case</a>
     </section>
     <footer aria-labelledby="formats-heading">
       <h2 id="formats-heading">Class formats</h2>
