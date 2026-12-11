@@ -26,7 +26,7 @@ window.WorkViews=(()=>{
     const switcher=`<div class="switch">${button('login','Return to work',signin?'on':'')+
       button('join','Join a team',join?'on':'')}</div>`;
     let form;
-    if(host)form=`<h1>Instructor sign-in</h1><label>Instructor passcode<input name="passcode" type="password" required autocomplete="current-password"></label><button class="primary">Open sections</button>`;
+    if(host)form=`<h1>Instructor sign-in</h1><label>Instructor passcode<input name="passcode" type="password" required autocomplete="current-password"></label><button class="primary">Open sections</button><a class="text" href="./recover.html">Forgot passcode?</a>`;
     else if(signin)form=`<h1>Welcome back</h1>${sectionInput(code)}${studentInput}<label>Private return code<input name="key" required type="password" maxlength="32" autocomplete="current-password"></label><button class="primary">Resume work ${icon('arrow')}</button><p class="muted">Lost your return code? Your instructor can replace it without changing your work.</p>`;
     else if(!info)form=`<h1>Join a team</h1>${sectionInput(code)}<button class="primary">Find my section ${icon('arrow')}</button>`;
     else if(info.admission==='closed')form=`<h1>${esc(info.label)}</h1><p>Check-in is closed. Existing members can still return to their work.</p>${button('login','Return to work','primary')}`;

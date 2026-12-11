@@ -1,0 +1,12 @@
+.recovery [hidden] { display: none !important; }
+.recovery { max-width: 480px; }
+.recovery h1 { margin-bottom: 18px; }
+.recovery p { line-height: 1.5; }
+.recovery #verify { gap: 10px; }
+.recovery #verify input { margin: 0; }
+.recovery #pass-help, .recovery #done label { margin-top: 10px; }
+.recovery #done button, .recovery #error { margin-top: 14px; }
+.recovery #back { display: inline-block; margin-top: 12px; }
+.recovery #replacement { font-family: ui-monospace, monospace; }
+.recovery #title:focus { outline: none; }
+

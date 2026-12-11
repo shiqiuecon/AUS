@@ -9,7 +9,7 @@
 <h1 id="start-title">Run the team challenge</h1><p id="start-intro">Open this page from the case’s <strong>Team competition</strong> button to load its checkpoints.</p>
 <section id="section-manager" class="panel" aria-labelledby="sections-heading" hidden>
 <div class="heading"><h2 id="sections-heading" tabindex="-1">Sections</h2><button type="button" id="new-section">New section</button></div>
-<form id="section-sign-in"><label for="sections-passcode">Instructor passcode</label><input id="sections-passcode" type="password" autocomplete="current-password" required><button>Show saved sections</button></form>
+<form id="section-sign-in"><label for="sections-passcode">Instructor passcode</label><input id="sections-passcode" type="password" autocomplete="current-password" required><button>Show saved sections</button><a href="../semester/recover.html?from=timed">Forgot passcode?</a></form>
 <p id="sections-status" class="fine" role="status"></p><ul id="section-list" class="section-list" aria-label="Open sessions"></ul>
 <details id="closed-sections" hidden><summary>Closed sessions (<span id="closed-section-count"></span>)</summary><ul id="closed-section-list" class="section-list"></ul></details>
 <button type="button" id="refresh-sections" class="secondary" hidden>Refresh list</button>
@@ -21,7 +21,7 @@
   <option value="75">75 minutes · 32 points</option><option value="60">60 minutes · 24 points</option>
 </select><p id="session-minutes-help" class="fine">Both formats include the fact sheet, company analysis, audit choice, team vote and board recommendation.</p></div>
 <div id="team-numbers-field" hidden><label class="check-label"><input id="team-numbers" type="checkbox"> Give teams different sample numbers</label><p class="fine">Same contracts, test types and scoring. Each team keeps its sample after refresh or reconnection. Turn on before creating the section.</p></div>
-<div id="create-passcode-field"><label for="passcode">Instructor passcode</label><input id="passcode" type="password" autocomplete="current-password" required></div>
+<div id="create-passcode-field"><label for="passcode">Instructor passcode</label><input id="passcode" type="password" autocomplete="current-password" required><a href="../semester/recover.html?from=timed">Forgot passcode?</a></div>
 <div class="controls"><button id="start-session">Start session and create team links</button><button type="button" id="cancel-section" class="secondary" hidden>Cancel</button></div></form>
 <details id="resume-details"><summary>Resume with a session code</summary><form id="resume-form"><label for="resume-code">Session code</label><input id="resume-code" required maxlength="6" autocomplete="off"><label for="resume-passcode">Instructor passcode</label><input id="resume-passcode" type="password" required autocomplete="current-password"><button>Resume session</button></form><p class="fine">Use the six-character code in your saved record. Signing in here renews the instructor access credential for that session.</p></details>
 </section>

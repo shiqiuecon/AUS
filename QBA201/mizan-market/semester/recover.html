@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://qba201-classroom-voting.quirkywand37.chatgpt.site; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Reset instructor passcode · Mizan Market</title>
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="stylesheet" href="./recover.css?v=recovery-77f17d72534b">
+  <script defer src="./config.js"></script>
+  <script defer src="./recover.js?v=recovery-77f17d72534b"></script>
+</head>
+<body>
+  <main class="entry recovery">
+    <div class="identity"><b class="brand" aria-hidden="true">M</b><div><strong>Mizan Market</strong><span>Instructor access</span></div></div>
+    <h1 id="title" tabindex="-1">Reset instructor passcode</h1>
+    <form id="verify" method="post">
+      <label for="recovery-code">Recovery code</label>
+      <input id="recovery-code" type="password" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="80" required aria-describedby="code-help">
+      <p class="muted" id="code-help">Enter one unused code from your private Mizan Market instructor recovery file.</p>
+      <button class="primary" type="submit" disabled>Continue</button>
+    </form>
+    <form id="choose" method="post" hidden>
+      <p>This passcode opens the semester project and the 60- and 75-minute instructor dashboards.</p>
+      <div><label for="new-passcode">New passcode</label><input id="new-passcode" type="password" minlength="15" maxlength="128" required autocomplete="new-password" aria-describedby="pass-help">
+      <small id="pass-help">Use 15 to 128 characters. You can use a phrase with spaces between words.</small></div>
+      <div><label for="confirm-passcode">Confirm new passcode</label><input id="confirm-passcode" type="password" minlength="15" maxlength="128" required autocomplete="new-password"></div>
+      <p class="muted">After the reset, instructors sign in again. Students can keep working.</p>
+      <button class="primary" type="submit">Reset passcode</button>
+    </form>
+    <section id="done" hidden>
+      <p>Sign in with your new passcode. Keep this replacement recovery code with your remaining codes.</p>
+      <label for="replacement">Replacement recovery code</label>
+      <input id="replacement" readonly autocomplete="off" spellcheck="false">
+      <button class="outline" id="download" type="button">Download recovery code</button>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <noscript><p>Enable JavaScript to use passcode recovery.</p></noscript>
+    <a class="text" id="back" href="./?mode=instructor">Back to instructor sign-in</a>
+  </main>
+</body>
+</html>
