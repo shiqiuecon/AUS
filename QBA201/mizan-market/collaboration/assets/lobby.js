@@ -37,17 +37,6 @@
     $('#lobby-message').classList.toggle('error',error);
     window.MizanWorkspace?.setFlash(text,error);
   }
-  function showJoinQR(roomCode){
-    const panel=$('#student-join-qr');
-    const url=new URL(MizanRuntime.page('lobby'),location.origin);
-    url.searchParams.set('room',roomCode);
-    const image=window.LobbyQR?.image(url.href);
-    panel.hidden=!image;
-    if(!image)return;
-    const qr=$('#student-qr-image');
-    if(qr.getAttribute('src')!==image)qr.src=image;
-    $('#student-qr-class-code').textContent='Class code '+roomCode;
-  }
   async function api(action='lobby',body,credential=token){
     const response=await MizanRuntime.fetch('/api/challenges/'+code+'/'+action,{
       method:body===undefined?'GET':'POST',cache:'no-store',signal:AbortSignal.timeout(body===undefined?20000:30000),
@@ -301,6 +290,8 @@
     view=data;
     const locked=data.status==='locked';
     const member=data.member,lateJoin=!!data.observerCheckIn&&!member;
+    const checkIn=data.classroom&&data.status==='open'&&!member;
+    document.body.classList.toggle('classroom-check-in',checkIn);
     $('#reconnect').hidden=!!member;
     const ownTeam=data.teams.find(team=>team.id===member?.team);
     $('#room-form').hidden=true;
@@ -309,10 +300,8 @@
     $('#class-code').textContent='Class code '+data.code;
     $('#lobby-title').textContent=data.classroom?'Mizan Market':'Join a team';
     $('#case-title').textContent=data.classroom?'QBA201 · Team decision activity':data.title;
-    $('#classroom-intro').hidden=!data.classroom||!!member||lateJoin;
-    $('#registration-privacy').textContent=lateJoin?'Your team will see your name and observer status. Only your instructor can see your student ID. Observers are separate from the competing roster and team bonus.':'Your teammates will see your name. At the end of class, the class leaderboard shows each team’s names and roles. Only your instructor can see your student ID.';
-    if(data.classroom&&data.status==='open'&&!member)showJoinQR(data.code);
-    else $('#student-join-qr').hidden=true;
+    $('#classroom-intro').hidden=true;
+    $('#registration-privacy').textContent=lateJoin?'Your team will see your name and observer status. Only your instructor can see your student ID. Observers are separate from the competing roster and team bonus.':'Your team and the class leaderboard show your name and role. Only your instructor can see your student ID.';
     $('#room-status').hidden=data.classroom&&!member&&!locked;
     $('#room-status').textContent=data.endedEarly?(member?'This session is closed. Your saved work is still available.':'This session is closed. Open the link for your current class.'):data.classroom&&!member&&!locked?'Check in with your own name and student ID, then select a team to join.':
       data.classroom&&member?'You’re checked in. '+(locked?'Stay on this page for the current round.':'You can switch teams until your instructor locks check-in.'):
@@ -353,7 +342,7 @@
       const full=team.size>=data.capacity;
       const label=lateJoin?'Observe '+team.name:current?'Your team':full?'Full':(member?'Move to ':'Join ')+team.name;
       return '<article class="team-card'+(current?' current':'')+'"><h3>'+escape(team.name)+'</h3><p class="fine">'+
-        team.size+' / '+data.capacity+' competing members'+(team.observers?' · '+team.observers+' observers':'')+'</p>'+(locked&&!lateJoin?'':'<button type="submit" data-team="'+team.id+'" '+(current||full&&!lateJoin?'disabled':'')+'>'+escape(label)+'</button>')+'</article>';
+        team.size+' / '+data.capacity+(checkIn?' seats filled':' competing members')+(team.observers?' · '+team.observers+' observers':'')+'</p>'+(locked&&!lateJoin?'':'<button type="submit" data-team="'+team.id+'" '+(current||full&&!lateJoin?'disabled':'')+'>'+escape(label)+'</button>')+'</article>';
     }).join('');
     if(focused)$('#team-list button[data-team="'+focused+'"]:not(:disabled)')?.focus();
     const currentMember=member?data.code+'-'+member.team:'';
@@ -380,10 +369,10 @@
   function showError(error){
     message(error.status&&error.status<500&&error.status!==429?error.message:'Connection interrupted. Keep this page open while it reconnects.',true);
     if(error.status===404){
+      document.body.classList.remove('classroom-check-in');
       $('#room-form').hidden=false;
       $('#room').hidden=true;
       $('#classroom-intro').hidden=!classroomLaunch;
-      $('#student-join-qr').hidden=true;
       signature='';view=null;
       window.MizanWorkspace?.render({member:null},workspaceContext);
     }
@@ -445,7 +434,7 @@
       code=roomCode;
       token=memberToken(code);
       render(await api());
-      history.replaceState(null,'',MizanRuntime.page('lobby')+'?room='+code);
+      history.replaceState(null,'',MizanRuntime.lobbyUrl(code).href);
       message();
     },{pending:'Opening team workspace…',button:$('#room-form button')});
   }

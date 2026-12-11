@@ -5,4 +5,22 @@
 .student-join-qr img{display:block;image-rendering:pixelated;width:clamp(106px,32vw,144px);height:auto;background:white}
 .student-join-qr h2{font-size:20px;margin:0 0 4px}
 .student-join-qr p{margin:0}
-.student-join-qr p.fine{margin-top:5px}
+
+.classroom-check-in .lobby{max-width:720px;margin-top:18px}
+.classroom-check-in .lobby #case-title{display:none}
+.classroom-check-in .lobby #member-fields{margin:0;padding:14px}
+.classroom-check-in #member-fields h2{font-size:18px;margin:0 0 9px}
+.classroom-check-in #member-fields .setup-fields{gap:9px 14px}
+.classroom-check-in #member-fields input{margin-top:4px}
+.classroom-check-in #registration-privacy{margin:9px 0 0}
+.classroom-check-in #teams-heading{font-size:18px;margin:16px 0 8px}
+.classroom-check-in .team-list{grid-template-columns:1fr;gap:6px}
+.classroom-check-in .team-card{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  column-gap:12px;padding:8px 12px;
+}
+.classroom-check-in .team-card h3{font-size:16px;margin:0;align-self:end}
+.classroom-check-in .team-card p{margin:0;align-self:start}
+.classroom-check-in .team-card button{grid-column:2;grid-row:1 / span 2;width:auto;min-height:44px}
+.classroom-check-in #join-team{margin-bottom:12px}
+.classroom-check-in .lobby #reconnect{margin:0 0 20px;padding:12px 14px}

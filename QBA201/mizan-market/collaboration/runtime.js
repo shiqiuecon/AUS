@@ -7,6 +7,13 @@ window.MizanRuntime=(()=>{
   const paths={host:'host.html',lobby:'lobby.html',challenge:'challenge.html',home:'index.html'};
   let sample;
   function page(name){return new URL(paths[name]||paths.home,root).pathname;}
+  function lobbyUrl(code){
+    const url=new URL(page('lobby'),location.origin);
+    url.searchParams.set('room',code);
+    if(deployment.release)url.searchParams.set('v',deployment.release);
+    if(preview)url.searchParams.set('preview','sample');
+    return url;
+  }
   async function sampleState(){
     if(!sample)sample=window.fetch(new URL('sample-workspace.json',root),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('The sample workspace could not load.');return r.json();});
     return sample;
@@ -37,7 +44,7 @@ window.MizanRuntime=(()=>{
       document.addEventListener('submit',event=>{event.preventDefault();},true);
       document.addEventListener('click',event=>{
         const button=event.target.closest('button');if(!button)return;
-        const allowed=button.dataset.nav||button.dataset.resource||button.hasAttribute('data-close-resource')||button.id==='ws-menu'||button.id==='ws-mobile-team'||button.dataset.hostChannel||button.dataset.inspectTeam||button.id==='show-lobby-qr'||button.id==='show-board'||button.closest('form[method="dialog"]');
+        const allowed=button.dataset.nav||button.dataset.resource||button.hasAttribute('data-close-resource')||button.hasAttribute('data-close-team')||button.dataset.jump||button.id==='ws-menu'||button.id==='ws-mobile-team'||button.dataset.hostChannel||button.dataset.inspectTeam||button.id==='show-lobby-qr'||button.id==='show-board'||button.closest('form[method="dialog"]');
         if(!allowed){event.preventDefault();event.stopImmediatePropagation();}
       },true);
     }else if(!deployment.apiOrigin&&document.body.dataset.mizanPage){
@@ -46,5 +53,5 @@ window.MizanRuntime=(()=>{
       document.body.replaceChildren(panel);
     }
   });
-  return {fetch:request,page,preview};
+  return {fetch:request,page,lobbyUrl,preview};
 })();

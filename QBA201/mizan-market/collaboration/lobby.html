@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="config.js?v=live-collaboration-2"></script><script src="runtime.js?v=live-collaboration-2"></script><title>Join a team · QBA201</title>
+  <script src="config.js?v=mizan-phone-04d248dc75af"></script><script src="runtime.js?v=mizan-phone-04d248dc75af"></script><title>Join a team · QBA201</title>
   <link rel="stylesheet" href="assets/challenge.css">
-  <link rel="stylesheet" href="assets/lobby.css">
+  <link rel="stylesheet" href="assets/lobby.css?v=mizan-phone-04d248dc75af">
   <link rel="stylesheet" href="assets/workspace.css">
   <link rel="stylesheet" href="assets/case-copy.css">
   <script src="assets/case-copy.js" defer></script>
   <script src="assets/mizan-clock.js" defer></script><script src="assets/team-fields.js" defer></script>
-  <script src="assets/workspace.js" defer></script>
+  <script src="assets/workspace.js?v=mizan-phone-04d248dc75af" defer></script>
   <script src="assets/leaderboard.js" defer></script>
   <script src="assets/mizan-qr.js" defer></script>
-  <script src="assets/mizan-check-in.js" defer></script>
-  <script src="assets/lobby.js" defer></script>
-<link rel="stylesheet" href="assets/collaboration.css"></head>
+  <script src="assets/mizan-check-in.js?v=mizan-phone-04d248dc75af" defer></script>
+  <script src="assets/lobby.js?v=mizan-phone-04d248dc75af" defer></script>
+<link rel="stylesheet" href="assets/collaboration.css?v=mizan-phone-04d248dc75af"></head>
 <body data-mizan-page="student">
   <a class="skip-link" href="#lobby-title">Skip to content</a>
   <header class="lobby-header"><strong><span class="lobby-mark" aria-hidden="true">M</span> QBA201 <span>Team workspace</span></strong><span id="class-code"></span></header>
@@ -37,28 +37,8 @@
       <div class="controls"><button>Open team lobby</button></div>
     </form>
     <p id="lobby-message" role="status" aria-live="polite"></p>
-    <section id="student-join-qr" class="panel student-join-qr" hidden aria-labelledby="student-qr-heading">
-      <img id="student-qr-image" alt="QR code for Mizan Market check-in" width="144" height="144">
-      <div>
-        <h2 id="student-qr-heading">Open on your phone</h2>
-        <p>Scan to open this section and check in on your phone.</p>
-        <p id="student-qr-class-code" class="fine"></p>
-      </div>
-    </section>
     <section id="room" hidden>
       <p id="room-status" class="rules"></p>
-      <details id="reconnect" class="panel" hidden>
-        <summary>Reconnect to your team</summary>
-        <p class="fine">Enter your student ID and the private recovery code from your original workspace.</p>
-        <form id="reconnect-form">
-          <div class="setup-fields">
-            <label>Student ID<input name="studentId" required maxlength="24" autocomplete="off"></label>
-            <label>Recovery code<input name="recovery" type="password" required maxlength="45" autocomplete="off" spellcheck="false"></label>
-          </div>
-          <button>Reconnect</button>
-          <p id="reconnect-status" role="status"></p>
-        </form>
-      </details>
       <section id="your-team" class="panel" hidden>
         <h2 id="your-team-name"></h2>
         <p id="captain-status"></p>
@@ -88,15 +68,27 @@
       <form id="join-team">
         <section id="member-fields" class="panel">
           <h2>Your details</h2>
-          <p id="registration-privacy" class="fine">Your teammates will see your name. At the end of class, the class leaderboard shows each team’s names and roles. Only your instructor can see your student ID.</p>
           <div class="setup-fields">
             <label>Full name<input id="student-name" maxlength="80" autocomplete="name" required></label>
             <label>Student ID<input id="student-id" maxlength="24" pattern="[A-Za-z0-9\-]{3,24}" autocomplete="off" spellcheck="false" required></label>
           </div>
+          <p id="registration-privacy" class="fine">Your team and the class leaderboard show your name and role. Only your instructor can see your student ID.</p>
         </section>
         <h2 id="teams-heading">Choose a team</h2>
         <div id="team-list" class="team-list"></div>
       </form>
+      <details id="reconnect" class="panel" hidden>
+        <summary>Reconnect to your team</summary>
+        <p class="fine">Enter your student ID and the private recovery code from your original workspace.</p>
+        <form id="reconnect-form">
+          <div class="setup-fields">
+            <label>Student ID<input name="studentId" required maxlength="24" autocomplete="off"></label>
+            <label>Recovery code<input name="recovery" type="password" required maxlength="45" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <button>Reconnect</button>
+          <p id="reconnect-status" role="status"></p>
+        </form>
+      </details>
     </section>
   </main>
   <dialog id="recovery-dialog" aria-labelledby="recovery-title">

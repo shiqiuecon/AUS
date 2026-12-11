@@ -58,19 +58,20 @@ window.MizanWorkspace = (() => {
       <div class="ws-brand"><span class="ws-brand-mark" aria-hidden="true">M</span><div><strong>Mizan Market</strong><span>Team workspace</span></div></div>
       <div id="ws-team-label" class="ws-team-label"></div>
       <nav id="ws-navigation" aria-label="Workspace and stages"></nav><div id="ws-identity" class="ws-identity"></div>
-    </aside><div class="ws-main" id="ws-main-content" tabindex="-1"><div class="ws-topbar"><button id="ws-menu" class="ws-menu secondary" aria-label="Toggle workspace navigation" aria-expanded="false" type="button">${icon('menu')}</button><p id="ws-breadcrumb"></p><span id="ws-round-state" class="ws-round-state"></span><button id="ws-reference-open" class="secondary ws-reference-open" type="button" data-resource="reference">Reference</button><button id="ws-mobile-team" type="button" class="secondary ws-mobile-team" aria-label="View your team" aria-controls="ws-people">${icon('people')}Team</button></div>
-      <div id="ws-clock"></div><p id="ws-autosave-status" role="status"></p><div id="ws-flash" class="ws-flash" role="status" aria-live="polite"></div><div id="ws-team-progress"></div>
-      <section id="ws-overview" class="ws-view"><div id="ws-overview-body"></div><div id="ws-team-settings"><details id="ws-registration"><summary>Team settings &amp; check-in</summary><div id="ws-team-settings-content"></div></details></div></section>
+    </aside><div class="ws-main" id="ws-main-content" tabindex="-1"><div class="ws-topbar"><button id="ws-menu" class="ws-menu secondary" aria-label="Toggle workspace navigation" aria-expanded="false" type="button">${icon('menu')}</button><p id="ws-breadcrumb"></p><span id="ws-round-state" class="ws-round-state"></span><button id="ws-reference-open" class="secondary ws-reference-open" type="button" data-resource="reference">Reference</button><button id="ws-mobile-team" type="button" class="secondary ws-mobile-team" aria-label="View your team" aria-controls="ws-team-dialog" aria-haspopup="dialog" aria-expanded="false">${icon('people')}Team</button></div>
+      <div class="ws-case-header"><div id="ws-desk-title" hidden></div><div id="ws-clock"></div></div><p id="ws-autosave-status" role="status"></p><div id="ws-flash" class="ws-flash" role="status" aria-live="polite"></div><div id="ws-team-progress"></div>
+      <section id="ws-overview" class="ws-view"><div id="ws-overview-body"></div></section>
       <section id="ws-team-room" class="ws-view" hidden><div id="ws-channel-feed" role="log" aria-label="Team messages"></div><form id="ws-channel-form" class="channel-composer"><label for="ws-channel-message">Message your team</label><textarea id="ws-channel-message" maxlength="1500" required placeholder="Share a finding, ask for a check, or explain what you need."></textarea><div class="controls"><span>Everyone on your team can read this.</span><button>Send</button></div></form></section><section id="ws-observer-work" class="ws-view" hidden></section><section id="ws-my-work" class="ws-view" hidden><div id="ws-my-work-body"></div></section><section id="ws-stage" class="ws-view" hidden><div id="ws-stage-heading"></div><div id="ws-personal-job"></div><div id="ws-next"></div><div id="ws-confirmed"></div><div id="ws-answer-slot"></div><div id="ws-guided"></div><div id="ws-audit"></div><div id="ws-components"></div><div id="ws-evidence"></div><div id="ws-shared"></div><div id="ws-report-review"></div><div id="ws-vote"></div><div id="ws-recommendation"></div><div id="ws-task-slot"></div></section>
       <section id="ws-log" class="ws-view" hidden><div class="ws-page-heading"><h1>Decision log</h1><p>The shared record of your team’s reasoning, findings and handoffs.</p></div><div id="ws-log-items"></div><form id="ws-decision-form" class="ws-compose"><label for="ws-decision-text">Record a team decision</label><textarea id="ws-decision-text" required maxlength="1500" placeholder="What did the team decide, and why?"></textarea><div class="ws-compose-footer"><span class="fine">Visible to everyone on your team.</span><button type="submit">Record decision</button></div></form></section>
       <div id="ws-leaderboard-slot"></div><div id="ws-feedback-slot" class="ws-view"></div>
-    </div><aside class="ws-inspector" aria-label="Team roles and status" tabindex="-1"><div id="ws-people"></div><div id="ws-current-work"></div><div id="ws-score"></div><div id="ws-leader-tools"></div></aside><dialog id="ws-resource-dialog" aria-labelledby="ws-resource-title"><div class="ws-dialog-header"><h2 id="ws-resource-title"></h2><button type="button" class="secondary" data-close-resource aria-label="Close reference panel">Close</button></div><div id="ws-resource-body"></div></dialog>`;
+    </div><dialog id="ws-team-dialog" aria-labelledby="ws-team-title"><div class="ws-dialog-header"><h2 id="ws-team-title">Your team</h2><button type="button" class="secondary" data-close-team>Close</button></div><div class="ws-inspector" aria-label="Team roles and status"><div id="ws-people"></div><div id="ws-current-work"></div><div id="ws-score"></div><div id="ws-leader-tools"></div><div id="ws-team-settings"><details id="ws-registration"><summary>Team settings &amp; check-in</summary><div id="ws-team-settings-content"></div></details></div></div></dialog><dialog id="ws-resource-dialog" aria-labelledby="ws-resource-title"><div class="ws-dialog-header"><h2 id="ws-resource-title"></h2><button type="button" class="secondary" data-close-resource aria-label="Close reference panel">Close</button></div><div id="ws-resource-body"></div></dialog>`;
     $('#room').append(shell);
     $('#ws-answer-slot').append($('#analysis-panel'));
     $('#ws-feedback-slot').append($('#analysis-feedback'));
     $('#ws-leaderboard-slot').append($('#class-leaderboard'));
     $('#ws-task-slot').append($('#team-work'));
     $('#ws-team-settings-content').append($('#your-team'),$('#join-team'));
+    $('#ws-team-dialog').addEventListener('close',()=>$('#ws-mobile-team').setAttribute('aria-expanded','false'));
     shell.addEventListener('keydown',event=>{if(event.key==='Escape'&&shell.classList.contains('navigation-open')){shell.classList.remove('navigation-open');$('#ws-menu').setAttribute('aria-expanded','false');$('#ws-menu').focus();}});
     shell.addEventListener('click',onClick);shell.addEventListener('submit',onSubmit);shell.addEventListener('input',onInput);shell.addEventListener('change',onChange);
   }
@@ -217,11 +218,14 @@ window.MizanWorkspace = (() => {
   }
   function blockedStep(step){
     const w=current(),f=w.flow||{};
-    if(!w.leader&&(!w.guidedRound1||w.members.length>1))return {title:'Choose a team leader',text:'Agree on who will save the team’s answers. That person selects Lead in Your team.',to:'team',action:'Go to Your team'};
+    if(!w.leader&&(!w.guidedRound1||w.members.length>1))return {title:'Choose a team leader',text:'Agree on who will save the team’s answers. That person opens Team and selects Lead.',to:'team',action:'Open Team'};
     if(state.status!=='locked')return {title:'Get ready for Round 1',text:w.members.length===1&&w.guidedRound1?
       'Read the case brief. If you are working alone, you become the leader and cover all roles when check-in locks.':
-      'Claim a role in Your team and read the case brief. Your instructor opens Round 1 after check-in.',to:'team',action:'Review your team'};
+      'Open Team to claim a role, then read the case brief. Your instructor opens Round 1 after check-in.',to:'team',action:'Review your team'};
     if(step.released)return null;
+    if(step.mode==='initial')return {title:'Get ready for Round 1',
+      text:'Read the case brief and review your team’s roles. Your instructor opens the role packets when Round 1 starts.',
+      to:'case-brief',action:'Read the case brief'};
     if(step.mode==='combined')return !f.reportsReviewed?
       {title:'Finish the audit review',text:'Discuss your audit results and have your leader finish the review.',to:'audit-work',action:'Open audit review'}:
       {title:'Waiting for Round 3',text:'The instructor opens Round 3 when the teams are ready. You will answer MCQs and then vote.'};
@@ -241,9 +245,17 @@ window.MizanWorkspace = (() => {
   function roleName(id){return id==='leader'?'Team leader':current().roles.find(r=>r.id===id)?.label||id;}
   function componentNote(component){return typeof component.note==='string'?component.note:component.note?.text||'';}
   function setFlash(text='',error=false){if(!shell)return;$('#ws-flash').textContent=text;$('#ws-flash').classList.toggle('error',error);}
-  function go(view){selected=view;selectedPacket='';render(state,ctx,true);$('#ws-breadcrumb')?.scrollIntoView({block:'nearest'});shell.classList.remove('navigation-open');$('#ws-menu').setAttribute('aria-expanded','false');}
+  function go(view){
+    selected=view;selectedPacket='';render(state,ctx,true);
+    const rounds=$('#ws-round-links');
+    if(view==='overview'&&rounds)rounds.open=false;
+    $('#ws-breadcrumb')?.scrollIntoView({block:'nearest'});
+    shell.classList.remove('navigation-open');$('#ws-menu').setAttribute('aria-expanded','false');
+  }
   function focusCaseBrief(){
     const brief=$('#ws-case-brief');
+    const details=brief?.closest('details');
+    if(details)details.open=true;
     brief?.scrollIntoView({block:'start'});
     brief?.focus({preventScroll:true});
   }
@@ -259,7 +271,8 @@ window.MizanWorkspace = (() => {
   }
   const questionsButton=(label,primary=true)=>'<button type="button"'+(primary?'':' class="secondary"')+' data-answer>'+esc(label)+'</button>';
   function directions(title,lines,buttons=''){
-    return '<section class="ws-directions"><h2>'+esc(title)+'</h2><ol>'+lines.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ol>'+
+    const instructions=lines.length===1?'<p>'+esc(lines[0])+'</p>':'<ol>'+lines.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ol>';
+    return '<section class="ws-directions"><h2>'+esc(title)+'</h2>'+instructions+
       (buttons?'<div class="controls">'+buttons+'</div>':'')+'</section>';
   }
   function render(data,context,force=false){
@@ -271,14 +284,14 @@ window.MizanWorkspace = (() => {
     document.body.classList.toggle('workspace-active',active);
     $('.skip-link').href=active?'#ws-main-content':'#lobby-title';
     if(!active){
-      if(shell){shell.hidden=true;['#your-team','#team-work','#analysis-panel','#analysis-feedback','#class-leaderboard','#join-team'].forEach(id=>$('#room').append($(id)));}
+      if(shell){$('#ws-team-dialog').close();shell.hidden=true;['#your-team','#team-work','#analysis-panel','#analysis-feedback','#class-leaderboard','#join-team'].forEach(id=>$('#room').append($(id)));}
       return;
     }
     mount();shell.hidden=false;
     for(const [child,parent] of [['#analysis-panel','#ws-answer-slot'],['#analysis-feedback','#ws-feedback-slot'],['#class-leaderboard','#ws-leaderboard-slot'],['#team-work','#ws-task-slot'],['#your-team','#ws-team-settings-content'],['#join-team','#ws-team-settings-content']]){if($(child).parentElement!==$(parent))$(parent).append($(child));}
     const w=current(),newIdentity=[data.code,data.member.team,w.member.ref].join(':'),changedIdentity=newIdentity!==identity;
     if(changedIdentity){identity=newIdentity;initialized=false;selectedPacket='';reviewQuestions=false;signatures.clear();}
-    if(w.member.isObserver){renderObserver();return;}
+    if(w.member.isObserver){shell.classList.remove('is-case-desk');$('#ws-desk-title').hidden=true;renderObserver();return;}
     $('#ws-observer-work').hidden=true;$('#ws-team-settings').hidden=false;$('#ws-score').hidden=false;$('#ws-leader-tools').hidden=false;$('#ws-team-progress').classList.remove('observer-progress');
     if(!initialized){selected=isV2()?(state.status==='locked'&&(!w.timing||w.phases.some(p=>p.status!=='pending'))?nextStep()?.id:'overview'):w.phases.find(p=>p.status==='open')?.id||'overview';initialized=true;}
     if(w.finalStyle==='board'&&w.vote?.questionsReady&&!previouslyReady)reviewQuestions=false;
@@ -293,21 +306,29 @@ window.MizanWorkspace = (() => {
     if(data.endedEarly&&!wasEnded)selected='overview';
     if(!['overview','team-room','log','my-work',...steps().map(p=>p.id)].includes(selected))selected='overview';
     const team=data.teams.find(t=>t.id===data.member.team),me=w.members.find(m=>m.ref===w.member.ref),open=w.phases.find(p=>p.status==='open');
+    const desk=isV2()&&selected==='overview';
+    shell.classList.toggle('is-case-desk',desk);
+    $('#ws-desk-title').hidden=!desk;
+    if(desk)patch('#ws-desk-title','<h1>Mizan Market</h1><p>Help Mariam decide whether to buy RouteWise dispatch software.</p>');
     $('#ws-team-label').textContent=team?.name||'Your team';
-    $('#ws-breadcrumb').textContent='# '+(selected==='team-room'?'team-room':selected==='overview'?'case-and-team':selected==='log'?'activity-log':selected==='my-work'?'my-tasks':channelName(currentStep()));
+    const step=currentStep(),factRound=w.guidedRound1&&step?.mode==='initial';
+    const viewLabels={overview:'Case desk','team-room':'Team messages',log:'Activity log','my-work':'My tasks'};
+    $('#ws-breadcrumb').textContent=viewLabels[selected]||(factRound?'Round 1':step?.label)||'Team workspace';
     const betweenRounds=isV2()&&w.flow?.round2Closed&&!w.flow?.round3QuestionsReleased;
     const businessStatus=betweenRounds?(!w.flow.initialCommitted?'First decision needed':!w.flow.reportsReviewed?'Audit review':!w.flow.finalCommitted?'Business decision':'Ready for Round 3'):'';
     $('#ws-round-state').textContent=data.endedEarly?'Activity ended early':data.finalized?'Activity complete':open?'Round open':isV2()&&w.flow?.reflectionAvailable?'Rounds complete':businessStatus||(data.status==='locked'?'Waiting for round':'Check-in open');
     $('#ws-round-state').classList.toggle('is-open',(!!open||betweenRounds&&!w.flow.finalCommitted)&&!data.endedEarly&&!data.finalized);
     patch('#ws-identity','<span class="ws-avatar">'+esc(initials(me?.name))+'</span><div><strong>'+esc(me?.name||'You')+'</strong><span>'+esc(w.member.isLeader?'You · Team leader':w.member.roles.map(roleName).join(' · ')||'Choose your role')+'</span></div>');
-    patch('#ws-navigation','<p class="ws-nav-heading">Your workspace</p>'+nav('my-work','My tasks','check')+nav('overview','Case & team settings','grid')+
-      '<p class="ws-nav-heading">Team channels</p>'+nav('team-room','team-room','hash')+
-      steps().map(step=>nav(step.id,channelName(step),step.released?'hash':'lock',!step.released)).join('')+
-      '<p class="ws-nav-heading">Resources</p>'+nav('log','Activity log','log')+(w.references?'<button type="button" class="ws-nav-item" data-resource="reference">'+icon('log')+'<span>Reference tables</span></button>':'')+
-      (w.debrief?'<button type="button" class="ws-nav-item" data-resource="debrief">'+icon('log')+'<span>Debrief & reflection</span></button>':''));
+    const roundLinks=steps().map(step=>nav(step.id,step.label,step.released?'hash':'lock',!step.released)).join('');
+    const resourceLinks=nav('log','Activity log','log')+
+      (w.references?'<button type="button" class="ws-nav-item" data-resource="reference">'+icon('log')+'<span>Reference tables</span></button>':'')+
+      (w.debrief?'<button type="button" class="ws-nav-item" data-resource="debrief">'+icon('log')+'<span>Debrief & reflection</span></button>':'');
+    patch('#ws-navigation',nav('overview','Case desk','grid')+nav('my-work','My tasks','check')+nav('team-room','Team messages','hash')+
+      '<details id="ws-round-links" class="ws-nav-group"'+(currentStep()?' open':'')+'><summary>Rounds</summary>'+roundLinks+'</details>'+
+      '<details id="ws-resource-links" class="ws-nav-group"'+(selected==='log'?' open':'')+'><summary>Resources</summary>'+resourceLinks+'</details>');
     $('#ws-overview').hidden=selected!=='overview';$('#ws-stage').hidden=['overview','team-room','log','my-work'].includes(selected);$('#ws-team-room').hidden=selected!=='team-room';$('#ws-log').hidden=selected!=='log';$('#ws-my-work').hidden=selected!=='my-work';
     const clock=w.timing?.clock;
-    patch('#ws-clock',clock?'<div class="case-clock" data-mizan-clock><span>'+esc(w.timing.stages[clock.stage].label)+'</span><strong data-mizan-countdown></strong></div>':'');
+    patch('#ws-clock',clock?'<div class="case-clock" data-mizan-clock><span>'+esc(factRound&&clock.stage==='round1'?'Time remaining':w.timing.stages[clock.stage].label)+'</span><strong data-mizan-countdown></strong></div>':'');
     renderOverview();renderMyWork();renderPeople();renderStage();renderLog();renderScore();renderCollaboration();
     MizanClock.sync(clock);
     renderBallotStatus();
@@ -335,7 +356,7 @@ window.MizanWorkspace = (() => {
       }
     }
     if(readingStarted)focusCaseBrief();
-    else if(previousClock!==stage&&previousStep!==selected){
+    else if(changedIdentity||(previousClock!==stage&&previousStep!==selected)){
       setFlash();
       window.scrollTo(0,0);
     }
@@ -370,7 +391,7 @@ window.MizanWorkspace = (() => {
     const clock=w.timing?.clock;
     patch('#ws-clock',clock?'<div class="case-clock" data-mizan-clock><span>'+esc(w.timing.stages[clock.stage].label)+'</span><strong data-mizan-countdown></strong></div>':'');
     patch('#ws-overview-body','<div class="ws-page-heading"><h1>Case brief</h1><p>Follow the business problem and your team’s work.</p></div><div class="ws-observer-note"><strong>You joined as an observer.</strong><p>You can read your team’s shared work and released case data. Your team’s competing roster is locked. You cannot submit answers, vote, take a role or receive the team bonus.</p></div>'+MizanBrief.identity+MizanBrief.background);
-    patch('#ws-my-work-body','<section class="ws-observer-note"><h1>Your role: observer</h1><ol><li>Read the case brief and find the current business decision.</li><li>Use People & work to see who is preparing each result.</li><li>Follow the team-room and current-work channels as the instructor opens each round.</li><li>Listen to the discussion and make your own notes outside the shared scored workspace.</li></ol></section>');
+    patch('#ws-my-work-body','<section class="ws-observer-note"><h1>Your role: observer</h1><ol><li>Read the case brief and find the current business decision.</li><li>Open Team to see who is preparing each result.</li><li>Follow the team-room and current-work channels as the instructor opens each round.</li><li>Listen to the discussion and make your own notes outside the shared scored workspace.</li></ol></section>');
     const figures=(w.auditReports||[]).map(report=>'<section class="ws-message"><h2>'+esc(auditTask(report.type).title)+'</h2>'+('<dl class="ws-audit-figures">'+report.figures.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>')+'</section>').join('');
     const questions=state.analysis?.fields.map((field,index)=>'<li><strong>'+esc((index+1)+'. '+field.label)+'</strong>'+(field.options?'<ul>'+field.options.map(option=>'<li>'+esc(option.label)+'</li>').join('')+'</ul>':'')+'</li>').join('')||'';
     patch('#ws-observer-work','<div class="ws-page-heading"><h1>'+esc(activity?.label||'Current work')+'</h1><p>Follow the evidence and the team’s next action. This view is read only.</p></div>'+(w.companyEvidence?companyEvidenceMarkup():'')+figures+(questions?'<section class="ws-message"><h2>Current questions</h2><ol class="observer-questions">'+questions+'</ol></section>':'')+'<section class="ws-message"><h2>Team’s next actions</h2><ul class="observer-tasks">'+(activity?.tasks||[]).map(progressTask).join('')+'</ul></section>');
@@ -393,7 +414,10 @@ window.MizanWorkspace = (() => {
     return '<li class="work-task work-'+esc(task.status)+'"><span class="work-state-icon" aria-hidden="true">'+(['done','saved'].includes(task.status)?'✓':'○')+'</span><div><strong>'+esc(task.title)+'</strong><p>'+esc(task.owner?.name||'Team')+' · '+esc(task.roleLabel)+(task.coveredByLeader?' · covered by leader':'')+'</p><small>'+esc(workStatus(task.status))+(own?' · Your task':'')+'</small></div></li>';
   }
   function renderCollaboration(){
-    const w=current(),activity=w.activity;if(!activity)return;
+    const w=current(),activity=w.activity,step=currentStep();
+    const guidedFacts=w.guidedRound1&&step?.mode==='initial'&&step.phase.status==='open';
+    $('#ws-team-progress').hidden=guidedFacts;
+    if(!activity)return;
     const task=activity.next;
     patch('#ws-team-progress','<section class="team-progress-bar '+(task?(task.status==='waiting'?'is-waiting':'has-waiting'):'is-ready')+'"><div><strong>'+esc(task?activity.headline:activity.stage==='complete'?'Activity complete':'Current work saved')+'</strong><p>'+
       esc(task?(task.owner?.name||'Team')+' · '+task.action:activity.instruction)+'</p></div>'+
@@ -401,7 +425,7 @@ window.MizanWorkspace = (() => {
     if(selected==='team-room'){
       const items=w.findings.map(f=>({...f,kind:'message'})).sort((a,b)=>a.created-b.created||a.id-b.id);
       const feed=items.length?items.map(item=>item.kind==='message'?findingMarkup(item):'<p class="channel-event"><span aria-hidden="true">◇</span> '+esc(authorName(item.author))+' · '+esc(item.text)+' <time>'+esc(time(item.created))+'</time></p>').join(''):
-        '<div class="channel-empty"><h1># team-room</h1><p>Your shared space for results, questions and checks. Start with what your teammates need to move forward.</p>'+(w.phases.every(p=>p.status==='pending')?'<p>Team messages open when the instructor starts Round 1.</p>':'')+'</div>';
+        '<div class="channel-empty"><h1>Team messages</h1><p>Share a result or ask your team to check a step.</p>'+(w.phases.every(p=>p.status==='pending')?'<p>Team messages open when the instructor starts Round 1.</p>':'')+'</div>';
       const node=$('#ws-channel-feed'),atEnd=node.scrollHeight-node.scrollTop-node.clientHeight<60;
       const last=items.at(-1),ownNew=last&&last.author===w.member.name&&node.dataset.lastPost!==String(last.id);
       patch('#ws-channel-feed',feed);node.dataset.lastPost=last?String(last.id):'';
@@ -413,13 +437,73 @@ window.MizanWorkspace = (() => {
       '<p class="fine">Status follows saved work. Discuss your reasoning with the team.</p></section>');
   }
   function nav(id,label,type,locked=false){return '<button type="button" class="ws-nav-item'+(selected===id?' selected':'')+(locked?' locked':'')+'" data-nav="'+esc(id)+'" '+(selected===id?'aria-current="page"':'')+'>'+icon(type)+'<span>'+esc(label)+'</span>'+(locked?'<span class="sr-only">Locked until the required work is complete</span>':'')+'</button>';}
+  function renderCaseSources(list){
+    if(!isV2())return '';
+    const w=current();
+    const [vendor,company,audits]=list;
+    const sources=[
+      {id:'brief',title:'Case brief',description:'Background and decision criteria',nav:'case-brief'},
+      {id:'vendor',title:'Vendor & role packets',description:vendor.released?'Vendor claims and role facts':'Opens in Round 1',nav:vendor.released?vendor.id:null},
+      {id:'company',title:'Company reports',description:company.released?'Finance and operations evidence':'Opens in Round 2',nav:company.released?company.id:null},
+      {id:'audits',title:'Independent audits',description:audits.released?
+        (w.flow.auditCommitted?'Review your team’s audit decision and reports':'Compare costs and choose an audit'):
+        'Opens after Round 2',nav:audits.released?audits.id:null,
+        status:w.auditReports?.length?'Purchased':''}
+    ];
+    return '<section class="ws-evidence-directory" aria-labelledby="ws-evidence-sources-heading"><h2 id="ws-evidence-sources-heading">Evidence</h2>'+
+      '<div class="ws-evidence-list">'+sources.map(source=>{
+        const tag=source.nav?'button':'div';
+        const control=source.nav?' type="button" data-nav="'+esc(source.nav)+'"':'';
+        const indicator=source.nav?icon('arrow'):'';
+        return '<'+tag+' class="ws-source-row '+(source.nav?'available':'unavailable')+'" data-case-source="'+source.id+'"'+control+'>'+
+          '<span class="ws-source-copy"><strong>'+esc(source.title)+'</strong><span>'+esc(source.description)+'</span></span>'+
+          '<span class="ws-source-indicator">'+(source.status?'<span>'+esc(source.status)+'</span>':'')+indicator+'</span></'+tag+'>';
+      }).join('')+'</div></section>';
+  }
+  function overviewGuidance(w,solo){
+    const rules=w.timing?[
+      w.guidedRound1?'Complete the fact cards and one team check in Round 1. The leader saves the answers before each round closes.':
+        'Complete 15 questions for 30 points. The leader saves the team answers before each round closes.',
+      w.combinedFinal?'Round 3 includes team questions, an individual vote and a final '+(w.finalStyle==='board'?'board recommendation':'cash question')+' worth 2 points.':
+        'Each member casts a private vote. Your team can earn up to 6 points for the three decision checks.',
+      w.bonusRule||'Each verified member of the highest-scoring team with a positive total earns one course percentage point. Tied winners share the full bonus.'
+    ]:w.competitionRules;
+    const glossary=w.glossary?.length?'<h3>Business glossary</h3><dl class="ws-glossary">'+w.glossary.map(item=>
+      '<div><dt>'+esc(item.term)+'</dt><dd>'+esc(item.definition)+'</dd></div>').join('')+'</dl>':'';
+    return '<details id="ws-desk-guide" class="ws-desk-fold"><summary>Team roles and class rules</summary>'+
+      '<p>Use the Team button to see roles and handoffs. '+(solo?'A solo leader covers all roles.':'Your leader covers roles nobody claims.')+
+      (w.multiRole?' Each person can take several roles. Each role has one owner.':'')+
+      ' Use My tasks to find your assigned work. Discuss your reasoning before the leader saves team answers.</p>'+
+      (rules?.length?'<ul>'+rules.map(rule=>'<li>'+esc(rule)+'</li>').join('')+'</ul>':'')+glossary+'</details>';
+  }
   function renderOverview(){
-    const w=current(),leader=w.leader,solo=w.members.length===1,next=nextStep(),block=next?blockedStep(next):null;
-    const brief=(w.guidedRound1?MizanBrief.identity:'')+(w.timing?MizanBrief.background:'');
-    const title=state.endedEarly?'Activity ended early':state.finalized?'Activity complete':block?.title||next.label;
-    const help=state.endedEarly?'Saved work counts. Unopened rounds are skipped. See team scores below.':state.finalized?'Review the worked solutions and complete your individual reflection.':block?.text||next.description;
-    const tools=(w.references?'<button type="button" class="secondary" data-resource="reference">Open reference tables</button>':'')+(w.whatIf?'<button type="button" class="secondary" data-resource="whatif">Explore a what-if</button>':'')+(w.flow?.reflectionAvailable&&!w.debrief?'<button type="button" class="secondary" data-resource="reflection">Write your individual reflection</button>':'')+(w.debrief?'<button type="button" class="secondary" data-resource="debrief">Open debrief &amp; reflection</button>':'');
-    patch('#ws-overview-body','<div class="ws-page-heading"><h1>Team overview</h1>'+(w.timing?'':'<p>'+esc(w.brief)+'</p>')+'</div>'+'<div class="ws-overview-banner"><div><span class="ws-section-kicker">'+(solo?'Working alone':'What to do now')+'</span><h2>'+esc(title)+'</h2><p>'+esc(help)+'</p></div>'+(state.endedEarly?'':!leader?'<button type="button" data-lead>Become team leader</button>':state.finalized&&w.debrief?'<button type="button" data-resource="debrief">Open debrief &amp; reflection</button>':next?'<button type="button" data-nav="'+esc(block?.to||next.id)+'">'+esc(block?.action||'Open next step')+' '+icon('arrow')+'</button>':'')+'</div>'+(brief?'<div id="ws-case-brief" tabindex="-1" aria-label="Case brief">'+brief+'</div>':'')+'<section class="ws-overview-section"><h2>Stages of the case</h2>'+(isV2()?'<p class="ws-section-help">'+(w.timing?(w.guidedRound1?'The fact cards prepare your team for the Round 1 check.':'The three rounds include 30 statistical points and 6 decision points.'):'Five work steps, three scored rounds. Audit choices and the final business decision are not extra scored rounds.')+'</p>':'')+'<div class="ws-stage-path">'+steps().map((step,i)=>'<button type="button" class="ws-stage-row" data-nav="'+esc(step.id)+'"><span class="ws-stage-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+esc(step.label)+'</strong><small>'+esc(step.description)+'</small></span><span class="ws-state '+(step.released&&step.status!=='done'?'is-open':'')+'">'+esc(!step.released?'Locked':statusName(step.status))+'</span></button>').join('')+'</div></section><section class="ws-overview-section"><h2>How your team works</h2><div class="ws-guidance"><div><span class="ws-guide-number">1</span><div><h3>Choose a role</h3><p>Finance, Operations, Customer, Analyst and Commercial each contribute a different view. The team leader keeps the whole decision on track. '+(w.multiRole?'One person may take several roles. Each role still has one owner.':'')+'</p></div></div><div><span class="ws-guide-number">2</span><div><h3>Read and discuss</h3><p>Read the messages for your role. Tell the group what you found, in person or in Team messages. Use Working notes to keep your own calculations with the report.</p></div></div><div><span class="ws-guide-number">3</span><div><h3>Save the team’s answers</h3><p>Discuss each scored question. The leader saves one set of answers for the team. '+(solo?'You cover all roles and submit the team answers yourself.':'The leader covers any role nobody claims.')+'</p></div></div></div></section>'+(w.glossary?.length?'<section class="ws-overview-section"><h2>Business glossary</h2><dl class="ws-glossary">'+w.glossary.map(item=>'<div><dt>'+esc(item.term)+'</dt><dd>'+esc(item.definition)+'</dd></div>').join('')+'</dl></section>':'')+(w.competitionRules?.length?'<section class="ws-overview-section ws-rules"><h2>Competition rules</h2><ul>'+(w.timing?[(w.guidedRound1?'Complete the fact sheet and one team check in Round 1. The leader saves the answers before each round closes.':'Complete 15 questions for 30 points. The team leader saves the team answers before each round closes.'),(w.combinedFinal?'Round 3 has team MCQs, an individual vote and a final '+(w.finalStyle==='board'?'board recommendation':'cash MCQ')+' worth 2 points.':'In Round 3A each member votes. The team earns up to 6 additional points for the three decision checks.'),w.bonusRule||'Each verified member of the highest-scoring team with a positive total earns one course percentage point. Tied winners share the full bonus.']:w.competitionRules).map(rule=>'<li>'+esc(rule)+'</li>').join('')+'</ul></section>':'')+(tools?'<section class="ws-overview-section"><h2>Learning resources</h2><div class="controls">'+tools+'</div></section>':''));
+    const w=current(),solo=w.members.length===1,list=steps(),next=nextStep(),block=next?blockedStep(next):null;
+    const brief=(w.guidedRound1?MizanBrief.identity:'')+(w.timing?MizanBrief.background:'')||
+      '<section class="ws-case-brief"><h2>Case brief</h2><p>'+esc(w.brief)+'</p></section>';
+    const task=isV2()&&!block&&w.activity?.channel===next?.id?w.activity.next:null;
+    const taskHelp=task?.owner
+      ?(task.owner.ref===w.member.ref?'Your task. '+task.action:
+        task.owner.name+' · '+task.roleLabel+'. '+(task.status==='waiting'?task.action:'Open the task to see how you can help.'))
+      :task?.action;
+    const title=state.endedEarly?'Activity ended early':state.finalized?'Activity complete':block?.title||task?.title||next?.label||'Team overview';
+    const help=state.endedEarly?'Saved work counts. Unopened rounds are skipped.':state.finalized?
+      'Review the worked solutions and complete your individual reflection.':block?.text||
+      (taskHelp||next?.description||'');
+    const action=state.endedEarly||state.finalized?
+      (w.debrief?'<button type="button" data-resource="debrief">View debrief</button>':''):
+      !w.leader&&(!solo||!w.guidedRound1)?'<button type="button" data-lead>Become team leader</button>':
+      next?'<button type="button" data-nav="'+esc(block?.to||next.id)+'">'+esc(block?.action||'Open current work')+'</button>':'';
+    const tools=(w.whatIf?'<button type="button" class="secondary" data-resource="whatif">Explore a what-if</button>':'')+
+      (w.flow?.reflectionAvailable&&!w.debrief?'<button type="button" class="secondary" data-resource="reflection">Write your individual reflection</button>':'');
+    const roundPlan='<details id="ws-desk-round-plan" class="ws-desk-fold ws-case-stages"><summary>Round plan</summary>'+
+      '<div class="ws-stage-path">'+list.map(step=>'<button type="button" class="ws-stage-row" data-nav="'+esc(step.id)+'"><span><strong>'+
+        esc(step.label)+'</strong><small>'+esc(step.description)+'</small></span><span class="ws-state">'+
+        esc(!step.released?'Later':statusName(step.status))+'</span></button>').join('')+'</div></details>';
+    patch('#ws-overview-body',(isV2()?'':'<div class="ws-page-heading"><h1>Case desk</h1></div>')+
+      '<section class="ws-overview-banner" aria-label="Current task"><div><h2>'+esc(title)+'</h2><p>'+esc(help)+'</p></div>'+action+'</section>'+
+      renderCaseSources(list)+
+      '<details id="ws-desk-brief" class="ws-desk-fold"><summary>Case background</summary><div id="ws-case-brief" tabindex="-1">'+brief+'</div></details>'+
+      roundPlan+overviewGuidance(w,solo)+(tools?'<div class="controls ws-desk-actions">'+tools+'</div>':''));
   }
   function responsibility(task){
     if(!task)return '';
@@ -428,6 +512,7 @@ window.MizanWorkspace = (() => {
   }
   function personalWorkMarkup(step=currentStep()){
     const w=current(),plan=w.workPlan,person=plan?.people.find(p=>p.ref===w.member.ref);
+    if(w.guidedRound1&&step?.mode==='initial')return '';
     if(!person||state.finalized||state.endedEarly)return '';
     const audit=step?.mode==='audits';
     const stepButton=(id,label)=>selected==='my-work'?'<button type="button" data-nav="'+esc(step.id)+'" data-stage-jump="'+id+'">'+esc(label)+'</button>':jumpButton(id,label,true);
@@ -498,7 +583,7 @@ window.MizanWorkspace = (() => {
       const action=!me.isObserver&&!state.finalized&&!role.owner&&(!me.isLeader||w.multiRole)&&(!me.roles.length||w.multiRole)&&!!leader?'<button type="button" class="ws-mini secondary" data-claim="'+esc(role.id)+'">Claim</button>':mine&&!state.finalized?'<button type="button" class="ws-mini secondary" data-release="'+esc(role.id)+'">Return</button>':'';
       return '<li class="ws-person"><span class="ws-avatar '+(!role.owner?'unclaimed':'')+'">'+esc(initials(role.owner?.name||role.label))+'</span><div><strong>'+esc(role.label)+'</strong><span>'+esc(role.owner?.name||(leader?'Covered by leader':'Unclaimed'))+(mine?' · You':'')+'</span>'+(role.owner&&status?'<small>'+esc(status)+'</small>':'')+'</div>'+action+'</li>';
     }).join('');
-    patch('#ws-people','<div class="ws-inspector-heading"><h2>People & work</h2><p>'+w.members.length+' member'+(w.members.length===1?'':'s')+' · '+state.capacity+' seats</p></div>'+
+    patch('#ws-people','<div class="ws-inspector-heading"><h3>Members</h3><p>'+w.members.length+' member'+(w.members.length===1?'':'s')+' · '+state.capacity+' seats</p></div>'+
       '<ul id="ws-team-roster" class="ws-member-list" aria-label="Team members">'+roster+'</ul>'+observerRoster(w)+
       '<details id="ws-role-settings" '+(state.status==='open'?'open':'')+'><summary>Roles & handoffs</summary><ul class="ws-people-list">'+leaderSlot+roleRows+'</ul><p class="ws-routing-note">'+
       esc(w.guidedRound1?'Choose a role at check-in. Any remaining team member receives a role when the instructor locks the roster. The leader covers open roles.':'Unclaimed roles route to the team leader. Future evidence stays locked until the required release step.')+'</p></details>');
@@ -632,13 +717,15 @@ window.MizanWorkspace = (() => {
     const card=facts.find(f=>f.id===own?.id);
     const nextCard=components.find(c=>c.id!==own?.id&&c.status!=='done');
     const question=open&&state.analysis?.phase===step.phase.id;
-    const ownCard=open&&card?jumpButton('ws-fact-card','Open my fact card',!question):'';
-    patch('#ws-next',open?directions('Collect the facts and answer one team question',[
-      components.some(c=>c.status!=='done')?'Read your assigned message, fill in every blank, and select Save facts.':
-        'Check the team fact sheet. You can help a teammate find a detail in their own message.',
-      w.member.isLeader?'Cover any empty roles. When all five cards show Saved, discuss the team question and save one answer for the group.':
-        'When all five cards show Saved, discuss the team question. Your leader saves one answer for the group.'
-    ],ownCard+(question?questionsButton('Open team question'):'')):
+    const ownCard=open&&card?jumpButton('ws-fact-card',own.status==='done'?'Review my fact card':'Open my fact card',!question):'';
+    const taskTitle=card?'Your task · '+own.label:
+      question?'Discuss the team question':components.length?'Your facts are saved':'Check the team fact sheet';
+    const taskInstruction=card
+      ?(own.status==='done'?'Review your saved facts.':
+        'Read the '+roleName(card.role).toLowerCase()+' message, fill in each blank, and select Save facts.')
+      :question?'Review the facts together. The team leader saves one answer for the group.':
+        'Check which cards are still waiting. Help a teammate find a detail in their message.';
+    patch('#ws-next',open?directions(taskTitle,[taskInstruction],ownCard+(question?questionsButton('Open team question'):'')):
       directions('Round 1 closed',['Review the saved facts and discuss the team’s answer when your instructor asks.']));
     const list=facts.map(f=>{
       const component=w.components.find(c=>c.id===f.id),yours=f.owner?.ref===w.member.ref;
@@ -656,7 +743,8 @@ window.MizanWorkspace = (() => {
       }).join('')+'</div><button data-mizan-deadline="round1">Save facts</button>'+(own.status==='done'&&nextCard?' <button type="button" class="secondary" data-component="'+esc(nextCard.id)+'">Next card</button>':'')+'<p class="fine">Your entries also save automatically.</p></form>':'')+'</div>':'';
     patch('#ws-guided','<section class="ws-audit-ledger">'+form+
       '<div class="ws-section-title"><h2>Team fact sheet</h2><strong>'+count+' / '+facts.length+' cards saved</strong></div>'+
-      (open&&!question?'<p>The team question appears when all five cards are saved.</p>':'')+
+      (open&&!question?'<p>'+(w.member.isLeader?'You cover any unclaimed cards. ':'')+
+        'The team question appears when all five cards are saved. The leader saves one answer for the group.</p>':'')+
       '<ul class="ws-fact-list">'+list+'</ul></section>');
   }
   function renderReportReview(step){
@@ -934,10 +1022,10 @@ window.MizanWorkspace = (() => {
     const button=event.target.closest('button');if(!button||button.disabled)return;
     if(button.hasAttribute('data-close-resource')){$('#ws-resource-dialog').close();return;}
     if(button.dataset.resource){if(renderResource(button.dataset.resource))$('#ws-resource-dialog').showModal();return;}
+    if(button.hasAttribute('data-close-team')){$('#ws-team-dialog').close();return;}
     if(button.id==='ws-mobile-team'||button.dataset.nav==='team'){
-      const panel=$('.ws-inspector');
-      panel.scrollIntoView({behavior:'smooth',block:'start'});
-      panel.focus({preventScroll:true});
+      const dialog=$('#ws-team-dialog');
+      if(!dialog.open){dialog.showModal();$('#ws-mobile-team').setAttribute('aria-expanded','true');}
       return;
     }
     if(button.hasAttribute('data-recovery-code')){shell.classList.remove('navigation-open');$('#ws-menu').setAttribute('aria-expanded','false');return;}

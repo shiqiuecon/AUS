@@ -292,7 +292,7 @@ window.MizanBrief={
       '<button class="secondary" id="export-json">Download full answer record</button><button class="secondary" id="export-ranking">Download team rankings</button></div>'+
       '<p class="fine">Confirm only students who took part. The CSV lists verified '+(pool?'participating':'winning')+' students and the course bonus for each. Team scores are automatic.</p></section>';
   }
-  function studentLobbyUrl(){return new URL(MizanRuntime.page('lobby'),location.origin).href+'?room='+view.code;}
+  function studentLobbyUrl(){return MizanRuntime.lobbyUrl(view.code).href;}
   function studentLobbyQR(){return window.LobbyQR?.image(studentLobbyUrl())||'';}
   function lobbyQRButton(){
     const image=studentLobbyQR();
@@ -310,28 +310,53 @@ window.MizanBrief={
   function workspaceHostNotice(){
     return view.workspaceProfile==='mizan-market-v1'?'<aside class="class-legacy-notice" aria-label="Earlier session release order"><strong>Saved session: earlier release order</strong><p>This class retains its original decision and evidence sequence. Start a new class to use the corrected first-decision, audit-review and final-decision gates. Nothing in this saved session has been reset or migrated.</p></aside>':'';
   }
+  const progressViews={all:'All teams',team:'Team action',instructor:'Instructor action',ready:'Work ready'};
+  let progressView='all', progressCase='';
+  function progressGroup(activity){
+    if(activity?.stage==='instructor'&&activity.next)return 'instructor';
+    return activity?.next?'team':'ready';
+  }
+  function applyProgressView(panel, value){
+    if(!Object.hasOwn(progressViews,value))return;
+    progressView=value;
+    panel.querySelectorAll('[data-progress-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.progressView===value)));
+    let visible=0;
+    panel.querySelectorAll('[data-progress-group]').forEach(row=>{
+      row.hidden=value!=='all'&&row.dataset.progressGroup!==value;
+      if(!row.hidden)visible++;
+    });
+    panel.querySelector('.monitor-empty').hidden=visible>0;
+  }
   function collaborationMonitor(){
     const teams=view.teams.filter(team=>team.active&&team.roster.length);
+    if(progressCase!==view.code){progressCase=view.code;progressView='all';}
+    const counts={all:teams.length,team:0,instructor:0,ready:0};
+    for(const team of teams)counts[progressGroup(team.activity)]++;
+    const filters=Object.entries(progressViews).map(([id,label])=>'<button type="button" class="secondary" data-progress-view="'+id+
+      '" aria-pressed="'+(id===progressView)+'">'+label+' <span>'+counts[id]+'</span></button>').join('');
     const initials=name=>name.split(/\s+/).slice(0,2).map(p=>p[0]).join('').toUpperCase();
     const people=team=>team.activity?.people||[];
     const table=teams.map(team=>{
       const a=team.activity,next=a?.next;
       const others=(a?.tasks||[]).filter(task=>!['done','saved','waiting'].includes(task.status)&&task.id!==next?.id);
       const members=people(team).map(member=>'<li><span class="member-initial">'+esc(initials(member.name))+'</span><div><strong>'+esc(member.name)+'</strong><small>'+esc(member.roles.join(' · ')||'Role to choose')+'</small></div></li>').join('')+(team.observers||[]).map(member=>'<li class="monitor-observer"><span class="member-initial">'+esc(initials(member.name))+'</span><div><strong>'+esc(member.name)+'</strong><small>Observer · not scored</small></div></li>').join('');
-      return '<tr><th scope="row">'+esc(team.name)+'</th><td><ul class="monitor-people">'+members+'</ul></td><td>'+esc(a?.label||'Check-in')+
+      const group=progressGroup(a);
+      return '<tr data-progress-group="'+group+'"'+(progressView!=='all'&&progressView!==group?' hidden':'')+'><th scope="row">'+esc(team.name)+'</th><td><ul class="monitor-people">'+members+'</ul></td><td>'+esc(a?.label||'Check-in')+
         '<small>'+(a?a.complete+' / '+a.total+' current steps saved':'')+'</small></td><td><div class="monitor-wait '+(next?'has-waiting':'is-ready')+'"><strong>'+esc(next?(next.owner?.name||'Team'):'Ready')+'</strong><p>'+esc(next?next.title:'Current work saved')+'</p>'+(others.length?'<small class="monitor-others">Also: '+esc(others.map(task=>(task.owner?.name||'Team')+' · '+task.title).join('; '))+'</small>':'')+'</div></td>'+
         '<td><button type="button" class="secondary" data-inspect-team="'+team.id+'">Inspect team</button></td></tr>';
     }).join('');
     return '<section id="team-progress-monitor" class="collaboration-monitor"><div class="monitor-heading"><h2>Where teams need help</h2><p>Based on saved work and the next action in the case.</p></div>'+
-      (teams.length?'<div class="scroll"><table class="work-monitor"><thead><tr><th>Team</th><th>People & roles</th><th>Current work</th><th>Waiting for</th><th>Action</th></tr></thead><tbody>'+table+'</tbody></table></div>':'<p>Teams appear here as students join.</p>')+'</section>';
+      (teams.length?'<div class="progress-filters" role="group" aria-label="Filter team progress">'+filters+'</div>'+
+        '<p class="monitor-empty" role="status"'+(counts[progressView]?' hidden':'')+'>No teams in this view.</p>'+
+        '<div class="scroll"><table class="work-monitor"><thead><tr><th>Team</th><th>People & roles</th><th>Current work</th><th>Waiting for</th><th>Action</th></tr></thead><tbody>'+table+'</tbody></table></div>':'<p>Teams appear here as students join.</p>')+'</section>';
   }
   function mountHostCollaboration(){
     if(!view.workspaceProfile||!hostMode)return;
     document.body.classList.add('collaboration-host');
     let nav=$('#host-channels');
     if(!nav){nav=document.createElement('aside');nav.id='host-channels';nav.setAttribute('aria-label','Instructor channels');$('#host').prepend(nav);}
-    nav.innerHTML='<div class="host-channel-brand"><strong>Mizan Market</strong><span>Classroom · '+esc(view.code)+'</span></div><p>Instructor channels</p>'+
-      [['.class-action','class-control'],['#team-progress-monitor','team-progress'],['#class-answer-review','saved-answers'],['#class-results','results-and-bonus'],['#classroom-admin','session-settings']].map(([target,label])=>'<button type="button" data-host-channel="'+target+'"'+(target==='#class-results'&&!document.querySelector(target)?' disabled title="Available after the activity ends"':'')+'><span aria-hidden="true">#</span> '+label+'</button>').join('')+
+    nav.innerHTML='<div class="host-channel-brand"><strong>Mizan Market</strong><span>Classroom · '+esc(view.code)+'</span></div><p>Instructor workspace</p>'+
+      [['.class-action','Class controls'],['#team-progress-monitor','Team progress'],['#class-answer-review','Saved answers'],['#class-results','Results and bonus'],['#classroom-admin','Session settings']].map(([target,label])=>'<button type="button" data-host-channel="'+target+'"'+(target==='#class-results'&&!document.querySelector(target)?' disabled title="Available after the activity ends"':'')+'>'+label+'</button>').join('')+
       '<div class="host-channel-footer"><p>'+esc(view.title)+'</p><button type="button" data-host-sections>Saved sections</button></div>';
     const body=$('#host-body'),action=body.querySelector('.class-action');
     if(!action)return;
@@ -350,7 +375,7 @@ window.MizanBrief={
     // Keep the original controls, IDs and handlers, while grouping them around live team progress.
     for(const child of [...body.children])main.append(child);
     layout.append(main,aside);body.append(layout);
-    $('#host-title').textContent='# class-control';
+    $('#host-title').textContent='Class controls';
   }
   function workspaceHostProgress(){
     const progress=view.workspaceProgress;if(view.endedEarly||view.workspaceProfile!=='mizan-market-v2'||!progress)return '';
@@ -958,6 +983,10 @@ window.MizanBrief={
       $('#join-qr-download').download='Mizan-Market-'+view.code+'-QR.png';
       $('#join-qr-code').textContent='Class code '+view.code;
       $('#join-qr-dialog').showModal();
+      return;
+    }
+    if(button.dataset.progressView){
+      applyProgressView($('#team-progress-monitor'),button.dataset.progressView);
       return;
     }
     if(button.dataset.hostChannel){

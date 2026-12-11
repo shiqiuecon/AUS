@@ -25,8 +25,7 @@
         panel.hidden = true;
         return;
       }
-      const url = new URL(MizanRuntime.page('lobby'),location.origin);
-      url.searchParams.set('room', code);
+      const url = MizanRuntime.lobbyUrl(code);
       const image = window.LobbyQR?.image(url.href);
       if (image && qr.getAttribute('src') !== image) qr.src = image;
       qr.hidden = !image;
