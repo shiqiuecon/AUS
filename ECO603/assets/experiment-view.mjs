@@ -1,5 +1,5 @@
 import {escapeHTML} from './common.mjs?v=82d1f092741c';
-import {OLSExperiment,coinExperiment,dependenceExperiment,instrumentExperiment} from './experiments.mjs?v=81c9cd16191a';
+import {OLSExperiment,coinExperiment,dependenceExperiment,instrumentExperiment} from './experiments.mjs?v=1c137dd1cf27';
 import {playVisualChanges,visualLayer,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 
 const experimentSizes = [16,32,64,100,200,400,800,1000,1600];
@@ -11,8 +11,8 @@ const experimentConfig = {
   setup:'Imagine recording one for heads and zero for tails. The graph adds one toss at a time and plots the share of heads so far.'
  },
  ols: {
-  title:'Compare the two regressions in repeated samples', n:100,
-  setup:'This model generates a continuous score for each box. Each arrow carries a coefficient of one, and each box has its own independent normal disturbance with variance one. The two regressions use the same data and include an intercept.'
+  title:'Which slope gets closer to the effect?', n:100,
+  setup:'This is a new numerical example using the diagram. Each box adds up its incoming values plus independent random noise with a bell shape, mean zero and standard deviation one. Each arrow therefore adds one unit per unit change. Each regression fits a line with a freely chosen starting height. The second holds the selected variables fixed.'
  },
  clt: {
   title:'Compare the distribution before and after scaling', n:64,
@@ -110,8 +110,8 @@ function experimentOutput(kind,settings,context) {
  }
  if(kind==='ols'){
   const {model,unadjusted,adjusted}=OLSExperiment({...options,...context});
-  const selected=context.spec.nodes.filter(node=>context.state.conditioned.includes(node.id)).map(node=>node.label).join(', ');
-  const series=[{name:'No controls',draws:unadjusted,target:model.short,color:'#94630e'},{name:'With chosen controls',draws:adjusted,target:model.adjusted,color:'#087e83'}];
+  const selected=context.ability?'Ability (A)':context.spec.nodes.filter(node=>context.state.conditioned.includes(node.id)).map(node=>node.label).join(', ');
+  const series=[{name:context.ability?'Omit ability':'No controls',draws:unadjusted,target:model.short,color:'#94630e'},{name:context.ability?'Hold ability fixed':'With chosen controls',draws:adjusted,target:model.adjusted,color:'#087e83'}];
   const targets=[model.truth,model.short,model.adjusted];
   const bottom=Math.floor(Math.min(...targets)-.5), top=Math.ceil(Math.max(...targets)+.5);
   const titles=['Regression','Population slope','Bias vs. total effect','Average estimate','Across-sample SD'];
@@ -119,9 +119,9 @@ function experimentOutput(kind,settings,context) {
    const {mean,sd}=experimentStats(draws);
    return [name,...[target,target-model.truth,mean,sd].map(v=>experimentNumber(v))];
   });
-  return `<p><strong>Known total effect ${experimentNumber(model.truth,2)}.</strong> Controls in the second fit: ${escapeHTML(selected||'none')}. The population slope is what the fitted slope approaches as the sample grows. In this model it is also the average slope in repeated sampling. Bias is the difference from the known effect.</p>
+  return `<p><strong>The total effect is ${experimentNumber(model.truth,2)}.</strong> It adds up the changes along all directed paths when the input rises by one. ${selected?'The second line holds '+escapeHTML(selected)+' fixed.':'Choose a control in the graph to change the second line.'} The population slope is where the estimates centre across repeated samples. Bias is that slope minus the total effect. Standard deviation (SD) measures how widely individual estimates vary.</p>
    ${experimentComparison(series,bottom,top,model.truth,'estimated slopes')}${experimentTable(titles,values)}
-   <p>Change the sample size to compare the spread with the bias. Each average in the table comes from ${experimentRuns} generated samples. SD is standard deviation.</p>`;
+   <p>Change the sample size to compare the spread with the bias. Each average in the table comes from ${experimentRuns} generated samples. A larger sample can narrow the spread while leaving the bias unchanged.</p>`;
  }
  if(kind==='clt'){
   const sample=coinExperiment(options),draws=scaled?sample.scaled:sample.means,{mean,sd}=experimentStats(draws);
@@ -148,7 +148,11 @@ function experimentOutput(kind,settings,context) {
 }
 
 export function openExperiment(kind,description,context={}) {
- const config=experimentConfig[kind];
+ const config=context.ability?{
+  ...experimentConfig.ols,
+  title:'Does controlling for ability change the limit?',
+  setup:'Use the lecture model. X is ability A plus noise V. Y is 1 plus X, ability and an independent error U. Each fresh sample gives two slopes, one omitting ability and one holding it fixed. The browser draws 240 new samples per size, separate from the 300 Stata samples in the figure.'
+ }:experimentConfig[kind];
  const dialog=document.createElement('dialog');
  dialog.className='experiment-dialog';
  dialog.setAttribute('aria-labelledby','experiment-title');

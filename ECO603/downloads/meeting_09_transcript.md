@@ -26,7 +26,7 @@ Calendar controls and an identification argument have distinct roles.
 
 ### 03. Define the monthly unit and time index
 
-A lag requires a correct ordering, not just a row number.
+A lag is an earlier value of the same variable. For April the one-month lag is March, even when a row is missing.
 
 One observation is a statewide month, so 108 records are nine years of monthly totals. A time index identifies the date associated with each observation. In Stata, a numeric monthly date together with a display format records both order and frequency.
 
@@ -48,7 +48,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 ### 05. Contemporaneous exogeneity concerns the current regressor vector
 
@@ -78,7 +78,7 @@ Sequential: \(E(u_t\mid x_1,\ldots,x_t)=0\)
 
 ### 07. Past outcomes can contain past errors
 
-Adding dynamics changes the exogeneity question.
+A persistent shock still matters later. Serial correlation means errors at different dates have nonzero correlation.
 
 A lagged outcome is the outcome from an earlier date. If it enters the current regression, it includes the influence of earlier unobserved shocks. When those shocks are related to the current error, the lagged outcome can be endogenous in the current equation.
 
@@ -136,11 +136,11 @@ A horizon counts how far ahead we look from the starting date. From April, horiz
 
 ### 12. Write a finite distributed-lag model
 
-Every coefficient has an outcome date and a regressor date.
+Here \(a\) is the intercept. The subscript in \(\beta_0\) counts zero months of delay, so it is the current slope.
 
 Let Y be log accidents and X be the unemployment rate, recorded in percentage points. A change from seven to eight percent is one unit of X. A two-lag model includes current X, its previous-month value and its value two months earlier, together with the stated trend and seasonal controls.
 
-Beta zero is the impact coefficient: the fitted current log-accident difference for a one-percentage-point current unemployment difference, with the other included X values and controls fixed. Beta one and beta two multiply unemployment from one and two months earlier.
+Our notation changes here. The intercept is a. The subscripts on the slopes now count months of delay. Beta zero is the impact coefficient: the fitted current log-accident difference for a one-percentage-point current unemployment difference, with the other included X values and controls fixed. Beta one and beta two multiply unemployment from one and two months earlier.
 
 The lag coefficients describe additional dated associations. A causal response interpretation requires that the sequence of X variation and error conditions support it. A lagged regressor is not automatically exogenous because its date is earlier; omitted persistent conditions can connect it with the current error.
 
@@ -148,7 +148,7 @@ The lag coefficients describe additional dated associations. A causal response i
 
 ### 13. Trace a one-period regressor change
 
-Its outcome responses occur at several dates.
+Use illustrative slopes \((0.20,0.10,-0.05)\) for months 0, 1 and 2. Only the first month’s input rises.
 
 Raise the input by one at the starting date only. Keep the rest of the input path fixed. Look across the horizons. At horizon zero, the change enters through the current term, giving 0.20. One period later, that same input is the first lag, giving 0.10. Two periods later it is the second lag, giving minus 0.05. At horizon three the changed input is outside the model's lag window.
 
@@ -186,7 +186,7 @@ Four covariance lags here mean four months; the mean equation is unchanged.
 
 ### 16. Read the observed lag estimates
 
-Let the application determine the pattern.
+In Stata, unem is unemployment. L.unem is last month’s value and L2.unem is the value two months ago.
 
 The estimated current-unemployment coefficient is -0.022, followed by lag coefficients -0.003 and 0.003. Their units are log-accident changes per percentage-point unemployment difference, conditional on the included trend and seasonality. The first two lags leave 106 observations.
 
@@ -212,7 +212,7 @@ These estimates use Newey–West uncertainty with four monthly lags, allowing se
 
 ### 17. Estimate uncertainty for the lag sum
 
-The coefficient covariances matter.
+The sum is \(-0.02178\) log points per percentage point of unemployment. Its standard error is \(0.00415\).
 
 The cumulative coefficient is a linear combination of current and lagged unemployment slopes. Its SE depends on the variances of all three estimates and their covariances. Adding their individual SEs would be incorrect.
 
@@ -230,7 +230,7 @@ Lincom calculates the sum using the fitted covariance matrix. State the outcome 
 
 ### 18. Testing no dynamic response differs from testing a zero total response
 
-A collection of lag coefficients can cancel in its sum.
+With highest lag \(q=2\), testing the current slope and both lag slopes together imposes three restrictions. Testing their sum imposes one.
 
 In the finite distributed-lag model, let beta zero through beta q be the current and lagged input coefficients. A joint test that all are zero asks whether the input has any modelled response at those horizons. Their sum is called the long-run propensity in this finite-lag model. A test that this sum is zero asks whether a permanent one-unit input change has zero eventual fitted effect in this model.
 
@@ -256,7 +256,7 @@ Define the common estimation window before comparing models or applying a fit-lo
 
 ### 20. Trace the actual monthly lag pattern
 
-Reproduce the evidence, then explain its economic meaning.
+Use the distributed-lag file lab_10.do for this Week 9 task. Compare both lag lengths over the same months.
 
 Run lab_10.do. Record the current, one-month-lagged and two-month-lagged unemployment coefficients. Calculate their sum and compare it with lincom. Explain the dated response to a one-month, one-percentage-point unemployment increase and the eventual level contrast after a permanent increase. For the extension, use the same trend and month indicators in both fits, keep the same 105 months with an available third lag, and use four-month Newey–West covariance. Compare the two-lag and three-lag sums and their lincom standard errors. Keep your commands, log, output and interpretation.
 
@@ -322,7 +322,7 @@ Current unexpected accident causes can affect current accidents and hence next m
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
@@ -364,7 +364,7 @@ For the accident application, describe dated unemployment associations rather th
 
 The dated-input DAG adapts the earlier ECO603 distributed-lag diagram. An earlier input can change the outcome directly and through later input values. Holding the later inputs fixed isolates a different route from allowing the input process to propagate naturally. An innovation means a new unpredictable input change here. If that change also moves future inputs, trace its entire input path rather than reading one partial lag coefficient as its total response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 30. DAG practice: partial lag effect or propagated input change?
 
@@ -374,7 +374,7 @@ An earlier input influences the outcome directly and by changing later input val
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 

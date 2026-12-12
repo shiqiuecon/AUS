@@ -1,8 +1,8 @@
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url} from './common.mjs?v=82d1f092741c';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=1c3647611397';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=9f5239def987';
-import {openExperiment} from './experiment-view.mjs?v=603b840f3bb6';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=f5bd4c201b70';
+import {openExperiment} from './experiment-view.mjs?v=e3a0ad502dbd';
 import {bindPlotControls,plotAction} from './plot-controls.mjs?v=d9f4538d6c10';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
@@ -180,7 +180,7 @@ function showVisual(){
   button.type='button';button.className='activity-button';button.textContent=activity.label;
   button.addEventListener('click',()=>{
    stopReading();stopAnimation();clearGraphReveal();
-   const context=activity.kind==='ols'?{spec:data.dags.fork,state:{conditioned:['C'],extra:false}}:{};
+   const context=activity.kind==='ols'?{spec:data.dags.fork,state:{conditioned:['C'],extra:false},ability:true}:{};
    openExperiment(activity.kind,activity.prompt,context);
   });
   visual.append(button);

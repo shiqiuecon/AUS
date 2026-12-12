@@ -1,10 +1,14 @@
 import {escapeHTML,typeset} from './common.mjs?v=82d1f092741c';
 import {analyseDAG,dagControlHTML,dagInitialState,dagSVG} from './dag.mjs?v=cf000bedae04';
-import {dagExperimentIds} from './experiments.mjs?v=81c9cd16191a';
-import {openExperiment} from './experiment-view.mjs?v=603b840f3bb6';
+import {dagExperimentIds} from './experiments.mjs?v=1c137dd1cf27';
+import {openExperiment} from './experiment-view.mjs?v=e3a0ad502dbd';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 
 const dagSpecial = {
+ reading: () => 'Follow the arrows from staffing to scores. The second path goes back through prior background. Either open path can contribute to the association.',
+ fork: analysis => analysis.openAlternative.length
+  ? 'Prior background can affect both staffing and scores. Compare districts with the same background by selecting C.'
+  : 'Holding C fixed blocks the path through background. The staffing arrow stays open. This conclusion depends on the arrows we assumed.',
  iv: analysis => analysis.openCausal.length>1
   ? 'The instrument now reaches the outcome outside the price channel. This breaks the exclusion restriction in the diagram.'
   : 'The only directed route from the instrument to the outcome goes through price. The instrument argument also needs a first stage and a credible source of variation.',
@@ -133,7 +137,7 @@ export function bindDAGExplorer(root,{spec,id,prefix,initial,step=2,onChange,onI
  });
  root.querySelector('[data-dag-simulate]')?.addEventListener('click',()=>{
   onInteract?.();
-  openExperiment('ols','Try a different adjustment set on the diagram, then compare its bias and spread with the regression that uses no controls.',{spec,state});
+  openExperiment('ols','Compare the fitted slope with and without your controls. Does either one recover the change caused by raising the input by one?',{spec,state});
  });
  stage.addEventListener('keydown',event=>{
   const node=event.target.closest('[data-dag-select]');

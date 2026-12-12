@@ -6,7 +6,7 @@ Choose a specification for a realistic comparison and check whether it predicts 
 
 ### 01. Do prices differ by the same amount or the same percent?
 
-Choose a scale that answers the economic question.
+Levels use the original units, such as dollars. Logs help us compare proportional changes.
 
 Suppose you are comparing soda prices in two areas with different family incomes. Should your result be in dollars or in percent? Does the answer change when the income difference is large? We will use the same retail observations to see what levels, logs and a curved relationship imply.
 
@@ -50,7 +50,7 @@ That is a small dollar difference even when a statistical test detects a relatio
 
 ### 04. A logarithm expresses a proportional scale
 
-Small log differences approximate percentage differences.
+For a small change, \(100\) times the log difference approximates the percentage change.
 
 A natural logarithm changes the scale of a positive number. Think of it as answering which power of the number e, about 2.718, produces the original number. A price of one has log zero; a price of two has log about 0.693. The exponential function reverses this operation: exponentiating 0.693 gives about two. We use natural logs throughout.
 
@@ -136,7 +136,7 @@ Area costs and market characteristics can also vary with income. The regression 
 
 ### 10. A quadratic lets the slope change with X
 
-Define the squared term before interpreting it.
+Switch to a teaching example. Let \(X\) count hours of practice and \(\widehat Y\) be the predicted score in points.
 
 A quadratic includes both X and X squared. In our example, the fitted score is 500 plus eight times X minus 0.2 times X squared. If you move along the curve, the same one-unit change can have different effects on the fit at different starting values.
 
@@ -152,7 +152,7 @@ General slope: \(b_1+2b_2X\)
 
 ### 11. Use a finite quadratic difference for a finite change
 
-The tangent slope is a local description.
+The tangent is a straight line with the same slope as the curve at the starting point.
 
 Increase X from ten to fifteen in the teaching curve. The first fitted score is 560 and the second is 575, so the finite fitted difference is fifteen points. At the starting value ten, the local slope was four. Multiplying that slope by five would give twenty and overstate the finite difference because the slope falls along the curve.
 
@@ -235,11 +235,11 @@ inc10        |
 
 ### 15. Retransforming a log fit needs care
 
-The exponential of an average log is not the average level.
+For prices 1 and 9, the correction factor is \(5/3\). Multiply the geometric mean by it to recover \(3(5/3)=5\).
 
 Let m of X be the population mean of log Y at the stated X, and u the remaining log error. Start from log Y equal to m of X plus u. On the original scale, Y is the exponential of m times the exponential of u.
 
-At a fixed X, the first factor is a constant. Take the average of the second factor to get the mean of Y. This factor can differ from one even when u has mean zero. Recall the two prices, one and nine. Exponentiating their mean log gives three, while their mean price is five.
+At a fixed X, the first factor is a constant. Multiply that constant by the average of the second factor at the same X. Their product gives the mean of Y at that X. This factor can differ from one even when u has mean zero. Recall the two prices, one and nine. Exponentiating their mean log gives three, while their mean price is five.
 
 If the goal is to predict the arithmetic mean price, estimate that extra factor. For a ratio of arithmetic means, check whether the two factors cancel or estimate how they differ. First say which average you want to report.
 
@@ -275,7 +275,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
@@ -289,13 +289,13 @@ Change the income comparison from 30,000 to 50,000 dollars. Report the level-mod
 
 ### 19. Translate retail coefficients into a useful contrast: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Use unrounded coefficients. For the second comparison, income rises from 30,000 to 50,000 dollars.
 
 Income is rescaled by 10,000 in the level model, so the proposed change is two units. The fitted price contrast is two times 0.009073, or 0.018147 dollars. Treating the coefficient as dollars per one dollar of income would give the wrong magnitude.
 
 The log–log income slope is 0.037475. A ten-percent income rise multiplies the exponentiated fitted log price by 1.1 raised to that slope, giving 0.3578 percent. This is a contrast in exponentiated fitted log values. A claim about arithmetic mean prices also requires the retransformation factor to be handled appropriately. These local-income associations do not identify a causal income effect.
 
-The level contrast is 0.018147 dollars; the log-log contrast is 1.932756 percent because the income ratio is 5/3. These describe different fitted quantities; an arithmetic-mean price claim requires a suitable retransformation treatment.
+Now change the starting income to thirty thousand dollars and the ending income to fifty thousand. The level contrast is 0.018147 dollars; the log-log contrast is 1.932756 percent because the income ratio is 5/3. These describe different fitted quantities; an arithmetic-mean price claim requires a suitable retransformation treatment.
 
 A 20,000-dollar income difference gives a 0.018147-dollar level-model contrast.
 
@@ -313,7 +313,7 @@ An interaction is a product of regressors that allows the relationship of one va
 
 ### 21. Define the indicator and reference group
 
-Coding determines which coefficients describe the baseline.
+Read \(1\{\cdot\}\) as 1 when the statement inside is true and 0 otherwise. EL is the English-learner percentage.
 
 Let D equal one for the higher-English-learner-share group and zero for the lower-share group. An indicator, or dummy variable, is coded this way to represent a condition. The D equals zero group is the reference group: its line is described by the intercept and the main staffing coefficient before interaction additions.
 
@@ -347,11 +347,11 @@ In the equation, beta zero is the group-zero intercept, beta one its staffing sl
 
 \(Y_i=\beta_0+\beta_1X_i+\beta_2D_i+\beta_3X_iD_i+\gamma W_i+u_i\)
 
-\(X\): staffing; \(D\): group; \(W\): income; \(XD\): their interaction.
+\(X\) is staffing, \(D\) the group and \(W\) income. The product \(XD\) interacts staffing with group membership.
 
 ### 24. Substitute zero and one before interpreting
 
-Two group equations reveal the relevant combinations.
+For the population mean slopes below assume \(E(u\mid X,D,W)=0\). Hold income \(W\) fixed.
 
 Hold the other controls fixed and plug zero into the group indicator D. Both terms that contain D vanish. The first group's fitted line has staffing slope beta one.
 
@@ -461,7 +461,7 @@ Center at 20: \(X^c=X-20\)
 
 ### 31. Separate group heterogeneity from causal identification
 
-A different slope is still a fitted relationship.
+First make both predictions for each district. Then use the training graph to check what happens with a control measured after treatment.
 
 The school grouping is based on observed language composition. Its members can differ in many measured and unmeasured ways. An interaction describes how a conditional fitted relationship differs across these groups, but does not make the group comparison experimental.
 
@@ -469,13 +469,13 @@ For a causal heterogeneity claim, explain how staffing variation is identified w
 
 Suppose we want to evaluate a separate policy that offers teacher hiring to some districts. First use the design conditions from Week One to justify a causal comparison at the same prior characteristics. Fit one outcome equation for districts with the policy and another for districts without it. Then make both predictions for each target district, using that district's own prior characteristics in both equations. Average the prediction differences across the target districts. This is one way to estimate an average effect using regression adjustment.
 
-Let X indicate programme participation, M post-programme skills, Y earnings and U prior ability. Skills can be a mediator between participation and earnings. If prior ability affects both skills and earnings, skills are also a collider on the programme-to-skills-to-ability-to-earnings alternative route. Conditioning on skills can both remove part of the programme mechanism and open selection through ability. The interaction coefficient describes functional-form heterogeneity; the DAG supplies the separate causal control argument.
+Now turn to the training diagram. It shows why the timing of a control matters for this method. Let X indicate programme participation, M post-programme skills, Y earnings and U prior ability. Skills can be a mediator between participation and earnings. If prior ability affects both skills and earnings, skills are also a collider on the programme-to-skills-to-ability-to-earnings alternative route. Conditioning on skills can both remove part of the programme mechanism and open selection through ability. The interaction coefficient describes functional-form heterogeneity; the DAG supplies the separate causal control argument.
 
 Teacher-hiring example. With a credible design, fit outcome means with and without the policy.
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
@@ -489,7 +489,7 @@ Centre staffing at 20 and refit the same interaction model. Interpret the result
 
 ### 33. Turn an interaction into two policy contrasts: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+The 95% confidence interval (CI) below concerns the higher group’s two-student change.
 
 The lower-share staffing slope is 0.680060. Adding the interaction coefficient -2.192258 gives the higher-share slope -1.512198. The fitted two-student contrasts are therefore -1.3601 and 3.0244 score points, respectively.
 
@@ -577,7 +577,7 @@ At p equal to 0.10 the variance is 0.09; at p equal to 0.50 it is 0.25. The outc
 
 ### 39. Can we predict a district left out of fitting?
 
-A prediction question has a different target from a staffing intervention.
+Fitting estimates coefficients. Tuning chooses settings using training data. Keep the test districts separate for the final check.
 
 Suppose a ministry wants a score prediction for another district from the same historical population. A prediction uses available characteristics to forecast an outcome. We reserve 140 of the 420 districts as a test sample and fit using the other 280, the training sample. Test outcomes will be used only to evaluate frozen predictions.
 
@@ -605,7 +605,7 @@ Standardise predictor columns using training information; leave the intercept un
 
 ### 41. Lasso can set a predictor coefficient to zero
 
-Absolute and squared penalties behave differently near zero.
+The one-predictor example uses a training mean of zero and \(n^{-1}\sum_i z_i^2=1\).
 
 Lasso changes the penalty from squared slopes to their absolute values. Absolute value measures magnitude without a sign. The corner of this cost at zero allows an estimated slope to become exactly zero. Thus lasso can select a smaller set of predictor columns, while ridge usually retains all of them with smaller magnitudes.
 
@@ -729,9 +729,9 @@ Comparing predictions also makes model differences understandable to a nontechni
 
 ### 51. Predicting a mean and predicting a new outcome have different uncertainty
 
-A new observation brings its own error as well as coefficient uncertainty.
+\(x_0\) lists the inputs for a new observation. A prime turns the column into a row. \(\widehat V\) estimates coefficient covariance.
 
-Let x zero be a stated input vector including the intercept. Its fitted conditional mean is x zero prime b. If V hat is the estimated coefficient covariance, the variance of that mean prediction is x zero prime V hat x zero. This measures uncertainty in estimating the regression mean at those inputs.
+Let x zero be a stated input vector including the intercept. Its fitted conditional mean is x zero prime b. Let V hat be the estimated covariance matrix of the coefficients. The estimated variance of our fitted mean is x zero prime V hat x zero. This measures uncertainty in estimating the regression mean at those inputs.
 
 A new individual outcome also contains a new error. Under a correctly specified homoskedastic independent-observation model with the new error independent of the fitted sample, its prediction-error variance adds sigma squared. An individual prediction interval is therefore wider than a confidence interval for the mean at the same inputs. With unequal variance, dependence or a different prediction population, the extra error term and the approximation need a model appropriate to that task.
 
@@ -793,7 +793,7 @@ Neighbourhood characteristics influence local income and retail prices. Would re
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -817,7 +817,7 @@ From curvature to indicators and interactions
 
 ### 59. Interaction contrast
 
-Try the comparison before opening the explanation.
+Set \(\mathrm{near}=0\) for locations far from the border and \(\mathrm{near}=1\) for locations near it.
 
 In \(Y=a+0.4X-0.9(X\times near)+c\,near+u\), near is 0 or 1. What are the x slopes far from and near the border?
 
@@ -877,7 +877,7 @@ This is a useful presentation choice, especially when an uncentered intercept li
 
 ### 65. Build an empirical comparison before reading stars
 
-List the coefficient combination and its units.
+Stars mark p-value thresholds in some tables. Choose the comparison first, then report its estimate and interval.
 
 For each question, write the required expression: a reference slope, a second-group slope, a slope difference or a group gap at a stated X. Then use the fitted covariance to test or interval that quantity. This keeps the analysis tied to the question rather than the arrangement of rows in the output.
 
@@ -895,7 +895,7 @@ Programme participation affects post-programme skills and earnings. Prior abilit
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
@@ -911,7 +911,7 @@ Conditioning on skills blocks the mediated programme route \(X\rightarrow M\righ
 
 ### 68. Probability scale
 
-Try the comparison before opening the explanation.
+A covariate vector is the list of input values for one prediction, such as an applicant’s income and payment burden.
 
 An LPM predicts 0.18 at one covariate vector and 0.23 at another. State the change in percentage points and relative percent.
 

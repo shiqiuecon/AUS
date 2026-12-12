@@ -18,7 +18,7 @@ Inference adds an uncertainty argument to the fitted estimate.
 
 ### 02. Recall which coefficient the model estimates
 
-Keep its units and adjustment fixed.
+Return to the model with language share alone as a control. The model with income answers a different comparison.
 
 The adjusted staffing slope is -1.101 points per additional student per teacher. It describes a linear comparison at fixed English-learner share. A reduction of two in the ratio changes the fitted score by minus two times this coefficient.
 
@@ -30,7 +30,7 @@ Before calculating a test, state the exact target.
 
 ### 03. State a null before calculating a p-value
 
-The evidence is evaluated under a specific claim.
+\(H_0\) is the claim we test. \(H_1\) is the alternative. Here the proposed slope \(\beta_{1,0}\) is zero.
 
 A null hypothesis is a precise claim about the population. Here it says the staffing slope is zero. The alternative says it differs from zero, either above or below. To measure the distance from the null, subtract zero from the estimate and divide by its standard error. The result is the t statistic. With a slope near minus 1.101 and a standard error near 0.433, the statistic is about minus 2.54.
 
@@ -44,7 +44,7 @@ p-value: a tail probability under the null and reference assumptions.
 
 ### 04. Normal-error exact inference and robust approximations differ
 
-Know which argument supports the reference distribution.
+A joint test checks several claims together. Its F statistic compares the size of the departures with their uncertainty.
 
 For the classical exact result, condition on all observed regressors. Assume a correct linear mean, a unique fit and independent normal errors with one common variance. A conventional standard error then gives an exact Student t reference for one coefficient and an F reference for a joint test. The t distribution allows heavier tails than the standard normal, with its shape determined by the residual degrees of freedom.
 
@@ -58,7 +58,7 @@ Robust: large-sample approximation allowing unequal variance; dependence needs s
 
 ### 05. State the reference distribution before choosing a critical value
 
-An exact classical t test uses its residual degrees of freedom.
+The proposed value \(b_j^0\) is the value under the null. The symbol \(\sim\) means “has the distribution”.
 
 For the classical exact result, condition on the observed regressors. The errors are independent and normally distributed with mean zero and a common variance. The fit must determine the coefficients uniquely. If the null is true, the difference between the estimate and the proposed value, divided by its conventional standard error, follows a Student t distribution with n minus p degrees of freedom. Here p counts the intercept and all slopes.
 
@@ -96,11 +96,11 @@ Choose the direction before inspecting the estimate.
 
 ### 08. Test a substantively meaningful value
 
-A zero null is not the only relevant question.
+For one restriction, \(F=t^2\). The numbers 1 and 417 count restrictions and residual degrees of freedom.
 
 Suppose a one-point change in score per additional student per teacher is a useful policy benchmark. Now test a slope of minus one. The estimate is much closer to minus one than it is to zero.
 
-Read the restriction at the top of the Stata output. The test uses the distance from minus one and the uncertainty in the fitted slope. An estimate can give strong evidence against zero while remaining compatible with this benchmark. Report the proposed value alongside the result so the reader knows what question the test answers.
+Read the restriction at the top of the Stata output. The test uses the distance from minus one and the uncertainty in the fitted slope. With one restriction, Stata squares our t statistic to obtain F. The p value is about 0.82, so the data give little evidence against minus one. An estimate can give strong evidence against zero while remaining compatible with this benchmark. Report the proposed value alongside the result so the reader knows what question the test answers.
 
 ```text
 . test str=-1
@@ -113,7 +113,7 @@ Read the restriction at the top of the Stata output. The test uses the distance 
 
 ### 09. Compute uncertainty for the policy contrast
 
-Scale the SE along with the estimate.
+Stata’s lincom reports a weighted sum of coefficients. In an interaction model one slope can depend on another variable.
 
 For a two-student reduction, the fitted change is minus two times the staffing slope. Its SE is twice the slope SE, because multiplying a random estimate by a constant multiplies its standard deviation by the constant's absolute value.
 
@@ -147,7 +147,7 @@ Test \(\theta=\theta_0\) with \((\widehat\theta-\theta_0)/SE(\widehat\theta)\) a
 
 ### 11. Write an uncertainty statement for a policy reader
 
-Include the comparison, units and conditions.
+At fixed language share, a two-student reduction predicts 2.20 more points. The robust 95% interval runs from 0.50 to 3.90 points.
 
 A concise result sentence names the adjusted comparison, gives a feasible policy contrast and reports its uncertainty method. A second sentence explains the design limitation most relevant to causal interpretation. Neither should require the reader to decode a software table.
 
@@ -165,7 +165,7 @@ Select prior education as a control in the training diagram. Which alternative r
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -207,7 +207,7 @@ Use the reference distribution justified by the covariance assumptions.
 
 ### 15. Classical fit-loss F tests require matched models
 
-Restricted and unrestricted fits must answer one nested comparison.
+The models are nested if imposing the restrictions on model \(U\) gives model \(R\).
 
 The restricted model imposes the null equalities; the unrestricted model allows the corresponding coefficients to vary. Both must use the same outcome and observations. SSR is the sum of squared residuals. For a constructed example, let restricted SSR be 110, unrestricted SSR be 100, and let two restrictions remove two parameters. With 100 observations and five unrestricted coefficients, divide the SSR increase per restriction, five, by unrestricted SSR per residual degree of freedom, 100 divided by 95. The F statistic is 4.75.
 
@@ -267,7 +267,7 @@ First calculate the estimate plus and minus 1.96 standard errors. For a zero nul
 
 ### 20. Confidence interval: explanation
 
-Follow the calculation and interpret its units.
+At the 5% level, reject because \(2.5>1.96\). The two-sided normal p-value is about \(0.0124\).
 
 \(0.30\pm1.96\times0.12\) gives [0.0648,0.5352]. The t ratio is 2.5, so reject zero at approximately 5% under the relevant large-sample assumptions. This says nothing by itself about the economic importance or causal validity of the estimate.
 

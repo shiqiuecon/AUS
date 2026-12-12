@@ -50,9 +50,9 @@ Choose an index suited to the economic quantity and state the base year.
 
 ### 04. A nominal-real restriction is a testable statement about coefficients
 
-Rewrite the real-variable theory in the observed nominal variables.
+Here \(P=I/100\) is the price level relative to the base. Money illusion means reacting to money amounts even when purchasing power is unchanged.
 
-Suppose the model relates real spending to real income. C is nominal spending, W is nominal income and P is the positive price index. Divide both nominal amounts by P. The first equation says that a one-percent change in real income gives about beta percent change in fitted real spending.
+Suppose the model relates real spending to real income. C is nominal spending and W is nominal income. Write P for the price index divided by one hundred. An index of 125 gives P equal to 1.25. Divide both nominal amounts by P. The first equation says that a one-percent change in real income gives about beta percent change in fitted real spending.
 
 Expand each log ratio as a difference of logs. Move log P from the left to the right. Nominal log income now has coefficient beta. The price index has coefficient one minus beta.
 
@@ -66,7 +66,7 @@ In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
 ### 05. A trend is a gradual time pattern
 
-In a log outcome, a linear trend describes proportional growth.
+\(A_t\) counts accidents in month \(t\). The trend coefficient \(g\) is the fitted log change per month.
 
 A deterministic linear trend is a fitted change at a constant rate as the time index increases. In a level outcome, its coefficient is in outcome units per period. In a log outcome, it describes a constant log change per period, approximately a percentage rate for small coefficients.
 
@@ -90,11 +90,11 @@ Eleven recurring month indicators, not 108 unique date indicators
 
 ### 07. Write the policy model with its calendar controls
 
-Make the intervention and units explicit.
+\(B_t\) and \(S_t\) mark the belt and speed laws. \(W_t\) is the file’s weekend measure, recorded as 12 to 15 per month.
 
 Start on the left. A is the number of accidents in month t, and we model its logarithm. On the right, a is the intercept and g times t is a straight time trend. The month indicators let February through December each have a different level relative to January. M sub m t is one when the date is in month m and zero otherwise. January is the reference month.
 
-Now find the policy and economic inputs. B marks the seat-belt law and S marks the speed law. Uppercase U is unemployment. W is the weekend count. Lowercase u is the remaining error, so keep the two U's separate.
+Now find the policy and economic inputs. B marks the seat-belt law and S marks the speed law. Uppercase U is unemployment. W is the weekend measure in the file. In 107 of the 108 months it matches the number of Fridays, Saturdays and Sundays combined. We use the recorded values. Lowercase u is the remaining error, so keep the two U's separate.
 
 The belt-law coefficient compares months with the law in force to months without it, holding the stated controls fixed. To claim a policy effect, also explain why this specification gives a credible comparison with the accident path that would have occurred without the law.
 
@@ -126,11 +126,11 @@ This baseline helps us see what the policy model is adding. It does not establis
 
 ### 09. A seasonal joint test asks about the whole pattern
 
-One insignificant month does not settle the annual question.
+The test concerns the eleven month indicators together. The regression also includes the recorded weekend measure.
 
 The null for a seasonal joint test is that all eleven calendar-month coefficients are zero, conditional on the other regressors. The alternative is that at least one contributes a difference. This is not the same as selecting whichever month has the largest t statistic.
 
-The testparm command tests that group of coefficients. Here it follows the full adjusted accident regression, with the trend, month indicators, unemployment, both laws and weekend count. That regression used heteroskedasticity-robust covariance. Its F value is about 10.29, with eleven restrictions and 91 residual degrees of freedom. The displayed zero p-value is rounded, not literally zero.
+The testparm command tests that group of coefficients. Here the regression includes the trend, month indicators, unemployment, both laws and the recorded weekend measure. That regression used heteroskedasticity-robust covariance. Its F value is about 10.29, with eleven restrictions and 91 residual degrees of freedom. The displayed zero p-value is rounded, not literally zero.
 
 This test allows unequal error spread under its sampling assumptions. It has not yet allowed residual dependence across months. To make an inference that allows such dependence, fit the intended model with a justified time-series covariance estimate and test the same restrictions using that covariance. The joint-test idea is the same; its uncertainty calculation must match the application.
 
@@ -180,7 +180,7 @@ The result raises useful applied questions. Could travel, risk behaviour, enforc
 
 ### 11. A date indicator can mix several simultaneous changes
 
-A coefficient needs a counterfactual interpretation.
+The counterfactual here is the accident path in the same months if the law had never taken effect.
 
 The law starts at a known date. Its indicator separates earlier from later months. Suppose enforcement or reporting changes near the same date. Some of that change could enter the law coefficient. The trend and the month indicators account for the time patterns we wrote down.
 
@@ -188,11 +188,11 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
-A straight calendar pattern need not describe accumulated random changes.
+In a simple random walk, each new shock changes the level permanently. A fixed trend cannot absorb those surprises.
 
 A straight time trend assumes a predictable drift of a constant amount per period. A nonstationary process has statistical features that change with the calendar, such as a growing variance. Some series instead accumulate unexpected changes. If a new disturbance permanently changes the level each month, the path can wander far above or below any fitted straight line. Subtracting a deterministic trend does not remove this accumulation.
 
@@ -214,7 +214,7 @@ Refit the traffic model without its linear trend, retaining the same month contr
 
 ### 14. Interpret the traffic-law coefficient with its timing: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Return to Week 7. For the law indicator the fitted percentage contrast is \(100[\exp(0.095453)-1]\approx10.02\%\).
 
 The series has 108 months, January 1981 through December 1989. Its seat-belt-law coefficient is 0.095453. The exact fitted multiplicative contrast is 10.0157 percent. It concerns total accidents, rather than deaths or accidents per distance travelled.
 
@@ -229,6 +229,8 @@ Same 108 months and remaining regressors.
 The models impose different time-path assumptions.
 
 ### 15. From calendar controls to persistence
+
+Ask whether the pattern stays stable, how long shocks last and whether the past still helps predict the error.
 
 The time index, measurement scale, trend and seasonal controls specify the comparison being estimated. A date indicator can capture several simultaneous changes, so its coefficient alone does not establish a policy effect.
 

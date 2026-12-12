@@ -16,7 +16,7 @@ Compare model-based error transformations with HAC covariance under their stated
 
 ### 02. Use HAC to account for unequal spread and time dependence
 
-Newey–West keeps the OLS coefficients and changes their estimated uncertainty.
+Here \(a_t\) is a product, \(h\) the gap in months, \(L\) the largest gap included and \(T\) the final month.
 
 Recall how a district slope uses the part of its regressor left after adjusting for controls. For a monthly slope, call that remainder r X at date t. Let a at t be r X times the fitted error at that date. These products record the contribution of each date to uncertainty about the slope.
 
@@ -32,7 +32,7 @@ Variance estimate: \(\dfrac{\sum_t a_t^2+2\sum_{h=1}^L w_h\sum_{t=h+1}^T a_ta_{t
 
 ### 03. Predictable error variance is different from a predictable error mean
 
-ARCH describes volatility clustering, not necessarily directional error predictability.
+Volatility clustering means periods of large disturbances tend to occur together, even if the signs are unpredictable.
 
 A large error yesterday might tell us to expect a larger spread today. It may still tell us nothing about whether today's error will be positive or negative. In the displayed A R C H model, the mean given past information is zero. The variance depends on the previous squared error. A R C H stands for autoregressive conditional heteroskedasticity.
 
@@ -61,7 +61,7 @@ LM test for autoregressive conditional heteroskedasticity (ARCH)
 
 Find the law coefficient and understand the labels before comparing SEs.
 
-Check the date variable first. The command tsset tells Stata to use the monthly index. This matters when we later ask for lags. The outcome logacc is the log of total accidents. This regression also uses the trend, calendar months, the two law indicators, unemployment and the weekend count.
+Check the date variable first. The command tsset tells Stata to use the monthly index. This matters when we later ask for lags. The outcome logacc is the log of total accidents. As before, include the trend, month indicators, both law indicators, unemployment and the recorded weekend measure.
 
 Find beltlaw in the output. Its coefficient is about 0.09545 and its conventional standard error is 0.01424. The constant is the intercept. Calendar-month coefficients compare each month to January. Their rows are in the full output download.
 
@@ -139,7 +139,7 @@ Explain why you chose the window in your own analysis. Ask how long shocks can l
 
 ### 07. Convert the fitted log difference into percent
 
-Use 100[exp(b)−1] for the exact contrast between exponentiated fitted values.
+The prime on \(g^\prime(b)\) denotes a derivative, the slope that converts a small log change into percentage units.
 
 Start with the belt-law coefficient, about 0.09545 on the log scale. Take its exponential, subtract one, then multiply by one hundred. The fitted contrast is about 10.02 percent between the exponentiated fits.
 
@@ -223,9 +223,9 @@ The potential efficiency benefit depends on the error model and appropriate regr
 
 ### 12. Specify the known quarterly data-generating rule
 
-A stable process gives a transparent response benchmark.
+Inflation \(\pi_t\) is the rate at which the general price level rises. One period here is one quarter.
 
-Change applications explicitly: we now use a constructed quarterly inflation experiment, not the historical accident data. Pi denotes inflation. Its rule is 0.6 times last quarter's inflation plus 0.8 times the current shock s plus a separate innovation epsilon. The shock and innovation draws are independent across dates and of each other in this experiment.
+Change applications explicitly: we now use a constructed quarterly inflation experiment, not the historical accident data. Inflation is the rate of change of the general price level. We use the Greek letter pi to represent it. Its rule is 0.6 times last quarter's inflation plus 0.8 times the current shock s plus a separate innovation epsilon. The shock and innovation draws are independent across dates and of each other in this experiment.
 
 Define the intervention as increasing the current s by one while holding all other external draws and the previous inflation value fixed. The inflation mechanism is then allowed to carry the change forward. Inflation rises by 0.8 immediately, 0.48 next quarter and 0.288 the quarter after. At horizon h, measured in quarters after the initial date, the known response is 0.8 times 0.6 to power h. This response is known because we specified the causal mechanism and its inputs; it is not a fitted historical policy effect.
 
@@ -237,9 +237,9 @@ Known intervention response: \(0.8(0.6)^h\)
 
 ### 13. A local projection asks about a specified future outcome
 
-Define the shock and horizon before the coefficient.
+A local projection fits one regression for each horizon. Move the outcome date forward and keep the shock date fixed.
 
-Fix a starting quarter t. At horizon zero, regress that quarter's inflation on its shock and on inflation from the previous quarter. At horizon four, change the outcome to inflation four quarters later. Keep the shock and previous inflation tied to the same starting quarter.
+A local projection estimates a response by fitting a separate regression for each horizon. Let us build two of them. Fix a starting quarter t. At horizon zero, regress that quarter's inflation on its shock and on inflation from the previous quarter. At horizon four, change the outcome to inflation four quarters later. Keep the shock and previous inflation tied to the same starting quarter.
 
 Read b sub h in the equation. It is the fitted inflation difference h quarters ahead for one additional unit of the starting shock, holding the stated earlier information fixed. A sub h is the horizon's intercept and c sub h multiplies previous inflation. Each horizon has its own error because the outcome date changes.
 
@@ -263,7 +263,7 @@ Write the economic sentence before calculating: a one-unit shock is associated w
 
 ### 15. Inspect the estimated path without forcing it to match the truth
 
-Finite-sample response estimates can be noisy.
+A pointwise interval is for one chosen horizon. Each point on this graph comes from a separate fitted regression.
 
 The plotted points and SEs come from the Stata regressions at horizons zero through eight. The line is the known simulation response. Estimates need not equal the line in any particular generated dataset, and an individual 95% interval need not contain its true value.
 
@@ -333,11 +333,11 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
-Measurement and first-step uncertainty can matter.
+An outside instrument is a separate variable meant to isolate variation in the shock that is unrelated to other causes of the outcome.
 
 In the simulation, the independent shock is observed exactly because we generated it. In applied macroeconomics, a shock may instead be inferred from a first regression, a statistical decomposition or a separate source of economic variation. An inferred shock contains estimation uncertainty and may mix the intended innovation with other economic news.
 
@@ -371,7 +371,7 @@ Then use actual traffic.csv. Add one lag of log accidents to the monthly mean mo
 
 ### 23. Compare a known response with a noisy estimate: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Use Week 11’s permanent-change formula for the monthly law contrast. Divide \(0.065212\) by \(1-0.332658\) using unrounded estimates.
 
 The known response is 0.8 times 0.6 to the fourth power, or 0.10368. The estimated horizon-four coefficient is -0.178410, with SE 0.101311. Its approximate 1.96 interval is [-0.3770, 0.0202]. This particular interval misses the true positive response.
 
@@ -415,7 +415,7 @@ Newey–West estimates a weighted, truncated version using fitted residuals.
 
 ### 26. Interpret the lag in calendar time
 
-Interpret the selected maximum lag using months or quarters.
+The weights that decrease linearly as dates get farther apart are called Bartlett weights.
 
 Our maximum lag L must be interpreted using the data frequency, meaning how often we observe the series. These observations are monthly, so lag(4) allows covariance contributions through four months. In quarterly data, one observation covers three months; the same lag option would reach four quarters, or one year.
 
@@ -463,7 +463,7 @@ The earlier disturbance affects the current disturbance, but the input nodes hav
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -537,7 +537,7 @@ Before comparing the results, say which concern motivates each operation.
 
 ### 35. The first observation needs its own GLS transformation
 
-Quasi-differencing and ordinary first differences impose different error models.
+Quasi-differencing subtracts \(\rho\) times the previous row. Ordinary differencing subtracts the whole previous row.
 
 For an AR one error model with absolute rho below one, subtract rho times the lagged regression equation at dates after the first. This gives the innovation e t as the transformed error. If the initial error is drawn from the stationary AR one distribution, multiplying the first row of the entire regression by square root of one minus rho squared puts its error on the same variance scale.
 
@@ -561,11 +561,11 @@ Compare three operations: add a predictor, retain OLS but change covariance, or 
 
 ### 37. Model or inference?: explanation
 
-Follow the calculation and interpret its units.
+Compare adding regressors, changing only the uncertainty calculation, and transforming the equation with Prais–Winsten.
 
-Adding regressors changes the conditional-mean model and generally the OLS coefficients and sample. HAC on the identical specification and sample preserves OLS coefficients. Prais–Winsten transforms/weights the model under a modeled error process and can change coefficients as well as SEs; its assumptions must be justified.
+Adding regressors changes the conditional-mean model and generally the OLS coefficients and sample. HAC on the identical specification and sample preserves OLS coefficients. The third method transforms the equation using an assumed error process. Both the coefficients and their standard errors can change, so we need to justify that assumption.
 
-Adding regressors changes the conditional-mean model and generally the OLS coefficients and sample. HAC on the identical specification and sample preserves OLS coefficients. Prais–Winsten transforms/weights the model under a modeled error process and can change coefficients as well as SEs; its assumptions must be justified.
+Adding regressors changes the conditional mean model and may change the sample. HAC keeps the OLS coefficients for the same sample and specification. Prais–Winsten transforms the equation using a model for the errors. Justify that model because both coefficients and standard errors can change.
 
 ### 38. A horizon
 
@@ -579,7 +579,7 @@ Keep the shock date fixed and move the outcome date forward by h observation per
 
 ### 39. A horizon: explanation
 
-Follow the calculation and interpret its units.
+An impulse response traces how an outcome changes over time after one specified shock.
 
 It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls; the regression form alone does not provide it.
 
@@ -635,7 +635,7 @@ A shock changes expectations and future inflation. Other news affects expectatio
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 

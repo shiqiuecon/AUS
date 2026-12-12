@@ -6,7 +6,7 @@ Decide whether collecting more data would solve the problem in an estimate.
 
 ### 01. Can a larger dataset rescue a biased design?
 
-Use a known population to separate bias from sampling noise.
+A simulation generates artificial samples under rules we choose. A consistent estimator gets close to its target as samples grow.
 
 Asymptotics studies what happens to statistical procedures as sample size grows. Large administrative datasets often produce small SEs. That is useful when the comparison estimates the intended effect, but it can make a flawed comparison look very convincing. Today we will construct data where the true coefficient is known and observe what increases in sample size actually do.
 
@@ -14,7 +14,7 @@ The simulation distinguishes a short regression omitting ability from a longer r
 
 ### 02. Define the simulation as an economic thought experiment
 
-The generated truth is known by construction.
+\(A\) is ability, \(V\) is the other input to \(X\), and \(U\) is unexplained outcome noise.
 
 Let ability and a second noise term be independent standard-normal variables. Define X as ability plus that noise. Define Y as one plus X plus ability plus an independent outcome error. A standard-normal variable has mean zero and variance one; the normal shape is a convenient teaching choice, not a claim about real ability.
 
@@ -42,7 +42,7 @@ Causal consistency: observed/potential-outcome link; a different use of the word
 
 ### 04. The law of large numbers stabilises averages
 
-More data can reveal a stable but unwanted relationship.
+A finite absolute mean means \(E[|Y|]<\infty\). The average size of a draw, ignoring its sign, is finite.
 
 Imagine repeatedly drawing independent zero-or-one observations with probability one half of obtaining one. The sample average need not be exactly one half, but as the number of draws grows it concentrates near one half. The law of large numbers gives conditions under which sample averages approach their population means. Independent, identically distributed observations with a finite absolute mean provide one familiar set of sufficient conditions.
 
@@ -52,7 +52,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=5a238052b2c2). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=80231d20d26e). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -80,13 +80,13 @@ The resulting short slope has probability limit 1.5. This prediction follows fro
 
 ### 07. Compare repeated samples at two sizes
 
-Concentration alone is not evidence of a correct target.
+A histogram groups estimates into ranges. The figure uses 300 Stata samples per size. The interactive experiment draws fresh samples.
 
 The graph uses 300 Stata-generated replications at each sample size, 100 and 1,000. Each replication draws a new sample from the same constructed population and estimates the short and controlled slopes. A replication is one repetition of the entire sampling-and-estimation process.
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=5a238052b2c2). Compare the two regressions at 100 and 1,000 districts. Which estimate gets more precise? Which stays centered on the known effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=80231d20d26e). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
@@ -110,7 +110,7 @@ Do not interpret the small SE as evidence against the omitted-variable explanati
 
 ### 09. The central limit theorem describes scaled fluctuations
 
-The square-root rate concerns sampling variation around a limit.
+\(SD\) means standard deviation. \(N(0,\Omega)\) is a normal distribution with mean zero and variance \(\Omega\).
 
 Take independent zero-or-one draws with a one-half chance of one. Their sample average has mean one half. Its standard deviation is 0.05 with a hundred draws and 0.025 with four hundred. The average stays centered at one half and its spread shrinks.
 
@@ -122,13 +122,13 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=5a238052b2c2). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=80231d20d26e). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
-A stable average in the denominator sets the scale for sampling fluctuations.
+Return to the simple regression of score on staffing. Substitute the population equation into the Week 2 slope formula.
 
-Look at the denominator of the slope formula. It is the sample average of squared staffing deviations. With independent observations from one population and finite variance, it approaches Q, the population variance of staffing. We need Q to be positive because the slope needs some staffing variation.
+Return to districts. Here X is the staffing ratio, and we fit a simple regression with an intercept. Look at the denominator of the slope formula. It is the sample average of squared staffing deviations. With independent observations from one population and finite variance, it approaches Q, the population variance of staffing. We need Q to be positive because the slope needs some staffing variation.
 
 In the numerator, add the products of staffing deviations and population errors and divide by the square root of sample size. For the limit argument, center staffing at its population mean. If the error has zero conditional mean, the products have mean zero. With finite product variance S, the central limit theorem gives a normal limit with variance S. Replacing the population center by the sample center changes the scaled sum by a term that goes to zero: the difference between the centers goes to zero, while the square-root scaled average error has stable spread if the error variance is finite.
 
@@ -142,7 +142,7 @@ With \(S=\operatorname{Var}[(X-E X)u]\), approximate slope variance is \(S/(nQ^2
 
 ### 11. A restricted-model LM test asks what the omitted columns still explain
 
-The auxiliary statistic and reference distribution must match the null.
+As in Week 5, the restricted model imposes the null. The Lagrange multiplier (LM) test starts with its residuals.
 
 Suppose we want to test whether q additional regressors all have zero coefficients. These are q independent restrictions on the larger model. L M stands for Lagrange multiplier.
 
@@ -158,7 +158,7 @@ Conventional auxiliary statistic: \(LM=nR^2_{aux}\xrightarrow{d}\chi_q^2\).
 
 ### 12. Compare sample size and precision in the district data
 
-Try the comparison before opening the explanation.
+Divide the robust standard error in the 105-district sample by the one in the 420-district sample.
 
 Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two?
 
@@ -214,7 +214,7 @@ It remains: the estimator is inconsistent for the causal target. Sampling variat
 
 ### 17. The OLS large-sample argument separates a stable denominator from random scores
 
-Define the moments needed for consistency and normal approximation.
+Here a score is the column of products \(x_i u_i\). The scalar variance calculation now extends to several coefficients.
 
 Let x i be the list of regressors for observation i, including the intercept, written as a column. In Q, each entry averages a product of two regressor entries. For example, the staffing and income entry is the average of staffing times income. Q is a second-moment matrix. Its entries use the original values. A covariance matrix would first subtract their means. Assume independent observations from one population, invertible Q, zero average regressor-error products and the finite moments needed for the two limit results.
 
@@ -240,9 +240,9 @@ State the assumptions and units alongside the calculation.
 
 ### 19. Count the restrictions before choosing an LM reference: explanation
 
-Follow the calculation and interpret its units.
+\(LM=500\times0.012=6\). Two restrictions give the 5% cutoff of 5.991.
 
-LM=500*0.012=6. With q=2, compare it with 5.991, so the conventional test narrowly rejects at 5% under its assumptions. A three-degree-of-freedom critical value tests a different restriction count and is incorrect here. Rounding and the reference assumptions matter near the boundary.
+Multiply five hundred by 0.012. The test statistic is six. With q=2, compare it with 5.991, so the conventional test narrowly rejects at 5% under its assumptions. A three-degree-of-freedom critical value tests a different restriction count and is incorrect here. Rounding and the reference assumptions matter near the boundary.
 
-LM=500*0.012=6. With q=2, compare it with 5.991, so the conventional test narrowly rejects at 5% under its assumptions. A three-degree-of-freedom critical value tests a different restriction count and is incorrect here. Rounding and the reference assumptions matter near the boundary.
+The LM statistic is \(500\times 0.012=6\). With \(q=2\) restrictions, the 5% cutoff is \(5.991\). Six is just above the cutoff, so we reject under the stated assumptions. Compare unrounded values when a result is this close.
 

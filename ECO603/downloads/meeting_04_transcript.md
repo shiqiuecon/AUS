@@ -28,7 +28,7 @@ rY remains in score points.
 
 ### 03. Then remove the same controls from staffing
 
-An adjusted outcome must be compared with an adjusted regressor.
+Residualising means keeping actual minus fitted. Again \(Z\) is language share and \(W\) is income.
 
 Regress X on the same intercept, Z and W and save rX. It tells us whether a district has more or fewer students per teacher than those controls predict. The controls, observations and linear fitting rule must match those used to residualise Y.
 
@@ -52,7 +52,7 @@ Actual first district: \(rY\approx690.80-672.92=17.88\) score points.
 
 ### 05. Regress the two remainders on each other
 
-The partialled slope equals the full-model staffing slope.
+Fit through the origin \((0,0)\). The controls included an intercept, so both remainders average zero. Staffing must still vary.
 
 Fit the score remainder r Y on the staffing remainder r X through the origin. The Frisch–Waugh–Lovell theorem, or F W L, says that this slope equals the staffing slope from the full model on the same districts.
 
@@ -118,11 +118,11 @@ The fitted line summarises how these adjusted deviations move together. Its slop
 
 Try the comparison before opening the explanation.
 
-To estimate the schooling coefficient controlling for experience, describe the FWL procedure in words.
+Suppose we use schooling and experience to explain wages. How would you use FWL to estimate the schooling coefficient?
 
 Name both variables that are residualised and list the identical controls used in both subtractions.
 
-**Practice:** To estimate the schooling coefficient controlling for experience, describe the FWL procedure in words.
+**Practice:** Suppose we use schooling and experience to explain wages. How would you use FWL to estimate the schooling coefficient?
 
 ### 10. Partialling out: explanation
 
@@ -146,7 +146,7 @@ These are different objects.
 
 ### 12. Describe spread before estimating uncertainty
 
-Variance and standard deviation summarize different kinds of variation.
+With \(k\) slopes and one intercept, \(p=k+1\). For 420 districts and 3 slopes, \(420-4=416\) residual degrees of freedom remain.
 
 For the three equally likely numbers zero, one and two, the mean is one. Their squared distances from the mean are one, zero and one. Averaging gives a variance of two thirds. The square root, about 0.816, is the standard deviation and has the original units. Variance has squared units.
 
@@ -160,7 +160,7 @@ Residual degrees of freedom: \(n-p\), with \(p=k+1\) including the intercept.
 
 ### 13. A standard error estimates the estimator’s spread
 
-It is not the standard deviation of the outcome.
+A standardised error measures a miss in units of its spread. The standard normal is a bell-shaped distribution with mean 0 and variance 1.
 
 Imagine sampling comparable districts again and refitting the staffing slope. The estimate would change across samples. A standard error estimates the spread of those slope estimates. It has the same units as the slope, score points per student per teacher. In the regression with language share, the reported robust standard error is about 0.433.
 
@@ -174,7 +174,7 @@ Normal reference: about 95% between \(-1.96\) and \(1.96\).
 
 ### 14. Unbiasedness concerns repeated samples
 
-It does not promise an accurate estimate in every sample.
+At fixed regressors, repeat the sampling of outcomes. Unbiased means the estimates average to the target coefficient.
 
 Keep the observed regressor values fixed for this calculation. Let r X be the staffing remainder from the same controls. Write each district's weight as its r X divided by the sum of squared r X. Apply the preceding product-sum argument to the population equation, where the unknown coefficient multiplies staffing and the unobserved error remains. The fitted slope equals the population slope plus the weighted sum of those errors.
 
@@ -294,7 +294,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables; it does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -310,11 +310,11 @@ Then state the remaining assumption: the adjusted staffing variation must not be
 
 ### 23. Verify partialling out without misusing its SE
 
-Reproduce the evidence, then explain its economic meaning.
+For positive income \(I\), its natural log is the number \(a\) satisfying \(e^a=I\), where \(e\approx2.718\).
 
 Open the workshop instructions below. First estimate the full staffing model with language share and income. Predict score from the controls alone and subtract. Predict staffing from those same controls and subtract again. Regress the score remainder on the staffing remainder. Compare the slopes using the same districts.
 
-Now repeat the whole calculation with log income. Change the control in both supporting regressions and in the full model. For each version, use the full model for the reported standard error. The FWL identity tells us the slopes agree. Your explanation should say what one residual-plot point represents and which unobserved cause could still affect the staffing comparison.
+Now use the natural log of income. For positive income, this is the power to which we raise the number e, about 2.718, to recover income. Change the control in both supporting regressions and in the full model. For each version, use the full model for the reported standard error. The FWL identity tells us the slopes agree. Your explanation should say what one residual-plot point represents and which unobserved cause could still affect the staffing comparison.
 
 **Practice:** Replace income by log income in both residualising equations and in the full model. Verify the new slope identity and report uncertainty from the complete model. Keep your commands, log, output and interpretation.
 
@@ -326,7 +326,7 @@ The residual staffing coefficient and the full-model staffing coefficient both e
 
 The manual fit prints standard error 0.275915, while the full fit prints 0.290160. These use different uncertainty procedures. A standard error estimates repeated-sample spread; FWL guarantees the coefficient identity without guaranteeing that every manual spread calculation matches. Use the complete model’s justified uncertainty calculation when reporting that model. Neither matching coefficients nor small residuals establish a causal staffing comparison.
 
-The full and partialled staffing slopes both equal -0.385338 on 420 districts. The full-model robust SE is 0.289855. Removing different control columns would not be the same FWL calculation.
+Now replace income with its natural log in all three regressions. The full and partialled staffing slopes both equal -0.385338 on 420 districts. The full-model robust SE is 0.289855. Removing different control columns would not be the same FWL calculation.
 
 Original staffing slope: \(-0.068776\).
 
@@ -337,6 +337,8 @@ Using log income: \(-0.385338\), full-model robust SE \(0.289855\).
 FWL requires the same control columns in both residualising fits.
 
 ### 25. From OLS properties to statistical inference
+
+Full rank means each regressor adds some variation beyond the other columns, including the intercept.
 
 We can now separate the calculation of an OLS coefficient from its repeated-sample properties. Full rank makes the sample solution unique, zero conditional mean supports unbiasedness, and additional variance assumptions determine the conventional precision formula.
 
@@ -398,7 +400,7 @@ The residual-maker is symmetric, meaning its transpose equals itself, and idempo
 
 ### 30. The estimator-error identity shows where unbiasedness comes from
 
-Separate the algebra from the conditional-mean assumption.
+The design matrix \(X\) collects all the regressor columns, including the column of ones for the intercept.
 
 Substitute y equals X beta plus u into the OLS formula. The result is the true coefficient vector plus X prime X inverse times X prime u. Conditional on the entire design matrix, the matrix weights are fixed. If the error vector has conditional mean zero, the added term averages to zero, giving conditional unbiasedness.
 
@@ -476,7 +478,7 @@ The observed allocation rule R helps explain staffing. Unmeasured needs U affect
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 

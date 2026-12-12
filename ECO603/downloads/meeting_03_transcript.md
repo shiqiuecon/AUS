@@ -14,7 +14,7 @@ We will first define the longer equation, explain its fitting rule and derive wh
 
 ### 02. The full model sets the target coefficient
 
-Define every component before removing controls.
+If one column is twice another, only their combined contribution can be learned. This is perfect multicollinearity.
 
 Let Y be district score, X students per teacher, Z English-learner share and W income. In the population equation, beta one describes the model's mean score difference for a one-unit staffing difference at fixed Z and W when the mean error is zero at each combination of inputs. The sample estimates that unknown coefficient.
 
@@ -58,7 +58,7 @@ We will use the same 420 districts throughout the main comparison. Keeping the o
 
 ### 06. Write the longer relationship first
 
-Define what the short model leaves out.
+For this derivation, set income aside. The long model uses \(X\) and \(Z\). The short model uses \(X\) alone.
 
 Keep X for staffing and let Z be English-learner share. The longer population equation has an intercept beta zero, a staffing slope beta one and a language-share slope beta two. Its error u contains outcome determinants left outside that specified relationship. Before asking what omitting Z does, state what makes the longer model's coefficient the target.
 
@@ -70,9 +70,9 @@ Exogeneity for this mean model: \(E(u_i\mid X_i,Z_i)=0\)
 
 ### 07. Two relationships determine omitted-variable bias
 
-Multiply the omitted effect by the omitted-variable association.
+Here omitted-variable bias means the population slope with the variable left out minus the target slope.
 
-Let X be the staffing ratio and Z the English-learner share. In the longer equation, beta one is the staffing slope and beta two the language-share slope. Write a supporting population equation for language share using staffing. This is the auxiliary regression. Call its intercept delta zero, its slope delta one and its remainder v. For this derivation, let that equation describe the mean of Z at each X.
+How far would the short slope miss our target, even with the entire population? We call that gap omitted variable bias. Let X be the staffing ratio and Z the English-learner share. In the longer equation, beta one is the staffing slope and beta two the language-share slope. Write a supporting population equation for language share using staffing. This is the auxiliary regression. Call its intercept delta zero, its slope delta one and its remainder v. For this derivation, let that equation describe the mean of Z at each X.
 
 Substitute the supporting equation for Z in the longer score equation. Beta two multiplies every term in that equation. The terms on X now add to beta one plus beta two times delta one. The new error is beta two times v plus the original error u. The average of v at each X is zero. If u has mean zero given X and Z, its mean at each X is also zero. The new error therefore averages to zero at each X.
 
@@ -94,7 +94,7 @@ In an earnings example, ability may raise wages and be positively related to sch
 
 ### 09. Predict omitted-variable bias
 
-Try the comparison before opening the explanation.
+One factor is omitted. Here \(\gamma\) replaces \(\beta_2\) and \(\delta\) replaces \(\delta_1\).
 
 In a wage model, the causal return to schooling is \(\beta\). Ability raises wages by \(\gamma>0\), and the auxiliary regression of ability on schooling has slope \(\delta>0\). Under the scalar model, what is the omitted-variable bias?
 
@@ -150,7 +150,7 @@ y1    1.813719  -19.854055
 
 ### 13. Derive the omitted-variable contribution from population moments
 
-The omitted effect and its association with the included regressor both matter.
+Moments are averages such as means or averages of products. Here \(W\) is the omitted factor and \(\alpha_1\) the short slope.
 
 Write the longer population model as Y equals beta zero plus beta one X plus beta two W plus u. Here X is staffing, W a specified omitted characteristic, and u has zero conditional mean given both variables. The short population linear-projection slope is covariance of X and Y divided by variance of X; a linear projection is the best population linear fit in squared-error terms.
 
@@ -229,7 +229,7 @@ New application: training → earnings.
 
 Prior education is a proposed common cause; motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 18. Adjustment changes a comparison; it does not guarantee identification
 
@@ -245,7 +245,7 @@ Estimation: use the sample to calculate it.
 
 ### 19. Add income and inspect what changes
 
-An additional observed factor can substantially alter a slope.
+Functional form means how the variables enter the equation. A straight line imposes a constant slope.
 
 Adding district income changes the staffing coefficient to -0.069. This is much closer to zero than the short-model estimate. Do not summarise this as proof that staffing never matters. The sample contains observational comparisons, and the interpretation depends on the controls, functional form and remaining error relationships.
 
@@ -275,7 +275,7 @@ Then investigate why observations are missing
 
 ### 21. Explain an observed omitted-variable contribution
 
-Reproduce the evidence, then explain its economic meaning.
+For the second check, regress income on staffing and language share. Use its staffing slope in the product.
 
 Run lab_02.do using schools.csv. Record the staffing slopes in the short model and the model with English-learner share. Multiply the longer-model language coefficient by the auxiliary staffing–language slope. Check that this product equals the staffing-coefficient movement, then explain why that identity does not identify a causal language effect.
 
@@ -365,13 +365,13 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
-Selection into a shared consequence can create a relationship.
+Follow the path from preparation to need. Both arrows point into selection, making it a collider on this path.
 
-A collider is a variable caused by two other variables. Imagine scholarship selection depending on both academic preparation and financial need. Among scholarship recipients, a student with less preparation may need greater financial need to qualify. Conditioning on selection can create an association between the two causes even if they were unrelated in the wider population.
+Recall our scholarship rule. Either strong preparation or financial need qualifies an applicant. A recipient without strong preparation must therefore have financial need. Conditioning on selection can create an association between the two causes even if they were unrelated in the wider population.
 
 In a regression study, controlling for a similar shared consequence can open an unwanted route between the explanatory variable and the outcome. This is why a longer control list is not automatically more credible. Draw the proposed relationships and explain the selection rule. The word collider names a specific structure, not a general label for any variable you dislike.
 
@@ -379,7 +379,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -413,7 +413,7 @@ Separate the two changes: adding a regressor changes the comparison, while exclu
 
 ### 32. Keep the sample fixed: explanation
 
-Follow the calculation and interpret its units.
+Complete cases have all required measurements. Selection bias can arise if the remaining districts differ systematically.
 
 The comparison changes both the regressors and the estimation sample. Refit the short and long models on the same complete-case sample to isolate the specification change. Then consider whether missingness itself creates selection bias.
 
@@ -455,7 +455,7 @@ This exercise reveals disagreements about the economic model before they become 
 
 ### 36. Use the design to decide what data to collect next
 
-More variables are useful when they address a named problem.
+A valid instrument shifts the policy, is independent of hidden causes and affects the outcome only through that policy.
 
 If earlier learning difficulties drive teacher recruitment, prior outcome measurements may be useful. If unobserved stable district features are the main concern, repeated observations could help compare changes within a district. If policy assignment remains related to changing unobserved needs, a more credible source of assignment may be required.
 
@@ -497,7 +497,7 @@ Training can affect earnings directly and through acquired skills. The target is
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 

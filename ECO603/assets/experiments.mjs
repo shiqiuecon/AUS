@@ -94,7 +94,7 @@ export function dagExperimentModel(spec,state) {
  };
 }
 
-export function OLSExperiment({spec,state,n,reps=240,seed}) {
+export function OLSExperiment({spec,state,n,reps=240,seed,ability=false}) {
  const model = dagExperimentModel(spec,state);
  const {parents,x,y,controls} = model;
  const unadjusted = [], adjusted = [];
@@ -104,7 +104,7 @@ export function OLSExperiment({spec,state,n,reps=240,seed}) {
   const values = Array(parents.length).fill(0);
   for (let i=0;i<n;i++) {
    for (let j=0;j<values.length;j++) {
-    let next = normal();
+    let next = normal() + (ability && j===y ? 1 : 0);
     for (const p of parents[j]) next += values[p];
     values[j] = next;
    }

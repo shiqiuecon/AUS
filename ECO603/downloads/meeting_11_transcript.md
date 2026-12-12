@@ -6,6 +6,8 @@ Use persistence and stationarity to decide what a fitted time-series relationshi
 
 ### 01. When is a persistent time series stable enough for the model?
 
+How long does a shock last? Does the distribution stay stable? Can yesterday’s information improve today’s prediction?
+
 A lagged outcome can carry a shock forward for several periods. Our next question is whether this propagation settles into a stable process and whether past information still helps predict the remaining error. Stationarity concerns stability of distributions or moments; weak dependence concerns restrictions on information shared across distant dates.
 
 We now introduce an autoregressive model, which predicts an outcome using its own past values. We compare a fading response with a random walk, in which new shocks accumulate permanently, and then examine a finite-memory moving-average example. We then make dynamic completeness explicit. These are assumptions and modelling questions, not conclusions that follow from seeing a smooth line in the data.
@@ -28,7 +30,7 @@ One innovation with \(\rho=0.6\): \(1,0.6,0.36,0.216,\ldots\)
 
 ### 03. Stationarity describes stable statistical features
 
-Specify which definition is being used.
+For the usual AR(1) with fresh shocks of positive variance, \(|\rho|<1\) makes past shocks fade. The starting value also matters.
 
 A series can fluctuate from month to month and still have stable statistical features. Under covariance stationarity, its mean and finite variance stay the same over time. The covariance of two dates depends on their distance apart. For example, the covariance of January and February is the same as the covariance of June and July.
 
@@ -58,7 +60,7 @@ Stationarity and sufficient weak-dependence conditions are distinct.
 
 ### 05. A moving-average example makes shared shocks visible
 
-An MA(1) observation shares one innovation with its neighbour.
+This moving average combines today’s and yesterday’s shocks. It is a model of the series, distinct from smoothing observed values.
 
 A moving average process of order one uses two shocks at each date. Add today's shock to theta times yesterday's shock. This is called M A one. Assume the shocks are independent with mean zero and variance sigma squared.
 
@@ -90,9 +92,9 @@ If \(Y_0=0\), \(\operatorname{Var}(Y_t)=t\sigma^2\)
 
 ### 07. A permanent input change can be amplified by outcome persistence
 
-Solve for the steady difference instead of adding coefficients blindly.
+Use \(Y_t=a+\rho Y_{t-1}+\beta X_t+\varepsilon_t\) with \(|\rho|<1\). Here \(\Delta Y_h\) compares two paths at the same date.
 
-Now add a current input to the autoregression, with input coefficient 0.2 and rho equal to 0.6. Raise the input by one permanently, hold other inputs and innovations fixed, and start both paths at the same previous outcome. The fitted difference is 0.2 immediately. Next it is 0.6 times 0.2 plus 0.2, or 0.32; after that it is 0.392.
+Now add a current input to the autoregression, with input coefficient 0.2 and rho equal to 0.6. In Week Nine we added input slopes. Now each outcome also feeds into the next one. Compare two paths at the same date. Raise the input by one permanently, hold other inputs and innovations fixed, and start both paths at the same previous outcome. The fitted difference is 0.2 immediately. Next it is 0.6 times 0.2 plus 0.2, or 0.32; after that it is 0.392.
 
 As the path settles, the same long-run difference appears on both sides of the recursion. Call it delta Y. Then delta Y equals 0.6 times delta Y plus 0.2. Solving gives 0.5. More generally, the stable long-run multiplier is beta divided by one minus rho. This argument needs stability and a permanent input path. It is different from summing only the directly included input-lag coefficients.
 
@@ -128,7 +130,7 @@ This estimate does not prove that errors are independent or that every other reg
 
 ### 09. Differencing changes the target relationship
 
-It can remove an accumulating level component in a specific model.
+Monthly growth in percent is \(100[\exp(\Delta\log Y_t)-1]\), approximately \(100\Delta\log Y_t\) for small changes.
 
 For the simple random walk, first differencing leaves the innovation. For other processes, differencing may produce a more stable series, but it can also remove useful level information or introduce additional dependence. It is not a universal instruction to difference every variable.
 
@@ -140,7 +142,7 @@ A level relationship and a relationship between changes answer different empiric
 
 ### 10. Unrelated trending series can appear related
 
-A high R-squared can be misleading.
+A stochastic trend builds up as random shocks accumulate. A deterministic trend follows a fixed calendar rule.
 
 Two independent series with accumulating random shocks can produce a striking regression fit in levels even without an economic relationship. This is the spurious-regression concern: familiar t statistics and fit measures can look persuasive when the series do not satisfy the usual regression asymptotics.
 
@@ -152,7 +154,7 @@ Inspect time plots and model the source of persistence before interpreting a slo
 
 ### 11. Weak dependence concerns information far apart in time
 
-Persistence and large-sample reasoning must be compatible.
+Draw one random number and repeat it on every date. The distribution stays the same, yet every date reveals the same number.
 
 In the stable AR example, an innovation's contribution is multiplied by 0.6 at each additional date. Far-apart observations therefore share less of the same old innovation. This fading connection motivates weak dependence: sufficiently distant observations are related weakly enough for the averaging and limit arguments being used.
 
@@ -162,7 +164,7 @@ Weak dependence: sufficiently distant information becomes weak enough for the st
 
 Stationarity alone does not guarantee that time averages behave like independent draws.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=5a238052b2c2). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=80231d20d26e). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Dynamic completeness is a conditional-mean claim
 
@@ -180,13 +182,13 @@ A lagged outcome changes both the comparison and the needed assumptions.
 
 ### 13. Define the information set before calling an error an innovation
 
-A mean restriction is stronger than a failed residual-correlation test.
+First choose a prediction rule \(m_t\). Then ask whether the full information set \(I_t\) improves on it.
 
 Let I t denote the information available for predicting the current outcome: the included current inputs and the relevant past observations. A dynamically complete conditional-mean model satisfies E of Y t given I t equals the stated mean m t. Its error is Y t minus m t, so its conditional mean given I t is zero. An error with this mean-unpredictability property is called an innovation relative to that information set.
 
 If past errors are measurable from the past information and the needed moments exist, this restriction implies zero covariance with past errors. The reverse does not generally hold. A failed serial-correlation rejection also does not prove that no useful nonlinear or omitted predictor remains. When new lags are added, verify their timing and reassess the comparison rather than declaring dynamic completeness automatically restored.
 
-\(I_t\): stated current inputs and past information; \(m_t=E[Y_t\mid I_t]\).
+For the proposed mean \(m_t\), dynamic completeness requires \(m_t=E[Y_t\mid I_t]\).
 
 \(u_t=Y_t-m_t\Rightarrow E[u_t\mid I_t]=0\).
 
@@ -220,7 +222,7 @@ A fitted coefficient in the stable range does not prove stationarity or dynamic 
 
 ### 16. Add a lagged outcome with its timing made explicit
 
-A different coefficient can be a different conditional comparison.
+With trend and month controls the lag slope was 0.678. Adding the laws, unemployment and the weekend measure gives 0.333.
 
 The dynamic accident fit adds last month's log accidents to the controls used earlier. Its lagged-outcome coefficient is 0.333, and its seat-belt-law coefficient is 0.065. The model uses 107 observations because the earliest month lacks a lag.
 

@@ -20,11 +20,11 @@ Fit: \(\widehat Y_i=\widehat\beta_0+\widehat\beta_1X_i\); residual: \(e_i=Y_i-\w
 
 ### 02. A population conditional mean is different from a fitted sample line
 
-The error is an unobserved population remainder; the residual follows an estimated line.
+Same sample line, shorter symbols. \(b_j=\widehat\beta_j\) for \(j=0,1\) and \(\widehat u_i=e_i\).
 
 Start with the population equation. Beta zero and beta one are the unknown intercept and slope. These fixed features of the population model are called parameters. The error u is the part of a district's score left after its population line is subtracted. If this error averages to zero among districts with the same staffing ratio, that line gives the average score at each ratio. An average at a stated ratio is a conditional mean.
 
-Now look at the fitted sample line. It uses b zero and b one, the coefficients estimated from the districts we observed. For district i, plug its ratio into that fitted line. Subtract the fitted score from the observed score to get its residual. We can calculate the residual from the data. Calculating the population error would require the unknown population coefficients.
+We now write b for an estimated coefficient and u hat for the same residual we called e. Now look at the fitted sample line. It uses b zero and b one, the coefficients estimated from the districts we observed. For district i, plug its ratio into that fitted line. Subtract the fitted score from the observed score to get its residual. We can calculate the residual from the data. Calculating the population error would require the unknown population coefficients.
 
 Population: \(Y=\beta_0+\beta_1X+u\), with \(E[u\mid X]=0\).
 
@@ -66,7 +66,7 @@ Fitted change: \(b_1\Delta X\approx+4.56\) score points
 
 ### 05. Choose a line by its errors
 
-OLS chooses the line with the smallest sum of squared residuals.
+Ordinary least squares (OLS) minimises a loss, the sum of squared residuals labelled SSE in the graph.
 
 Move the slope control to try a flat line and a steep downward line. Watch the number labelled SSE. It is the sum of squared errors, where errors here are fitted residuals. For each of the 420 districts, subtract the fitted score from the observed score, square that difference, then add the squares.
 
@@ -86,7 +86,7 @@ Now choose another district and repeat the steps. The same rule applies to every
 
 ### 07. Calculate the OLS slope from the data
 
-Compare each variable with its average, then combine the deviations.
+Read \(\sum_i\) as “add over all districts”. A bar denotes a sample average.
 
 Start with the numerator. Subtract the average ratio from each district's ratio and the average score from its score. A bar denotes a sample average. Multiply the two deviations to get a cross-product, then add those products. A ratio above average paired with a score below average contributes a negative product.
 
@@ -106,7 +106,7 @@ For binary \(X\in\{0,1\}\), with an intercept and both groups present, \(b_1=\ov
 
 ### 08. The normal equations explain the slope formula
 
-Differentiate the squared-error criterion, then solve the two conditions.
+The normal equations give two checks on the best line. Each derivative measures how loss changes as one coefficient moves.
 
 Let S be the sum of squared residuals from a proposed intercept b zero and slope b one. A derivative measures how this criterion responds to a very small change in one coefficient, holding the other fixed. A first-order condition sets that derivative to zero at its minimum. Differentiating with respect to the intercept gives a zero sum of residuals. Differentiating with respect to the slope gives a zero sum of X times the residual.
 
@@ -150,9 +150,9 @@ Counterexample: \(P(X=-1)=P(X=0)=P(X=1)=1/3\), \(u=X^2-2/3\).
 
 ### 11. With an intercept, fitted and residual variation add up
 
-Define the sums of squares before reading fit statistics.
+SSR here is the same sum of squared residuals labelled SSE in the graph.
 
-Let SST denote total score variation around the sample mean, SSR the sum of squared residuals, and ESS the explained sum of squares around that mean. Different books interchange the letters for explained and residual variation, so we state our convention. OLS with an intercept makes fitted deviations orthogonal to residuals, meaning their cross-product sums to zero.
+Let SST denote total score variation around the sample mean, SSR the sum of squared residuals, and ESS the explained sum of squares around that mean. The graph called our residual sum of squares S S E. Here we call it S S R. Different books interchange the letters for explained and residual variation, so we state our convention. OLS with an intercept makes fitted deviations orthogonal to residuals, meaning their cross-product sums to zero.
 
 Write each observed deviation as its fitted deviation plus its residual and square it. Summing leaves ESS plus SSR because the cross term vanishes. R squared is therefore one minus SSR divided by SST, when SST is positive. It describes sample fit. A high value can arise in a confounded model, and it does not measure the size of a policy effect.
 
@@ -200,7 +200,7 @@ y1   -2.279808  698.932953
 
 ### 14. Calculate the policy-sized fitted difference
 
-lincom translates a slope into the particular comparison we want.
+Stata’s display command multiplies the stored slope by the change in the ratio.
 
 The displayed Stata command uses display to multiply the saved staffing coefficient by minus two. The notation _b followed by str in brackets retrieves the coefficient on students per teacher. A change from 22 to 20 has that minus-two weight.
 
@@ -251,7 +251,7 @@ Follow the calculation and interpret its units.
 
 After fitting score on staffing with an intercept, check the sum of fitted residuals and the sum of staffing times the residual. Both are close to zero at machine precision. They follow from the way the line was fitted.
 
-Next use each district to compute a squared deviation of score from its average and a squared residual from the line. Add each set separately. One minus the residual sum divided by the total sum gives about 0.0512 for R squared, matching Stata. Use the same districts for both sums. These calculations verify the fit. Whether staffing is related to the unobserved population error calls for a separate argument about the districts.
+Next use each district to compute a squared deviation of score from its average and a squared residual from the line. Add each set separately. Divide the sum of squared residuals by the total sum of squares. Subtract that fraction from one to get R squared, about 0.0512. Use the same districts for both sums. These calculations verify the fit. Whether staffing is related to the unobserved population error calls for a separate argument about the districts.
 
 OLS with an intercept makes the two sample cross-products zero up to numerical precision. Here SST is about 152109.594, SSR about 144315.484, and reconstructed R squared is about 0.0512401, matching Stata. The overleaf_technical.do reference demonstrates the calculation. These are consequences of minimisation, not evidence that the unknown population error has zero conditional mean.
 

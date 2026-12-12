@@ -28,7 +28,7 @@ Unequal variance does not by itself invalidate the OLS coefficient under exogene
 
 ### 03. Robust covariance replaces a constant-variance calculation
 
-The same OLS weights can propagate different observation variances.
+Week 4 gave \(w_i=rX_i/\sum_j rX_j^2\). Now let each district have its own conditional error variance \(\sigma_i^2\).
 
 Recall the weighted sum that gives the staffing slope error. The weights are fixed when we condition on the regressors. If errors across districts are uncorrelated, its variance is a sum. Square each weight, multiply it by that district's error variance, then add. A district with both a large weight and a large error variance can contribute a lot.
 
@@ -58,7 +58,7 @@ Gold: average squared residual within each of five language-share ranges.
 
 ### 05. Breusch–Pagan turns the variance question into a test
 
-The null is constant conditional error variance, given the chosen mean model.
+The Breusch–Pagan (BP) test asks whether staffing and language share help predict squared residuals.
 
 Start with the question about spread. The null of constant variance says that the population errors have the same conditional variance at different staffing ratios and language shares.
 
@@ -70,7 +70,7 @@ With the I I D option, Stata multiplies that R squared by the sample size. Under
 
 Regress \(\widehat u_i^2\) on an intercept, staffing and language share.
 
-The iid option uses the studentised statistic \(nR^2_{\mathrm{aux}}\) and compares it with a \(\chi^2_2\) reference.
+With the iid option, compare \(nR^2_{\mathrm{aux}}\) with \(\chi^2_2\). The two tested slopes give two degrees of freedom.
 
 ```text
 . estat hettest str el, iid
@@ -116,9 +116,9 @@ Prob > chi2 = 0.0000
 
 ### 07. Weighted least squares changes how the line is fitted
 
-Give less weight to observations with greater conditional error variance.
+Here \(n_i\) is district enrolment. STR is students per teacher and EL is the English-learner percentage.
 
-With robust OLS we keep the fitted line and revise its uncertainty. Weighted least squares, or WLS, changes the line itself. Give each district a positive weight. Multiply its squared residual by that weight before adding the loss. Districts with larger weights contribute more to the fitting objective.
+With robust OLS we keep the fitted line and revise its uncertainty. Weighted least squares, or WLS, changes the line itself. Think of two districts with the same residual. If one receives twice the weight, its squared residual counts twice as much. Give each district a positive weight. Multiply its squared residual by that weight before adding the loss. Districts with larger weights contribute more to the fitting objective.
 
 If error variances are known up to a common scale, inverse-variance weights can improve precision under a correct mean model and independent errors. A district average might have a variance proportional to one over enrolment if pupil errors are independent with the same variance. That suggests weighting by enrolment. Pupils in a district can also share shocks, so explain why the model is plausible before using those weights.
 
@@ -188,7 +188,7 @@ Use the covariance from the fitted model for joint inference.
 
 ### 10. Measurement error creates a different source of inconsistency
 
-A noisy regressor is not just a noisier outcome.
+Start from \(Y=a+\beta X+u\). Classical measurement error here means adding independent, mean-zero noise to \(X\).
 
 Let X be the true input and W the measured input. The measurement adds a noise term M, so W equals X plus M. Suppose the outcome error u has mean zero at each true X, and M has mean zero and is independent of both X and u.
 
@@ -230,7 +230,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 13. A missing-data assumption should be stated in context
 
@@ -242,7 +242,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 14. Selection on observed inputs needs a conditional-mean argument
 
@@ -308,6 +308,8 @@ State the problem before proposing a remedy.
 
 ### 19. From data problems to ordered observations
 
+A lagged response arrives later. Feedback occurs when an outcome also affects a future input.
+
 A variance correction changes how uncertainty is calculated; weighting changes how the line is fitted; a measurement or selection problem may change the relationship that the data can identify. We should name the problem before selecting a command.
 
 The next block follows observations through time. Time ordering creates new possibilities for lagged responses and feedback, and changes the assumptions needed for both coefficients and uncertainty.
@@ -320,7 +322,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 20. A robust Wald test uses the covariance of the restrictions
 
-Account for co-movement when testing several equalities.
+Nonsingular means the covariance matrix can be inverted. Redundant restrictions can prevent this.
 
 The matrix version of the robust formula collects all coefficients at once. Let X have one row for each observation, with the intercept and regressors in its columns. Let x i be the corresponding column of regressor values. The middle term in the displayed H C zero covariance adds a contribution from each observation, weighted by its squared fitted residual. The factors on either side translate those contributions into coefficient uncertainty.
 
@@ -368,7 +370,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 ### 23. Do not choose an SE by the resulting significance
 
@@ -380,11 +382,11 @@ District-level independent sampling suggests one set of methods; repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 24. Robust does what?
 
-Try the comparison before opening the explanation.
+The vce(robust) option estimates coefficient uncertainty allowing unequal error variance.
 
 After changing regress y x to regress y x, vce(robust), which point estimate changes? Does this solve omitted-variable bias?
 
@@ -394,7 +396,7 @@ Keep the regression equation and sample fixed. Separate the fitted coefficient f
 
 ### 25. Robust does what?: explanation
 
-Follow the calculation and interpret its units.
+Serial dependence means observations or errors on different dates are statistically related.
 
 On the same sample the OLS coefficient does not change. The estimated covariance matrix changes, so SEs, intervals and tests can change. Heteroskedasticity-robust inference does not remove omitted-variable bias or automatically allow serial dependence.
 
@@ -402,13 +404,13 @@ On the same sample the OLS coefficient does not change. The estimated covariance
 
 ### 26. Measurement error
 
-Try the comparison before opening the explanation.
+Here \(X^*\) is the true input and \(x\) is the reading. Assume both true input and independent noise have positive finite variance.
 
-Observed x equals true \(X^*\) plus mean-zero noise independent of \(X^*\) and the outcome error. In a simple regression, what happens to the slope toward a positive true effect?
+Observed x equals true \(X^*\) plus mean-zero noise independent of \(X^*\) and the outcome error. If the true slope is positive, where does the estimated slope settle as our sample grows?
 
 Use the separate measurement-error experiment and its independence assumptions. Do not carry the omitted-factor experiment into this calculation.
 
-**Practice:** Observed x equals true \(X^*\) plus mean-zero noise independent of \(X^*\) and the outcome error. In a simple regression, what happens to the slope toward a positive true effect?
+**Practice:** Observed x equals true \(X^*\) plus mean-zero noise independent of \(X^*\) and the outcome error. If the true slope is positive, where does the estimated slope settle as our sample grows?
 
 ### 27. Measurement error: explanation
 
@@ -432,7 +434,7 @@ The direction of measurement matters.
 
 ### 29. Residual scaling and Cook’s distance answer different diagnostic questions
 
-A diagnostic threshold prompts investigation rather than automatic deletion.
+\(s\) estimates the error standard deviation. The factor \(\sqrt{1-h_i}\) adjusts the residual scale for leverage.
 
 The OLS hat matrix maps the observed outcome vector to its fitted values. Its diagonal entry h i is the leverage of observation i. The average leverage is p divided by n, where p includes the intercept. Under the conventional variance model, residual i has variance sigma squared times one minus h i. Dividing a residual by its estimated scale gives an internally studentised residual.
 
@@ -494,7 +496,7 @@ Suppose X and the outcome disturbance U are independent before selection, both a
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 

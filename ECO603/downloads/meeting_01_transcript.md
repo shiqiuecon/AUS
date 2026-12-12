@@ -84,11 +84,11 @@ Random sample: \((Y_i,X_i)\), \(i=1,\ldots,n\), are independent draws from one j
 
 iid: independent and identically distributed.
 
-Ask how units were selected and whether they share shocks.
+A shared shock, such as a surprise funding cut affecting many districts, can make their scores move together.
 
 ### 06. Start with a rule for how the outcome is produced
 
-A causal model states mechanisms before asking what would change.
+\(C\) is a score for resources available before hiring. Higher values mean more prior support.
 
 Imagine a district in which staffing and learning follow two simple rules. X is students per teacher. C is a prior support index, V is another staffing input, and U is another learning input. The staffing rule is X equals 22 minus C plus V. The score rule is Y equals 700 minus twice X plus five times C plus U. These are assumed teaching rules, not estimates from the California data.
 
@@ -128,13 +128,13 @@ Potential outcomes: \(Y_i(20),Y_i(22)\)
 
 Causal contrast: \(Y_i(20)-Y_i(22)\)
 
-Observed groups do not automatically supply the missing outcome.
+A spillover occurs if hiring in one district also changes another district’s score.
 
 ### 09. Average effects require a population and an identification argument
 
-Define the policy states, population and averaging rule.
+Use \(D=1\) for a ratio of 20 and \(D=0\) for 22. The target we want to learn is the estimand.
 
-Let D be one for the hiring policy and zero for the comparison policy. A variable with these two values is binary. For any district, Y of one is its score under hiring and Y of zero its score under comparison. The average treatment effect, or ATE, averages the difference over the target districts. The average treatment effect on the treated, or ATT, averages the same difference over districts that received the hiring policy. Look at the bar in the ATT formula. It means given that D equals one. E denotes a population average.
+The two policies now have labels. D equals one means hiring to reach twenty students per teacher. D equals zero means keeping the ratio at twenty two. A variable with these two values is binary. For any district, Y of one is its score under hiring and Y of zero its score under comparison. The average treatment effect, or ATE, averages the difference over the target districts. The average treatment effect on the treated, or ATT, averages the same difference over districts that received the hiring policy. Look at the bar in the ATT formula. It means given that D equals one. E denotes a population average.
 
 To learn about the missing scores, compare districts with the same measured prior characteristics C. Consistency means that the score we observe equals the potential score for the policy the district received. The independence symbol in the second line expresses conditional exchangeability. Within C, the two groups have the same distributions of potential scores. Overlap means both policies occur with positive probability within the C values we need. The letter P denotes that probability.
 
@@ -162,11 +162,11 @@ The range of the data also limits what we can learn. The observed ratios run fro
 
 ### 11. Use a DAG to make the causal story visible
 
-Begin with assumptions about the arrows and mechanisms.
+A path is a route along connected arrows. An open path can carry an association. A blocked one cannot.
 
 The two mechanisms can also be drawn. A node is a variable: X represents staffing, Y the score and C prior support. An arrow from C to X says that support enters the staffing mechanism. An arrow from C to Y says that support also enters the learning mechanism. The arrow from X to Y represents the proposed staffing effect. An absent arrow is an assumption that there is no additional direct mechanism between those variables in this model.
 
-This is a directed acyclic graph, abbreviated DAG. Directed means that arrows have a direction. Acyclic means that following arrow directions cannot return to the same node. The diagram summarizes an assumed causal structure; it is not proof obtained from a scatterplot. Unshown background inputs still exist. Here they are taken to be independent, so they do not create an additional shared cause. Later we will use dated nodes to represent feedback without drawing a cycle.
+This is a directed acyclic graph, abbreviated DAG. Directed means that arrows have a direction. Acyclic means that following arrow directions cannot return to the same node. The diagram summarizes an assumed causal structure; it is not proof obtained from a scatterplot. Unshown background inputs still exist. Here they are taken to be independent, so they do not create an additional shared cause. A path is a route linking two variables. Open means an association can pass along that route. Blocked means it cannot. Later we will use dated nodes to represent feedback without drawing a cycle.
 
 Node: a variable; arrow: a proposed direct causal mechanism.
 
@@ -174,11 +174,11 @@ Directed: arrows have a direction. Acyclic: no directed loop.
 
 Missing arrows and independent background inputs are assumptions.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 ### 12. Trace a path one connection at a time
 
-A causal route follows arrows; a general path need not.
+To control for \(C\), compare districts with the same \(C\). First trace both routes with no controls.
 
 A path is a sequence of distinct connected nodes. First trace X to Y along the direct arrow. Next trace X back to C and then forward to Y. Both are paths, even though the second traversal goes against the first arrow. Only the first is a directed causal path from staffing to scores.
 
@@ -188,13 +188,13 @@ Causal route: \(X\rightarrow Y\)
 
 Backdoor route: \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 13. A common cause creates a backdoor comparison
 
-Compare districts with similar prior background.
+Check the two routes separately. Holding prior support fixed closes the backdoor path and leaves the staffing arrow open.
 
-Suppose we compare districts at the same prior-support value. This is conditioning on C: restrict the comparison to a fixed value or account for it in a model. It changes which districts are compared; it does not set anyone's staffing by intervention. Using C as a control means holding its observed value fixed in the comparison. A regression is a statistical model relating an average outcome to stated explanatory variables; it can represent such a conditional comparison. Select C in the graph. The common-cause route through C closes, while the staffing-to-score arrow remains.
+Could the score gap reflect different resources before hiring? Follow the route through prior support to see what we can do about it. Suppose we compare districts at the same prior-support value. This is conditioning on C: restrict the comparison to a fixed value or account for it in a model. It changes which districts are compared; it does not set anyone's staffing by intervention. Using C as a control means holding its observed value fixed in the comparison. A regression is a statistical model relating an average outcome to stated explanatory variables; it can represent such a conditional comparison. Select C in the graph. The common-cause route through C closes, while the staffing-to-score arrow remains.
 
 In the simple graph, holding support fixed closes the only drawn backdoor. A regression that correctly represents the conditional relationship could use that comparison, provided the needed staffing values occur at the support levels being compared. This availability is called overlap or support. The conclusion depends on the graph being adequate, on measuring C appropriately and on the comparison being available in the data.
 
@@ -202,7 +202,7 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning selects comparisons; intervention changes a mechanism.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 14. An intermediate mechanism is a mediator
 
@@ -216,7 +216,7 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 15. Selection can create a relationship
 
@@ -240,41 +240,41 @@ Conditioning can open a route that was blocked.
 
 Trace the path from preparation to financial need. Preparation points into scholarship selection, and need also points into selection. A node with two arrowheads meeting on this path is a collider. The path is blocked when we leave selection and its consequences alone.
 
-Select scholarship selection in the diagram. Among recipients, someone with less preparation may need more financial need to qualify. This is the same selection pattern we saw in the four cases. Conditioning on a collider opens a route between its causes. An open route allows an association, whose size and sign depend on the model. To recognise a collider, check the arrowheads on the path you are actually tracing.
+Select scholarship selection in the diagram. Under this rule, a recipient without strong preparation must qualify through financial need. This is the same selection pattern we saw in the four cases. Conditioning on a collider opens a route between its causes. An open route allows an association, whose size and sign depend on the model. To recognise a collider, check the arrowheads on the path you are actually tracing.
 
 Collider: \(P\rightarrow S\leftarrow N\)
 
 Unconditioned collider blocks; selecting recipients opens the path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 17. Selecting a consequence can also open the route
 
-A descendant is reached by following arrows forward.
+At a non-collider the two path arrows do not both point in. Holding that node fixed blocks the path.
 
 Suppose scholarship status determines whether a usable award record exists. The record indicator is a descendant of scholarship selection: following an arrow forward from selection reaches the record. Add this fourth node to the previous diagram. We still want the relationship between preparation and need.
 
-Select the record indicator rather than scholarship status. Information about a consequence of the collider can also open the path. For example, observing an award record may strongly reveal that an applicant received a scholarship. The same selection logic then applies indirectly. The general rule is to check both a collider and its descendants. Compare this with the earlier common-cause example: conditioning on a non-collider blocks its path, while conditioning on a collider or descendant can open a previously blocked route.
+Select the record indicator rather than scholarship status. Information about a consequence of the collider can also open the path. For example, observing an award record may strongly reveal that an applicant received a scholarship. The same selection logic then applies indirectly. The general rule is to check both a collider and its descendants. Think back to the common cause. Its two arrows point out. A point on a path is not a collider if the arrows do not both point in. Holding that variable fixed blocks the route.
 
 \(P\rightarrow S\leftarrow N\), with \(S\rightarrow R\)
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 18. Why the observed groups might differ
 
-A confounder is another factor related to both staffing and scores.
+Could a difference that predates hiring influence both staffing and scores?
 
 What could explain the score differences around the line? Consider the share of students who are English learners. This means students developing their English skills. Write Z for this share. It is measured as a percentage, so a district with 15 English learners out of 100 students has Z=15. A change from 15% to 16% is one percentage point.
 
-Suppose language composition is related both to staffing decisions and to measured scores. It would then be a possible confounder: another factor that helps explain the association between X and Y. For example, districts with greater learning needs might recruit extra teachers, while those needs also affect scores. The direction of the resulting distortion depends on how staffing and those needs are related; the diagram alone does not determine it.
+Suppose language composition affects both hiring and test performance. It is then a common cause, a possible confounder of our comparison. For example, districts with greater learning needs might recruit extra teachers, while those needs also affect scores. The direction of the resulting distortion depends on how staffing and those needs are related; the diagram alone does not determine it.
 
 The arrows express this proposed explanation. An arrow from Z to X says language composition may influence staffing; an arrow from Z to Y says it may influence scores. Together, X←Z→Y gives an alternative route linking X and Y. To control for Z means to account for observed differences in Z when comparing ratios and scores. This motivates our next model: compare districts at the same measured language composition, while recognising that other differences may remain.
 
 \(Z\): English-learner share, in percent
 
-Possible confounder: related to staffing and scores
+Here \(Z\) is a possible confounder because it may cause both \(X\) and \(Y\).
 
 \(X\leftarrow Z\rightarrow Y\): an alternative explanation
 
@@ -292,7 +292,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 20. Changing the target can change the required controls
 
@@ -308,7 +308,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 21. Before estimating, state what the data can answer
 
@@ -334,7 +334,7 @@ Use these commands to verify the number of districts, inspect the four variables
 
 Read schools.csv with import delimited; inspect score, str, el and income with summarize.
 
-count if el>20 counts districts with English-learner share above 20 percent.
+Check for missing values first. Use count if el>20 & el<. to exclude missing percentages in Stata.
 
 Save your commands in a do-file and their printed results in a log.
 
@@ -344,7 +344,7 @@ Save your commands in a do-file and their printed results in a log.
 
 Follow the calculation and interpret its units.
 
-There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent; mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts do not establish random sampling, independent errors or a causal staffing effect.
+There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent; mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts alone cannot tell us how districts were chosen or what hiring would do.
 
 There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent; mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts do not establish random sampling, independent errors or a causal staffing effect.
 
@@ -364,7 +364,7 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 25. Would the result apply in a new setting?
 
@@ -414,7 +414,7 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 

@@ -20,19 +20,19 @@ A standard error estimates how much the coefficient would move across comparable
 
 State the outcome, law indicators, calendar controls and error term.
 
-We keep the monthly accident equation from Meeting 10 fixed. A is total accidents and log A its logged outcome. B and S indicate the seat-belt and speed-law states. U is unemployment and W the weekend count. Each included predictor has its own coefficient, and lowercase u is the remaining error. Keeping uppercase unemployment U distinct from lowercase error u matters in both the equation and the timing argument.
+We keep the monthly accident equation from Meeting 10 fixed. A is total accidents and log A its logged outcome. B and S indicate the seat-belt and speed-law states. Uppercase U is unemployment. W is the recorded weekend measure we checked in Week Ten. Each included predictor has its own coefficient, and lowercase u is the remaining error. Keeping uppercase unemployment U distinct from lowercase error u matters in both the equation and the timing argument.
 
 The trend term uses the monthly index t. The calendar indicators are written D subscript m t here, with gamma subscript m giving each month's shift relative to January. The sum contains eleven indicators because the intercept already represents January. We compare uncertainty procedures for this unchanged equation and sample, so a change in the standard error can be attributed to the covariance calculation rather than a new fitted comparison.
 
 \(\log(A_t)=a+bB_t+cS_t+dU_t+fW_t+gt+\sum_{m=2}^{12}\gamma_mD_{mt}+u_t\)
 
-\(B,S\): law indicators; \(U\): unemployment; \(W\): weekend count.
+\(B,S\) mark the two laws. \(U\) is unemployment and \(W\) is the file’s weekend measure.
 
 \(D_{mt}\): month indicator; \(u_t\): error.
 
 ### 03. Follow the residual path
 
-Look for sequences of positive or negative residuals.
+Look for consecutive residuals with the same sign. The appendix pairs each one with the previous month.
 
 Each point now shows a residual from the fitted log-accident regression. A positive residual means more log accidents than the model predicts for that month; a negative one means fewer. Reveal the sequence gradually. Do several months remain on the same side of zero? Such a run is a visual sign that nearby residuals may be related.
 
@@ -42,7 +42,7 @@ Why would a run matter for uncertainty? Suppose one unrecorded disruption affect
 
 ### 04. See how an error can carry into the next month
 
-An AR(1) process adds a new shock to a fraction of the previous error.
+Week 11 used the previous outcome \(Y_{t-1}\). Here it is the previous error \(u_{t-1}\) that carries forward.
 
 To study how errors carry over, consider \(u_t\)=\(\rho\)\(u_{t-1}\)+\(\varepsilon_t\). This is a first-order autoregressive process, abbreviated AR(1). 'Autoregressive' means that a value depends on its own past value, and 'first order' means one earlier period enters directly. Here \(u_t\) is the current error, \(\rho\), read 'rho', is the carry-over coefficient, and \(\varepsilon_t\) is a new, unpredictable change. Such a new change is called an innovation.
 
@@ -64,13 +64,13 @@ Second ask about the mean model. Can earlier information still help predict acci
 
 Third ask about uncertainty. Follow the arrows between disturbances in the diagram. Even when the regressors satisfy strict exogeneity, the errors can be related across months. Under the stated mean and rank conditions, OLS can still be unbiased. Its usual variance formula may miss the cross-month terms. The next slide shows these terms in a simple average before we return to regression.
 
-Exogeneity: required lack of relation between regressors and error
+Strict exogeneity here means zero average error at each date given the full regressor path.
 
 Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=5a238052b2c2). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -90,11 +90,11 @@ Two unit-variance errors: covariance \(0\Rightarrow0.5\); covariance \(0.5\Right
 
 ### 07. Serial covariance enters the variance through cross-date terms
 
-The direction of the SE change depends on both regressor and error patterns.
+Use the centred values \(a_t\) inside the brackets. The factor \(1/S^2\) outside accounts for both weights’ denominators.
 
 In simple regression, centre the regressor by subtracting its sample average. Call the result a at each date, and call the sum of its squared values S. The slope's estimation error is the sum of a times u divided by S. Thus each date's error enters the estimated slope with weight a divided by S.
 
-The displayed variance has two parts. First add each error variance multiplied by its squared regressor weight. Then add the covariance of each pair of errors, multiplied by twice the product of their weights. Finally divide by S squared, as shown. This is the variance-of-a-sum calculation from the preceding slide with unequal regression weights.
+The displayed variance has two parts. Inside the brackets, multiply each variance by its squared centred input. For each pair, add twice their covariance times the two centred inputs. Divide the entire sum by S squared just once. This is the variance-of-a-sum calculation from the preceding slide with unequal regression weights.
 
 A positive covariance between errors does not necessarily increase every slope's variance. Two dates can have regressor weights with opposite signs, making their cross-product negative. The signs and time pattern of the weights matter alongside error persistence. An appropriate covariance estimate represents both features rather than applying one common inflation factor to every coefficient.
 
@@ -136,7 +136,7 @@ A structured error transformation is developed in the next meeting.
 
 ### 10. Durbin–Watson is a residual-difference statistic
 
-Its familiar approximation is a descriptive guide with conditions.
+\(\widehat\rho_1\) measures how adjacent residuals move together. A value near zero puts the Durbin–Watson approximation near two.
 
 The Durbin–Watson statistic, abbreviated DW, divides the sum of squared changes in fitted residuals by the sum of squared residuals. Expanding the numerator makes its connection with adjacent residual products visible. Ignoring endpoint differences gives the familiar approximation two times one minus the lag-one residual correlation.
 
@@ -148,7 +148,7 @@ Define the model and testing assumptions before turning a descriptive statistic 
 
 ### 11. A Breusch–Godfrey test keeps the original regressors in its auxiliary model
 
-State the residual lags and the joint null.
+As in Week 6, the Lagrange multiplier (LM) test uses an auxiliary fit. \(v_t\) is its unexplained remainder.
 
 Fit the accident equation and save its residuals. The Breusch–Godfrey test, or B G, uses a supporting regression. Predict the current residual from the original regressors and q lags of the residual. Keep the original regressors because the residuals came from that estimated model. In the displayed equation, the X term stands for the sum of those original regressor terms.
 
@@ -160,7 +160,7 @@ When reporting the test, say which lag orders you used and how the software hand
 
 \(H_0:\rho_1=\cdots=\rho_q=0\); a conventional LM reference is \(\chi_q^2\).
 
-State the sample, lag orders, implementation and covariance assumptions.
+\(X_t^\prime\gamma\) combines the original inputs with auxiliary coefficients. The usual reference needs a valid mean model, constant error variance and regular large-sample conditions.
 
 ### 12. Read the serial-correlation diagnostic
 

@@ -1,7 +1,7 @@
 import {dagSVG,dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset} from './common.mjs?v=82d1f092741c';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=9f5239def987';
-import {openExperiment} from './experiment-view.mjs?v=603b840f3bb6';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=f5bd4c201b70';
+import {openExperiment} from './experiment-view.mjs?v=e3a0ad502dbd';
 const $=s=>document.querySelector(s),select=$('#week-filter'),initial=new URLSearchParams(location.search).get('week'),storageKey='eco603-practice-v1';
 if([...select.options].some(o=>o.value===initial))select.value=initial;
 let notes={},reviewed={},index=0,migrationApplied=false;
@@ -52,7 +52,7 @@ function render(){
  for(const button of $('#practice-list').querySelectorAll('[data-practice-activity]')){
   button.onclick=()=>{
    const {kind,prompt}=data.practice[Number(button.dataset.practiceActivity)].activity;
-   const context=kind==='ols'?{spec:data.dags.fork,state:{conditioned:['C'],extra:false}}:{};
+   const context=kind==='ols'?{spec:data.dags.fork,state:{conditioned:['C'],extra:false},ability:true}:{};
    openExperiment(kind,prompt,context);
   };
  }

@@ -6,6 +6,8 @@ Estimate a binary-outcome model and report effects on the probability scale.
 
 ### 01. How should we model a mortgage decision probability?
 
+Return to Week 7’s mortgage applicants. The index here is a weighted score. Maximum likelihood fits the model by asking which coefficients best explain the observed decisions.
+
 Our outcome is mortgage denial, coded one for denial and zero otherwise. The earlier linear probability model treated its conditional mean as a linear function of payment burden and the chosen controls. We now use the same application to introduce logit and probit probability models.
 
 Their fitted indexes pass through smooth curves that keep probabilities between zero and one. We will define the curves and the scales of their coefficients, explain maximum likelihood, and translate estimates into probability comparisons. Keeping the data and the prediction task fixed makes those differences easier to see.
@@ -86,7 +88,7 @@ Candidate B: \(0.4(1-0.6)=0.16\)
 
 ### 07. Maximum likelihood chooses probabilities that support the observed events
 
-Define the objective before interpreting the estimator.
+\(L\) is the probability of the observed decisions as a function of the coefficients. Its logarithm is \(\ell\).
 
 Let theta denote the list of coefficients and p i of theta the predicted denial probability for applicant i. A Bernoulli outcome is a single zero-or-one event. A denial contributes its predicted probability p i, and an approval contributes one minus p i. The exponents in the formula select one of these contributions.
 
@@ -100,7 +102,7 @@ Given the observed inputs, assume the applications are independent. The capital 
 
 ### 08. Compare the actual fitted probit and logit scales
 
-Their coefficients are not directly comparable magnitudes.
+Here pir is payment divided by income. Stata’s \(z\) column divides each estimate by its robust standard error to test zero. It is separate from the prediction index.
 
 Find the payment-burden coefficient in each fit. It is 2.968 in probit and 5.884 in logit. These numbers multiply the input in different indexes. The functions then turn the indexes into probabilities at different rates.
 
@@ -108,19 +110,19 @@ To compare the fits, hold the input values and sample fixed. Predict denial prob
 
 ```text
 . probit deny pir, vce(robust)
-
-------------------------------------------------------------------------------
-             |               Robust
         deny | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
--------------+----------------------------------------------------------------
          pir |   2.967907   .4653217     6.38   0.000     2.055893    3.879921
        _cons |  -2.194159   .1649761   -13.30   0.000    -2.517506   -1.870812
-------------------------------------------------------------------------------
+
+. logit deny pir, vce(robust)
+        deny | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+         pir |   5.884498   .9999333     5.88   0.000     3.924664    7.844331
+       _cons |  -4.028432   .3589036   -11.22   0.000     -4.73187   -3.324994
 ```
 
 ### 09. Predict probabilities at meaningful ratio values
 
-State which covariates are changed or held fixed.
+Compare 0.30 with 0.40. The fitted denial probability rises by \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 The margins output evaluates the probit model at payment-to-income ratios of 0.30, 0.40 and 0.50. With only this regressor and an intercept, these are direct fitted probabilities at the specified values. In richer models, margins can average predictions over the observed values of other covariates.
 
@@ -150,7 +152,7 @@ Expression: Pr(deny), predict()
 
 ### 10. A marginal effect is a local probability slope
 
-For an indicator, use a discrete comparison instead.
+The slope formulas assume a continuous input enters the index once, with coefficient b. For an indicator, compare zero with one.
 
 For a continuous regressor, a marginal effect is the derivative of the fitted probability with respect to that regressor at stated covariates. In logit it is b times p times one minus p; in probit it is b times the reference density at the index.
 
@@ -162,11 +164,11 @@ Binary \(D\): \(p(D=1,X)-p(D=0,X)\)
 
 ### 11. An average marginal effect averages individual slopes
 
-The effect at the average covariates is another calculation.
+Stata reports 0.5665 for the mortgage probit. The two-person logit calculation below is a separate example.
 
 A marginal effect for a continuous predictor is the local probability slope at specified covariates. Because logit and probit are nonlinear, this slope can differ across applicants. An average marginal effect, abbreviated AME, evaluates the slope at each observed applicant's covariates and averages the results. It is not generally the slope at the average covariate values.
 
-For a constructed logit with index equal to X, take two applicants at X equal to minus two and plus two. Both have probability slope p times one minus p, about 0.105, so their average slope is about 0.105. Their average X is zero, where the slope is 0.25. The difference comes from the curved probability function. In the formula, j selects the continuous predictor and the evaluation bar means use applicant i's actual covariates before averaging.
+For the mortgage data, the average probit slope is about 0.5665 per unit of payment burden. Now switch to a small example to see why the order matters. For a constructed logit with index equal to X, take two applicants at X equal to minus two and plus two. Both have probability slope p times one minus p, about 0.105, so their average slope is about 0.105. Their average X is zero, where the slope is 0.25. The difference comes from the curved probability function. In the formula, j selects the continuous predictor and the evaluation bar means use applicant i's actual covariates before averaging.
 
 \(AME=\dfrac1n\sum_i\left.\dfrac{\partial p(X)}{\partial X_j}\right|_{X=X_i}\)
 
@@ -193,7 +195,7 @@ dy/dx wrt:  pir
 
 ### 12. A partial effect at average inputs is a different object
 
-These formulas use a continuous predictor that enters the index once, as a linear term.
+Average partial effect (APE) means average the slopes. Partial effect at the average (PEA) means average the inputs first.
 
 Call applicant i's fitted index z i. G turns that index into a probability and g gives the slope of that curve. If a continuous input enters linearly with coefficient b j and no interaction, its local probability slope is g at the applicant's index times b j.
 
@@ -211,7 +213,7 @@ For an indicator, compare the fitted probabilities at zero and one.
 
 ### 13. A finite probability change can differ from a local approximation
 
-Evaluate both endpoints when the proposed change is substantial.
+The previous example averaged slopes. For a move from 0.30 to 0.40, predict at each endpoint and subtract.
 
 For a continuous ratio increase of 0.10, multiplying a derivative by 0.10 is a local approximation. In an S-shaped model the slope changes along that movement. Calculating fitted probabilities at both endpoints gives the exact contrast within the fitted model.
 
@@ -241,7 +243,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage; every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task; a causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
@@ -267,9 +269,9 @@ Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fit
 
 ### 18. Compare probabilities on one common scale: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+\(2.968(0.10)=0.2968\) is the change in the probit index. To get the probability change, apply \(\Phi\) at both endpoints.
 
-Read the fitted probability at each stated payment burden. At 0.30, the first probit gives about 0.0962. At 0.40 it gives about 0.1570. Subtract, then multiply by one hundred. The probability rises by about 6.08 percentage points for a ten-percentage-point increase in payment burden. We used the full predictions before rounding.
+Read the fitted probability at each stated payment burden. At 0.30, the first probit gives about 0.0962. At 0.40 it gives about 0.1570. Subtract, then multiply by one hundred. The probability rises by about 6.08 percentage points for a ten-percentage-point increase in payment burden. Multiplying the probit coefficient by the input change gives a change in the index. The two probabilities come from the curve. We used the full predictions before rounding.
 
 Use the same two input values in the quadratic-index probit. Its fitted probability contrast is about 5.98 percentage points. Both models use the same 2,380 applications. Changing the fitted curve changes the prediction slightly. To interpret either contrast as the effect of changing a borrower's burden, we would need evidence about borrower selection and other determinants of lending.
 
@@ -329,7 +331,7 @@ Positive rescaling of the whole latent equation leaves the binary decision uncha
 
 ### 23. The Bernoulli log-likelihood makes the fitting criterion explicit
 
-The observed outcome selects which probability enters each contribution.
+\(\beta\) is the list of coefficients called \(\theta\) earlier. \(G\) converts each fitted index to a probability.
 
 Let p i of beta be the probability of denial for applicant i. The response function applies the index built from the applicant's inputs and the coefficient list beta. The outcome is either one for denial or zero for approval. This is a Bernoulli outcome.
 
@@ -345,7 +347,7 @@ Taking logs turns that product into a sum. The log increases with the product, s
 
 ### 24. Distinguish an average slope from a slope at average inputs
 
-Try the comparison before opening the explanation.
+In Stata, dydx(pir) requests a probability slope for payment burden. The atmeans option first sets inputs to their sample averages.
 
 For the mortgage probit model, explain what margins, dydx(pir) averages and what adding atmeans changes. Which reported quantity uses the observed covariate distribution? How should an indicator regressor be handled?
 
@@ -391,7 +393,7 @@ All observed records are mortgage applicants. In the diagram, payment burden and
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=5a238052b2c2). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=80231d20d26e). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
