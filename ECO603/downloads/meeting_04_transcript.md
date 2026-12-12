@@ -276,7 +276,13 @@ The staffing variance inflation factor is about 1.07. It describes how much the 
 
 The coefficient equality is an algebraic result. The conventional variance calculation also assumes equal conditional error variance and uncorrelated errors across districts. Record the model, sample and variance assumptions with your numerical checks.
 
-The model has an intercept and three slopes, so p is 4 and n minus p is 416. The fitted s squared is about 107.0691, the staffing VIF about 1.07, and both FWL and full staffing coefficients are about -0.068776. The conventional covariance formula requires equal conditional error variance and no cross-observation correlation; it is not established by this equality. The reference overleaf_technical.do prints s squared, VIF and the direct and residualised coefficients.
+Four fitted coefficients. Residual degrees of freedom: \(420-4=416\).
+
+Estimated error variance: \(44{,}540.7327/416\approx107.0691\).
+
+Staffing VIF \(\approx1.07\): about 7% more conventional slope variance, for fixed staffing variation and error variance.
+
+Same staffing slope in both fits: \(-0.068776\).
 
 ### 21. A residual is not an automatically valid control
 
@@ -288,7 +294,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables; it does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=179c0e2b5948). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=5a238052b2c2). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -323,6 +329,8 @@ The manual fit prints standard error 0.275915, while the full fit prints 0.29016
 The full and partialled staffing slopes both equal -0.385338 on 420 districts. The full-model robust SE is 0.289855. Removing different control columns would not be the same FWL calculation.
 
 Original staffing slope: \(-0.068776\).
+
+Manual conventional SE: \(0.275915\). Full-model robust SE: \(0.290160\).
 
 Using log income: \(-0.385338\), full-model robust SE \(0.289855\).
 
@@ -468,7 +476,7 @@ The observed allocation rule R helps explain staffing. Unmeasured needs U affect
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=179c0e2b5948). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=5a238052b2c2). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 

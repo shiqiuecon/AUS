@@ -162,7 +162,7 @@ Weak dependence: sufficiently distant information becomes weak enough for the st
 
 Stationarity alone does not guarantee that time averages behave like independent draws.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=179c0e2b5948). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=5a238052b2c2). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Dynamic completeness is a conditional-mean claim
 
@@ -210,7 +210,9 @@ This coefficient compares current log accidents at different previous-month valu
 
 An autoregressive coefficient between minus one and one is compatible with stability of this specified part of the model. Its estimated value does not establish stationarity of the whole data-generating process or prove that all relevant past information has been included.
 
-107 months; lag coefficient \(0.332658\), four-month HAC SE \(0.107125\).
+February 1981 through December 1989: 107 months.
+
+Lag slope \(0.332658\), four-month Newey–West SE \(0.107125\).
 
 Interpret the lag at fixed calendar and policy inputs.
 
