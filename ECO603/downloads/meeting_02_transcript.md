@@ -8,15 +8,21 @@ Fit a line and report what a realistic change in its predictor would imply.
 
 Define the regression equation, its coefficients and the error term.
 
-We now turn from a causal model to a statistical description of district scores. A regressor is a variable used to explain or predict an outcome. Our first regressor is the student–teacher ratio X; the outcome Y is the district score. In the population equation, beta zero is an intercept, the height of the line at X equal to zero, and beta one is a slope. These unknown numbers are the model coefficients. The error u collects the outcome variation outside that specified line.
+We now turn from a causal model to a statistical description of district scores. A regressor is a variable used to explain or predict an outcome. Our first regressor is the student–teacher ratio X. The outcome Y is the district score. In the population equation, beta zero is an intercept, the height of the line at X equal to zero, and beta one is a slope. These unknown numbers are the model coefficients. The error u collects the outcome variation outside that specified line.
 
-If the mean error is zero at every X, the line describes the conditional mean: the average score among districts at that ratio. This is an assumption about the population, not a consequence of fitting a line. A causal interpretation needs the additional intervention and assignment argument developed above. Estimation means choosing coefficient values using the sample data. An estimator is the calculation rule; an estimate is the numerical result from one sample. The sample fit uses these estimated coefficients, written with hats, and gives a fitted score for each district. A residual is its observed score minus that fitted score; unlike the population error, we can calculate it after estimation.
+If the mean error is zero at every X, the line describes the conditional mean: the average score among districts at that ratio. This is an assumption about the population, not a consequence of fitting a line. A causal interpretation needs the additional intervention and assignment argument developed above. Estimation means choosing coefficient values using the sample data. An estimator is the calculation rule. An estimate is the numerical result from one sample. The sample fit uses these estimated coefficients, written with hats, and gives a fitted score for each district. A residual is its observed score minus that fitted score. Unlike the population error, we can calculate it after estimation.
 
-Population: \(Y_i=\beta_0+\beta_1X_i+u_i\)
+Population model
+\(Y_i=\beta_0+\beta_1 X_i+u_i\)
 
-Conditional-mean assumption: \(E(u_i\mid X_i)=0\)
+Mean assumption
+\(E(u_i\mid X_i)=0\)
 
-Fit: \(\widehat Y_i=\widehat\beta_0+\widehat\beta_1X_i\); residual: \(e_i=Y_i-\widehat Y_i\)
+Fitted value
+\(\widehat Y_i=\widehat\beta_0+\widehat\beta_1 X_i\)
+
+Residual
+\(e_i=Y_i-\widehat Y_i\)
 
 ### 02. A population conditional mean is different from a fitted sample line
 
@@ -26,11 +32,20 @@ Start with the population equation. Beta zero and beta one are the unknown inter
 
 We now write b for an estimated coefficient and u hat for the same residual we called e. Now look at the fitted sample line. It uses b zero and b one, the coefficients estimated from the districts we observed. For district i, plug its ratio into that fitted line. Subtract the fitted score from the observed score to get its residual. We can calculate the residual from the data. Calculating the population error would require the unknown population coefficients.
 
-Population: \(Y=\beta_0+\beta_1X+u\), with \(E[u\mid X]=0\).
+Population model
+\(Y=\beta_0+\beta_1 X+u\)
 
-Population conditional mean: \(E[Y\mid X=x]=\beta_0+\beta_1x\).
+Mean assumption
+\(E[u\mid X]=0\)
 
-Sample: \(\widehat Y_i=b_0+b_1X_i\); residual: \(\widehat u_i=Y_i-\widehat Y_i\).
+Conditional mean
+\(E[Y\mid X=x]=\beta_0+\beta_1 x\)
+
+Fitted value
+\(\widehat Y_i=b_0+b_1 X_i\)
+
+Residual
+\(\widehat u_i=Y_i-\widehat Y_i\)
 
 ### 03. Inspect variables before running the model
 
@@ -38,11 +53,11 @@ Check the data, then use a saved do-file to reproduce the estimates.
 
 Before fitting the model, inspect what each column records. summarize reports the number of nonmissing observations, the mean, the standard deviation, and the smallest and largest values. The mean is the arithmetic average. The standard deviation describes how far values typically spread around that mean, in the variable's own units. It describes differences across districts, not uncertainty about a regression coefficient.
 
-Check that score is a score in points, str is students per teacher and el is a percentage rather than a fraction. Then run the first regression. regress names the outcome first and the regressors afterward. This lesson focuses on the coefficients; uncertainty options and the other regression columns will receive a systematic introduction in Meeting 05.
+Check that score is a score in points, str is students per teacher and el is a percentage rather than a fraction. Then run the first regression. regress names the outcome first and the regressors afterward. This lesson focuses on the coefficients. Uncertainty options and the other regression columns will receive a systematic introduction in Meeting 05.
 
 Check observation counts, units, ranges and missing values.
 
-Outcome first; regressors afterward.
+Enter the outcome first and the regressors after it.
 
 ### 04. A slope is a change with units
 
@@ -80,7 +95,7 @@ For one district, compare the observed score with the score on the line.
 
 Choose one district with the graph control. Its dot is the observed score. To find its fitted score, move vertically to the line while keeping the same ratio on the horizontal axis. The distance from the fitted score to the observed score is the residual introduced in our equation.
 
-Predict its sign before revealing the segment. A dot above the line has a positive residual because the observed score is higher than the fit. A dot below the line has a negative residual. For example, an observed score of 670 and a fitted score of 665 give a residual of +5 points. Its squared contribution to the OLS loss is 25 squared score points. These numbers illustrate the calculation; the plotted district uses its actual data.
+Predict its sign before revealing the segment. A dot above the line has a positive residual because the observed score is higher than the fit. A dot below the line has a negative residual. For example, an observed score of 670 and a fitted score of 665 give a residual of +5 points. Its squared contribution to the OLS loss is 25 squared score points. These numbers illustrate the calculation. The plotted district uses its actual data.
 
 Now choose another district and repeat the steps. The same rule applies to every dot, and OLS adds all the squared contributions. This connects the graph to the formula \(e_i\)=\(Y_i\)−\(\widehat Y_i\). It also shows why a residual is a prediction difference for one observation, rather than the effect of changing staffing. We can now ask how all the observations combine to determine the slope.
 
@@ -110,13 +125,22 @@ The normal equations give two checks on the best line. Each derivative measures 
 
 Let S be the sum of squared residuals from a proposed intercept b zero and slope b one. A derivative measures how this criterion responds to a very small change in one coefficient, holding the other fixed. A first-order condition sets that derivative to zero at its minimum. Differentiating with respect to the intercept gives a zero sum of residuals. Differentiating with respect to the slope gives a zero sum of X times the residual.
 
-The first condition implies that the fitted line passes through the sample means. Substitute that intercept into the second condition to obtain the displayed slope: the sum of centred X times centred Y divided by the sum of squared centred X. Positive variation in X makes the solution unique. These normal equations are mechanical properties of OLS with an intercept; they do not establish that the regressor is unrelated to the population error.
+The first condition implies that the fitted line passes through the sample means. Substitute that intercept into the second condition to obtain the displayed slope: the sum of centred X times centred Y divided by the sum of squared centred X. Positive variation in X makes the solution unique. These normal equations are mechanical properties of OLS with an intercept. They do not establish that the regressor is unrelated to the population error.
 
-\(S(b_0,b_1)=\sum_i(Y_i-b_0-b_1X_i)^2\).
+Loss
+\(S(b_0,b_1)=\sum_i(Y_i-b_0-b_1 X_i)^2\)
 
-\(\partial S/\partial b_0=-2\sum_i\widehat u_i=0\), \(\partial S/\partial b_1=-2\sum_iX_i\widehat u_i=0\).
+Intercept condition
+\(\dfrac{\partial S}{\partial b_0}=-2\sum_i\widehat u_i=0\)
 
-\(b_0=\overline Y-b_1\overline X\), \(b_1=\dfrac{\sum_i(X_i-\overline X)(Y_i-\overline Y)}{\sum_i(X_i-\overline X)^2}\).
+Slope condition
+\(\dfrac{\partial S}{\partial b_1}=-2\sum_i X_i\widehat u_i=0\)
+
+Intercept
+\(b_0=\overline Y-b_1\overline X\)
+
+Slope
+\(b_1=\dfrac{\sum_i(X_i-\overline X)(Y_i-\overline Y)}{\sum_i(X_i-\overline X)^2}\)
 
 ### 09. A small calculation you can finish
 
@@ -156,11 +180,23 @@ Let SST denote total score variation around the sample mean, SSR the sum of squa
 
 Write each observed deviation as its fitted deviation plus its residual and square it. Summing leaves ESS plus SSR because the cross term vanishes. R squared is therefore one minus SSR divided by SST, when SST is positive. It describes sample fit. A high value can arise in a confounded model, and it does not measure the size of a policy effect.
 
-\(SST=\sum_i(Y_i-\overline Y)^2\), \(SSR=\sum_i\widehat u_i^2\), \(ESS=\sum_i(\widehat Y_i-\overline Y)^2\).
+Total variation
+\(\mathrm{SST}=\sum_i(Y_i-\overline Y)^2\)
 
-With an intercept: \(\sum_i(\widehat Y_i-\overline Y)\widehat u_i=0\), so \(SST=ESS+SSR\).
+Residual variation
+\(\mathrm{SSR}=\sum_i\widehat u_i^2\)
 
-\(R^2=1-SSR/SST\), for \(SST>0\).
+Explained variation
+\(\mathrm{ESS}=\sum_i(\widehat Y_i-\overline Y)^2\)
+
+With an intercept
+\(\sum_i(\widehat Y_i-\overline Y)\widehat u_i=0\)
+
+Decomposition
+\(\mathrm{SST}=\mathrm{ESS}+\mathrm{SSR}\)
+
+Share explained
+\(R^2=1-\dfrac{\mathrm{SSR}}{\mathrm{SST}}\quad(\mathrm{SST}>0)\)
 
 ### 12. Rescaling a variable changes coefficients and preserves fitted values
 
@@ -174,13 +210,13 @@ If the outcome is multiplied by a positive scale factor a, its intercept, slopes
 
 \(Y^\star=aY\Rightarrow b_0^\star=ab_0,\ b_1^\star=ab_1\), \(a>0\).
 
-Changing units preserves the translated fit; removing an intercept changes the model.
+Rescaling preserves fitted values in the original units. Removing the intercept changes the model.
 
 ### 13. Read a genuine Stata result
 
 Read the fitted coefficients and their units in the actual Stata display.
 
-Stata has fitted the score line to the 420 districts. To focus on what we have learned, this display reports only the fitted coefficients. The command matrix list prints a rectangular table of numbers; e(b) is Stata's stored coefficient table. The column str refers to students per teacher. Its coefficient is minus 2.279808 score points per additional student per teacher. The _cons column is the intercept.
+Stata has fitted the score line to the 420 districts. To focus on what we have learned, this display reports only the fitted coefficients. The command matrix list prints a rectangular table of numbers. e(b) is Stata's stored coefficient table. The column str refers to students per teacher. Its coefficient is minus 2.279808 score points per additional student per teacher. The _cons column is the intercept.
 
 For a two-student reduction, the regressor change is minus two. Multiplying it by the slope gives about 4.56 additional fitted score points. This compares two locations on the fitted line, not the two potential outcomes of the same district. The complete regression output is available in the download. We introduce its uncertainty columns in Meeting 05, after explaining what repeated-sample uncertainty means.
 

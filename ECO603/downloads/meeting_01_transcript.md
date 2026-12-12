@@ -16,7 +16,7 @@ Predict what the dots will show, then select Next step to reveal the fitted line
 
 **Practice:** Do you expect the line to slope upward or downward? Name one other district characteristic that could help explain the pattern.
 
-**Explanation:** A downward slope is plausible: districts with more students per teacher may have lower scores. Family resources could also matter. For example, districts serving richer families may have both more teachers and higher scores. The graph lets us check the observed pattern; it does not yet isolate the effect of hiring teachers.
+**Explanation:** A downward slope is plausible: districts with more students per teacher may have lower scores. Family resources could also matter. For example, districts serving richer families may have both more teachers and higher scores. The graph lets us check the observed pattern. It does not yet isolate the effect of hiring teachers.
 
 ### 02. Which question are we answering?
 
@@ -36,13 +36,13 @@ Causation: what changes when the policy changes?
 
 ### 03. Define the observation before the equation
 
-One observation is one district; define the variables and their units.
+Each observation represents one district. Define the variables and their units.
 
 Before writing an equation, decide what one row in the dataset represents. This is the unit of observation. Here it is a school district. We have 420 observations, so we write n=420, where n is the number of observations. We do not have one observation for every student or every classroom.
 
 Let i identify a district. Write \(Y_i\) for its average test score, measured in score points, and \(X_i\) for its student–teacher ratio. Y is the outcome: the variable we want to explain. X is an explanatory variable, also called a regressor or covariate: a variable used to explain differences in the outcome. The subscript i simply tells us which district's values we are using.
 
-The population is the full set of units we want to understand; the sample is the set we observe. Our 420 districts form the observed sample, and we must decide which wider population, if any, they represent. This dataset is a cross section because it compares different districts for one study period. A time series follows a unit over time. A panel follows the same identifiable units repeatedly, such as these districts each year. These different structures will give us different comparisons later in the course.
+The population is the full set of units we want to understand. The sample is the set we observe. Our 420 districts form the observed sample, and we must decide which wider population, if any, they represent. This dataset is a cross section because it compares different districts for one study period. A time series follows a unit over time. A panel follows the same identifiable units repeatedly, such as these districts each year. These different structures will give us different comparisons later in the course.
 
 \(i\): school district
 
@@ -54,7 +54,7 @@ The population is the full set of units we want to understand; the sample is the
 
 **Practice:** Would ten years of the same 420 districts form a panel? Would ten different districts observed each year necessarily do so?
 
-**Explanation:** The first is a panel if district identities are tracked. The second may be repeated cross sections; the calendar alone does not create within-unit observations.
+**Explanation:** The first is a panel if district identities are tracked. The second may be repeated cross sections. The calendar alone does not create within-unit observations.
 
 ### 04. Different data structures support different comparisons
 
@@ -64,9 +64,9 @@ A cross section records different units at a particular time, such as the school
 
 These distinctions determine what comparisons are possible. A panel can compare a district with itself, while repeated cross sections can compare population averages without observing each person's change. None of these labels guarantees random sampling. We must also explain how observations entered the file and which population they represent.
 
-Cross section: different units at a date; time series: observations ordered by date.
+A cross section compares units at one date. A time series follows a variable across dates.
 
-Pooled cross sections: samples at several dates; panel: identified units followed over time.
+Pooled cross sections combine samples from different dates. A panel follows the same units over time.
 
 Data structure and sampling design are separate questions.
 
@@ -102,7 +102,7 @@ Learning: \(Y=700-2X+5C+U\)
 
 ### 07. Define the intervention before its counterfactual
 
-Change the staffing rule; retain the stated learning mechanism.
+Change the staffing rule while keeping the learning mechanism fixed.
 
 The district started with twenty-two students per teacher and scored 669 in our teaching model. Suppose it hires enough teachers to bring the ratio down to twenty, with enrollment and teacher characteristics held fixed.
 
@@ -122,7 +122,7 @@ A policy effect compares potential outcomes under two staffing choices.
 
 We can now name the two outcomes without leaving their meaning implicit. For district i, Y subscript i of 20 is its score under the teacher-hiring intervention that sets the ratio to 20. Y subscript i of 22 is its score under the corresponding ratio-22 intervention. These are potential outcomes. Their difference is this district's causal effect for the specified period and implementations. The teaching model made that difference calculable because we supplied all its rules and inputs.
 
-In real data, we observe one staffing implementation and its resulting score. The other potential outcome is missing. Consistency is the assumption linking the observed score to the potential outcome under the intervention actually received; it requires that the recorded policy match the defined implementation. If extra teachers are taken from a neighboring district, that spillover must also be represented rather than silently ignored. Comparing other districts can help estimate the missing comparison only with an argument about assignment and comparability. Random assignment allocates the specified policy by chance; observational data record choices made by others.
+In real data, we observe one staffing implementation and its resulting score. The other potential outcome is missing. Consistency is the assumption linking the observed score to the potential outcome under the intervention actually received. It requires that the recorded policy match the defined implementation. If extra teachers are taken from a neighboring district, that spillover must also be represented rather than silently ignored. Comparing other districts can help estimate the missing comparison only with an argument about assignment and comparability. Random assignment allocates the specified policy by chance. Observational data record choices made by others.
 
 Potential outcomes: \(Y_i(20),Y_i(22)\)
 
@@ -132,19 +132,31 @@ A spillover occurs if hiring in one district also changes another district’s s
 
 ### 09. Average effects require a population and an identification argument
 
-Use \(D=1\) for a ratio of 20 and \(D=0\) for 22. The target we want to learn is the estimand.
+Let \({D=1}\) mean hiring to reach 20 students per teacher and \({D=0}\) mean keeping 22. The estimand is the effect we want to learn.
 
 The two policies now have labels. D equals one means hiring to reach twenty students per teacher. D equals zero means keeping the ratio at twenty two. A variable with these two values is binary. For any district, Y of one is its score under hiring and Y of zero its score under comparison. The average treatment effect, or ATE, averages the difference over the target districts. The average treatment effect on the treated, or ATT, averages the same difference over districts that received the hiring policy. Look at the bar in the ATT formula. It means given that D equals one. E denotes a population average.
 
-To learn about the missing scores, compare districts with the same measured prior characteristics C. Consistency means that the score we observe equals the potential score for the policy the district received. The independence symbol in the second line expresses conditional exchangeability. Within C, the two groups have the same distributions of potential scores. Overlap means both policies occur with positive probability within the C values we need. The letter P denotes that probability.
+To learn about the missing scores, compare districts with the same measured prior characteristics C. Consistency means that the score we observe equals the potential score for the policy the district received. Look at the symbol between the pair of potential scores and D. It means that, given C, the potential scores are independent of the policy assignment. We call this conditional exchangeability. Within C, the two groups have the same distributions of potential scores. Overlap means both policies occur with positive probability within the C values we need. The letter P denotes that probability.
 
 Within each such group, subtract the comparison group's observed mean from the hiring group's observed mean. Then average those differences using the target population's distribution of C. That is what E sub C does. Under the stated assumptions this observed comparison determines the ATE. We call this identification. Estimation asks how well a particular sample measures that identified quantity.
 
-\(ATE=E[Y(1)-Y(0)]\); \(ATT=E[Y(1)-Y(0)\mid D=1]\).
+All target districts
+\(\mathrm{ATE}=E[Y(1)-Y(0)]\)
 
-Exchangeability: \((Y(1),Y(0))\perp D\mid C\); overlap: \(0<P(D=1\mid C)<1\).
+Treated districts
+\(\mathrm{ATT}=E[Y(1)-Y(0)\mid D=1]\)
 
-Under the stated conditions, \(ATE=E_C\{E[Y\mid D=1,C]-E[Y\mid D=0,C]\}\).
+Consistency
+\(Y=Y(D)\)
+
+Conditional exchangeability
+\(\bigl(Y(1),Y(0)\bigr)\perp D\mid C\)
+
+Overlap
+\(0<P(D=1\mid C)<1\)
+
+Identified average effect
+\({\mathrm{ATE}=E_C\bigl[E(Y\mid D=1,C)}\allowbreak{{}-E(Y\mid D=0,C)\bigr]}\)
 
 ### 10. Read the data before fitting a line
 
@@ -166,15 +178,15 @@ A path is a route along connected arrows. An open path can carry an association.
 
 The two mechanisms can also be drawn. A node is a variable: X represents staffing, Y the score and C prior support. An arrow from C to X says that support enters the staffing mechanism. An arrow from C to Y says that support also enters the learning mechanism. The arrow from X to Y represents the proposed staffing effect. An absent arrow is an assumption that there is no additional direct mechanism between those variables in this model.
 
-This is a directed acyclic graph, abbreviated DAG. Directed means that arrows have a direction. Acyclic means that following arrow directions cannot return to the same node. The diagram summarizes an assumed causal structure; it is not proof obtained from a scatterplot. Unshown background inputs still exist. Here they are taken to be independent, so they do not create an additional shared cause. A path is a route linking two variables. Open means an association can pass along that route. Blocked means it cannot. Later we will use dated nodes to represent feedback without drawing a cycle.
+This is a directed acyclic graph, abbreviated DAG. Directed means that arrows have a direction. Acyclic means that following arrow directions cannot return to the same node. The diagram summarizes an assumed causal structure. It is not proof obtained from a scatterplot. Unshown background inputs still exist. Here they are taken to be independent, so they do not create an additional shared cause. A path is a route linking two variables. Open means an association can pass along that route. Blocked means it cannot. Later we will use dated nodes to represent feedback without drawing a cycle.
 
-Node: a variable; arrow: a proposed direct causal mechanism.
+Each node represents a variable. An arrow represents a proposed direct causal link.
 
 Directed: arrows have a direction. Acyclic: no directed loop.
 
 Missing arrows and independent background inputs are assumptions.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 ### 12. Trace a path one connection at a time
 
@@ -188,21 +200,21 @@ Causal route: \(X\rightarrow Y\)
 
 Backdoor route: \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 13. A common cause creates a backdoor comparison
 
 Check the two routes separately. Holding prior support fixed closes the backdoor path and leaves the staffing arrow open.
 
-Could the score gap reflect different resources before hiring? Follow the route through prior support to see what we can do about it. Suppose we compare districts at the same prior-support value. This is conditioning on C: restrict the comparison to a fixed value or account for it in a model. It changes which districts are compared; it does not set anyone's staffing by intervention. Using C as a control means holding its observed value fixed in the comparison. A regression is a statistical model relating an average outcome to stated explanatory variables; it can represent such a conditional comparison. Select C in the graph. The common-cause route through C closes, while the staffing-to-score arrow remains.
+Could the score gap reflect different resources before hiring? Follow the route through prior support to see what we can do about it. Suppose we compare districts at the same prior-support value. This is conditioning on C: restrict the comparison to a fixed value or account for it in a model. It changes which districts are compared. It does not set anyone's staffing by intervention. Using C as a control means holding its observed value fixed in the comparison. A regression is a statistical model relating an average outcome to stated explanatory variables. It can represent such a conditional comparison. Select C in the graph. The common-cause route through C closes, while the staffing-to-score arrow remains.
 
 In the simple graph, holding support fixed closes the only drawn backdoor. A regression that correctly represents the conditional relationship could use that comparison, provided the needed staffing values occur at the support levels being compared. This availability is called overlap or support. The conclusion depends on the graph being adequate, on measuring C appropriately and on the comparison being available in the data.
 
 Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
-Conditioning selects comparisons; intervention changes a mechanism.
+Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 14. An intermediate mechanism is a mediator
 
@@ -216,7 +228,7 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 15. Selection can create a relationship
 
@@ -226,13 +238,17 @@ Consider a constructed scholarship rule. Let P be one for strong preparation and
 
 Before selection, half the applicants have need in either preparation group. Now keep recipients only, meaning S equals one. The zero-preparation, zero-need case disappears. Among recipients with zero preparation, everyone has need. Among recipients with preparation one, half have need.
 
-Read the conditioning bars in the last line. Both probabilities refer to scholarship recipients, and each also fixes preparation. The relationship appeared when we selected on the award rule. Neither preparation nor need caused the other. The next diagram gives this selection pattern its technical name.
+Read the vertical bar in each probability as the words given that. Both probabilities refer to scholarship recipients, and each also fixes preparation. The relationship appeared when we selected on the award rule. Neither preparation nor need caused the other. The next diagram gives this selection pattern its technical name.
 
-Equally likely \((P,N)\): \((0,0),(0,1),(1,0),(1,1)\).
+The four pairs \((P,N)\) are equally likely. They are \((0,0)\), \((0,1)\), \((1,0)\) and \((1,1)\).
 
-\(S=1\) if \(P=1\) or \(N=1\); exclude only \((0,0)\).
+An applicant receives a scholarship \((S=1)\) if \(P=1\) or \(N=1\). Only \((0,0)\) drops out.
 
-\(\Pr(N=1\mid P=0,S=1)=1\), \(\Pr(N=1\mid P=1,S=1)=1/2\).
+Without strong preparation
+\(\Pr(N=1\mid P=0,S=1)=1\)
+
+With strong preparation
+\(\Pr(N=1\mid P=1,S=1)=\tfrac12\)
 
 ### 16. A shared consequence behaves differently
 
@@ -244,9 +260,9 @@ Select scholarship selection in the diagram. Under this rule, a recipient withou
 
 Collider: \(P\rightarrow S\leftarrow N\)
 
-Unconditioned collider blocks; selecting recipients opens the path.
+The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 17. Selecting a consequence can also open the route
 
@@ -260,7 +276,7 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 18. Why the observed groups might differ
 
@@ -268,9 +284,9 @@ Could a difference that predates hiring influence both staffing and scores?
 
 What could explain the score differences around the line? Consider the share of students who are English learners. This means students developing their English skills. Write Z for this share. It is measured as a percentage, so a district with 15 English learners out of 100 students has Z=15. A change from 15% to 16% is one percentage point.
 
-Suppose language composition affects both hiring and test performance. It is then a common cause, a possible confounder of our comparison. For example, districts with greater learning needs might recruit extra teachers, while those needs also affect scores. The direction of the resulting distortion depends on how staffing and those needs are related; the diagram alone does not determine it.
+Suppose language composition affects both hiring and test performance. It is then a common cause, a possible confounder of our comparison. For example, districts with greater learning needs might recruit extra teachers, while those needs also affect scores. The direction of the resulting distortion depends on how staffing and those needs are related. The diagram alone does not determine it.
 
-The arrows express this proposed explanation. An arrow from Z to X says language composition may influence staffing; an arrow from Z to Y says it may influence scores. Together, X←Z→Y gives an alternative route linking X and Y. To control for Z means to account for observed differences in Z when comparing ratios and scores. This motivates our next model: compare districts at the same measured language composition, while recognising that other differences may remain.
+The arrows express this proposed explanation. An arrow from Z to X says language composition may influence staffing. An arrow from Z to Y says it may influence scores. Together, X←Z→Y gives an alternative route linking X and Y. To control for Z means to account for observed differences in Z when comparing ratios and scores. This motivates our next model: compare districts at the same measured language composition, while recognising that other differences may remain.
 
 \(Z\): English-learner share, in percent
 
@@ -292,7 +308,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 20. Changing the target can change the required controls
 
@@ -308,7 +324,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 21. Before estimating, state what the data can answer
 
@@ -328,11 +344,11 @@ Try the comparison before opening the explanation.
 
 Stata is the statistical software used for our applications. Download the Stata bundle and extract it into one folder. A do-file is a saved text file of Stata commands, which lets you repeat and document an analysis. Save your own commands in that folder and run them from there. A log is a saved record of the commands and their printed results.
 
-The file schools.csv stores one district per row. Its columns are score, the average test score in points; str, students per teacher; el, English-learner share in percent; and income, average district income in thousands of dollars. CSV means comma-separated values, a plain-text table format. The command import delimited reads that table. The summarize command reports counts, averages, spread and ranges; count if el>20 counts rows meeting the stated condition.
+The file schools.csv stores one district per row. Its columns are score (the average test score in points), str (students per teacher), el (English-learner share in percent) and income (average district income in thousands of dollars). CSV means comma-separated values, a plain-text table format. The command import delimited reads that table. The summarize command reports counts, averages, spread and ranges. “count if el>20” counts rows meeting the stated condition.
 
 Use these commands to verify the number of districts, inspect the four variables and count districts with el above 20. Save the do-file and output log. Explain which sampling and causal claims those numerical checks cannot establish.
 
-Read schools.csv with import delimited; inspect score, str, el and income with summarize.
+Read schools.csv with import delimited. Use summarize to inspect score, str, el and income.
 
 Check for missing values first. Use count if el>20 & el<. to exclude missing percentages in Stata.
 
@@ -344,9 +360,9 @@ Save your commands in a do-file and their printed results in a log.
 
 Follow the calculation and interpret its units.
 
-There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent; mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts alone cannot tell us how districts were chosen or what hiring would do.
+There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent. Mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts alone cannot tell us how districts were chosen or what hiring would do.
 
-There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent; mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts do not establish random sampling, independent errors or a causal staffing effect.
+There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent. Mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts do not establish random sampling, independent errors or a causal staffing effect.
 
 ## Appendix
 
@@ -364,7 +380,7 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 25. Would the result apply in a new setting?
 
@@ -414,7 +430,7 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 

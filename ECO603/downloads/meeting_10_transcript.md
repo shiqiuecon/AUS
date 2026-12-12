@@ -6,7 +6,7 @@ Choose units, trends and calendar controls for a dated policy comparison.
 
 ### 01. What do the units and calendar controls change?
 
-The monthly traffic model is our continuing application. Before interpreting its coefficients, we need to distinguish the measurement scale from the time pattern included in the equation. An index compares a level with a base period; a log difference describes a ratio; trend and seasonal terms describe particular calendar patterns.
+The monthly traffic model is our continuing application. Before interpreting its coefficients, we need to distinguish the measurement scale from the time pattern included in the equation. An index compares a level with a base period. A log difference describes a ratio. Trend and seasonal terms describe particular calendar patterns.
 
 We use those ideas to translate a fitted time-series result and to ask which changes the calendar controls can explain. Neither a base-year rescaling nor a high R squared settles the causal question about a dated policy. The model still needs an argument about other events occurring at the same time.
 
@@ -18,11 +18,11 @@ Calendar specification: trends, seasonality and dated indicators.
 
 A value of 125 on a base-100 index means 25 percent above its base.
 
-A dated monetary series can rise because quantities or prices change. An index number expresses a level relative to a chosen base period. Divide the current level by its base-period level and multiply by 100. The base value is therefore 100; an index of 125 means that the indexed level is 25 percent above its base.
+A dated monetary series can rise because quantities or prices change. An index number expresses a level relative to a chosen base period. Divide the current level by its base-period level and multiply by 100. The base value is therefore 100. An index of 125 means that the indexed level is 25 percent above its base.
 
 A price index summarises a specified basket of prices. It does not measure every household's exact cost of living. Changing the base rescales the index without changing its proportional growth rates. An increase from 120 to 125 is five index points but about 4.17 percent, because the percentage change divides by the starting 120. Distinguish those units before using an index in a regression.
 
-\(I_t=100\,P_t/P_0\); \(P_0\) is the base-period price level.
+The base-period price level \(P_0\) sets the scale of the index \(I_t=100\,P_t/P_0\).
 
 \(120\rightarrow125:\quad100(125/120-1)\approx4.17\%\).
 
@@ -38,7 +38,7 @@ In the example, income goes from 100 to 110 thousand dirhams, and the price inde
 
 Choose an index that matches the goods or income in your question. Give its base period when reporting the real amount.
 
-Real amount: \(Y_t^{R}=Y_t^{N}/(I_t/100)\); superscripts \(R,N\) denote real and nominal amounts.
+Divide the nominal amount \(Y_t^N\) by the price index relative to 100 to get the real amount \(Y_t^R=Y_t^N/(I_t/100)\).
 
 Example: \(110/1.25=88\), compared with base-period real income \(100\).
 
@@ -100,9 +100,9 @@ The belt-law coefficient compares months with the law in force to months without
 
 \(\log A_t=a+gt+\sum_{m=2}^{12}\gamma_mM_{mt}+bB_t+cS_t+dU_t+fW_t+u_t\)
 
-\(M_{mt}\): month indicator; January is the reference.
+The month indicator \(M_{mt}\) equals one in month \(m\). January is the reference month.
 
-\(U_t\): unemployment; \(u_t\): regression error.
+Uppercase \(U_t\) denotes unemployment. Lowercase \(u_t\) denotes the regression error.
 
 ### 08. Inspect the calendar-only regression
 
@@ -132,7 +132,7 @@ The null for a seasonal joint test is that all eleven calendar-month coefficient
 
 The testparm command tests that group of coefficients. Here the regression includes the trend, month indicators, unemployment, both laws and the recorded weekend measure. That regression used heteroskedasticity-robust covariance. Its F value is about 10.29, with eleven restrictions and 91 residual degrees of freedom. The displayed zero p-value is rounded, not literally zero.
 
-This test allows unequal error spread under its sampling assumptions. It has not yet allowed residual dependence across months. To make an inference that allows such dependence, fit the intended model with a justified time-series covariance estimate and test the same restrictions using that covariance. The joint-test idea is the same; its uncertainty calculation must match the application.
+This test allows unequal error spread under its sampling assumptions. It has not yet allowed residual dependence across months. To make an inference that allows such dependence, fit the intended model with a justified time-series covariance estimate and test the same restrictions using that covariance. The joint-test idea is the same. Its uncertainty calculation must match the application.
 
 ```text
 . testparm i.month
@@ -188,7 +188,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -222,7 +222,7 @@ The result compares law states after accounting for the specified trend, seasona
 
 The law slope is 0.095453 with a trend and 0.130158 without it. These are log-accident associations under different time specifications. A more attractive sign or p-value is not a reason to select the counterfactual trend.
 
-Law slope with trend: \(0.095453\); without trend: \(0.130158\).
+The law coefficient is \(0.095453\) with a trend and \(0.130158\) without one.
 
 Same 108 months and remaining regressors.
 
@@ -248,7 +248,7 @@ Try the comparison before opening the explanation.
 
 An accident dataset runs monthly from January 1981 through December 1989. How many observations are there, and why use eleven month indicators with an intercept?
 
-Translate each lag into calendar time using the observation frequency. A month effect repeats annually; a linear trend does not repeat.
+Translate each lag into calendar time using the observation frequency. A month effect repeats annually. A linear trend does not repeat.
 
 **Practice:** An accident dataset runs monthly from January 1981 through December 1989. How many observations are there, and why use eleven month indicators with an intercept?
 
@@ -256,9 +256,9 @@ Translate each lag into calendar time using the observation frequency. A month e
 
 Follow the calculation and interpret its units.
 
-There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month; including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
+There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
 
-There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month; including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
+There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
 
 ### 18. Before–after is not enough
 
@@ -274,9 +274,9 @@ Describe the accident path that would have occurred under the specified no-law p
 
 Follow the calculation and interpret its units.
 
-Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes; adding a trend is useful only insofar as its assumptions are credible.
+Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
 
-Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes; adding a trend is useful only insofar as its assumptions are credible.
+Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
 
 ### 20. Record the time-series specification in words
 

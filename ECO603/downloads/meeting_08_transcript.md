@@ -91,7 +91,7 @@ Squares and products expand the auxiliary variance regression.
 
 The White test uses the original regressors, their squares and their pairwise products to look for a broader pattern in squared residuals. With staffing and language share, this adds staffing squared, language share squared and their product. There are five auxiliary slopes to test jointly. Their units differ, but the joint null is that every slope is zero.
 
-The actual White statistic is 42.46, again with a p-value below 0.001. The first White-test block is our target; Stata also prints a separate decomposition involving other error properties. More flexible diagnostics use more degrees of freedom and can have difficulty detecting a real variance pattern in small samples. A failure to reject would not establish equal variance, and a rejection need not reveal the correct variance formula. An appropriate uncertainty procedure can be specified in advance rather than switched on only after a significant diagnostic.
+The actual White statistic is 42.46, again with a p-value below 0.001. The first White-test block is our target. Stata also prints a separate decomposition involving other error properties. More flexible diagnostics use more degrees of freedom and can have difficulty detecting a real variance pattern in small samples. A failure to reject would not establish equal variance, and a rejection need not reveal the correct variance formula. An appropriate uncertainty procedure can be specified in advance rather than switched on only after a significant diagnostic.
 
 Auxiliary columns: staffing, language share, their squares and their product.
 
@@ -101,7 +101,7 @@ Distinguish a variance diagnostic from a test of the causal comparison.
 
 **Practice:** Why do BP and White have different degrees of freedom here?
 
-**Explanation:** BP uses two auxiliary slopes; White adds two squares and one product, giving five.
+**Explanation:** BP uses two auxiliary slopes. White adds two squares and one product, giving five.
 
 ```text
 . estat imtest, white
@@ -230,7 +230,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 13. A missing-data assumption should be stated in context
 
@@ -242,7 +242,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 14. Selection on observed inputs needs a conditional-mean argument
 
@@ -250,11 +250,11 @@ A nonrandom sample can preserve a coefficient while changing its target populati
 
 Let S equal one when an observation is included in the analysed file. For the stated linear conditional-mean model, a useful condition is that the error still has mean zero given X and S equal to one. Selection depending only on observed X can preserve that condition when the original conditional mean is correct and selection carries no further error information.
 
-This does not guarantee representativeness or support for every population prediction. Selecting districts by observed enrolment can remove part of the input range. Selection related to an outcome or an unobserved cause can instead alter the conditional error mean. The reason for missingness, the functional form and the target population all matter; a label such as complete cases alone does not establish validity.
+This does not guarantee representativeness or support for every population prediction. Selecting districts by observed enrolment can remove part of the input range. Selection related to an outcome or an unobserved cause can instead alter the conditional error mean. The reason for missingness, the functional form and the target population all matter. A label such as complete cases alone does not establish validity.
 
 Suppose some districts have missing income records. You could enter zero for a missing value and add an indicator to mark the missing entries. That keeps those districts in the fit. The indicator still leaves the differences in their true incomes unaccounted for. If income and staffing are related, the staffing slope can be biased even when the income entries go missing by chance. A complete-case fit uses the districts with all required variables. Use the selection argument above to assess that fit.
 
-\(S=1\): included observation; key mean condition: \(E[u\mid X,S=1]=0\).
+An observation enters the sample when \(S=1\). The key condition is \(E[u\mid X,S=1]=0\).
 
 One sufficient restriction: \(P(S=1\mid X,u)=P(S=1\mid X)\), with \(E[u\mid X]=0\).
 
@@ -280,11 +280,19 @@ Influence: material change in the fitted result when the case changes.
 
 Try the comparison before opening the explanation.
 
-For each case, name what changes and justify it: unequal district error variances under zero conditional mean; measurement error in staffing; selection related to an unobserved cause of scores. Does a small robust p-value establish a valid causal comparison?
+For each case, name what changes and justify it.
+• Unequal district error variances under zero conditional mean
+• Measurement error in staffing
+• Selection related to an unobserved cause of scores
+Does a small robust p-value establish a valid causal comparison?
 
 State the assumptions and units alongside the calculation.
 
-**Practice:** For each case, name what changes and justify it: unequal district error variances under zero conditional mean; measurement error in staffing; selection related to an unobserved cause of scores. Does a small robust p-value establish a valid causal comparison?
+**Practice:** For each case, name what changes and justify it.
+• Unequal district error variances under zero conditional mean
+• Measurement error in staffing
+• Selection related to an unobserved cause of scores
+Does a small robust p-value establish a valid causal comparison?
 
 ### 17. Choose the covariance and estimator for the stated problem: explanation
 
@@ -300,7 +308,7 @@ More observations, better measurement and better design do different jobs.
 
 If uncertainty is large under a credible comparison, more informative observations may help. If classical regressor error is the issue, better measurement or a justified measurement-error strategy may be needed. If an omitted factor drives treatment selection, collecting more of the same comparison may only make the bias more precise.
 
-State the problem before proposing a remedy. This makes the analysis useful to a reader deciding whether to fund new data, redesign a study or use a different estimator. A small p-value from a large sample is not the final objective; a well-supported answer to the empirical question is.
+State the problem before proposing a remedy. This makes the analysis useful to a reader deciding whether to fund new data, redesign a study or use a different estimator. A small p-value from a large sample is not the final objective. A well-supported answer to the empirical question is.
 
 If uncertainty is large under a credible comparison, more informative observations may help.
 
@@ -310,7 +318,7 @@ State the problem before proposing a remedy.
 
 A lagged response arrives later. Feedback occurs when an outcome also affects a future input.
 
-A variance correction changes how uncertainty is calculated; weighting changes how the line is fitted; a measurement or selection problem may change the relationship that the data can identify. We should name the problem before selecting a command.
+A variance correction changes how uncertainty is calculated. Weighting changes how the line is fitted. A measurement or selection problem may change the relationship that the data can identify. We should name the problem before selecting a command.
 
 The next block follows observations through time. Time ordering creates new possibilities for lagged responses and feedback, and changes the assumptions needed for both coefficients and uncertainty.
 
@@ -330,11 +338,11 @@ To test several restrictions together, let R have one row of coefficient weights
 
 The Wald statistic is the squared distance of g from zero, using this covariance to account for different scales and co-movement. With independent restrictions, a nonsingular restriction covariance and the appropriate large-sample conditions, its null reference is chi squared with q degrees of freedom. For a single restriction this distance is the squared t statistic. Use a covariance estimator suited to the sampling and dependence structure.
 
-Matrix HC0: \((X\prime X)^{-1}[\sum_i x_ix_i\prime\widehat u_i^2](X\prime X)^{-1}\).
+\(\widehat V_{\mathrm{HC0}}=(X^\prime X)^{-1}\left[\sum_i x_i x_i^\prime\widehat u_i^2\right](X^\prime X)^{-1}\)
 
-\(H_0:R\beta=r\); \(g=R\widehat\beta-r\); \(R:q\times p\).
+\(\begin{aligned}H_0&\colon R\beta=r\\[2pt]g&=R\widehat\beta-r\\[2pt]R&\in\mathbb R^{q\times p}\end{aligned}\)
 
-\(W=g\prime(R\widehat V R\prime)^{-1}g\xrightarrow{d}\chi_q^2\).
+\(W=g^\prime(R\widehat V R^\prime)^{-1}g\xrightarrow{d}\chi_q^2\quad\text{under } H_0\)
 
 For one restriction, \(W=t^2\).
 
@@ -344,7 +352,7 @@ WLS is one special case of a broader transformation idea.
 
 Variance describes each error's spread. Covariance describes how two errors move together. Generalised least squares, or GLS, uses an assumed structure for both to transform the regression into an equation with equal-variance errors and zero covariance between different errors. Weighted least squares is the special case with unequal variances but no cross-observation error covariance.
 
-Feasible GLS first estimates the variance or dependence structure and then performs the transformation. Its precision advantage depends on a credible mean equation, exogeneity and a sufficiently accurate error model; estimating that structure adds uncertainty. For independent districts with uncertain variance patterns, robust OLS is a defensible starting point. For dated errors that move together, a model of that dependence may motivate another transformation. We return to that time-series case later. None of these transformations supplies a missing causal identification argument.
+Feasible GLS first estimates the variance or dependence structure and then performs the transformation. Its precision advantage depends on a credible mean equation, exogeneity and a sufficiently accurate error model. Estimating that structure adds uncertainty. For independent districts with uncertain variance patterns, robust OLS is a defensible starting point. For dated errors that move together, a model of that dependence may motivate another transformation. We return to that time-series case later. None of these transformations supplies a missing causal identification argument.
 
 GLS: transform using the assumed error variances and covariances.
 
@@ -364,13 +372,13 @@ An innovation is a new unpredictable disturbance. Let epsilon be independent of 
 
 The regression error u is the scaled innovation, so its conditional mean is zero while its conditional variance is sigma of X squared. Unequal spread can therefore coexist with a valid conditional-mean comparison. The DAG shows X and the independent innovation entering the outcome. The equation, rather than the arrow pattern alone, specifies how the noise scale changes.
 
-Compare this with a diagram containing an unmeasured common cause of X and the outcome. That second story threatens identification. Robust SEs address an uncertainty calculation in the first story; they do not make the second story disappear. This distinction is why a causal graph and an error-variance assumption have different jobs.
+Compare this with a diagram containing an unmeasured common cause of X and the outcome. That second story threatens identification. Robust SEs address an uncertainty calculation in the first story. They do not make the second story disappear. This distinction is why a causal graph and an error-variance assumption have different jobs.
 
 \(Y=a+bX+\sigma(X)\varepsilon\)
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 ### 23. Do not choose an SE by the resulting significance
 
@@ -378,11 +386,11 @@ Match it to the sampling and dependence structure.
 
 A robust SE can be larger or smaller than its conventional counterpart. Choosing the smaller one to obtain a preferred conclusion would reverse the reasoning needed for credible inference. First ask how observations were obtained and how their errors might be related.
 
-District-level independent sampling suggests one set of methods; repeated observations on districts or common state-level shocks suggest others. Record the chosen method and its justification in the analysis plan. Then interpret the resulting uncertainty, including an inconvenient or inconclusive result. Statistical uncertainty is part of the evidence, not a nuisance to eliminate by selecting a formula.
+District-level independent sampling suggests one set of methods. Repeated observations on districts or common state-level shocks suggest others. Record the chosen method and its justification in the analysis plan. Then interpret the resulting uncertainty, including an inconvenient or inconclusive result. Statistical uncertainty is part of the evidence, not a nuisance to eliminate by selecting a formula.
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 24. Robust does what?
 
@@ -460,9 +468,9 @@ Distinguish an unusual X value from a case that materially changes the fitted li
 
 Follow the calculation and interpret its units.
 
-No. A distant x value can have high leverage; influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
+No. A distant x value can have high leverage. Influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
 
-No. A distant x value can have high leverage; influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
+No. A distant x value can have high leverage. Influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
 
 ### 32. Sensitivity analysis answers a stated question
 
@@ -482,7 +490,7 @@ Units, ranges and recording rules affect interpretation.
 
 Check how variables were measured, whether their ranges are possible and whether units changed over time or across sources. A thousand-dollar income variable interpreted as dollars creates a thousand-fold coefficient mistake even if the regression runs successfully.
 
-Record sample restrictions and verify identifiers before merging data. A repeated identifier may represent genuine repeated observations or accidental duplicates; the appropriate response depends on the unit of observation. These checks are practical parts of applied econometrics because they determine which statistical and economic comparisons the software is actually computing.
+Record sample restrictions and verify identifiers before merging data. A repeated identifier may represent genuine repeated observations or accidental duplicates. The appropriate response depends on the unit of observation. These checks are practical parts of applied econometrics because they determine which statistical and economic comparisons the software is actually computing.
 
 Check how variables were measured, whether their ranges are possible and whether units changed over time or across sources.
 
@@ -496,7 +504,7 @@ Suppose X and the outcome disturbance U are independent before selection, both a
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -516,7 +524,7 @@ Reproduce the evidence, then explain its economic meaning.
 
 Run lab_06.do. Identify the known true coefficient in the first experiment, the short-regression probability limit, and the two estimated coefficients from the 4,000-observation data. Then explain the separate measurement-error result. Use the repeated-sample file to check whether a larger sample narrows the distribution around the correct or incorrect target.
 
-Then use the actual schools.csv data. Fit score on staffing, language share and income; identify the largest Cook distance and compare the staffing slope with and without that district. Cook distance summarises how much omitting a case changes the fitted regression. Report this as sensitivity, not an instruction to delete it. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
+Then use the actual schools.csv data. Fit score on staffing, language share and income. Identify the largest Cook distance and compare the staffing slope with and without that district. Cook distance summarises how much omitting a case changes the fitted regression. Report this as sensitivity, not an instruction to delete it. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
 
 **Practice:** Run lab_06.do. Identify the true coefficient, the short slope's probability limit and the two fits from 4,000 observations. Compare the two sampling distributions as sample size grows. Explain the separate measurement-error result. In schools.csv, regress score on staffing, language share and income. Identify the largest Cook distance and compare the staffing slope with and without that district. Report the result as sensitivity analysis. Retain your commands, log and interpretation.
 
@@ -526,13 +534,13 @@ A reproducible result needs both a calculation and an interpretation.
 
 The first experiment sets the true direct X coefficient to one. Omitting A produces a probability limit of 1.5. In the generated 4,000-observation dataset, the short estimate is 1.516317 and the controlled estimate is 0.997692. They are estimates, so neither must equal its theoretical target exactly.
 
-The measurement-error experiment is generated separately. Its noisy-regressor estimate is 0.517755, compared with an attenuation limit of one half under its stated variances and independence assumptions. In the repeated-sample graphs, larger samples concentrate the short regression near 1.5 and the controlled regression near one. Precision improves around each model's limit; sample size does not change a biased design into a valid one.
+The measurement-error experiment is generated separately. Its noisy-regressor estimate is 0.517755, compared with an attenuation limit of one half under its stated variances and independence assumptions. In the repeated-sample graphs, larger samples concentrate the short regression near 1.5 and the controlled regression near one. Precision improves around each model's limit. Sample size does not change a biased design into a valid one.
 
 In the real-data follow-up, the full-sample staffing slope is -0.068776 and the slope excluding the most influential case is -0.093391, using 420 and 419 districts. The corresponding robust SEs are 0.290160 and 0.288784. Check coding and population relevance before deciding whether a valid case belongs in the analysis.
 
-Simulation: direct coefficient 1; omitted-factor probability limit 1.5.
+The simulation sets the direct effect to 1. Omitting the common cause gives a probability limit of 1.5.
 
 Real-data sensitivity: staffing slope \(-0.068776\rightarrow-0.093391\).
 
-420 versus 419 districts; investigate an influential case before deciding whether to exclude it.
+Compare 420 districts with 419. Investigate the influential case before deciding whether to exclude it.
 

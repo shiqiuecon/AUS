@@ -189,7 +189,7 @@ Prais–Winsten estimates the carry-over and retains the first observation.
 
 The carry-over rho is usually unknown. Prais–Winsten estimates it from the fitted error pattern and uses that estimate to transform the outcome and every regressor. With rho equal to 0.5, an outcome pair of ten followed by twelve gives a transformed later outcome of twelve minus five, or seven. A regressor pair of two followed by three becomes three minus one, or two. The intercept column becomes one half.
 
-For stationary AR(1) errors with absolute rho below one, the first observation has a different variance from the transformed later innovations. Prais–Winsten retains it with a square-root-of-one-minus-rho-squared weight. The method therefore uses a structured error model and can change coefficients as well as standard errors. Its potential precision gain depends on that structure and the exogeneity assumptions being credible; it is not interchangeable with retaining OLS and using HAC.
+For stationary AR(1) errors with absolute rho below one, the first observation has a different variance from the transformed later innovations. Prais–Winsten retains it with a square-root-of-one-minus-rho-squared weight. The method therefore uses a structured error model and can change coefficients as well as standard errors. Its potential precision gain depends on that structure and the exogeneity assumptions being credible. It is not interchangeable with retaining OLS and using HAC.
 
 For \(\rho=0.5\): \(12-0.5(10)=7\), \(3-0.5(2)=2\)
 
@@ -227,11 +227,11 @@ Inflation \(\pi_t\) is the rate at which the general price level rises. One peri
 
 Change applications explicitly: we now use a constructed quarterly inflation experiment, not the historical accident data. Inflation is the rate of change of the general price level. We use the Greek letter pi to represent it. Its rule is 0.6 times last quarter's inflation plus 0.8 times the current shock s plus a separate innovation epsilon. The shock and innovation draws are independent across dates and of each other in this experiment.
 
-Define the intervention as increasing the current s by one while holding all other external draws and the previous inflation value fixed. The inflation mechanism is then allowed to carry the change forward. Inflation rises by 0.8 immediately, 0.48 next quarter and 0.288 the quarter after. At horizon h, measured in quarters after the initial date, the known response is 0.8 times 0.6 to power h. This response is known because we specified the causal mechanism and its inputs; it is not a fitted historical policy effect.
+Define the intervention as increasing the current s by one while holding all other external draws and the previous inflation value fixed. The inflation mechanism is then allowed to carry the change forward. Inflation rises by 0.8 immediately, 0.48 next quarter and 0.288 the quarter after. At horizon h, measured in quarters after the initial date, the known response is 0.8 times 0.6 to power h. This response is known because we specified the causal mechanism and its inputs. It is not a fitted historical policy effect.
 
 \(\pi_t=0.6\pi_{t-1}+0.8s_t+\varepsilon_t\)
 
-Hold other external draws fixed; allow inflation to propagate.
+Hold the other external draws fixed and let inflation respond over time.
 
 Known intervention response: \(0.8(0.6)^h\)
 
@@ -247,7 +247,7 @@ In this simulation the shock is independent of the other innovations, so we can 
 
 \(\pi_{t+h}=a_h+b_hs_t+c_h\pi_{t-1}+u^{(h)}_{t+h}\)
 
-\(h\): quarters ahead; \(b_h\): response per current shock unit.
+The horizon \(h\) counts quarters ahead. The slope \(b_h\) measures the response to a one-unit shock today.
 
 ### 14. The horizon coefficient has outcome-per-shock units
 
@@ -333,7 +333,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -381,7 +381,7 @@ The real-data dynamic fit uses 107 months: the lag coefficient is 0.332658 and t
 
 Constructed quarterly response: known truth and realised estimate differ.
 
-Real monthly fit: lag coefficient \(0.332658\); law impact \(0.065212\).
+In the monthly data, the lag coefficient is \(0.332658\) and the law coefficient is \(0.065212\).
 
 Stable-model long-run log contrast \(0.097719\), approximate SE \(0.019357\).
 
@@ -417,11 +417,11 @@ Newey–West estimates a weighted, truncated version using fitted residuals.
 
 The weights that decrease linearly as dates get farther apart are called Bartlett weights.
 
-Our maximum lag L must be interpreted using the data frequency, meaning how often we observe the series. These observations are monthly, so lag(4) allows covariance contributions through four months. In quarterly data, one observation covers three months; the same lag option would reach four quarters, or one year.
+Our maximum lag L must be interpreted using the data frequency, meaning how often we observe the series. These observations are monthly, so lag(4) allows covariance contributions through four months. In quarterly data, one observation covers three months. The same lag option would reach four quarters, or one year.
 
-This maximum lag is also called a bandwidth in this setting. It controls how far apart two observations can be and still contribute directly to the estimated covariance. It does not add lagged accidents, lagged policy variables or more seasonal controls to the regression equation. Adding those variables would change the mean model; selecting this window changes the uncertainty calculation.
+This maximum lag is also called a bandwidth in this setting. It controls how far apart two observations can be and still contribute directly to the estimated covariance. It does not add lagged accidents, lagged policy variables or more seasonal controls to the regression equation. Adding those variables would change the mean model. Selecting this window changes the uncertainty calculation.
 
-Move L in the graph and watch which weights remain positive. A larger window includes more estimated covariance contributions, but it does not guarantee a larger or better SE. Those extra terms can add noise, and their values can have different signs. The graph changes the taper weights only; it does not rerun Stata. To compare actual SEs for several windows, we would run the same regression with each stated lag choice and explain why those windows are plausible for the application.
+Move L in the graph and watch which weights remain positive. A larger window includes more estimated covariance contributions, but it does not guarantee a larger or better SE. Those extra terms can add noise, and their values can have different signs. The graph changes the taper weights only. It does not rerun Stata. To compare actual SEs for several windows, we would run the same regression with each stated lag choice and explain why those windows are plausible for the application.
 
 \(w_k=1-\dfrac{k}{L+1},\quad k=0,\ldots,L\)
 
@@ -429,7 +429,7 @@ Bartlett weights taper cross-date products of regressor remainders and residuals
 
 **Practice:** For quarterly data, what calendar window is lag(12)? Does that option add twelve regressors?
 
-**Explanation:** It reaches twelve quarters, or three years. It adjusts the covariance calculation; it adds no conditional-mean regressors.
+**Explanation:** It reaches twelve quarters, or three years. It adjusts the covariance calculation. It adds no conditional-mean regressors.
 
 ### 27. What stays fixed in the three fits?
 
@@ -453,7 +453,7 @@ Write the result as part of an empirical report. State that the data are monthly
 
 **Practice:** Use b=0.09545264 and HAC4 SE=0.01889849 to calculate the approximate t ratio and 95% interval for b.
 
-**Explanation:** t≈5.05. The large-sample interval is 0.09545264±1.96×0.01889849≈[0.05841, 0.13249], on the log-outcome coefficient scale. This is uncertainty about the fitted coefficient under the inference assumptions; it is not automatically an interval for a causal law effect.
+**Explanation:** t≈5.05. The large-sample interval is 0.09545264±1.96×0.01889849≈[0.05841, 0.13249], on the log-outcome coefficient scale. This is uncertainty about the fitted coefficient under the inference assumptions. It is not automatically an interval for a causal law effect.
 
 ### 29. DAG practice: persistent disturbances and HAC
 
@@ -463,7 +463,7 @@ The earlier disturbance affects the current disturbance, but the input nodes hav
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -493,7 +493,7 @@ A reproducible result needs both a calculation and an interpretation.
 
 The common law coefficient is about 0.095453. The SEs are about 0.014235, 0.012368 and 0.018898 for conventional, robust and HAC4 inference. Using the common estimate plus or minus 1.96 times each SE gives different approximate intervals without changing the fitted model.
 
-A robust SE can be smaller because its covariance estimate responds to the actual relationship between regressor leverage and error spread. Four covariance lags are four months in this monthly dataset; the option does not add four regressors. HAC allows a specified treatment of remaining time dependence under suitable conditions, while none of these choices makes law adoption exogenous or removes omitted dynamics from the conditional mean.
+A robust SE can be smaller because its covariance estimate responds to the actual relationship between regressor leverage and error spread. Four covariance lags are four months in this monthly dataset. The option does not add four regressors. HAC allows a specified treatment of remaining time dependence under suitable conditions, while none of these choices makes law adoption exogenous or removes omitted dynamics from the conditional mean.
 
 The common law coefficient remains 0.095453 on 108 months. The four- and eight-month HAC SEs are 0.018898 and 0.021580. The bandwidth changes the covariance estimate, not the list of regressors or the causal adoption argument.
 
@@ -521,7 +521,7 @@ A policy effect still needs an assignment argument.
 
 **Practice:** In one paragraph, compare adding a lag, using Newey–West and fitting Prais–Winsten. Interpret lag(4) for this dataset.
 
-**Explanation:** Adding a lag changes the mean equation and may change the sample and coefficients. Newey–West keeps OLS coefficients on the same equation and sample, while changing their estimated covariance; lag(4) here reaches four months. Prais–Winsten uses an AR(1) error model to transform the fit and may change coefficients and SEs. None of these changes, by itself, creates an exogenous policy comparison.
+**Explanation:** Adding a lag changes the mean equation and may change the sample and coefficients. Newey–West keeps OLS coefficients on the same equation and sample, while changing their estimated covariance. lag(4) here reaches four months. Prais–Winsten uses an AR(1) error model to transform the fit and may change coefficients and SEs. None of these changes, by itself, creates an exogenous policy comparison.
 
 ### 34. Recall what HAC preserves
 
@@ -541,7 +541,7 @@ Quasi-differencing subtracts \(\rho\) times the previous row. Ordinary differenc
 
 For an AR one error model with absolute rho below one, subtract rho times the lagged regression equation at dates after the first. This gives the innovation e t as the transformed error. If the initial error is drawn from the stationary AR one distribution, multiplying the first row of the entire regression by square root of one minus rho squared puts its error on the same variance scale.
 
-Prais–Winsten keeps this adjusted first row; Cochrane–Orcutt drops it. In practice rho is estimated, so feasible GLS needs a credible error specification and additional conditions for its large-sample claims. Transform the intercept and every regressor as well as the outcome. Ordinary first differencing instead uses rho equal to one in the algebra; it is not interchangeable with a stationary-error GLS model.
+Prais–Winsten keeps this adjusted first row. Cochrane–Orcutt drops it. In practice rho is estimated, so feasible GLS needs a credible error specification and additional conditions for its large-sample claims. Transform the intercept and every regressor as well as the outcome. Ordinary first differencing instead uses rho equal to one in the algebra. It is not interchangeable with a stationary-error GLS model.
 
 For \(t\ge2\): \(Y_t-\rho Y_{t-1}=(1-\rho)\beta_0+\beta_1(X_t-\rho X_{t-1})+e_t\).
 
@@ -581,9 +581,9 @@ Keep the shock date fixed and move the outcome date forward by h observation per
 
 An impulse response traces how an outcome changes over time after one specified shock.
 
-It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls; the regression form alone does not provide it.
+It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls. The regression form alone does not provide it.
 
-It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls; the regression form alone does not provide it.
+It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls. The regression form alone does not provide it.
 
 ### 40. A HAC lag has calendar meaning
 
@@ -635,7 +635,7 @@ A shock changes expectations and future inflation. Other news affects expectatio
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
@@ -643,9 +643,9 @@ Name the target comparison first. Trace each route through the relevant variable
 
 Explain what conditioning changes in this stated graph.
 
-Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\); conditioning can open the route through other news.
+Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news.
 
 The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
 
-Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\); conditioning can open the route through other news. The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
+Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news. The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
 

@@ -3,6 +3,17 @@ export const url=path=>new URL(path,window.ECO603_BASE||location.href).href;
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function typeset(root=document.body){
  if(!window.renderMathInElement)return;
+ // A label and its expression form one highlight target on every surface.
+ for(const line of root.querySelectorAll('.concept-line:not(.equation-row)')){
+  if(line.childElementCount)continue;
+  const parts=line.textContent.split('\n');
+  if(parts.length!==2||!parts[1].startsWith('\\('))continue;
+  const label=document.createElement('span'),formula=document.createElement('span');
+  label.className='equation-label';formula.className='equation-formula';
+  label.textContent=parts[0];formula.textContent=parts[1];
+  line.classList.add('equation-row');
+  line.replaceChildren(label,formula);
+ }
  window.renderMathInElement(root,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'error',trust:false,ignoredTags:['script','noscript','style','textarea','pre','code'],errorCallback:(msg)=>{window.mathErrors??=[];window.mathErrors.push(msg);console.error(msg);}});
 }
 export function setupMap(){

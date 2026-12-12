@@ -62,7 +62,7 @@ For this derivation, set income aside. The long model uses \(X\) and \(Z\). The 
 
 Keep X for staffing and let Z be English-learner share. The longer population equation has an intercept beta zero, a staffing slope beta one and a language-share slope beta two. Its error u contains outcome determinants left outside that specified relationship. Before asking what omitting Z does, state what makes the longer model's coefficient the target.
 
-Suppose the average u is zero at every combination of X and Z. This zero conditional-mean restriction is called exogeneity here: the included regressors provide no information about the remaining average error. If staffing is selected using an omitted learning need, that restriction can fail; we call that an endogeneity problem for the model. The causal interpretation also needs the intervention and assignment argument. The algebra that follows tells us how the shorter regression changes the longer coefficient under its stated conditions.
+Suppose the average u is zero at every combination of X and Z. This zero conditional-mean restriction is called exogeneity here: the included regressors provide no information about the remaining average error. If staffing is selected using an omitted learning need, that restriction can fail. We call that an endogeneity problem for the model. The causal interpretation also needs the intervention and assignment argument. The algebra that follows tells us how the shorter regression changes the longer coefficient under its stated conditions.
 
 \(Y_i=\beta_0+\beta_1X_i+\beta_2Z_i+u_i\)
 
@@ -78,7 +78,7 @@ Substitute the supporting equation for Z in the longer score equation. Beta two 
 
 The short slope includes the longer staffing slope and the extra product. Delta one tells us how language share moves with staffing. Beta two tells us how score moves with language share in the longer model. We need both signs to predict how omitting Z changes the slope.
 
-Auxiliary mean model: \(E(Z\mid X)=\delta_0+\delta_1X\); its remainder is \(v=Z-E(Z\mid X)\).
+\(\begin{aligned}E(Z\mid X)&=\delta_0+\delta_1X\\[2pt]v&=Z-E(Z\mid X)\end{aligned}\)
 
 Substitute: \(Y=(\beta_0+\beta_2\delta_0)+(\beta_1+\beta_2\delta_1)X+(\beta_2v+u)\).
 
@@ -116,7 +116,7 @@ Use the same districts in both regressions.
 
 The short staffing coefficient is -2.280. Adding English-learner share gives -1.101. The short coefficient is therefore more negative. The longer model estimates a negative language-composition coefficient, while the auxiliary regression finds a positive association between the staffing ratio and language composition.
 
-Those two signs imply a negative omitted-variable contribution. They explain the observed direction of movement without requiring a new story after seeing the answer. This is a useful empirical habit: state the hypothesised mechanism and predicted direction first, then compare them with the data. The sign calculation concerns the stated linear models; whether either slope is a causal staffing effect remains a separate design question.
+Those two signs imply a negative omitted-variable contribution. They explain the observed direction of movement without requiring a new story after seeing the answer. This is a useful empirical habit: state the hypothesised mechanism and predicted direction first, then compare them with the data. The sign calculation concerns the stated linear models. Whether either slope is a causal staffing effect remains a separate design question.
 
 ```text
 . quietly regress score str el
@@ -152,7 +152,7 @@ y1    1.813719  -19.854055
 
 Moments are averages such as means or averages of products. Here \(W\) is the omitted factor and \(\alpha_1\) the short slope.
 
-Write the longer population model as Y equals beta zero plus beta one X plus beta two W plus u. Here X is staffing, W a specified omitted characteristic, and u has zero conditional mean given both variables. The short population linear-projection slope is covariance of X and Y divided by variance of X; a linear projection is the best population linear fit in squared-error terms.
+Write the longer population model as Y equals beta zero plus beta one X plus beta two W plus u. Here X is staffing, W a specified omitted characteristic, and u has zero conditional mean given both variables. The short population linear-projection slope is covariance of X and Y divided by variance of X. A linear projection is the best population linear fit in squared-error terms.
 
 Taking covariance of X with the longer equation gives beta one times variance of X plus beta two times covariance of X and W. The remaining covariance with u is zero under the stated assumption. Dividing yields the omitted-variable expression. Its population interpretation differs from the exact same-sample OLS identity already checked in Stata. In either case, adding a variable is useful only when it represents the intended comparison.
 
@@ -172,7 +172,7 @@ The shorter line mixes staffing differences with differences in language composi
 
 **Practice:** Report the two fitted score differences for 22 → 20 students per teacher. Explain why they need not be the same.
 
-**Explanation:** The simple model gives about +4.56 points. The adjusted model gives about +2.20 points while holding English-learner share fixed. The first comparison also reflects observed differences in language composition across districts; the second accounts for those differences within its stated model.
+**Explanation:** The simple model gives about +4.56 points. The adjusted model gives about +2.20 points while holding English-learner share fixed. The first comparison also reflects observed differences in language composition across districts. The second accounts for those differences within its stated model.
 
 ### 15. Read the adjusted regression
 
@@ -200,9 +200,9 @@ y1   -1.101296   -0.649777  686.032250
 
 Keep the arithmetic and the interpretation together.
 
-Use the adjusted staffing slope to evaluate the same ratio change. The change in X is still minus two; changing the model has not changed the policy units. Multiplication gives 2.202592 fitted score points while holding the included language-share variable fixed.
+Use the adjusted staffing slope to evaluate the same ratio change. The change in X is still minus two. Changing the model has not changed the policy units. Multiplication gives 2.202592 fitted score points while holding the included language-share variable fixed.
 
-Explain why this number differs from the short-model contrast. The short fit also uses staffing differences associated with language composition; the longer fit separates their fitted contributions. A complete answer states both the calculation and the meaning of fixed language share. It does not assume that every relevant district difference has now been observed.
+Explain why this number differs from the short-model contrast. The short fit also uses staffing differences associated with language composition. The longer fit separates their fitted contributions. A complete answer states both the calculation and the meaning of fixed language share. It does not assume that every relevant district difference has now been observed.
 
 \(\Delta\widehat Y=(-2)(-1.101296)=2.202592\) points
 
@@ -227,11 +227,11 @@ Skills learned during the program come later. They can be part of the reason tra
 
 New application: training → earnings.
 
-Prior education is a proposed common cause; motivation remains unmeasured.
+Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
-### 18. Adjustment changes a comparison; it does not guarantee identification
+### 18. Why adjustment alone cannot guarantee identification
 
 A richer model can still leave an important factor out.
 
@@ -291,7 +291,7 @@ The short staffing slope is -2.279808 and the language-adjusted slope is -1.1012
 
 The identity describes compatible least-squares fits on the same 420 observations. The negative language association and positive staffing–language association make the short staffing slope more negative. Neither component is automatically causal: language share can stand for measured district composition while other background differences remain unobserved. The numerical identity verifies the regression explanation, while the causal interpretation still requires substantive assumptions.
 
-Omitting income changes the staffing slope by -1.032520; the full-model income slope times the income-on-staffing auxiliary slope, controlling for language share, gives the same value on 420 districts.
+Omitting income changes the staffing slope by -1.032520. The full-model income slope times the income-on-staffing auxiliary slope, controlling for language share, gives the same value on 420 districts.
 
 Original language contribution: \(-1.178512\).
 
@@ -317,7 +317,7 @@ A raw comparison can mix several observed differences.
 
 The simple regression used staffing alone to describe score differences. A longer regression can hold specified characteristics, such as language share, fixed while comparing staffing. These are different observed comparisons, so their slopes need not agree.
 
-We first write that longer relationship and solve the multiple-regression fitting problem. We then derive the omitted-variable expression and check the actual same-sample coefficient movement. The algebra explains how a slope can change; the causal claim still depends on whether the longer comparison addresses the important common causes.
+We first write that longer relationship and solve the multiple-regression fitting problem. We then derive the omitted-variable expression and check the actual same-sample coefficient movement. The algebra explains how a slope can change. The causal claim still depends on whether the longer comparison addresses the important common causes.
 
 A short and a longer regression describe different conditional comparisons.
 
@@ -359,13 +359,13 @@ A confounder helps explain both the explanatory variable and the outcome before 
 
 If the target is training's total effect, holding newly acquired skills fixed removes part of the effect we wanted to measure. The resulting comparison concerns a different question. An observed variable is therefore not automatically a good control because it predicts earnings well. Ask when it was measured, why it is related to treatment and whether it is itself changed by treatment. The causal mechanism comes before the choice of regressors.
 
-In this graph, X is training, Y is earnings and M is acquired skills. Training has a direct earnings route and a route through skills. Toggle conditioning on skills. The mediated route closes, while the direct route remains. This illustrates why the total-effect question and a skills-held-fixed question differ. Identifying a direct effect additionally requires adequate control of mediator–outcome confounding; merely including the mediator does not provide that guarantee.
+In this graph, X is training, Y is earnings and M is acquired skills. Training has a direct earnings route and a route through skills. Toggle conditioning on skills. The mediated route closes, while the direct route remains. This illustrates why the total-effect question and a skills-held-fixed question differ. Identifying a direct effect additionally requires adequate control of mediator–outcome confounding. Merely including the mediator does not provide that guarantee.
 
 Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -375,11 +375,11 @@ Recall our scholarship rule. Either strong preparation or financial need qualifi
 
 In a regression study, controlling for a similar shared consequence can open an unwanted route between the explanatory variable and the outcome. This is why a longer control list is not automatically more credible. Draw the proposed relationships and explain the selection rule. The word collider names a specific structure, not a general label for any variable you dislike.
 
-The graph makes scholarship selection the common consequence of preparation and financial need. Without selection, the proposed path between those two roots is blocked. Conditioning on scholarship selection opens it. A collider is defined relative to the particular path being traced; it is the meeting point of two arrowheads on that path.
+The graph makes scholarship selection the common consequence of preparation and financial need. Without selection, the proposed path between those two roots is blocked. Conditioning on scholarship selection opens it. A collider is defined relative to the particular path being traced. It is the meeting point of two arrowheads on that path.
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -497,7 +497,7 @@ Training can affect earnings directly and through acquired skills. The target is
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 

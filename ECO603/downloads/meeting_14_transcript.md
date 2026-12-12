@@ -16,7 +16,7 @@ We will make three comparisons. First, use within-state changes to account for s
 
 Repeated cross sections do not give the same within-unit comparison.
 
-One row is a state in a year. The state identifier connects its observations over time, and the year records when the outcome and tax were measured. A balanced panel has the same set of dates for every unit; an unbalanced panel has some missing unit-date observations.
+One row is a state in a year. The state identifier connects its observations over time, and the year records when the outcome and tax were measured. A balanced panel has the same set of dates for every unit. An unbalanced panel has some missing unit-date observations.
 
 Before estimating, verify that the state-year pair uniquely identifies rows and inspect the coverage. Repeated records can reflect real panel structure or accidental duplicates. The model must describe the actual units being followed. A survey that samples different households each year may be repeated cross sections rather than a household panel, even though it spans the same dates.
 
@@ -34,7 +34,7 @@ The tax coefficient beta is the target slope in this specification. If stable st
 
 \(Y_{it}=\beta X_{it}+\alpha_i+\lambda_t+u_{it}\)
 
-\(\alpha_i\): stable state component; \(\lambda_t\): common year shift.
+\(\alpha_i\) captures stable state differences and \(\lambda_t\) captures a common shift in year \(t\).
 
 \(u_{it}\): remaining state-year error.
 
@@ -62,7 +62,7 @@ Time-invariant regressors also disappear from a differenced equation. This is us
 
 ### 06. Differencing can create dependence even from independent level errors
 
-Adjacent differences share one error with opposite signs.
+Assume independent yearly errors with the same variance \(\sigma^2\). Adjacent differences share one error with opposite signs.
 
 For one state, suppose the error in each year is independent and has variance sigma squared. This year's difference subtracts last year's error from this year's error. Its variance is two sigma squared because the two variances add.
 
@@ -70,9 +70,17 @@ Compare with last year's difference. Last year's level error enters that differe
 
 A cluster is a group of observations whose errors may be related. Here the differences from one state form a cluster. The uncertainty calculation can allow dependence within states, under the relevant conditions across states and with enough informative clusters. Whether the differenced regressor is exogenous requires its own assumption.
 
-\(\Delta u_{it}=u_{it}-u_{i,t-1}\); if level errors are independent with variance \(\sigma^2\), \(\operatorname{Var}(\Delta u_{it})=2\sigma^2\).
+First difference
+\(\Delta u_{it}=u_{it}-u_{i,t-1}\)
 
-\(\operatorname{Cov}(\Delta u_{it},\Delta u_{i,t-1})=-\sigma^2\); adjacent correlation \(=-1/2\).
+Variance
+\(\operatorname{Var}(\Delta u_{it})=2\sigma^2\)
+
+Adjacent covariance
+\(\operatorname{Cov}(\Delta u_{it},\Delta u_{i,t-1})=-\sigma^2\)
+
+Adjacent correlation
+\(\operatorname{Corr}(\Delta u_{it},\Delta u_{i,t-1})=-\dfrac12\)
 
 ### 07. Demeaning uses each unit’s own average
 
@@ -80,7 +88,7 @@ The one-state example gives a slope before adding year effects. Separating a com
 
 Demeaning means subtracting a unit's own time average from each of its observations. For the constructed unit, X values two and four have average three, giving demeaned values minus one and plus one. Y values ten and fourteen have average twelve, giving minus two and plus two. The within-unit slope is therefore two in this simple example.
 
-A stable additive component equals its own time average, so it disappears in this subtraction. With several dates, the transformation uses every available date for that unit rather than just two endpoints. Common year effects must also be accounted for in the transformed equation. Fixed-effects estimation performs this calculation to estimate the slope from within-unit variation; it does not make a changing omitted cause disappear or establish that the remaining regressor changes are exogenous.
+A stable additive component equals its own time average, so it disappears in this subtraction. With several dates, the transformation uses every available date for that unit rather than just two endpoints. Common year effects must also be accounted for in the transformed equation. Fixed-effects estimation performs this calculation to estimate the slope from within-unit variation. It does not make a changing omitted cause disappear or establish that the remaining regressor changes are exogenous.
 
 \(X_i=(2,4)\Rightarrow X_i-\overline X_i=(-1,1)\)
 
@@ -104,7 +112,7 @@ Our application compares a two-period change from 1982 to 1988 with a fixed-effe
 
 Two-way fixed effects (FE) allow each state its own baseline and each year a common shift.
 
-Pooling here allows a common shift each year. Two way fixed effects also give each state its own baseline. Now compare the slopes. The pooled tax coefficient with year indicators is 0.366; the two-way fixed-effect coefficient is -0.640. Their signs differ. This is evidence that between-state and within-state comparisons in these data are not interchangeable.
+Pooling here allows a common shift each year. Two way fixed effects also give each state its own baseline. Now compare the slopes. The pooled tax coefficient with year indicators is 0.366. The two-way fixed-effect coefficient is -0.640. Their signs differ. This is evidence that between-state and within-state comparisons in these data are not interchangeable.
 
 The fixed-effect coefficient is measured in fatalities per ten thousand residents per unit of the recorded real tax measure, conditional on the time effects. It is not automatically causal: changing state conditions may influence both policy and fatalities. Interpret the coefficient movement through the comparison each estimator uses, rather than choosing the sign that best fits a preferred story.
 
@@ -133,7 +141,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 11. Check whether fixed effects absorb a regressor
 
@@ -155,7 +163,7 @@ Transforming variables does not make their remaining changes random.
 
 A common sufficient mean assumption is that the error at each date averages to zero given the unit's full regressor history and its stable effect. This is a strict-exogeneity condition for the panel model. It rules out, for example, an unobserved current fatality shock that drives future tax changes in a way incompatible with the restriction.
 
-First-difference OLS instead needs its differenced regressor to have the required lack of relation with the differenced error. These assumptions should be discussed in the application's timing and policy context. A transformation removes the stable component algebraically; the remaining exogeneity is a substantive claim.
+First-difference OLS instead needs its differenced regressor to have the required lack of relation with the differenced error. These assumptions should be discussed in the application's timing and policy context. A transformation removes the stable component algebraically. The remaining exogeneity is a substantive claim.
 
 \(E(u_{it}\mid X_{i1},\ldots,X_{iT},\alpha_i)=0\) as a sufficient panel condition
 
@@ -163,7 +171,7 @@ First-difference OLS instead needs its differenced regressor to have the require
 
 Begin with the Head Start policy question from the original DiD lesson.
 
-Can expanded preschool access allow mothers to take paid work? This is the Head Start policy question in the instructor's reference material. We now build the difference-in-differences method, abbreviated DiD, for that question. Preschool may relax child-care constraints, but mothers can use the released time for work, care or other activities. Economic reasoning motivates a response to measure; it does not determine its size in advance.
+Can expanded preschool access allow mothers to take paid work? This is the Head Start policy question in the instructor's reference material. We now build the difference-in-differences method, abbreviated DiD, for that question. Preschool may relax child-care constraints, but mothers can use the released time for work, care or other activities. Economic reasoning motivates a response to measure. It does not determine its size in advance.
 
 For a two-period teaching design, define a group eligible before the expansion and a comparison group not eligible. Observe maternal employment before and after the specified expansion. A difference-in-differences comparison subtracts the comparison group's change from the eligible group's change. The related reading studies Head Start expansions and experimental access, but our simple two-group diagram is a teaching model, not a replication of that paper's full research design.
 
@@ -195,13 +203,13 @@ Eligibility is meeting the policy's rules. Access means that a preschool place i
 
 The assumed DAG links access to care constraints and maternal employment. Prior household factors can influence both access and employment. Holding a post-expansion care measure fixed can remove a mechanism that belongs to the total access effect. The graph helps articulate timing and possible channels, while DiD still needs an argument about untreated changes over time. Neither eligibility nor a regression control supplies that argument by itself.
 
-Eligibility: policy conditions; access: an available place; participation: actual use.
+Eligibility means meeting the policy rules. Access means a place is available. Participation means using that place.
 
 Define the expansion comparison before interpreting a coefficient as an attendance effect.
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=15&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=15&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 16. Parallel trends is about unobserved untreated changes
 
@@ -213,13 +221,15 @@ The missing quantity is the eligible group's later rate without expansion. Paral
 
 Compare the observed 48 with that assumed 43. The five-point difference estimates the average effect for the eligible group under the design assumptions. Here the treatment is exposure to expanded preschool access, which can affect eligible mothers even if some do not use a preschool place. The slider changes the assumed missing path. The observed difference stays at five points. What changes is the effect we infer from the assumed path without expansion.
 
-Observed DiD: \((Y_B-Y_A)-(Y_D-Y_C)=(48-40)-(63-60)=5\) percentage points.
+Observed DiD in percentage points
+\(\underbrace{(48-40)}_{B-A}-\underbrace{(63-60)}_{D-C}=5\)
 
-Assumed untreated eligible post rate: \(40+(63-60)=43\%\).
+Parallel trends means the groups would have seen the same average change without expansion. Their starting levels may differ.
 
-Parallel trends concerns the missing no-expansion change, not equal starting levels.
+Assumed rate without expansion
+\(40\%+(63\%-60\%)=43\%\)
 
-Move the slider to vary the assumed untreated path. The four observed rates and the raw five-point DiD stay fixed.
+Move the slider to change the assumed untreated path. The four observed rates and their difference in differences stay fixed.
 
 ### 17. No anticipation and stable comparison units also matter
 
@@ -241,11 +251,11 @@ Its interpretation follows the four group-time means.
 
 Let the individual outcome Y be one if a mother is employed and zero otherwise. G is one for the group defined as eligible before expansion, and P is one for the post-expansion period. The intercept beta zero is the comparison group's initial employment probability. Beta one is its change over time, beta two the initial eligible-group gap, and beta three the additional change in the eligible group. The remaining term u is the regression error.
 
-The interaction slope is 0.05 in our constructed example, equivalent to five percentage points. An equation with an intercept, group indicator, time indicator and their interaction reproduces the four cell means, one for each group-and-period combination; this is a saturated two-by-two specification. Interpreting its interaction as the expansion effect needs the policy and untreated-trend assumptions. It does not automatically estimate the effect of preschool participation.
+The interaction slope is 0.05 in our constructed example, equivalent to five percentage points. An equation with an intercept, group indicator, time indicator and their interaction reproduces the four cell means, one for each group-and-period combination. This is a saturated two-by-two specification. Interpreting its interaction as the expansion effect needs the policy and untreated-trend assumptions. It does not automatically estimate the effect of preschool participation.
 
 \(Y_{it}=\beta_0+\beta_1P_t+\beta_2G_i+\beta_3G_iP_t+u_{it}\).
 
-\(G_i\): predefined eligible group; \(P_t\): post period; \(Y_{it}\): employment indicator.
+\(G_i\) marks the eligible group, \(P_t\) the period after expansion and \(Y_{it}\) employment.
 
 Constructed interaction: \(\beta_3=0.05\), or five percentage points.
 
@@ -253,7 +263,7 @@ Constructed interaction: \(\beta_3=0.05\), or five percentage points.
 
 Unequal starting levels and unequal untreated trends are different issues.
 
-The original Head Start lesson next asks whether eligible and ineligible families are comparable over time. Different baseline employment levels alone do not defeat DiD. The concern is a characteristic that produces different no-expansion changes and is distributed differently across the groups. Location can matter because local labour demand changes; prior education can matter because employment opportunities change differently by qualification.
+The original Head Start lesson next asks whether eligible and ineligible families are comparable over time. Different baseline employment levels alone do not defeat DiD. The concern is a characteristic that produces different no-expansion changes and is distributed differently across the groups. Location can matter because local labour demand changes. Prior education can matter because employment opportunities change differently by qualification.
 
 Let W denote characteristics measured before the expansion. Conditional parallel trends requires equal untreated average changes within comparable values of W, rather than only for the two groups as a whole. A covariate is simply a variable used to describe or condition the comparison. We must justify why conditioning on the chosen prior characteristics makes this trend assumption credible. A post-expansion variable affected by preschool is a different kind of control.
 
@@ -273,9 +283,9 @@ Now suppose 75 percent of the eligible group lives in A, while 25 percent of the
 
 What changed? We mixed places with different untreated trends in different proportions. If the untreated trends assumption is credible within location, make the comparison there first. On the next slide, we use the eligible group's weights to combine the local contrasts.
 
-Location A: group changes 3 and 2; within-location DiD 1 percentage point.
+In location A, the difference in employment changes is \(3-2=1\) percentage point.
 
-Location B: group changes 9 and 6; within-location DiD 3 percentage points.
+In location B, the difference in employment changes is \(9-6=3\) percentage points.
 
 Different location mixtures can reverse the unadjusted aggregate comparison.
 
@@ -317,7 +327,7 @@ The original exercise uses 300 people and targets the lowest-income quarter. We 
 
 The actual Stata estimate from regressing the outcome change on the group indicator is -3.223 in constructed outcome units, with robust standard error 0.142. Adding baseline income only in levels to a balanced panel reproduces the same interaction coefficient. Modelling the change as a linear function of baseline income gives -0.027. That last result uses the deliberately correct linear form in this generated experiment. Before treating it as a general solution, inspect whether comparable incomes are observed in both groups.
 
-Constructed data: 300 people; 75 targeted; known effect zero.
+The simulation targets 75 of 300 people and sets the true effect to zero.
 
 Untreated changes vary with the baseline income used for targeting.
 
@@ -355,7 +365,7 @@ Specify what an offered place includes and whether the offer affects other famil
 
 The stable unit treatment value assumption, often abbreviated SUTVA, combines two issues: whether one unit's outcome depends on other units' treatment, and whether the intervention being compared is well-defined. In the preschool example, changes in private care prices can affect ineligible families. That is interference, or a spillover, that can change what the comparison group represents.
 
-Different preschool hours or service bundles can also make access mean different interventions. Define the version or policy mix whose effect is wanted; heterogeneous responses to one defined policy are not themselves a violation. Anticipation is a separate timing issue: parents may change job search before expansion begins. Keep these arguments distinct when defending a DiD. A graph or precise standard error does not replace the institutional explanation.
+Different preschool hours or service bundles can also make access mean different interventions. Define the version or policy mix whose effect is wanted. Heterogeneous responses to one defined policy are not themselves a violation. Anticipation is a separate timing issue: parents may change job search before expansion begins. Keep these arguments distinct when defending a DiD. A graph or precise standard error does not replace the institutional explanation.
 
 No interference: other units’ exposure does not change this unit’s potential outcome.
 
@@ -371,7 +381,7 @@ A cluster is a group whose observations may share errors. When we follow a state
 
 Choose clusters by asking which observations share a policy decision or an economic shock. A sample with many districts inside a few states may contain only a few independent state-policy changes. Report the cluster structure alongside the number of observations and consider the limits of ordinary cluster inference when there are few clusters.
 
-State fixed effects remove a stable mean component; they do not force the remaining errors in different years to be independent.
+State fixed effects remove stable mean differences. Errors within a state may still be related across years.
 
 The policy assignment and shared shocks help determine the appropriate clustering unit.
 
@@ -381,7 +391,7 @@ The fitted change is \(0.10(-0.63998)=-0.063998\) fatalities per 10,000 resident
 
 The lincom output evaluates a 0.10-unit increase in the recorded tax measure in the two-way fixed-effects model. Its coefficient and interval are in fatalities per ten thousand residents. This is a clearer practical comparison than leaving readers to infer what one unit of the tax variable represents.
 
-Explain the within-state adjustment and time effects in the same result sentence or nearby paragraph. Then state the remaining time-varying confounding concern. A panel result can be useful while still requiring this design qualification; the value of the method is that it removes a named stable source of omitted variation.
+Explain the within-state adjustment and time effects in the same result sentence or nearby paragraph. Then state the remaining time-varying confounding concern. A panel result can be useful while still requiring this design qualification. The value of the method is that it removes a named stable source of omitted variation.
 
 ```text
 . lincom .10*beertax
@@ -427,13 +437,13 @@ Change the endpoint first-difference comparison to 1983 and 1988. Use the same 4
 
 A reproducible result needs both a calculation and an interpretation.
 
-The pooled slope with year controls is 0.366336; the state fixed-effects slope with year controls is -0.639980. A 0.10-dollar tax contrast in the latter fit gives -0.063998 fatalities per 10,000 residents. Its uncertainty uses state clusters, reflecting repeated observations within 48 states.
+The pooled slope with year controls is 0.366336. The state fixed-effects slope with year controls is -0.639980. A 0.10-dollar tax contrast in the latter fit gives -0.063998 fatalities per 10,000 residents. Its uncertainty uses state clusters, reflecting repeated observations within 48 states.
 
-The 1982-to-1988 first-difference slope is -1.040973. That fit uses only two endpoints; the seven-year fixed-effects fit uses all within-state changes in its specified sample. The familiar equivalence between first differences and fixed effects concerns compatible two-period models, rather than these different samples. Both methods remove stable state components, while changing state-level confounding can remain.
+The 1982-to-1988 first-difference slope is -1.040973. That fit uses only two endpoints. The seven-year fixed-effects fit uses all within-state changes in its specified sample. The familiar equivalence between first differences and fixed effects concerns compatible two-period models, rather than these different samples. Both methods remove stable state components, while changing state-level confounding can remain.
 
-The 1983-to-1988 slope is -0.845389 with robust SE 0.332000 across 48 states. Changing the endpoints changes the dated comparison; it is neither a replication failure nor proof that one window identifies a causal tax effect.
+The 1983-to-1988 slope is -0.845389 with robust SE 0.332000 across 48 states. Changing the endpoints changes the dated comparison. It is neither a replication failure nor proof that one window identifies a causal tax effect.
 
-State FE slope: \(-0.639980\); 1982–1988 endpoint slope: \(-1.040973\).
+The state fixed effects slope is \(-0.639980\). The 1982–1988 endpoint slope is \(-1.040973\).
 
 1983–1988 endpoint slope: \(-0.845389\), robust SE \(0.332000\).
 
@@ -459,7 +469,7 @@ Instrumental variables, abbreviated IV, uses a proposed outside source of regres
 
 Question: isolate a demand response from other state differences.
 
-IV: instrumental variables; the proposed source of price variation needs its own argument.
+IV stands for instrumental variables. Explain why the proposed source of price variation is credible.
 
 ### 33. Define the demand equation and its units
 
@@ -467,7 +477,7 @@ A log price slope is an elasticity under the model.
 
 Let log Q be log cigarette packs sold per person and log P the log real price. The structural equation represents the demand relationship we want to learn. Its price coefficient is an elasticity if that structural interpretation is justified: the proportional quantity response to a small proportional price change.
 
-The error includes omitted demand influences. If price responds to those influences, price is endogenous in the demand equation. The observed OLS slope can then differ from the demand elasticity. Calling an equation structural means it is intended to represent an economic relationship with a specified intervention interpretation; writing that label does not establish identification.
+The error includes omitted demand influences. If price responds to those influences, price is endogenous in the demand equation. The observed OLS slope can then differ from the demand elasticity. Calling an equation structural means it is intended to represent an economic relationship with a specified intervention interpretation. Writing that label does not establish identification.
 
 The consumer price index converts the source money prices to a common price scale. This file records its index with a base of one, rather than 100. We therefore divide nominal cents per pack by that recorded index before taking logs. An equivalent base-100 index would be divided by 100 first, just as in the earlier deflation example. Changing a common index base changes a log-price intercept, not the elasticity.
 
@@ -479,7 +489,7 @@ Source deflator has base one: real cents per pack equal nominal cents divided by
 
 The instrument must move the endogenous regressor.
 
-An instrument is a proposed source of regressor variation used to identify the target effect under additional assumptions. In the cigarette example, Z is a sales-tax component measured in real cents per pack; X is log price and Y log quantity. The first stage is the regression describing how log price varies with that tax component and any included exogenous controls.
+An instrument is a proposed source of regressor variation used to identify the target effect under additional assumptions. In the cigarette example, Z is a sales-tax component measured in real cents per pack. X is log price and Y log quantity. The first stage is the regression describing how log price varies with that tax component and any included exogenous controls.
 
 Relevance means that Z predicts X after those controls: its population first-stage slope is nonzero. The notation pi zero is the intercept, pi one the tax slope and v the first-stage remainder. The first stage gives the scale of price variation associated with the instrument. It does not establish that tax differences are independent of omitted smoking demand or that taxes affect quantity only through the specified price measure. Those are the next requirements.
 
@@ -487,9 +497,9 @@ First stage: \(X=\pi_0+\pi_1Z+v\)
 
 Relevance: \(\pi_1\ne0\)
 
-\(Z\): real cents per pack; \(X=\log P\)
+\(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 ### 35. Exogeneity and exclusion justify the comparison
 
@@ -507,7 +517,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 ### 36. Derive the simple IV ratio
 
@@ -551,7 +561,7 @@ Compare OLS and IV through those sources and their assumptions. Their relative s
 
 State the instrument units as recorded in the data.
 
-The Stata variable salestax is the proposed sales-tax instrument. It is constructed as recorded total tax minus cigarette-specific tax, divided by the price index. Its units remain real cents per pack. Deflating changes purchasing-power units; it does not convert cents into dollars.
+The Stata variable salestax is the proposed sales-tax instrument. It is constructed as recorded total tax minus cigarette-specific tax, divided by the price index. Its units remain real cents per pack. Deflating changes purchasing-power units. It does not convert cents into dollars.
 
 The first-stage coefficient is about 0.03073. A one-real-cent difference in this tax component corresponds to a fitted log-price difference of 0.03073. For a small change, that is approximately a 3.07-percent price difference. This describes the first stage's scale, subject to its linear specification.
 
@@ -599,13 +609,15 @@ Now consider its uncertainty. In the structural equation, subtract the fitted in
 
 Use the dedicated IV command with the covariance option appropriate for the sample. The two stages help you reproduce the estimate and see where it comes from. Use the structural model to report its uncertainty.
 
-\(C\): included exogenous controls; \(\gamma C\): their coefficient-weighted sum.
+\(C\) lists the included exogenous controls. The term \(\gamma C\) weights each control by its coefficient and adds the products.
 
-First stage: \(\widehat X=\widehat E_{linear}(X\mid Z,C)\)
+First stage
+\(\widehat X=\widehat E_{\mathrm{linear}}(X\mid Z,C)\)
 
-Structural residual: \(\widehat u=Y-\widehat\alpha-\widehat\beta X-\widehat\gamma C\)
+Structural residual
+\(\widehat u=Y-\widehat\alpha-\widehat\beta X-\widehat\gamma C\)
 
-2SLS uses instrument-predicted variation; IV inference uses the structural model.
+Two-stage least squares uses the variation predicted by the instruments. IV inference uses the structural residuals.
 
 ### 41. Use the dedicated IV estimator for uncertainty
 
@@ -666,7 +678,7 @@ Compatible controls and observations make the controlled ratio meaningful.
 
 Income is a plausible determinant of cigarette demand and can also be related to taxes and prices. Suppose real income is included as an exogenous control under our stated model. It belongs in the price first stage, the quantity reduced form and the structural demand equation. Each regression must use the same 48 states.
 
-After controlling for log real income, the tax-to-log-price slope is 0.027395 and the tax-to-log-quantity slope is -0.031323. Their ratio is -1.143375, matching the dedicated two-stage least-squares estimate. It remains a price elasticity under the log-log model and instrument conditions. Adding income changes the comparison; it does not demonstrate that all tax-related demand determinants have been removed. The do-file prints both stages and verifies the identity before reporting IV uncertainty.
+After controlling for log real income, the tax-to-log-price slope is 0.027395 and the tax-to-log-quantity slope is -0.031323. Their ratio is -1.143375, matching the dedicated two-stage least-squares estimate. It remains a price elasticity under the log-log model and instrument conditions. Adding income changes the comparison. It does not demonstrate that all tax-related demand determinants have been removed. The do-file prints both stages and verifies the identity before reporting IV uncertainty.
 
 Use the same exogenous income control and 48 states in every supporting equation.
 
@@ -691,7 +703,7 @@ Read the dedicated IV result for its uncertainty.
 
 A binary encouragement example introduces the treatment-response groups.
 
-For a separate constructed example, randomly assign an offer of a training place. Z is the zero-or-one offer and D is zero-or-one attendance. A complier attends if offered but does not attend without the offer. An always-taker attends either way; a never-taker attends neither way. A defier would attend only without the offer.
+For a separate constructed example, randomly assign an offer of a training place. Z is the zero-or-one offer and D is zero-or-one attendance. A complier attends if offered but does not attend without the offer. An always-taker attends either way. A never-taker attends neither way. A defier would attend only without the offer.
 
 Monotonicity rules out defiers for this direction of encouragement. It does not require everyone to attend or every effect to be positive. Suppose the offer raises attendance from 0.30 to 0.60 and raises average scores by 0.90 points. We next explain whose causal effect the ratio three can represent under the additional assumptions.
 
@@ -725,13 +737,13 @@ An instrument is weak when the first stage supplies little information about the
 
 In such cases, the usual normal approximation for IV can be poor and conventional intervals misleading. In the first stage, test the coefficients on the excluded instruments, the variables used as instruments that do not enter the demand equation directly. Leave the included control coefficients unrestricted. With one excluded instrument, the usual first-stage F statistic for that test is its t statistic squared. A rule of thumb for a conventional F statistic has a particular setting. Strength, exclusion and exogeneity each need their own evidence. Evaluate strength using diagnostics and inference suited to the actual number of instruments, covariance structure and target.
 
-Weak first stage → denominator uncertainty can dominate the ratio.
+When the first stage is weak, a small change in the denominator can change the IV ratio sharply.
 
-Strength and validity are different requirements.
+The robust F statistic tests the excluded tax slope. Partial R-squared measures how much remaining price variation tax explains after the other controls.
 
-The robust F tests the excluded tax slope. Partial R-squared measures how much remaining price variation tax explains after the other controls.
+Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=80231d20d26e). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=61b3e8397c79). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -783,13 +795,13 @@ Treat an assumed exclusion violation as a sensitivity scenario, not an estimate.
 
 The IV DAG rules out a direct tax-to-quantity route that bypasses price. For a sensitivity exercise, let gamma be the quantity-equation slope of that extra tax channel. Let pi be the controlled tax-to-log-price slope and r the controlled reduced-form quantity slope. Under this additive extension, the reduced form combines beta times pi with gamma.
 
-If gamma is zero, division gives the original controlled elasticity, about -1.143. If we instead assume gamma is 0.005 log-quantity units per real cent of tax, subtract that channel before dividing, giving about -1.326. Move the control to compare such assumptions. Gamma is not estimated by this calculation. The graph shows how a direct channel would change the interpretation while leaving the first stage strong; it does not cover every possible threat to instrument exogeneity.
+If gamma is zero, division gives the original controlled elasticity, about -1.143. If we instead assume gamma is 0.005 log-quantity units per real cent of tax, subtract that channel before dividing, giving about -1.326. Move the control to compare such assumptions. Gamma is not estimated by this calculation. The graph shows how a direct channel would change the interpretation while leaving the first stage strong. It does not cover every possible threat to instrument exogeneity.
 
 Extended reduced form: \(r=\beta\pi+\gamma\).
 
 Assumption-based sensitivity: \(\beta(\gamma)=(r-\gamma)/\pi\).
 
-The direct-channel value is assumed; the supporting regression slopes are actual estimates.
+We assume a value for the direct channel and estimate the supporting regression slopes from the data.
 
 **Practice:** Is the direct-channel value gamma estimated by this exercise?
 
@@ -819,7 +831,7 @@ Original IV elasticity: \(-1.083587\).
 
 Income-controlled IV: \(-1.143375\), robust SE \(0.360481\).
 
-Both stages need the same controls and states; exclusion remains a substantive argument.
+Use the same controls and states in both stages. Justify exclusion separately.
 
 ### 52. Next, change the outcome from a level to a probability
 
@@ -827,7 +839,7 @@ A binary response requires a different interpretation of the fitted function.
 
 The instrument lesson connected an outcome contrast to variation justified by a substantive assignment argument. We separated relevance, exogeneity and exclusion, reconstructed the simple ratio and explained why a dedicated estimator is needed for uncertainty. These distinctions remain useful when the outcome is a zero-or-one event.
 
-Next we study whether a mortgage application is denied. A straight-line prediction can leave the zero-to-one probability range, while a bounded curve changes how coefficients translate into probabilities. We will build those functions from a numerical index example before interpreting them. Changing the outcome scale alters the model and reported magnitude; a causal comparison still requires the intervention and identification argument.
+Next we study whether a mortgage application is denied. A straight-line prediction can leave the zero-to-one probability range, while a bounded curve changes how coefficients translate into probabilities. We will build those functions from a numerical index example before interpreting them. Changing the outcome scale alters the model and reported magnitude. A causal comparison still requires the intervention and identification argument.
 
 Next outcome: a zero-or-one event.
 
@@ -849,7 +861,7 @@ Subtract the student's first-semester equation from the second. The stable prepa
 
 \(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\)
 
-GPA: grade point average; season: a zero-or-one indicator.
+GPA means grade point average. The variable \(\mathrm{season}\) takes the value zero or one.
 
 ### 54. First differences
 
@@ -857,7 +869,7 @@ Try the comparison before opening the explanation.
 
 In \(GPA_{it}=\beta\,season_{it}+\alpha_i+\lambda_t+u_{it}\) for two semesters, write the differenced equation and say what disappears.
 
-GPA is the student’s grade point average. Subtract the same student’s first-semester equation from the second; keep the common semester change.
+GPA is the student’s grade point average. Subtract the same student’s first-semester equation from the second. Keep the common semester change.
 
 **Practice:** In \(GPA_{it}=\beta\,season_{it}+\alpha_i+\lambda_t+u_{it}\) for two semesters, write the differenced equation and say what disappears.
 
@@ -865,9 +877,9 @@ GPA is the student’s grade point average. Subtract the same student’s first-
 
 Follow the calculation and interpret its units.
 
-\(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\). The time-invariant \(\alpha_i\) disappears, as do coefficients on time-invariant regressors. Semester effects do not disappear; with two periods they become a common intercept. Time-varying confounding can remain.
+\(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\). The time-invariant \(\alpha_i\) disappears, as do coefficients on time-invariant regressors. Semester effects do not disappear. With two periods they become a common intercept. Time-varying confounding can remain.
 
-\(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\). The time-invariant \(\alpha_i\) disappears, as do coefficients on time-invariant regressors. Semester effects do not disappear; with two periods they become a common intercept. Time-varying confounding can remain.
+\(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\). The time-invariant \(\alpha_i\) disappears, as do coefficients on time-invariant regressors. Semester effects do not disappear. With two periods they become a common intercept. Time-varying confounding can remain.
 
 ### 56. What year effects absorb
 
@@ -883,21 +895,21 @@ Try reproducing the common tax column using the year indicators. Then ask whethe
 
 Follow the calculation and interpret its units.
 
-The common tax column is a linear combination of the year indicators, so its separate coefficient is not identified in that regression. The tax-by-group product can retain variation because it differs across groups within years. Check that it is not reproduced by all the included controls. It describes a differential group slope; it does not recover the absorbed common tax effect.
+The common tax column is a linear combination of the year indicators, so its separate coefficient is not identified in that regression. The tax-by-group product can retain variation because it differs across groups within years. Check that it is not reproduced by all the included controls. It describes a differential group slope. It does not recover the absorbed common tax effect.
 
-The common tax column is a linear combination of the year indicators, so its separate coefficient is not identified in that regression. The tax-by-group product can retain variation because it differs across groups within years. Check that it is not reproduced by all the included controls. It describes a differential group slope; it does not recover the absorbed common tax effect.
+The common tax column is a linear combination of the year indicators, so its separate coefficient is not identified in that regression. The tax-by-group product can retain variation because it differs across groups within years. Check that it is not reproduced by all the included controls. It describes a differential group slope. It does not recover the absorbed common tax effect.
 
 ### 58. DiD arithmetic
 
 Try the comparison before opening the explanation.
 
-In the Head Start teaching diagram, eligible mothers’ employment rises from 40% to 48%; comparison mothers’ employment rises from 60% to 63%. Calculate DiD in percentage points and on the zero-or-one employment-regression scale. State the untreated-trend assumption.
+In the Head Start teaching diagram, eligible mothers’ employment rises from 40% to 48%. Comparison mothers’ employment rises from 60% to 63%. Calculate DiD in percentage points and on the zero-or-one employment-regression scale. State the untreated-trend assumption.
 
 First calculate each group’s change in the same units, then subtract. Explain which post-period mean is missing.
 
 Work in percentage points before converting to a zero-or-one outcome scale.
 
-**Practice:** In the Head Start teaching diagram, eligible mothers’ employment rises from 40% to 48%; comparison mothers’ employment rises from 60% to 63%. Calculate DiD in percentage points and on the zero-or-one employment-regression scale. State the untreated-trend assumption.
+**Practice:** In the Head Start teaching diagram, eligible mothers’ employment rises from 40% to 48%. Comparison mothers’ employment rises from 60% to 63%. Calculate DiD in percentage points and on the zero-or-one employment-regression scale. State the untreated-trend assumption.
 
 ### 59. DiD arithmetic: explanation
 
@@ -927,7 +939,7 @@ Propensity score: \(p(W)=P(G=1\mid W)\).
 
 A logistic membership curve stays between zero and one.
 
-Double robustness concerns supporting-model correctness; conditional trends and overlap remain assumptions.
+Double robustness concerns the supporting models. Conditional parallel trends and overlap remain assumptions.
 
 ### 61. Read the real-data example from the Overleaf lesson
 
@@ -935,7 +947,7 @@ A placebo compares two groups that received no training. A difference warns us t
 
 We now reproduce the real-data command in the original DiD deck. Its filter keeps National Supported Work experimental controls and a Current Population Survey comparison sample, dropping actual trainees. The variable experimental identifies the data-source group here. Both retained groups are non-trainees. This is a placebo comparison against a zero training-effect benchmark, rather than an estimate of Head Start or a training-program effect.
 
-The data contain 16,417 people observed in 1975 and 1978. In the command, re is earnings at the observation date. The seven prior covariates are age, education, indicators for Black race, marriage, no degree and Hispanic ethnicity, and earnings in 1974, called re74. These variables describe the comparison; including them does not establish parallel untreated trends.
+The data contain 16,417 people observed in 1975 and 1978. In the command, re is earnings at the observation date. The seven prior covariates are age, education, indicators for Black race, marriage, no degree and Hispanic ethnicity, and earnings in 1974, called re74. These variables describe the comparison. Including them does not establish parallel untreated trends.
 
 The simple difference in earnings changes is about 867.51 in the file's dollar units. The installed doubly robust command gives about minus 901.27, with standard error 393.61. Its ATET label means average treatment effect on the treated, the same target abbreviation as ATT. Here that software label refers to the designated data-source group, not actual training receipt. The nonzero placebo discrepancies call for scrutiny of overlap, the models and the comparison itself.
 
@@ -963,7 +975,7 @@ The number of rows need not equal the number of independent sources.
 
 Imagine a state policy observed for many districts. Districts in one state may share an implementation decision or an economic shock, so their errors need not be independent. Adding districts within that state then adds less independent policy information than adding another independently assigned state.
 
-A cluster is a group within which errors may be related. Cluster-robust inference allows that within-group dependence while relying on suitable independence across clusters and enough informative clusters. The clustering unit should follow the policy assignment and error story; it is not selected to obtain a preferred standard error. For repeated state observations, state clustering is often a candidate, but common national shocks or very few states require additional care. Our repeated-state data provide this within-state dependence example.
+A cluster is a group within which errors may be related. Cluster-robust inference allows that within-group dependence while relying on suitable independence across clusters and enough informative clusters. The clustering unit should follow the policy assignment and error story. It is not selected to obtain a preferred standard error. For repeated state observations, state clustering is often a candidate, but common national shocks or very few states require additional care. Our repeated-state data provide this within-state dependence example.
 
 Cluster: a group within which errors may be related.
 
@@ -985,7 +997,7 @@ Follow the calculation and interpret its units.
 
 Errors and policy exposure may be shared across districts within a state. Start by clustering at the state level if states are the independent units and districts within each state share the policy. Few states require special care, and a universal cluster-count threshold is not a theorem.
 
-Errors and policy exposure may be shared across districts within a state. Inference should reflect the assignment and dependence structure; state clustering is a starting point when states are independent sampling/assignment clusters. Few states require special care, and a universal cluster-count threshold is not a theorem.
+Errors and policy exposure may be shared across districts within a state. Inference should reflect the assignment and dependence structure. State clustering is a starting point when states are independent sampling/assignment clusters. Few states require special care, and a universal cluster-count threshold is not a theorem.
 
 ### 65. DAG practice: pooling is not within-location identification
 
@@ -995,7 +1007,7 @@ In the incinerator example, common time conditions affect prices while stable lo
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
@@ -1013,11 +1025,11 @@ Year indicators do not block \(X\leftarrow C\rightarrow Y\) through stable locat
 
 The Wald ratio divides the outcome change induced by the instrument by the corresponding change in treatment.
 
-A proposed instrument increases treatment by 0.30 units; its reduced-form outcome coefficient is −0.09. Compute the simple IV ratio and name the conditions behind a causal interpretation.
+A proposed instrument increases treatment by 0.30 units. Its reduced-form outcome coefficient is −0.09. Compute the simple IV ratio and name the conditions behind a causal interpretation.
 
 Use the constant-slope model just derived. Divide the outcome-per-instrument slope by the treatment-per-instrument slope and track the canceled units.
 
-**Practice:** A proposed instrument increases treatment by 0.30 units; its reduced-form outcome coefficient is −0.09. Compute the simple IV ratio and name the conditions behind a causal interpretation.
+**Practice:** A proposed instrument increases treatment by 0.30 units. Its reduced-form outcome coefficient is −0.09. Compute the simple IV ratio and name the conditions behind a causal interpretation.
 
 ### 68. Wald ratio: explanation
 
@@ -1033,11 +1045,11 @@ Rank here means that instrument predictions supply enough separate variation to 
 
 Let X contain the endogenous regressor, the exogenous controls and the intercept in the outcome equation. Let Z contain the exogenous controls, the intercept and the excluded instruments. The projection matrix P sub Z maps each column of X to its fitted values from its regression on Z. Two-stage least squares uses those fitted regressor columns to estimate the outcome coefficients.
 
-The matrix expression is X prime P sub Z X inverse times X prime P sub Z y, when the required rank condition holds. Orthogonality of instruments to the structural error supplies the identifying moments; rank supplies sufficient instrument-predicted variation. The second-stage numerical coefficient identity does not justify ordinary OLS standard errors computed as though the first-stage fits were fixed observed regressors. Use the dedicated IV covariance estimator.
+The matrix expression is X prime P sub Z X inverse times X prime P sub Z y, when the required rank condition holds. Orthogonality of instruments to the structural error supplies the identifying moments. Rank supplies sufficient instrument-predicted variation. The second-stage numerical coefficient identity does not justify ordinary OLS standard errors computed as though the first-stage fits were fixed observed regressors. Use the dedicated IV covariance estimator.
 
-\(P_Z=Z(Z\prime Z)^{-1}Z\prime\); \(\widehat X=P_ZX\).
+\(\begin{aligned}P_Z&=Z(Z^\prime Z)^{-1}Z^\prime\\[2pt]\widehat X&=P_ZX\end{aligned}\)
 
-\(\widehat\beta_{2SLS}=(X\prime P_ZX)^{-1}X\prime P_Zy\).
+\(\widehat\beta_{\mathrm{2SLS}}=(X^\prime P_Z X)^{-1}X^\prime P_Zy\)
 
 Population moments: \(E[z_iu_i]=0\), with the required rank condition.
 
@@ -1145,7 +1157,7 @@ The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow 
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 

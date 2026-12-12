@@ -1,4 +1,4 @@
-import {data} from './common.mjs?v=82d1f092741c';
+import {data} from './common.mjs?v=fa386f321f8c';
 
 const plotActions = {
  fit:'Drag the handle to rotate the line. Watch the sum of squared errors change.',

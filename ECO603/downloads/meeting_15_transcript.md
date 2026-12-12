@@ -18,7 +18,7 @@ Compare probability models and interpretable contrasts on the same observations.
 
 ### 02. Build a probability from an unrestricted index
 
-First compute the index; then convert it to a bounded prediction.
+First compute the index. Then convert it to a predicted probability.
 
 A linear index is the intercept plus the coefficient-weighted predictors. With one predictor, call it z equal to a plus b times X. The index can be any real number. To obtain a probability, pass it through an increasing S-shaped function that returns a value between zero and one.
 
@@ -40,7 +40,7 @@ Logit: \(p(X)=\Lambda(z)=1/(1+e^{-z})\)
 
 Probit: \(p(X)=\Phi(z)\), area under a standard-normal curve left of \(z\)
 
-\(z=a+bX\); both return probabilities in \((0,1)\).
+Both models map the index \(z=a+bX\) to a probability strictly between zero and one.
 
 ### 04. A logit coefficient changes log odds
 
@@ -52,11 +52,16 @@ Logit says the log of those odds equals the index. A one-unit increase in X adds
 
 Use b equal to 0.5. At a starting probability of 0.20, the new probability is about 0.292. At a starting probability of 0.50, it is about 0.622. The same change in log odds produces different changes in probability. State the starting and ending input values when you report a fitted comparison.
 
-Odds: \(p/(1-p)\); log odds: \(\log\{p/(1-p)\}=a+bX\)
+Odds
+\(\dfrac{p}{1-p}\)
 
-\(p=0.20\Rightarrow odds=0.25\)
+At a 20% probability
+\(\dfrac{0.20}{0.80}=0.25\)
 
-For \(b=0.5,\Delta X=1\): \(0.20\rightarrow0.292\), \(0.50\rightarrow0.622\)
+Log odds
+\(\log\!\left(\dfrac{p}{1-p}\right)=a+bX\)
+
+When \(b=0.5\), increasing \(X\) by one moves a probability of \(0.20\) to \(0.292\) and a probability of \(0.50\) to \(0.622\).
 
 ### 05. Probit also uses an index coefficient
 
@@ -64,13 +69,13 @@ Its probability effect depends on the reference density.
 
 In probit, a plus b times X determines a location on the standard-normal curve. Capital Phi is the cumulative area to that location. Lowercase phi is the density, the height of the bell curve there. A small index movement adds approximately its width times that local height to the cumulative probability.
 
-The probability slope is therefore b times phi evaluated at the index. The partial-derivative symbol means a local change in probability per small X change, holding other predictors fixed. At an index of zero the density is about 0.399; farther in either tail it is smaller. A coefficient times an X change moves the index, while the probability change also depends on the starting location. For a finite policy-sized contrast, compute both probabilities directly.
+The probability slope is therefore b times phi evaluated at the index. The partial-derivative symbol means a local change in probability per small X change, holding other predictors fixed. At an index of zero the density is about 0.399. Farther in either tail it is smaller. A coefficient times an X change moves the index, while the probability change also depends on the starting location. For a finite policy-sized contrast, compute both probabilities directly.
 
 Probit: \(p=\Phi(a+bX)\)
 
 Local slope: \(\partial p/\partial X=b\phi(a+bX)\)
 
-\(\Phi\): cumulative area; \(\phi\): density height.
+\(\Phi(z)\) gives the area to the left of \(z\). The density \(\phi(z)\) gives the height at \(z\).
 
 ### 06. Compare two candidate models on observed events
 
@@ -78,7 +83,7 @@ Likelihood evaluates coefficient choices with the observed outcomes held fixed.
 
 Suppose two independent applications have outcomes one and zero. A candidate model assigns denial probabilities 0.8 and 0.2. The probability of the two observed events is 0.8 times one minus 0.2, or 0.64. Another candidate assigns probabilities 0.4 and 0.6, giving 0.4 times one minus 0.6, or 0.16.
 
-With the outcomes held fixed, this product is the likelihood as a function of the model's coefficient choices. The first candidate gives more support to the observed event pattern. Maximum likelihood chooses coefficients that maximize this support within the specified model. The product argument uses conditional independence of applications; clustered or dependent data require corresponding modeling and inference care. We now write the same calculation for all applications.
+With the outcomes held fixed, this product is the likelihood as a function of the model's coefficient choices. The first candidate gives more support to the observed event pattern. Maximum likelihood chooses coefficients that maximize this support within the specified model. The product argument uses conditional independence of applications. Clustered or dependent data require corresponding modeling and inference care. We now write the same calculation for all applications.
 
 Observed \((Y_1,Y_2)=(1,0)\)
 
@@ -98,7 +103,7 @@ Given the observed inputs, assume the applications are independent. The capital 
 
 \(\ell(\theta)=\sum_i\{Y_i\log p_i+(1-Y_i)\log(1-p_i)\}\)
 
-\(\theta\): coefficient list; \(\prod\): multiply; \(\sum\): add.
+\(\theta\) collects the coefficients. The product sign \(\prod\) means multiply and the sum sign \(\sum\) means add.
 
 ### 08. Compare the actual fitted probit and logit scales
 
@@ -154,7 +159,7 @@ Expression: Pr(deny), predict()
 
 The slope formulas assume a continuous input enters the index once, with coefficient b. For an indicator, compare zero with one.
 
-For a continuous regressor, a marginal effect is the derivative of the fitted probability with respect to that regressor at stated covariates. In logit it is b times p times one minus p; in probit it is b times the reference density at the index.
+For a continuous regressor, a marginal effect is the derivative of the fitted probability with respect to that regressor at stated covariates. In logit it is b times p times one minus p. In probit it is b times the reference density at the index.
 
 For a zero-or-one regressor, the meaningful change is usually the probability at one minus the probability at zero, with a specified treatment of other covariates. A derivative treating the indicator as continuous would answer a different mathematical question. Define the change before asking software for an effect.
 
@@ -203,7 +208,7 @@ The average partial effect calculates that slope for each applicant and then ave
 
 For an indicator, compute the difference between the two fitted probabilities at one and at zero with the other inputs fixed. Then average those differences if the question concerns the average contrast for the observed applicants.
 
-\(z_i\): fitted index for applicant \(i\); \(g\): slope of the response function.
+\(z_i\) is the fitted index for applicant \(i\). The function \(g\) gives the slope of the response curve.
 
 \(APE_j=AME_j=n^{-1}\sum_i g(z_i)b_j\).
 
@@ -241,9 +246,9 @@ An adjusted probability difference can still reflect unmeasured characteristics,
 
 If the research question is causal, specify the intervention and identify a credible comparison. If the aim is descriptive or predictive, state that purpose and assess the model accordingly. This lets the same data support useful work without presenting one statistical functional form as a general solution to identification.
 
-The selection node S means applying for a mortgage; every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task; a causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
+The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
@@ -279,7 +284,7 @@ Original linear-index probit contrast: 6.0815 percentage points.
 
 Quadratic-index probit contrast: 5.9786 percentage points.
 
-Same 2,380 applications; model flexibility does not establish a causal lending response.
+Both models use the same 2,380 applications. A more flexible model alone cannot establish a causal effect.
 
 ### 19. Choose the method that addresses the empirical problem
 
@@ -323,9 +328,13 @@ A latent variable is an unobserved continuous quantity used to describe the bina
 
 Probit fixes the latent error to a standard normal distribution with variance one. Standard logit fixes a logistic distribution, with variance pi squared divided by three. Here pi is the mathematical constant, about 3.14159, rather than the inflation variable used in the earlier application. Their coefficients therefore use different index scales. A mechanical coefficient conversion is only a rough comparison, not an identity or a test that the models agree. Compare fitted probabilities and stated probability contrasts on the same observed sample.
 
-\(Y^\star=x\prime\beta+e\), \(Y=1\{Y^\star>0\}\).
+\(\begin{aligned}Y^\star&=x^\prime\beta+e\\[2pt]Y&=\mathbf{1}\{Y^\star>0\}\end{aligned}\)
 
-Probit: \(e\sim N(0,1)\); standard logit: logistic error variance \(\pi^2/3\).
+Probit error
+\(e\sim N(0,1)\)
+
+Standard logistic error
+\(\operatorname{Var}(e)=\dfrac{\pi^2}{3}\)
 
 Positive rescaling of the whole latent equation leaves the binary decision unchanged.
 
@@ -393,7 +402,7 @@ All observed records are mortgage applicants. In the diagram, payment burden and
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 

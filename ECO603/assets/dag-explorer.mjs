@@ -1,7 +1,7 @@
-import {escapeHTML,typeset} from './common.mjs?v=82d1f092741c';
+import {escapeHTML,typeset} from './common.mjs?v=fa386f321f8c';
 import {analyseDAG,dagControlHTML,dagInitialState,dagSVG} from './dag.mjs?v=cf000bedae04';
 import {dagExperimentIds} from './experiments.mjs?v=1c137dd1cf27';
-import {openExperiment} from './experiment-view.mjs?v=e3a0ad502dbd';
+import {openExperiment} from './experiment-view.mjs?v=ee83a9ffd654';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 
 const dagSpecial = {

@@ -6,7 +6,7 @@ Distinguish residual dependence from a missing part of the mean equation.
 
 ### 01. Why can the same estimate have different uncertainty?
 
-Monthly observations may share information; uncertainty calculations must account for it.
+Monthly observations may share information. The uncertainty calculation must account for this dependence.
 
 Return to California's 108 monthly accident counts. Suppose road conditions or enforcement stay unusual for several months. After we account for the recorded variables, the errors in adjacent months may still move together. We call correlation between errors at different dates serial correlation.
 
@@ -28,15 +28,15 @@ The trend term uses the monthly index t. The calendar indicators are written D s
 
 \(B,S\) mark the two laws. \(U\) is unemployment and \(W\) is the file’s weekend measure.
 
-\(D_{mt}\): month indicator; \(u_t\): error.
+\(D_{mt}\) indicates the month and \(u_t\) is the error.
 
 ### 03. Follow the residual path
 
 Look for consecutive residuals with the same sign. The appendix pairs each one with the previous month.
 
-Each point now shows a residual from the fitted log-accident regression. A positive residual means more log accidents than the model predicts for that month; a negative one means fewer. Reveal the sequence gradually. Do several months remain on the same side of zero? Such a run is a visual sign that nearby residuals may be related.
+Each point now shows a residual from the fitted log-accident regression. A positive residual means more log accidents than the model predicts for that month. A negative one means fewer. Reveal the sequence gradually. Do several months remain on the same side of zero? Such a run is a visual sign that nearby residuals may be related.
 
-Residuals help us study the errors, but they are not the errors themselves. We calculate residuals after estimating the model; the population errors are unobserved. A short sequence can also show runs by chance. We will therefore use the graph to understand the concern and later use a formal test to assess it under stated assumptions.
+Residuals help us study the errors, but they are not the errors themselves. We calculate residuals after estimating the model. The population errors are unobserved. A short sequence can also show runs by chance. We will therefore use the graph to understand the concern and later use a formal test to assess it under stated assumptions.
 
 Why would a run matter for uncertainty? Suppose one unrecorded disruption affects four consecutive months. Those observations partly repeat information about the same disruption. They need not provide as much new information as four independent disruptions. The effect on a coefficient's SE depends on which months help estimate that coefficient and how their errors are related. To see the relation more directly, we will compare each residual with the preceding month's residual.
 
@@ -52,7 +52,7 @@ Move the control while keeping the same innovation draws. The graph is a simulat
 
 \(u_t=\rho u_{t-1}+\varepsilon_t\)
 
-\(\rho\): persistence; \(\varepsilon_t\): new unpredictable error
+\(\rho\) measures persistence. The new error \(\varepsilon_t\) is unpredictable from the past.
 
 ### 05. Separate the comparison, model and uncertainty
 
@@ -70,11 +70,11 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
-Related errors add covariance terms to the variance calculation.
+Each of the two errors has variance one. How precise is their average when they move together?
 
 Start with the average of n errors. To get its variance, first add the individual error variances. Then add twice the covariance for each pair of different dates. The condition s less than t counts each pair once. Finally divide by n squared, because the average divides the sum by n.
 
@@ -84,9 +84,13 @@ A regression coefficient also combines errors, using weights determined by its r
 
 \(\operatorname{Var}(\overline u)=\dfrac{\sum_t\operatorname{Var}(u_t)+2\sum_{s<t}\operatorname{Cov}(u_s,u_t)}{n^2}\)
 
-Variance measures spread; covariance measures how two errors move together.
+Variance measures spread. Covariance measures how two errors move together.
 
-Two unit-variance errors: covariance \(0\Rightarrow0.5\); covariance \(0.5\Rightarrow0.75\)
+Zero covariance
+\(\operatorname{Var}(\bar u)=\dfrac{1+1+2(0)}{4}=0.5\)
+
+Covariance of 0.5
+\(\operatorname{Var}(\bar u)=\dfrac{1+1+2(0.5)}{4}=0.75\)
 
 ### 07. Serial covariance enters the variance through cross-date terms
 
@@ -124,7 +128,7 @@ HAC addresses uncertainty from dependence that remains
 
 Adding lags, Newey–West and Prais–Winsten change different parts of the analysis.
 
-Keep the mean equation and uncertainty calculation separate. Adding a lagged predictor changes what the regression uses to explain accidents; it can change coefficients, interpretation and sample size. Applying Newey–West to an unchanged equation and sample keeps the OLS coefficients while changing the estimated covariance and hence standard errors.
+Keep the mean equation and uncertainty calculation separate. Adding a lagged predictor changes what the regression uses to explain accidents. It can change coefficients, interpretation and sample size. Applying Newey–West to an unchanged equation and sample keeps the OLS coefficients while changing the estimated covariance and hence standard errors.
 
 If a credible model describes how errors persist, another possibility is to transform the equation using that model. The next meeting derives Prais–Winsten, a transformation for an AR(1) error process, before examining its output. We do not need that method to complete today's comparison. Our task here is to decide whether remaining dependence changes uncertainty, signals missing mean dynamics, or accompanies an invalid policy comparison.
 
@@ -140,7 +144,7 @@ A structured error transformation is developed in the next meeting.
 
 The Durbin–Watson statistic, abbreviated DW, divides the sum of squared changes in fitted residuals by the sum of squared residuals. Expanding the numerator makes its connection with adjacent residual products visible. Ignoring endpoint differences gives the familiar approximation two times one minus the lag-one residual correlation.
 
-Values below two suggest positive adjacent residual association and values above two suggest negative association. The exact testing rule has additional conditions and depends on the design; it is not a generic rule that any value different from two proves misspecification. A lagged dependent regressor complicates the classical DW setting. We therefore use the more explicit auxiliary-regression formulation of the Breusch–Godfrey test for a chosen set of residual lags.
+Values below two suggest positive adjacent residual association and values above two suggest negative association. The exact testing rule has additional conditions and depends on the design. It is not a generic rule that any value different from two proves misspecification. A lagged dependent regressor complicates the classical DW setting. We therefore use the more explicit auxiliary-regression formulation of the Breusch–Godfrey test for a chosen set of residual lags.
 
 \(DW=\dfrac{\sum_{t=2}^T(\widehat u_t-\widehat u_{t-1})^2}{\sum_{t=1}^T\widehat u_t^2}\approx2(1-\widehat\rho_1)\).
 
@@ -158,7 +162,7 @@ When reporting the test, say which lag orders you used and how the software hand
 
 \(\widehat u_t=X_t\prime\gamma+\sum_{j=1}^q\rho_j\widehat u_{t-j}+v_t\).
 
-\(H_0:\rho_1=\cdots=\rho_q=0\); a conventional LM reference is \(\chi_q^2\).
+Under \(H_0\colon \rho_1=\cdots=\rho_q=0\), the conventional LM test uses a large-sample \(\chi_q^2\) reference distribution.
 
 \(X_t^\prime\gamma\) combines the original inputs with auxiliary coefficients. The usual reference needs a valid mean model, constant error variance and regular large-sample conditions.
 
@@ -168,7 +172,7 @@ Breusch–Godfrey tests a stated no-serial-correlation null.
 
 The Breusch–Godfrey diagnostic asks whether earlier residuals help explain the current residual after the original regressors are included. Its supporting regression adds the requested residual lags and tests their coefficients jointly. Under the null, these extra lag coefficients are zero. A rejection gives evidence against that no-serial-correlation condition for the fitted specification.
 
-The output calls this an LM, or Lagrange multiplier, test. Its large-sample statistic uses a chi-square reference: a distribution obtained by adding squares of independent standard-normal variables. Here the degrees of freedom equal the number of residual-lag restrictions, one or four. The label lags(p) gives the lag order; this p is not a p-value. Prob greater than chi-square reports the tail probability under the null approximation. The small reported p-values support investigating dependence. They neither establish an exact AR(1) process nor diagnose policy endogeneity by themselves.
+The output calls this an LM, or Lagrange multiplier, test. Its large-sample statistic uses a chi-square reference: a distribution obtained by adding squares of independent standard-normal variables. Here the degrees of freedom equal the number of residual-lag restrictions, one or four. The label lags(p) gives the lag order. This p is not a p-value. Prob greater than chi-square reports the tail probability under the null approximation. The small reported p-values support investigating dependence. They neither establish an exact AR(1) process nor diagnose policy endogeneity by themselves.
 
 Supporting regression: current residual on original regressors and earlier residuals.
 
@@ -266,7 +270,7 @@ There are 107 pairs because the first of our 108 residuals has no observed prede
 
 ### 18. What an SE adjustment cannot repair
 
-HAC changes uncertainty; it does not remove a regressor's relation with the error.
+HAC adjusts uncertainty. Any relation between a regressor and the error remains.
 
 The SE adjustment deals with uncertainty, but it does not change which comparison the coefficient describes. Suppose the law is introduced when officials anticipate rising accident risk that our recorded variables do not capture. The law indicator is then related to the error: the endogeneity problem defined earlier. Newey–West leaves that relation, and the OLS coefficient, unchanged.
 

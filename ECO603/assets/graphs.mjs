@@ -1,5 +1,5 @@
 import {dagSVG} from './dag.mjs?v=cf000bedae04';
-import {data,escapeHTML as e} from './common.mjs?v=82d1f092741c';
+import {data,escapeHTML as e} from './common.mjs?v=fa386f321f8c';
 import {visualLayer} from './visual-reveals.mjs?v=73e3f1f37c3d';
 const ink='#15324d',teal='#087e83',gold='#ba8a3c',rule='#d2dce2';
 const W=900,H=420;
@@ -48,7 +48,7 @@ export function schoolOverlay(mode,step,value){
    s+=text(835,34,`Slope ${slope.toFixed(2)} · SSE ${Math.round(loss).toLocaleString('en-US')}`,19,'end');
    s+=circle(X(mx,14,26),Y(my,600,720),5,gold,1);
  }
- if(mode==='adjustment')s+=text(835,34,step>0?'Navy: adjusted at mean Z · Gold: simple':'Simple regression; select Next step to adjust',17,'end');
+ if(mode==='adjustment')s+=text(835,34,step>0?'Navy: adjusted at mean Z · Gold: simple':'Select Next step to adjust the simple fit',17,'end');
  if(mode==='residual'){
    const d=data.schools[Math.max(0,Math.min(419,Math.round(value)-1))];
    const fitted=intercept+slope*d.str,r=d.score-fitted;
@@ -148,8 +148,8 @@ function intervals(step){
    if(step>0)s+=visualLayer('se-'+i,'emphasize',text(850,y+30,`SE ${r.se.toFixed(5)}`,17,'end'));
  });
  s+=text(510,404,'Law coefficient (log-accident units) · approximate 95% intervals',20);
- s+=text(835,32,'Same OLS coefficient; different uncertainty estimates',20,'end');
- return svg(s,'Three coefficient intervals based on actual Stata standard errors; all point estimates agree. Intervals use plus or minus 1.96 standard errors.');
+ s+=text(835,32,'Uncertainty changes for the same OLS estimate',20,'end');
+ return svg(s,'Three coefficient intervals based on actual Stata standard errors. All point estimates agree. Intervals use plus or minus 1.96 standard errors.');
 }
 export const graphKinds=new Set(['causal','chart','schools','fit','residual','adjustment','dag','counterfactual','traffic','serial','lagplot','arsim','hac','intervals']);
 export function graph(kind,step,value,progress=1,spec={}){
@@ -179,18 +179,18 @@ function scatter(rows,xkey,ykey,slope,label,{step=2,progress=1,intercept=null,xl
  return {s,xl,xh,yl,yh};
 }
 export const scenarioCaptions={
- ovb:'Observed school data. The control moves an illustrative slope between the two fitted endpoints; intermediate slopes are not new regressions.',
+ ovb:'Observed school data. The control moves an illustrative slope between the two fitted endpoints. Intermediate slopes are not new regressions.',
  fwl:'Actual residuals after removing English-learner share and income from both variables. The slope matches the full regression.',
  test:'Actual staffing estimate and robust SE. The reference curve is a large-sample normal approximation, not the distribution of district outcomes.',
- retail:'401 observed positive-price and positive-income records. Lines use the actual level and quadratic regressions; no geographic sampling claim is made.',
- sampling:'Actual Stata Monte Carlo estimates: 300 repetitions at each sample size. The data-generating staffing coefficient is 1; the omitted-variable target is 1.5.',
+ retail:'401 observed positive-price and positive-income records. Lines use the actual level and quadratic regressions. Geographic coverage is unspecified.',
+ sampling:'Stata uses 300 simulated samples at each size. The true slope is 1. Omitting ability gives a limiting slope of 1.5.',
  interaction:'Actual group-specific fitted lines at the overall sample mean of income. High language share means at least 10 percent English learners.',
  lagbars:'Actual monthly unemployment coefficients from the finite distributed-lag regression. Cumulative means the sum through the selected lag.',
- lp:'Constructed quarterly process; actual local-projection estimates with approximate pointwise 95% intervals. The dashed path is the known response.',
- panel:'Observed state fatality rates, 1982–1988. The control selects a state; pale paths show the remaining states.',
+ lp:'Local projections on a simulated quarterly series with approximate pointwise 95% intervals. The dashed path is the known response.',
+ panel:'Observed state fatality rates, 1982–1988. The control selects a state. Pale paths show the remaining states.',
  did:'Constructed earnings example, in thousand dirhams per month. The dashed counterfactual assumes the untreated group’s three-unit change.',
- ivfirst:'Actual 1995 state price and tax data. The first stage describes relevance; it cannot establish the exclusion restriction.',
- binary:'Actual fitted LPM, probit and logit predictions from the same 2,380 applications. Payment-to-income is a fraction; these are descriptive fits.'
+ ivfirst:'Actual 1995 state price and tax data. The first stage describes relevance. It cannot establish the exclusion restriction.',
+ binary:'Actual fitted LPM, probit and logit predictions from the same 2,380 applications. Payment-to-income is a fraction. These are descriptive fits.'
 };
 export const chartControls={ovb:['Illustrative weight on omitted contribution',0,1,.05,1],test:['Hypothesised staffing slope',-3,1,.05,0],sampling:['Sample size (100 or 1,000)',0,1,1,0],panel:['Selected state',0,47,1,0],lp:['Response horizon (quarters)',0,8,1,4],binary:['Payment-to-income ratio',0,1.5,.01,.4],arResponse:['Autoregressive coefficient rho',-.9,1,.05,.6]};
 function extendedChart(scenario,step,value,progress){
@@ -215,7 +215,7 @@ function extendedChart(scenario,step,value,progress){
  if(scenario==='fwl'){
   const r=scatter(ds.fwl,'rx','ry',est['03'].full.b,'Both variables adjusted for language share and income',{step,progress,intercept:0,xlabel:'Staffing residual (students per teacher)',ylabel:'Score residual (points)'}),first=ds.fwl[0],cx=X(first.rx,r.xl,r.xh),cy=Y(first.ry,r.yl,r.yh);
   r.s+=circle(cx,cy,6,gold,1)+text(cx-9,cy-12,'First district',16,'end',gold);
-  return svg(r.s,'Actual residual plot; gold marks the first exported district used in the worked subtraction.');
+  return svg(r.s,'Residual plot. Gold marks the first exported district used in the worked subtraction.');
  }
  if(scenario==='test'){
   const b=est['04'].robust.b,se=est['04'].robust.se;let s=axes(-3.1,1.1,0,1.05,[-3,-2,-1,0,1],[0,.5,1],'Staffing slope (score points per student/teacher)','Relative density');
@@ -277,14 +277,14 @@ function extendedChart(scenario,step,value,progress){
   s+=circle(X(0,0,1),Y(10,6,16),6,ink,1);
   if(step>0)s+=line(X(0,0,1),Y(10,6,16),X(1,0,1),Y(14,6,16),ink,4);
   if(step>1)s+=line(X(0,0,1),Y(10,6,16),X(1,0,1),Y(13,6,16),gold,3,'8 5')+line(825,Y(13,6,16),825,Y(14,6,16),gold,5);
-  s+=text(840,29,'Navy: treated · Teal: untreated · Gold: parallel-trend counterfactual',18,'end');return svg(s,'Constructed earnings DiD: changes four and three thousand dirhams; difference one, causal only under the stated assumptions.');
+  s+=text(840,29,'Navy: treated · Teal: untreated · Gold: parallel-trend counterfactual',18,'end');return svg(s,'Constructed earnings DiD: changes four and three thousand dirhams. The difference is one thousand dirhams. A causal interpretation requires the stated assumptions.');
  }
  if(scenario==='ivfirst')return svg(scatter(ds.iv,'salestax','logp',est['14'].first.b,'First-stage slope: '+est['14'].first.b.toFixed(4),{step,progress,xlabel:'Sales-tax component (real cents per pack)',ylabel:'Log real cigarette price'}).s,'Actual state first-stage relationship between the proposed tax instrument and cigarette price.');
  if(scenario==='binary'){
   const rs=ds.binary;let s=axes(0,1.5,-.1,1.05,[0,.3,.6,.9,1.2,1.5],[0,.25,.5,.75,1],'Payment-to-income ratio (fraction)','Fitted probability of denial');
   for(const [field,c] of [['lpm',gold],['probit',teal],...(step>0?[['logit',ink]]:[])])s+=visualLayer(field+'-curve','trace',pathLine(rs.map(r=>[X(r.pir,0,1.5),Y(r[field],-.1,1.05)]),c,3));
   const r=rs[Math.max(0,Math.min(150,Math.round(Number(value)*100)))];s+=line(X(r.pir,0,1.5),55,X(r.pir,0,1.5),345,rule,2,'6 5');
-  s+=text(840,29,`At ${r.pir.toFixed(2)}: LPM ${r.lpm.toFixed(3)} · Probit ${r.probit.toFixed(3)} · Logit ${r.logit.toFixed(3)}`,18,'end');return svg(s,'Actual probability curves. Gold LPM can leave the zero-to-one range; probit and logit remain bounded.');
+  s+=text(840,29,`At ${r.pir.toFixed(2)}: LPM ${r.lpm.toFixed(3)} · Probit ${r.probit.toFixed(3)} · Logit ${r.logit.toFixed(3)}`,18,'end');return svg(s,'Actual probability curves. Gold LPM can leave the zero-to-one range. Probit and logit remain bounded.');
  }
  return '';
 }
@@ -292,15 +292,15 @@ function extendedChart(scenario,step,value,progress){
 Object.assign(scenarioCaptions,{
  arResponse:'Difference between two outcome paths from the same initial state. The innovation differs by one unit at horizon zero. All later inputs are identical.',
  headstartTime:'Constructed time-allocation diagram adapted from Qiu’s Head Start lesson. Points illustrate feasible choices, not estimated responses.',
- didHeadStart:'Constructed Head Start employment-rate example using the original A/B/C/D sequence. Dashed untreated paths are assumptions; these are not estimates from the reading.',
+ didHeadStart:'Constructed Head Start employment-rate example using the original A/B/C/D sequence. Dashed untreated paths are assumptions. These are not estimates from the reading.',
  didConditional:'Constructed two-location comparison adapted from the Overleaf lesson. Within-location trends and effects are specified for the illustration.',
  didSupport:'Actual generated observations from the zero-effect 300-person experiment. Lowest-quarter baseline-income targeting leaves no comparison observations below the cutoff.',
  ridgePenalty:'Constructed one-standardised-predictor ridge illustration with OLS slope 0.8. The real nine-column model need not follow this one-column formula.',
- variance:'Actual OLS residuals from 420 districts. Gold points average squared residuals in five language-share ranges; these are diagnostic summaries, not a known variance curve.',
+ variance:'Actual OLS residuals from 420 districts. Gold points average squared residuals in five language-share ranges. These are diagnostic summaries, not a known variance curve.',
  penalty:'Constructed one-standardised-predictor illustration with OLS slope 0.8. Equal numerical penalties do not imply equal model complexity across methods.',
  validation:'Training-only cross-validation. The separate test sample is used after the fitting and tuning choices are frozen.',
  prediction:'Actual Stata errors on one fixed split: 280 training and 140 held-out districts. Lower RMSE is better for this prediction task.',
- didObserved:'Actual real sale-price means. The dashed near-group path assumes parallel untreated trends; it is not observed. Near means within three miles of the site.',
+ didObserved:'Actual real sale-price means. The dashed near-group path assumes parallel untreated trends. It is not observed. Near means within three miles of the site.',
  ivSensitivity:'Supporting regression slopes are actual income-controlled estimates. The extra direct tax channel is assumed for sensitivity, not estimated.'
 });
 Object.assign(chartControls,{
@@ -378,7 +378,7 @@ function appliedExtension(scenario,step,value,progress){
   const lassoPoint=showLasso&&step>0?circle(X(l,0,1.2),Y(Math.max(.8-l,0),0,.9),6,gold,1):'';
   s+=visualLayer('penalty-location','emphasize',line(X(l,0,1.2),55,X(l,0,1.2),345,rule,2,'4 4')+ridgePoint+lassoPoint);
   s+=text(840,29,`Ridge ${(.8/(1+l)).toFixed(3)}${showLasso&&step>0?` · Lasso ${Math.max(.8-l,0).toFixed(3)}`:''} · OLS 0.8`,18,'end');
-  return svg(s,showLasso?'Single-standardised-predictor ridge and lasso paths; navy dashed line is the unpenalised slope.':'Single-standardised-predictor ridge path; navy dashed line is the unpenalised slope.');
+  return svg(s,showLasso?'Single-standardised-predictor ridge and lasso paths. The navy dashed line is the unpenalised slope.':'Single-standardised-predictor ridge path. The navy dashed line is the unpenalised slope.');
  }
  if(scenario==='validation'){
   let s=text(450,40,step<2?'Validation uses only the 280 training districts':'Refit on training, then evaluate the separate test sample',23);
@@ -388,7 +388,7 @@ function appliedExtension(scenario,step,value,progress){
    s+=visualLayer('training-fold-'+i,'emphasize',`<rect x="${x}" y="95" width="145" height="95" fill="${held?gold:teal}" opacity=".16" stroke="${held?gold:teal}" stroke-width="3"/>`+
     text(x+72,133,`Fold ${i+1}`,21)+text(x+72,168,held?'Validate':'Fit',18));
   }
-  s+=arrow(450,211,450,250)+text(450,280,step<2?'Rotate folds; compare training-validation errors':'Freeze the fitted models before seeing test errors',21);
+  s+=arrow(450,211,450,250)+text(450,280,step<2?'Rotate folds and compare validation errors':'Freeze the fitted models before seeing test errors',21);
   s+=visualLayer('final-test','emphasize',`<rect x="205" y="315" width="490" height="65" fill="white" stroke="${step<2?rule:gold}" stroke-width="3"/>`+
     text(450,356,step<2?'140 test districts remain untouched':'140 test districts: score frozen predictions',20));
   return svg(s,'Five-fold validation inside training, followed by a separate held-out test evaluation.');
@@ -419,7 +419,7 @@ function appliedExtension(scenario,step,value,progress){
   s+=pathLine([-.015,.015].map(g=>[X(g,-.015,.015),Y(beta(g),-1.8,-.5)]),teal,4);
   const g=Number(value);s+=line(X(0,-.015,.015),55,X(0,-.015,.015),345,rule,2,'5 5')+circle(X(g,-.015,.015),Y(beta(g),-1.8,-.5),7,gold,1);
   s+=text(840,29,`Assumed channel ${g.toFixed(3)} · implied elasticity ${beta(g).toFixed(3)}`,18,'end');
-  return svg(s,'Sensitivity of the controlled IV elasticity to an assumed direct tax channel; the channel is not estimated.');
+  return svg(s,'Sensitivity of the controlled IV elasticity to an assumed direct tax channel. The channel is not estimated.');
  }
  return '';
 }

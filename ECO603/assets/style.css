@@ -136,3 +136,16 @@ body:has(.lesson-player){padding-bottom:165px}.lesson-bar>a{font:16px Arial,sans
 @media(prefers-reduced-motion:reduce){.dag-stage svg path{transition:none}}
 @media(min-width:721px) and (max-width:1799px){.dag-explorer .graph-stage:not(.zoomed) svg{max-height:min(300px,36dvh)}}
 @media(prefers-reduced-motion:reduce){.experiment-trace{display:none}}
+
+/* Keep the spoken label attached to the equation when the available width changes. */
+.concept-lines:has(>.equation-row){container-type:inline-size;min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
+.concept-line.equation-row{display:grid;grid-template-columns:clamp(172px,27%,270px) minmax(0,1fr);align-items:center;column-gap:1em;padding-block:7px}
+.equation-label{font:600 .8em/1.3 Arial,Helvetica,sans-serif;color:#195666}
+.equation-formula{min-width:0;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
+.equation-row .katex{white-space:normal}
+.concept-lines:has(>.equation-row) .concept-line{min-width:0}
+.script-paragraph,.reading section>p,.exercise p,#practice-list p{white-space:pre-line}
+@container (max-width: 800px){
+ .equation-formula{font-size:clamp(16px,5.5cqi,1em)}
+ .concept-line.equation-row{grid-template-columns:minmax(0,1fr);row-gap:4px}
+}

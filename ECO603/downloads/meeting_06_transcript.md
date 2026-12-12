@@ -16,7 +16,7 @@ The simulation distinguishes a short regression omitting ability from a longer r
 
 \(A\) is ability, \(V\) is the other input to \(X\), and \(U\) is unexplained outcome noise.
 
-Let ability and a second noise term be independent standard-normal variables. Define X as ability plus that noise. Define Y as one plus X plus ability plus an independent outcome error. A standard-normal variable has mean zero and variance one; the normal shape is a convenient teaching choice, not a claim about real ability.
+Let ability and a second noise term be independent standard-normal variables. Define X as ability plus that noise. Define Y as one plus X plus ability plus an independent outcome error. A standard-normal variable has mean zero and variance one. The normal shape is a convenient teaching choice, not a claim about real ability.
 
 Ability affects Y directly and is related to X. The constructed model therefore gives a clear omitted-variable problem. Because we choose the population, we can compare estimates with its known coefficients. In real research we do not have that advantage, which is why simulations support understanding rather than prove a real design valid.
 
@@ -28,7 +28,7 @@ Ability affects Y directly and is related to X. The constructed model therefore 
 
 ### 03. Unbiasedness and consistency ask different questions
 
-One concerns an average at a sample size; the other concerns a limit.
+Unbiasedness concerns the average estimate at a given sample size. Consistency concerns its limit.
 
 Imagine repeating a study with a hundred observations. If the average of those estimates equals the target, the estimator is unbiased at that sample size. Now try larger and larger samples. If the estimates gather around the target, the estimator is consistent. A method can start with some bias and still converge to the right value. The short regression in our simulation will illustrate the opposite problem: the estimates can gather tightly around the wrong value.
 
@@ -38,7 +38,7 @@ Unbiasedness: correct repeated-sample mean at a fixed sample size.
 
 Estimator consistency: concentration near the target as sample size grows.
 
-Causal consistency: observed/potential-outcome link; a different use of the word.
+In causal analysis, consistency links the observed outcome to the potential outcome under the treatment received.
 
 ### 04. The law of large numbers stabilises averages
 
@@ -46,13 +46,13 @@ A finite absolute mean means \(E[|Y|]<\infty\). The average size of a draw, igno
 
 Imagine repeatedly drawing independent zero-or-one observations with probability one half of obtaining one. The sample average need not be exactly one half, but as the number of draws grows it concentrates near one half. The law of large numbers gives conditions under which sample averages approach their population means. Independent, identically distributed observations with a finite absolute mean provide one familiar set of sufficient conditions.
 
-A probability limit is the value an estimator concentrates near as sample size grows. Consistency means that this limit equals its target. Averages inside an omitted-variable regression may stabilize perfectly while its coefficient converges to the wrong target. To see why, we must calculate the population relationship retained by the short model. The theorem reduces sampling fluctuation; it does not delete the omitted mechanism.
+A probability limit is the value an estimator concentrates near as sample size grows. Consistency means that this limit equals its target. Averages inside an omitted-variable regression may stabilize perfectly while its coefficient converges to the wrong target. To see why, we must calculate the population relationship retained by the short model. The theorem reduces sampling fluctuation. It does not delete the omitted mechanism.
 
 Law of large numbers: sample averages approach population means under stated conditions.
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=80231d20d26e). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=61b3e8397c79). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -64,7 +64,7 @@ In our experiment, X is A plus V. A and V are independent, each has mean zero an
 
 \(\operatorname{Cov}(X,A)=E[(X-EX)(A-EA)]\)
 
-\(X=A+V:\quad\operatorname{Var}(X)=2,\quad\operatorname{Cov}(X,A)=1\)
+\(\begin{aligned}X&=A+V\\[2pt]\operatorname{Var}(X)&=2\\[2pt]\operatorname{Cov}(X,A)&=1\end{aligned}\)
 
 ### 06. Calculate the wrong limit before simulating it
 
@@ -86,7 +86,7 @@ The graph uses 300 Stata-generated replications at each sample size, 100 and 1,0
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=80231d20d26e). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=61b3e8397c79). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
@@ -122,7 +122,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=80231d20d26e). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=61b3e8397c79). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
@@ -176,7 +176,7 @@ The smaller fit has a staffing estimate of about minus 0.176 and robust standard
 
 The square-root calculation suggests a ratio near two when information per observation is comparable. This one realised subset has its own staffing distribution and residuals, so its ratio need not be exactly two. Report the estimates and sample composition together, and use the design argument to assess their causal meaning.
 
-The smaller sample has 105 observations and the full sample 420, but its regressor mix and realised residuals differ. The observed ratio need not equal the square-root size ratio of two. The 105-district staffing estimate is about -0.176454 with robust SE 0.689649; the 420-district estimate is about -1.101296 with SE 0.432847. Their observed SE ratio is about 1.593286. Report values from your own successful run. The rate approximation requires comparable information and a valid sampling model; neither fit establishes a causal staffing effect.
+The smaller sample has 105 observations and the full sample 420, but its regressor mix and realised residuals differ. The observed ratio need not equal the square-root size ratio of two. The 105-district staffing estimate is about -0.176454 with robust SE 0.689649. The 420-district estimate is about -1.101296 with SE 0.432847. Their observed SE ratio is about 1.593286. Report values from your own successful run. The rate approximation requires comparable information and a valid sampling model. Neither fit establishes a causal staffing effect.
 
 ## Appendix
 
@@ -186,11 +186,11 @@ Further examples, practice and technical derivations for study after the core le
 
 The two properties answer different repeated-sample questions.
 
-Suppose Y observations are independent draws with mean mu and a positive finite variance. Estimating mu using only the first observation is unbiased, because that observation has mean mu. But collecting more unused observations does not make this estimator concentrate near mu; its distribution stays unchanged. It is not consistent when the population has positive variance.
+Suppose Y observations are independent draws with mean mu and a positive finite variance. Estimating mu using only the first observation is unbiased, because that observation has mean mu. But collecting more unused observations does not make this estimator concentrate near mu. Its distribution stays unchanged. It is not consistent when the population has positive variance.
 
 Now use the sample mean plus one divided by n. Its repeated-sample mean is mu plus one divided by n, so it is biased at every finite n. Under a law of large numbers, a result giving conditions for sample averages to approach population averages, the sample mean converges to mu and the added term vanishes, making the estimator consistent. These examples explain why neither finite-sample unbiasedness nor a small standard error alone settles the large-sample question.
 
-\(\widehat\mu_n=Y_1\): \(E\widehat\mu_n=\mu\), \(\operatorname{Var}(\widehat\mu_n)=\sigma^2>0\).
+\(\begin{aligned}\widehat\mu_n&=Y_1\\[2pt]E[\widehat\mu_n]&=\mu\\[2pt]\operatorname{Var}(\widehat\mu_n)&=\sigma^2>0\end{aligned}\)
 
 \(\widetilde\mu_n=\overline Y_n+1/n\): bias \(=1/n\), but \(\widetilde\mu_n\xrightarrow{p}\mu\).
 
@@ -222,11 +222,11 @@ The scaled O L S estimation error has two parts. The inverse sample second-momen
 
 The asymptotic covariance of the scaled estimator is Q inverse, times S, times Q inverse. Asymptotic describes what happens as the sample grows. Dividing this matrix by n gives the large-sample covariance approximation for the original coefficient estimates.
 
-\(Q=E[x_ix_i\prime]\), \(E[x_iu_i]=0\), \(S=E[u_i^2x_ix_i\prime]\).
+\(\begin{aligned}Q&=E[x_i x_i^{\prime}]\\[2pt]E[x_i u_i]&=0\\[2pt]S&=E[u_i^2 x_i x_i^{\prime}]\end{aligned}\)
 
-\(\sqrt n(\widehat\beta-\beta)=[n^{-1}\sum_ix_ix_i\prime]^{-1}n^{-1/2}\sum_ix_iu_i\).
+\(\sqrt n(\widehat\beta-\beta)=[n^{-1}\sum_ix_ix_i^{\prime}]^{-1}n^{-1/2}\sum_ix_iu_i\).
 
-\(\sqrt n(\widehat\beta-\beta)\xrightarrow{d}N(0,Q^{-1}SQ^{-1})\); approximate covariance \(Q^{-1}SQ^{-1}/n\).
+\(\begin{aligned}\sqrt n(\widehat\beta-\beta)&\xrightarrow{d}N(0,Q^{-1}SQ^{-1})\\[2pt]\operatorname{Var}(\widehat\beta)&\approx\dfrac{Q^{-1}SQ^{-1}}{n}\end{aligned}\)
 
 ### 18. Count the restrictions before choosing an LM reference
 

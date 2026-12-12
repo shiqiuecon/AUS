@@ -8,7 +8,7 @@ Use persistence and stationarity to decide what a fitted time-series relationshi
 
 How long does a shock last? Does the distribution stay stable? Can yesterday’s information improve today’s prediction?
 
-A lagged outcome can carry a shock forward for several periods. Our next question is whether this propagation settles into a stable process and whether past information still helps predict the remaining error. Stationarity concerns stability of distributions or moments; weak dependence concerns restrictions on information shared across distant dates.
+A lagged outcome can carry a shock forward for several periods. Our next question is whether this propagation settles into a stable process and whether past information still helps predict the remaining error. Stationarity concerns stability of distributions or moments. Weak dependence concerns restrictions on information shared across distant dates.
 
 We now introduce an autoregressive model, which predicts an outcome using its own past values. We compare a fading response with a random walk, in which new shocks accumulate permanently, and then examine a finite-memory moving-average example. We then make dynamic completeness explicit. These are assumptions and modelling questions, not conclusions that follow from seeing a smooth line in the data.
 
@@ -50,13 +50,13 @@ Moment statements require the corresponding moments to exist.
 
 Strict stationarity means that every finite collection of observations has the same joint distribution after a common shift in its dates. Covariance stationarity asks only for a constant finite mean and variance, and for covariance between dates to depend on their distance rather than their calendar location.
 
-In the notation, gamma of h denotes covariance between observations h periods apart; gamma of zero is the variance. Strict stationarity with finite second moments implies covariance stationarity. Without those moments, the mean and variance may not even exist. Neither definition alone supplies every dependence condition needed for a central limit theorem. In an applied model with deterministic trends or seasonal terms, the relevant stability claim may concern the remaining process after those terms have been accounted for.
+In the notation, gamma of h denotes covariance between observations h periods apart. Gamma of zero is the variance. Strict stationarity with finite second moments implies covariance stationarity. Without those moments, the mean and variance may not even exist. Neither definition alone supplies every dependence condition needed for a central limit theorem. In an applied model with deterministic trends or seasonal terms, the relevant stability claim may concern the remaining process after those terms have been accounted for.
 
-Strict: \((Y_{t_1},\ldots,Y_{t_m})\) and \((Y_{t_1+h},\ldots,Y_{t_m+h})\) share a distribution.
+Strict stationarity means \((Y_{t_1},\ldots,Y_{t_m})\) and \((Y_{t_1+h},\ldots,Y_{t_m+h})\) have the same distribution for every choice of dates and shift \(h\).
 
-Covariance stationary: \(EY_t=\mu\), \(\operatorname{Var}(Y_t)=\gamma(0)<\infty\), \(\operatorname{Cov}(Y_t,Y_{t-h})=\gamma(h)\).
+\(\begin{aligned}E[Y_t]&=\mu\\[2pt]\operatorname{Var}(Y_t)&=\gamma(0)<\infty\\[2pt]\operatorname{Cov}(Y_t,Y_{t-h})&=\gamma(h)\end{aligned}\)
 
-Stationarity and sufficient weak-dependence conditions are distinct.
+The three moment conditions define covariance stationarity. Check weak dependence separately.
 
 ### 05. A moving-average example makes shared shocks visible
 
@@ -70,7 +70,7 @@ Take theta equal to one half and set the shock variance to one. The series has v
 
 \(Y_t=e_t+\theta e_{t-1}\), with iid mean-zero shocks of variance \(\sigma^2\).
 
-\(\gamma(0)=(1+\theta^2)\sigma^2\), \(\gamma(1)=\theta\sigma^2\), \(\gamma(h)=0\) for \(|h|\ge2\).
+\(\begin{aligned}\gamma(0)&=(1+\theta^2)\sigma^2\\[2pt]\gamma(1)&=\theta\sigma^2\\[2pt]\gamma(h)&=0\quad\text{for } |h|\ge 2\end{aligned}\)
 
 At \(\theta=0.5,\sigma^2=1\): \(\rho(1)=0.5/1.25=0.4\).
 
@@ -94,7 +94,7 @@ If \(Y_0=0\), \(\operatorname{Var}(Y_t)=t\sigma^2\)
 
 Use \(Y_t=a+\rho Y_{t-1}+\beta X_t+\varepsilon_t\) with \(|\rho|<1\). Here \(\Delta Y_h\) compares two paths at the same date.
 
-Now add a current input to the autoregression, with input coefficient 0.2 and rho equal to 0.6. In Week Nine we added input slopes. Now each outcome also feeds into the next one. Compare two paths at the same date. Raise the input by one permanently, hold other inputs and innovations fixed, and start both paths at the same previous outcome. The fitted difference is 0.2 immediately. Next it is 0.6 times 0.2 plus 0.2, or 0.32; after that it is 0.392.
+Now add a current input to the autoregression, with input coefficient 0.2 and rho equal to 0.6. In Week Nine we added input slopes. Now each outcome also feeds into the next one. Compare two paths at the same date. Raise the input by one permanently, hold other inputs and innovations fixed, and start both paths at the same previous outcome. The fitted difference is 0.2 immediately. Next it is 0.6 times 0.2 plus 0.2, or 0.32. After that it is 0.392.
 
 As the path settles, the same long-run difference appears on both sides of the recursion. Call it delta Y. Then delta Y equals 0.6 times delta Y plus 0.2. Solving gives 0.5. More generally, the stable long-run multiplier is beta divided by one minus rho. This argument needs stability and a permanent input path. It is different from summing only the directly included input-lag coefficients.
 
@@ -164,7 +164,7 @@ Weak dependence: sufficiently distant information becomes weak enough for the st
 
 Stationarity alone does not guarantee that time averages behave like independent draws.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=80231d20d26e). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=61b3e8397c79). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Dynamic completeness is a conditional-mean claim
 
@@ -208,7 +208,7 @@ Follow the calculation and interpret its units.
 
 The first lag removes the initial observation, leaving 107 months. The lagged log-accident coefficient is about 0.332658, with four-month Newey–West SE 0.107125, matching the adjoining dynamic-model output.
 
-This coefficient compares current log accidents at different previous-month values, holding the included calendar and policy inputs fixed. A one-percent difference in previous accidents corresponds locally to about a 0.333-percent difference in the exponentiated current fit. This describes the fitted dynamic relationship; a causal response still requires the model's exogeneity conditions.
+This coefficient compares current log accidents at different previous-month values, holding the included calendar and policy inputs fixed. A one-percent difference in previous accidents corresponds locally to about a 0.333-percent difference in the exponentiated current fit. This describes the fitted dynamic relationship. A causal response still requires the model's exogeneity conditions.
 
 An autoregressive coefficient between minus one and one is compatible with stability of this specified part of the model. Its estimated value does not establish stationarity of the whole data-generating process or prove that all relevant past information has been included.
 
@@ -292,7 +292,7 @@ A high fit can come from unrelated persistent paths. Ask whether the regression 
 
 Follow the calculation and interpret its units.
 
-Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties; differencing every series automatically is also not a substitute for reasoning.
+Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties. Differencing every series automatically is also not a substitute for reasoning.
 
-Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties; differencing every series automatically is also not a substitute for reasoning.
+Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties. Differencing every series automatically is also not a substitute for reasoning.
 

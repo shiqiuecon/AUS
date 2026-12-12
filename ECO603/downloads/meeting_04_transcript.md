@@ -20,9 +20,9 @@ Save the score differences the controls do not predict.
 
 To isolate the score variation beyond the controls, first fit score using language share, income and an intercept, leaving staffing out. For each district, subtract this fitted score from its observed score. Call the resulting score remainder rY. It is measured in score points and can be positive or negative.
 
-The hat over the linear prediction in the displayed notation means an estimated value from that supporting regression. It does not claim that every feature of the true conditional mean is exactly linear. This first subtraction removes the part that the specified control columns reproduce in the sample. We next perform a matching subtraction for staffing; both must use the same observations and controls.
+The hat over the linear prediction in the displayed notation means an estimated value from that supporting regression. It does not claim that every feature of the true conditional mean is exactly linear. This first subtraction removes the part that the specified control columns reproduce in the sample. We next perform a matching subtraction for staffing. Both must use the same observations and controls.
 
-Fit score on the control columns; save \(rY_i=Y_i-\widehat Y_{i,controls}\).
+Regress the score on the controls and save the residual \(rY_i=Y_i-\widehat Y_{i,\mathrm{controls}}\).
 
 rY remains in score points.
 
@@ -136,7 +136,7 @@ Regress wages on an intercept and experience and save the residuals. Regress sch
 
 The random object changes.
 
-A distribution describes the possible values of a random quantity and how often they occur. The distribution of district scores concerns variation among districts. An estimator is a rule that calculates a coefficient from sample data; an estimate is the numerical value it gives in one sample. Its sampling distribution describes the slopes that rule would produce across repeated comparable samples.
+A distribution describes the possible values of a random quantity and how often they occur. The distribution of district scores concerns variation among districts. An estimator is a rule that calculates a coefficient from sample data. An estimate is the numerical value it gives in one sample. Its sampling distribution describes the slopes that rule would produce across repeated comparable samples.
 
 These are different objects. A large spread of scores does not itself tell us how much the estimated slope varies across samples. Sample size, error variation and usable regressor variation all matter for the estimator's spread. We use repeated samples as a way to understand uncertainty even though the empirical study usually provides one observed dataset.
 
@@ -150,7 +150,7 @@ With \(k\) slopes and one intercept, \(p=k+1\). For 420 districts and 3 slopes, 
 
 For the three equally likely numbers zero, one and two, the mean is one. Their squared distances from the mean are one, zero and one. Averaging gives a variance of two thirds. The square root, about 0.816, is the standard deviation and has the original units. Variance has squared units.
 
-The same calculation can describe scores across districts or coefficient estimates across repeated samples. These are different distributions. A standard error estimates the standard deviation of an estimator, not the standard deviation of individual outcomes. We do not observe all repeated samples, so we use a formula justified by assumptions about sampling and the errors. Degrees of freedom count independent residual directions left after fitting parameters; a regression with n observations and p nonredundant fitted coefficients, including the intercept, has n minus p residual degrees of freedom.
+The same calculation can describe scores across districts or coefficient estimates across repeated samples. These are different distributions. A standard error estimates the standard deviation of an estimator, not the standard deviation of individual outcomes. We do not observe all repeated samples, so we use a formula justified by assumptions about sampling and the errors. Degrees of freedom count independent residual directions left after fitting parameters. A regression with n observations and p nonredundant fitted coefficients, including the intercept, has n minus p residual degrees of freedom.
 
 For equally likely values \(0,1,2\), the mean is 1 and the variance is \((1+0+1)/3=2/3\).
 
@@ -208,7 +208,7 @@ High correlation is different from exact dependence.
 
 Multicollinearity describes strong linear relationships among regressors. With exact dependence, separate coefficients cannot be estimated. With strong but imperfect relationships, OLS can still be unbiased under exogeneity, but some coefficients may be imprecise because little independent variation remains.
 
-For example, including income measured in dollars and the same income divided by one thousand creates exact dependence. Including income and a related but distinct education measure creates a different issue. The first is a redundant equation; the second may be a legitimate but demanding comparison. Always connect the numerical diagnostic to the variables' definitions.
+For example, including income measured in dollars and the same income divided by one thousand creates exact dependence. Including income and a related but distinct education measure creates a different issue. The first is a redundant equation. The second may be a legitimate but demanding comparison. Always connect the numerical diagnostic to the variables' definitions.
 
 Multicollinearity describes strong linear relationships among regressors.
 
@@ -232,7 +232,7 @@ BLUE means best linear unbiased estimator.
 
 It measures linear overlap among included regressors.
 
-The variance inflation factor, VIF, describes how much a regressor overlaps linearly with the other included regressors. Choose regressor j, predict it from the other regressors and an intercept, and call that supporting regression's fit R subscript j squared. The factor is one divided by one minus that R squared. A value near one indicates little overlap; it grows when the other columns predict most of the regressor's variation.
+The variance inflation factor, VIF, describes how much a regressor overlaps linearly with the other included regressors. Choose regressor j, predict it from the other regressors and an intercept, and call that supporting regression's fit R subscript j squared. The factor is one divided by one minus that R squared. A value near one indicates little overlap. It grows when the other columns predict most of the regressor's variation.
 
 In the conventional equal-error-variance formula, this overlap inflates the coefficient's variance relative to otherwise comparable separate regressor variation. It is not a universal model-selection threshold. Removing a needed common-cause control because its VIF is large can make the causal comparison worse. Use the diagnostic to explain limited separate information, then consider more informative data or another design.
 
@@ -292,9 +292,9 @@ Residualisation is a way to calculate an adjusted linear slope. It does not auth
 
 Return to the control-selection discussion. First decide which comparison is justified by the economic timing and mechanism. Then use FWL to understand how that specified regression estimates its slope. The order matters: a precise computational identity cannot choose the causal model for us.
 
-In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables; it does not certify that the remaining variation is unrelated to every omitted outcome determinant.
+In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -322,9 +322,9 @@ Now use the natural log of income. For positive income, this is the power to whi
 
 A reproducible result needs both a calculation and an interpretation.
 
-The residual staffing coefficient and the full-model staffing coefficient both equal about −0.068776 on the same observations. rx measures staffing minus its fitted prediction from the controls; ry measures score minus its prediction from those same controls.
+The residual staffing coefficient and the full-model staffing coefficient both equal about −0.068776 on the same observations. rx measures staffing minus its fitted prediction from the controls. ry measures score minus its prediction from those same controls.
 
-The manual fit prints standard error 0.275915, while the full fit prints 0.290160. These use different uncertainty procedures. A standard error estimates repeated-sample spread; FWL guarantees the coefficient identity without guaranteeing that every manual spread calculation matches. Use the complete model’s justified uncertainty calculation when reporting that model. Neither matching coefficients nor small residuals establish a causal staffing comparison.
+The manual fit prints standard error 0.275915, while the full fit prints 0.290160. These use different uncertainty procedures. A standard error estimates repeated-sample spread. FWL guarantees the coefficient identity without guaranteeing that every manual spread calculation matches. Use the complete model’s justified uncertainty calculation when reporting that model. Neither matching coefficients nor small residuals establish a causal staffing comparison.
 
 Now replace income with its natural log in all three regressions. The full and partialled staffing slopes both equal -0.385338 on 420 districts. The full-model robust SE is 0.289855. Removing different control columns would not be the same FWL calculation.
 
@@ -342,7 +342,7 @@ Full rank means each regressor adds some variation beyond the other columns, inc
 
 We can now separate the calculation of an OLS coefficient from its repeated-sample properties. Full rank makes the sample solution unique, zero conditional mean supports unbiasedness, and additional variance assumptions determine the conventional precision formula.
 
-The next meeting uses these ideas for confidence intervals and hypothesis tests. A confidence interval is a range from a procedure intended to cover the coefficient at a stated rate across repeated samples. A hypothesis test assesses a specified population restriction using sample evidence and a reference rule. A causal interpretation still needs the earlier argument about the economic comparison; an interval describes uncertainty around the coefficient in a specified model.
+The next meeting uses these ideas for confidence intervals and hypothesis tests. A confidence interval is a range from a procedure intended to cover the coefficient at a stated rate across repeated samples. A hypothesis test assesses a specified population restriction using sample evidence and a reference rule. A causal interpretation still needs the earlier argument about the economic comparison. An interval describes uncertainty around the coefficient in a specified model.
 
 From OLS properties to statistical inference
 
@@ -378,11 +378,11 @@ Matrix multiplication forms the product sums in the normal equations. Multiplyin
 
 The displayed estimator solves these equations when the columns of X are linearly independent. This means none is an exact combination of the others. We call this full column rank. Under this condition X prime X is invertible. Its inverse undoes multiplication by X prime X. The compact formula computes the same coefficients we found by using the sums.
 
-\(y=X\beta+u\); \(X:n\times p\), \(\beta:p\times1\), \(p=k+1\).
+\(\begin{aligned}y&=X\beta+u\\[2pt]X&\in\mathbb R^{n\times p}\\[2pt]\beta&\in\mathbb R^{p\times 1}\\[2pt]p&=k+1\end{aligned}\)
 
-Normal equations: \(X\prime(y-X\widehat\beta)=0\).
+Normal equations: \(X^{\prime}(y-X\widehat\beta)=0\).
 
-Under full column rank, \(\widehat\beta=(X\prime X)^{-1}X\prime y\).
+Under full column rank, \(\widehat\beta=(X^{\prime} X)^{-1}X^{\prime} y\).
 
 ### 29. The residual-maker gives a compact FWL proof
 
@@ -392,11 +392,11 @@ Let x be the staffing column and let Z contain the intercept and the other contr
 
 The residual-maker is symmetric, meaning its transpose equals itself, and idempotent, meaning that applying it twice changes nothing further. It also removes Z exactly. Minimising the full squared-error criterion over the coefficients on Z therefore leaves a criterion using M sub Z times y and M sub Z times x. Its one-regressor normal equation gives the displayed FWL coefficient. This proves the coefficient identity, while uncertainty still needs assumptions about error variation and an accounting of every fitted coefficient.
 
-\(P_Z=Z(Z\prime Z)^{-1}Z\prime\), \(M_Z=I-P_Z\); \(M_ZZ=0\).
+\(\begin{aligned}P_Z&=Z(Z^{\prime}Z)^{-1}Z^{\prime}\\[2pt]M_Z&=I-P_Z\\[2pt]M_Z Z&=0\end{aligned}\)
 
-\(M_Z\prime=M_Z\), \(M_Z^2=M_Z\).
+\(\begin{aligned}M_Z^{\prime}&=M_Z\\[2pt]M_Z^2&=M_Z\end{aligned}\)
 
-\(\widehat\beta_x=(x\prime M_Zx)^{-1}x\prime M_Zy\).
+\(\widehat\beta_x=(x^{\prime} M_Zx)^{-1}x^{\prime} M_Zy\)
 
 ### 30. The estimator-error identity shows where unbiasedness comes from
 
@@ -478,7 +478,7 @@ The observed allocation rule R helps explain staffing. Unmeasured needs U affect
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 

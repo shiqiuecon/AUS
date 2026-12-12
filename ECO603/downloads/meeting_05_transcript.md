@@ -10,7 +10,7 @@ A decision needs magnitude and uncertainty.
 
 Suppose a ministry would consider a staffing change worthwhile only if it improved learning by a meaningful amount relative to its cost. A fitted coefficient alone cannot say how accurately the sample measures that amount. Another comparable sample could give a different estimate. Statistical inference uses the sample and stated assumptions to quantify that uncertainty and assess claims about a population quantity.
 
-We continue with the same staffing contrast and outcome units, then build a standard error, an interval and a test in that order of reasoning. An interval helps describe which magnitudes remain compatible with the estimated uncertainty. A test evaluates a specific proposed coefficient under a reference model. The decision also needs a credible causal comparison and a practical benefit threshold; neither is supplied by the software's uncertainty columns.
+We continue with the same staffing contrast and outcome units, then build a standard error, an interval and a test in that order of reasoning. An interval helps describe which magnitudes remain compatible with the estimated uncertainty. A test evaluates a specific proposed coefficient under a reference model. The decision also needs a credible causal comparison and a practical benefit threshold. Neither is supplied by the software's uncertainty columns.
 
 Question: how accurately does the sample measure the relevant magnitude?
 
@@ -54,7 +54,7 @@ Heteroskedasticity-robust inference instead permits different error variances. I
 
 Exact conventional t/F: normal, independent, equal-variance errors under the linear model.
 
-Robust: large-sample approximation allowing unequal variance; dependence needs separate treatment.
+Robust inference allows unequal variance in large samples. Dependence needs separate treatment.
 
 ### 05. State the reference distribution before choosing a critical value
 
@@ -84,13 +84,18 @@ Approximate 95% interval with a justified normal reference: \(\widehat\beta\pm1.
 
 The direction of the alternative changes the tail probability.
 
-A two-sided alternative asks whether a coefficient differs from a stated value in either direction. A one-sided alternative asks whether it is greater, or whether it is smaller. For a greater-than alternative, a large positive test statistic is evidence against the null; a large negative statistic is not evidence in the proposed direction.
+A two-sided alternative asks whether a coefficient differs from a stated value in either direction. A one-sided alternative asks whether it is greater, or whether it is smaller. For a greater-than alternative, a large positive test statistic is evidence against the null. A large negative statistic is not evidence in the proposed direction.
 
-Specify that direction before observing the estimated sign. The p-value is the appropriate reference-distribution tail probability under the null, not the probability that the null is true. Under a symmetric continuous reference, a correctly directed one-sided p-value is half the two-sided value; a statistic in the opposite direction has a large one-sided p-value. The economic meaning of the tested value and the model's assumptions remain part of the result.
+Specify that direction before observing the estimated sign. The p-value is the appropriate reference-distribution tail probability under the null, not the probability that the null is true. Under a symmetric continuous reference, a correctly directed one-sided p-value is half the two-sided value. A statistic in the opposite direction has a large one-sided p-value. The economic meaning of the tested value and the model's assumptions remain part of the result.
 
-Two-sided: \(H_1:\beta_j\ne b_j^0\); upper-sided: \(H_1:\beta_j>b_j^0\).
+Two-sided alternative
+\(H_1\colon\beta_j\ne b_j^0\)
 
-Upper-sided p-value: \(P(T\ge t_{obs}\mid H_0)\).
+Upper-sided alternative
+\(H_1\colon\beta_j>b_j^0\)
+
+Upper-tail p-value
+\(\Pr(T\ge t_{\mathrm{obs}}\mid H_0)\)
 
 Choose the direction before inspecting the estimate.
 
@@ -165,7 +170,7 @@ Select prior education as a control in the training diagram. Which alternative r
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -187,7 +192,7 @@ Ask whether language share and district income both have zero coefficients once 
 
 In Stata, test el income tests those two zero coefficients together after the full regression. Read the two restrictions first. The displayed F statistic measures the joint departure from zero relative to the full model's estimated uncertainty. Its p-value rounds to zero at the displayed precision, meaning very strong evidence against this joint null under the reference assumptions.
 
-Two separate p-values do not implement the same combined decision rule. This table uses the conventional common-variance model. The next slide derives its loss-of-fit calculation; later we allow unequal variance in a robust joint test.
+Two separate p-values do not implement the same combined decision rule. This table uses the conventional common-variance model. The next slide derives its loss-of-fit calculation. Later we allow unequal variance in a robust joint test.
 
 Example joint null: \(H_0:\beta_{el}=0,\ \beta_{income}=0\).
 
@@ -209,7 +214,7 @@ Use the reference distribution justified by the covariance assumptions.
 
 The models are nested if imposing the restrictions on model \(U\) gives model \(R\).
 
-The restricted model imposes the null equalities; the unrestricted model allows the corresponding coefficients to vary. Both must use the same outcome and observations. SSR is the sum of squared residuals. For a constructed example, let restricted SSR be 110, unrestricted SSR be 100, and let two restrictions remove two parameters. With 100 observations and five unrestricted coefficients, divide the SSR increase per restriction, five, by unrestricted SSR per residual degree of freedom, 100 divided by 95. The F statistic is 4.75.
+The restricted model imposes the null equalities. The unrestricted model allows the corresponding coefficients to vary. Both must use the same outcome and observations. SSR is the sum of squared residuals. For a constructed example, let restricted SSR be 110, unrestricted SSR be 100, and let two restrictions remove two parameters. With 100 observations and five unrestricted coefficients, divide the SSR increase per restriction, five, by unrestricted SSR per residual degree of freedom, 100 divided by 95. The F statistic is 4.75.
 
 The general formula uses q for the number of restrictions and p subscript U for all unrestricted coefficients, including the intercept. The classical F reference needs the conventional model assumptions. With unequal variance or dependence, use an appropriately estimated covariance and a justified joint test rather than treating a mechanical SSR calculation as universally valid.
 
@@ -277,7 +282,7 @@ At the 5% level, reject because \(2.5>1.96\). The two-sided normal p-value is ab
 
 Statistical significance and practical value answer different questions.
 
-A statistically significant result passes a chosen testing threshold. A practically important result is large enough, in its application, to matter for a decision. A tiny effect can be estimated very precisely in a large sample; a meaningful effect can remain uncertain in a noisy sample.
+A statistically significant result passes a chosen testing threshold. A practically important result is large enough, in its application, to matter for a decision. A tiny effect can be estimated very precisely in a large sample. A meaningful effect can remain uncertain in a noisy sample.
 
 For a staffing decision, translate the slope into a feasible ratio change and compare the implied learning difference with costs and relevant alternatives. A point estimate is the single numerical coefficient reported from the sample. Report its interval as well. The policy reader should be able to see both the range of values consistent with the model and the scale of the decision being considered.
 
@@ -375,7 +380,7 @@ Use the fitted two-student gain to assess a null gain of one score point, rather
 
 A reproducible result needs both a calculation and an interpretation.
 
-The robust staffing estimate is -1.101296, with SE 0.432847. The approximate interval is [-1.9497, -0.2529] score points per additional student per teacher. Multiplying the slope by minus two gives 2.2026 points; its SE is 0.8657, because scaling by a constant scales the SE by its absolute value.
+The robust staffing estimate is -1.101296, with SE 0.432847. The approximate interval is [-1.9497, -0.2529] score points per additional student per teacher. Multiplying the slope by minus two gives 2.2026 points. Its SE is 0.8657, because scaling by a constant scales the SE by its absolute value.
 
 These calculations quantify uncertainty under the model and inference assumptions. Stata's finite-degree-of-freedom interval can differ slightly from the 1.96 approximation. A recommendation also needs a credible causal comparison, the outcome's educational importance, staffing costs and the relevant population. Rejecting a zero slope does not supply those additional pieces of the decision.
 

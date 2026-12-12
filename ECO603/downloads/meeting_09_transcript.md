@@ -10,7 +10,7 @@ Begin with a dated outcome and a plausible alternative explanation.
 
 Traffic accidents can change after a law for several reasons: policy, travel volume, employment conditions or the time of year. A before-and-after difference combines these influences. Time-series regression uses observations ordered through time to describe a more specific comparison.
 
-Our data are monthly California accident totals from January 1981 through December 1989. A trend is a gradual time pattern; seasonality is a pattern recurring at the same calendar positions, such as each December. We will identify these patterns, write an equation with explicit timing and inspect actual output. The main question is what the controls explain and what assumption is still needed to describe a policy effect. The calendar must be understood before a coefficient is interpreted.
+Our data are monthly California accident totals from January 1981 through December 1989. A trend is a gradual time pattern. Seasonality is a pattern recurring at the same calendar positions, such as each December. We will identify these patterns, write an equation with explicit timing and inspect actual output. The main question is what the controls explain and what assumption is still needed to describe a policy effect. The calendar must be understood before a coefficient is interpreted.
 
 ### 02. A time-only policy variable compares dates
 
@@ -48,7 +48,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 ### 05. Contemporaneous exogeneity concerns the current regressor vector
 
@@ -142,7 +142,7 @@ Let Y be log accidents and X be the unemployment rate, recorded in percentage po
 
 Our notation changes here. The intercept is a. The subscripts on the slopes now count months of delay. Beta zero is the impact coefficient: the fitted current log-accident difference for a one-percentage-point current unemployment difference, with the other included X values and controls fixed. Beta one and beta two multiply unemployment from one and two months earlier.
 
-The lag coefficients describe additional dated associations. A causal response interpretation requires that the sequence of X variation and error conditions support it. A lagged regressor is not automatically exogenous because its date is earlier; omitted persistent conditions can connect it with the current error.
+The lag coefficients describe additional dated associations. A causal response interpretation requires that the sequence of X variation and error conditions support it. A lagged regressor is not automatically exogenous because its date is earlier. Omitted persistent conditions can connect it with the current error.
 
 \(Y_t=a+\beta_0X_t+\beta_1X_{t-1}+\beta_2X_{t-2}+\text{controls}+u_t\)
 
@@ -182,7 +182,7 @@ The four-lag option here includes error-related covariance information through f
 
 Newey–West/HAC: allow suitable unequal spread and time dependence in uncertainty estimation.
 
-Four covariance lags here mean four months; the mean equation is unchanged.
+Four covariance lags cover four months here. The mean equation stays the same.
 
 ### 16. Read the observed lag estimates
 
@@ -234,7 +234,7 @@ With highest lag \(q=2\), testing the current slope and both lag slopes together
 
 In the finite distributed-lag model, let beta zero through beta q be the current and lagged input coefficients. A joint test that all are zero asks whether the input has any modelled response at those horizons. Their sum is called the long-run propensity in this finite-lag model. A test that this sum is zero asks whether a permanent one-unit input change has zero eventual fitted effect in this model.
 
-Positive early and negative later coefficients can sum to zero even though there is a substantial temporary response. A scalar sum needs its covariance-based standard error; the joint restriction needs the covariance of the entire coefficient vector. Use the same sample and the uncertainty procedure justified for the dated observations. Neither test independently establishes that the input change was an exogenous intervention.
+Positive early and negative later coefficients can sum to zero even though there is a substantial temporary response. A scalar sum needs its covariance-based standard error. The joint restriction needs the covariance of the entire coefficient vector. Use the same sample and the uncertainty procedure justified for the dated observations. Neither test independently establishes that the input change was an exogenous intervention.
 
 No response at any included lag: \(H_0:\beta_0=\cdots=\beta_q=0\).
 
@@ -272,9 +272,9 @@ For a one-month increase, follow the three dated fitted responses. This finite-l
 
 Now use the same 105 months for both extension fits. Retain the trend, month indicators and four-month Newey–West covariance. Both lag sums are close to minus 0.02171. The table retains extra digits so you can check the calculation.
 
-The two-lag standard error is about 0.00425; the three-lag standard error is about 0.00422. These results change very little when we add the third lag. Because the observations, other controls and covariance rule are fixed, we can attribute that comparison to the added lag. A causal interpretation still needs the exogeneity argument.
+The two-lag standard error is about 0.00425. The three-lag standard error is about 0.00422. These results change very little when we add the third lag. Because the observations, other controls and covariance rule are fixed, we can attribute that comparison to the added lag. A causal interpretation still needs the exogeneity argument.
 
-Common 105 months: two-lag sum \(-0.021710\); three-lag sum \(-0.021707\).
+Using the same 105 months, the two-lag sum is \(-0.021710\) and the three-lag sum is \(-0.021707\).
 
 Four-month HAC SEs: \(0.004251\) and \(0.004219\).
 
@@ -322,7 +322,7 @@ Current unexpected accident causes can affect current accidents and hence next m
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=80231d20d26e). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
@@ -364,7 +364,7 @@ For the accident application, describe dated unemployment associations rather th
 
 The dated-input DAG adapts the earlier ECO603 distributed-lag diagram. An earlier input can change the outcome directly and through later input values. Holding the later inputs fixed isolates a different route from allowing the input process to propagate naturally. An innovation means a new unpredictable input change here. If that change also moves future inputs, trace its entire input path rather than reading one partial lag coefficient as its total response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 ### 30. DAG practice: partial lag effect or propagated input change?
 
@@ -374,7 +374,7 @@ An earlier input influences the outcome directly and by changing later input val
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=80231d20d26e). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=61b3e8397c79). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
@@ -384,7 +384,7 @@ Explain what conditioning changes in this stated graph.
 
 Holding both later inputs fixed blocks the routes through those input nodes. The direct earlier-input-to-current-outcome route remains. Its partial contrast differs from an intervention that also changes later values of the input process.
 
-For a propagated innovation, trace the resulting entire input path and combine it with the distributed-lag coefficients. For a one-period imposed regressor increase, specify that all other dates remain fixed. A sum of lag coefficients is meaningful for the stated path and model; the word shock alone does not define which path was changed.
+For a propagated innovation, trace the resulting entire input path and combine it with the distributed-lag coefficients. For a one-period imposed regressor increase, specify that all other dates remain fixed. A sum of lag coefficients is meaningful for the stated path and model. The word shock alone does not define which path was changed.
 
-Holding both later inputs fixed blocks the routes through those input nodes. The direct earlier-input-to-current-outcome route remains. Its partial contrast differs from an intervention that also changes later values of the input process. For a propagated innovation, trace the resulting entire input path and combine it with the distributed-lag coefficients. For a one-period imposed regressor increase, specify that all other dates remain fixed. A sum of lag coefficients is meaningful for the stated path and model; the word shock alone does not define which path was changed.
+Holding both later inputs fixed blocks the routes through those input nodes. The direct earlier-input-to-current-outcome route remains. Its partial contrast differs from an intervention that also changes later values of the input process. For a propagated innovation, trace the resulting entire input path and combine it with the distributed-lag coefficients. For a one-period imposed regressor increase, specify that all other dates remain fixed. A sum of lag coefficients is meaningful for the stated path and model. The word shock alone does not define which path was changed.
 

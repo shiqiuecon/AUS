@@ -1,9 +1,9 @@
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
-import {data,escapeHTML as e,typeset,url} from './common.mjs?v=82d1f092741c';
-import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=1c3647611397';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=f5bd4c201b70';
-import {openExperiment} from './experiment-view.mjs?v=e3a0ad502dbd';
-import {bindPlotControls,plotAction} from './plot-controls.mjs?v=d9f4538d6c10';
+import {data,escapeHTML as e,typeset,url} from './common.mjs?v=fa386f321f8c';
+import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=070867aca16c';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=1a617133da7b';
+import {openExperiment} from './experiment-view.mjs?v=ee83a9ffd654';
+import {bindPlotControls,plotAction} from './plot-controls.mjs?v=f22f0181daf9';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
 const {params,key,previous}=courseLocation(data,location.search),lesson=data.lessons[key];
