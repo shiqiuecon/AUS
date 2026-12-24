@@ -29,7 +29,7 @@ header .download-actions a{font-size:13px;text-decoration:underline;line-height:
 .stage.zoomed .slide-surface{width:calc(100% * var(--zoom));max-width:none}
 .slide-focus-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .slide-focus-layer[hidden]{display:none}
-.slide-focus-mark{position:absolute;border:2px solid #b88016;border-left:4px solid #b88016;border-radius:4px;background:rgba(245,196,76,.17);mix-blend-mode:multiply;box-sizing:border-box}
+.slide-focus-mark{position:absolute;border:0;outline:clamp(1px,.12vw,2px) solid #b88016;border-radius:2px;background:rgba(245,196,76,.17);mix-blend-mode:multiply;box-sizing:border-box}
 @media screen and (min-width:981px){
  .lesson-layout:not(.script-hidden) .stage:not(.zoomed){width:min(100%,calc((100svh - 200px)*16/9));max-height:none;justify-self:center}
 }
