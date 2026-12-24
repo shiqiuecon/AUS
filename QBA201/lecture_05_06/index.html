@@ -16,8 +16,68 @@
 .qba-point-current{outline:2px solid #b17d1d;outline-offset:3px;background-color:#d6a84b1a!important}
 @media(max-width:900px),(max-height:560px){.stage.zoomed .qba-highlight-surface{min-width:720px}}
 @media print{.qba-point-overlay{display:none!important}.qba-point-current{outline:none!important;background-color:transparent!important}.qba-highlight-surface{width:100%!important;min-width:0!important}}
+</style><style>#phone-head,.phone-bar,.phone-pan,.phone-tray{display:none}
+@media screen and (max-width:760px){
+body{background:#edf2f6}
+body>header,.player .status,.player .status-row,.player .settings,.player .playback-options,.script-eyebrow,.script-instruction,#close-script,.phone-tray label[for=zoom],.phone-tray #zoom{display:none!important}
+#phone-head{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#153451;color:white;border-bottom:3px solid #d8ac53;padding:0 12px;min-height:52px;font:600 14px system-ui}
+#phone-head a,#phone-head button{color:white;background:none;border:none;font:500 14px system-ui;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0}
+#magnify:before{content:'⤢';margin-right:5px;font-size:21px}
+body .lesson-layout,body .lesson-layout.script-hidden{width:100%;max-width:none;margin:0 auto;gap:10px;align-items:stretch}
+.phone-pan{display:block;overflow:auto;width:100%;max-width:100vw;flex:none;overscroll-behavior-x:contain}
+body .lesson-layout .phone-pan #stage{width:100%;max-height:none;max-width:none;margin:0;aspect-ratio:16/9;cursor:zoom-in}
+body .lesson-layout .phone-pan.big #stage{width:185%;cursor:zoom-out}
+body .lesson-layout .slide-column{width:100%;max-width:none;flex:none}
+body .lesson-layout .script-panel{border:0;border-top:1px solid #d7e2ed;min-height:310px;max-height:none;height:calc(100dvh - 56.25vw - 165px);margin:0;width:100%}
+.script-panel .script-header{padding:13px 16px 3px}.script-header #script-heading{font:700 18px system-ui;letter-spacing:-.02em}
+.script-panel .script-slide-title{font:600 15px/1.4 system-ui;padding:0 16px;margin:6px 0 8px}
+.script-panel .script-follow{margin:0;font-size:13px;padding:10px 0}
+.script-panel .script-paragraphs{padding:0 12px 14px;overscroll-behavior:auto}
+.script-paragraphs .script-paragraph{font:16px/1.5 system-ui}
+body footer.player{box-sizing:border-box;position:sticky;bottom:0;width:100%;max-width:none;margin:auto auto 0;background:white;border-top:1px solid #d5dfe9;padding:2px 12px calc(9px + env(safe-area-inset-bottom));z-index:25}
+.player #seek{height:26px;margin:0;width:100%;display:block;accent-color:#00685e}
+.player .controls,.player .control-row{display:block;margin:0;padding:0}
+.player .phone-bar,.player .phone-bar .navigation{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.phone-bar .navigation{flex:1}
+.phone-bar .navigation button,.phone-bar #options summary{min-height:44px;padding:0 8px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:600 14px system-ui;list-style:none}
+.phone-bar #options summary::-webkit-details-marker{display:none}
+.phone-bar #play{background:#00685e;color:white;min-width:65px;flex:1;border-color:#00685e}
+.phone-bar #slide-count{font:600 13px system-ui;white-space:nowrap;padding:0 3px}
+.player #options .options-panel{position:fixed;bottom:calc(62px + env(safe-area-inset-bottom));left:10px;right:10px;margin:auto;max-height:calc(100dvh - 90px);width:auto;max-width:440px;box-sizing:border-box;overflow:auto;padding:16px;z-index:30;overscroll-behavior:contain}
+.phone-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:10px}
+.phone-tray button,.phone-tray select,.options-panel select{min-height:44px;max-width:100%;min-width:0;width:100%;font-size:15px;margin:0}
+.phone-tray #restart{order:2}.phone-tray #fullscreen{order:2}.phone-tray #toggle-script{order:2;grid-column:1/-1}
+.phone-tray nav{display:flex!important;grid-column:1/-1;width:100%;order:3;justify-content:start;gap:4px 16px;margin:0;padding:4px 0;flex-wrap:wrap;font-size:14px}
+.phone-tray nav a{padding:7px 0}
+@media(max-width:365px){.phone-bar .navigation button,.phone-bar #options summary{font-size:12px;padding:0 5px}.phone-bar #play{min-width:46px}.phone-bar #slide-count{font-size:11px}.player .phone-bar,.player .phone-bar .navigation{gap:4px}}
+}
+@media screen and (max-width:760px){
+.script-panel{position:relative}
+.script-panel .script-header{padding:14px 16px 5px}
+.script-panel .script-follow{position:absolute;top:5px;right:15px;display:flex;align-items:center;gap:6px;padding:9px 0;margin:0}
+.script-panel #follow-script{width:17px;height:17px;margin:0;accent-color:#00685e}
+.player .options-panel>p,.player .options-panel>a[data-offline-zip]{display:none}
+.player #options .phone-tray nav{display:grid!important;grid-template-columns:1fr 1fr;text-align:left;gap:1px 8px;padding:4px 0;border-block:1px solid #d6e1e8}
+.player #options .phone-tray nav a{display:flex;align-items:center;font:500 14px system-ui;min-height:42px;margin:0;padding:0}
+.phone-tray #fullscreen{order:2}.phone-tray #toggle-script{order:3;grid-column:auto}.phone-tray nav{order:5}
+.player .options-panel>label{display:flex;align-items:center;gap:8px;min-height:36px}
+.player .phone-bar .options-panel button{min-height:44px}
+.player #options .options-panel{bottom:calc(69px + env(safe-area-inset-bottom));border-radius:12px;box-shadow:0 0 0 100vmax #112e4840,0 8px 20px #16365230}
+#live-graph-fields input{font-size:16px;min-height:42px}
+.phone-pan.big{background:white}
+@media(max-width:350px){.script-panel .script-follow{right:10px;font-size:12px}.script-header #script-heading{font-size:16px}}
+}
+@media screen and (max-width:760px){.phone-tray #read-transcript{order:3}.phone-tray label[for=speed]{font-size:15px;margin:0}.phone-tray #toggle-script{order:4}}
+@media screen and (max-width:760px){
+.phone-pan .stage .slide{min-height:0;padding:18px 16px;font-size:17px}
+.phone-pan .stage .slide>h1,.phone-pan .stage .slide>h2{font-size:24px}
+.phone-pan .stage .slide .statement-row.reveal:not(.shown){display:none}
+.phone-pan .stage .slide .statement-row{padding-block:10px}
+.phone-pan .stage:has(.slide){aspect-ratio:auto!important}
+.phone-pan.big .stage .slide{font-size:22px}
+}
 </style></head><body>
-<header><a href="../?v=a66ff8b75ffc">QBA201 lectures</a><span>Lectures 5–6 · Shi Qiu · Fall 2026</span></header><nav id="course-downloads" class="downloads-bar" aria-label="Download lecture materials"><a class="pdf-download" data-download-pdf href="QBA201_lecture_05_06_Slides.pdf?v=347b1f5703ac" download="QBA201_lecture_05_06_Slides.pdf">Download slides PDF</a><a data-offline-zip href="QBA201_lecture_05_06_Offline.zip?v=9953df2ee8bc" download="QBA201_lecture_05_06_Offline.zip">Offline lesson (ZIP)</a><a href="../practice_05_06/?v=a66ff8b75ffc">Practice</a><a data-download-catalog href="../downloads/?v=a66ff8b75ffc">All course downloads</a></nav>
+<header><a href="../?v=mobile-20261224-v1">QBA201 lectures</a><span>Lectures 5–6 · Shi Qiu · Fall 2026</span></header><nav id="course-downloads" class="downloads-bar" aria-label="Download lecture materials"><a class="pdf-download" data-download-pdf href="QBA201_lecture_05_06_Slides.pdf?v=347b1f5703ac" download="QBA201_lecture_05_06_Slides.pdf">Download slides PDF</a><a data-offline-zip href="QBA201_lecture_05_06_Offline.zip?v=5d914f01fc6d" download="QBA201_lecture_05_06_Offline.zip">Offline lesson (ZIP)</a><a href="../practice_05_06/?v=mobile-20261224-v1">Practice</a><a data-download-catalog href="../downloads/?v=mobile-20261224-v1#05_06">All course downloads</a></nav>
 <main class="lesson-layout" id="lesson-layout">
   <div id="stage" class="stage" aria-label="Lecture slide"><img id="slide-image" class="slide-image" alt="Lecture slide"></div>
   <aside id="script-panel" class="script-panel" aria-labelledby="script-heading">
@@ -29,7 +89,7 @@
   </aside>
 </main>
 
-<footer class="player"><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek within current slide narration"><div class="controls"><div class="navigation"><button id="previous" type="button">Previous</button><button id="play" class="primary" type="button">Play</button><button id="next" type="button">Next</button><button id="restart" type="button">Restart</button></div><div class="settings"><label for="speed">Speed</label><select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><label for="zoom">Zoom</label><select id="zoom"><option value="1">Fit</option><option value="1.5">150%</option><option value="2">200%</option></select><button type="button" id="toggle-script" aria-controls="script-panel" aria-expanded="true">Hide script</button><button id="fullscreen" type="button">Full screen</button><details id="options"><summary>Options</summary><div class="options-panel"><label for="slide-picker">Jump to slide</label><select id="slide-picker"></select><label class="check"><input type="checkbox" id="narration-enabled" checked>Recorded narration</label><button id="read-transcript" type="button">Transcript</button><a href="QBA201_lecture_05_06_Offline.zip?v=9953df2ee8bc" data-offline-zip download="QBA201_lecture_05_06_Offline.zip">Download offline ZIP</a><p>Space: play/pause<br>← / →: previous/next<br>Home / End: first/last slide</p><p>Synthetic narration: Ryan (local Qwen3-TTS). Playback stops at the end. Use Zoom to enlarge equations and pan across the slide.</p></div></details></div></div><div class="status"><span id="slide-count"></span><span class="status-title" id="status-title"></span><span id="status-note" role="status" aria-live="polite"></span></div></footer>
+<footer class="player"><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek within current slide narration"><div class="controls"><div class="navigation"><button id="previous" type="button">Previous</button><button id="play" class="primary" type="button">Play</button><button id="next" type="button">Next</button><button id="restart" type="button">Restart</button></div><div class="settings"><label for="speed">Speed</label><select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><label for="zoom">Zoom</label><select id="zoom"><option value="1">Fit</option><option value="1.5">150%</option><option value="2">200%</option></select><button type="button" id="toggle-script" aria-controls="script-panel" aria-expanded="true">Hide script</button><button id="fullscreen" type="button">Full screen</button><details id="options"><summary>Options</summary><div class="options-panel"><label for="slide-picker">Jump to slide</label><select id="slide-picker"></select><label class="check"><input type="checkbox" id="narration-enabled" checked>Recorded narration</label><button id="read-transcript" type="button">Transcript</button><a href="QBA201_lecture_05_06_Offline.zip?v=5d914f01fc6d" data-offline-zip download="QBA201_lecture_05_06_Offline.zip">Download offline ZIP</a><p>Space: play/pause<br>← / →: previous/next<br>Home / End: first/last slide</p><p>Synthetic narration: Ryan (local Qwen3-TTS). Playback stops at the end. Use Zoom to enlarge equations and pan across the slide.</p></div></details></div></div><div class="status"><span id="slide-count"></span><span class="status-title" id="status-title"></span><span id="status-note" role="status" aria-live="polite"></span></div></footer>
 <dialog id="welcome" aria-labelledby="welcome-title"><h1 id="welcome-title">Numerical Summaries and Relationships</h1><p>Lectures 5–6 · 29 slides</p><p>Each slide has a spoken explanation. Pause whenever you want to calculate or discuss.</p><p class="dialog-note">The narration uses a synthetic local Qwen3-TTS voice. One click enables audio, then the lesson advances automatically. You can change speed or read the transcript.</p><div class="dialog-actions"><button id="start-narrated" class="primary" type="button">Start narrated lesson</button><button id="start-silent" type="button">Start without audio</button></div></dialog>
 <dialog class="transcript" id="transcript-dialog" aria-labelledby="transcript-title"><div class="transcript-heading"><h2 id="transcript-title">Transcript</h2><button id="close-transcript" type="button">Close</button></div><div id="transcript-text"></div></dialog>
 <noscript><p class="noscript">Enable JavaScript to view the narrated slides and playback controls.</p></noscript>
@@ -158,5 +218,35 @@ window.QBADeck=Object.freeze({getState:()=>({index,elapsed,playing,ended,narrati
  toggle.onchange=()=>{enabled=toggle.checked;try{localStorage.setItem('qba201-highlight-points',String(enabled));}catch{}update(true);};
  window.QBAPoints=Object.freeze({getState:()=>({enabled,native:!image,slide:currentSlide,active:active.slice()}),metadata:()=>meta.map(s=>s.highlights||null),refresh:()=>update(true)});
  update();setInterval(update,80);
+})();
+</script><script>(()=>{
+const $=id=>document.getElementById(id),mq=matchMedia('(max-width:760px)'),stage=$('stage'),opts=$('options'),panel=opts.querySelector('.options-panel'),head=document.querySelector('body>header'),files=document.querySelector('body>nav'),nav=document.querySelector('.player .navigation'),settings=opts.parentElement;
+const top=document.createElement('div');top.id='phone-head';top.innerHTML='<a href="../?v=mobile-20261224-v1">‹ QBA201</a><span>Lectures 5–6</span><button id="magnify" aria-pressed="false">Enlarge</button>';head.before(top);
+const bar=document.createElement('div');bar.className='phone-bar';nav.before(bar);
+const tray=document.createElement('div');tray.className='phone-tray';panel.prepend(tray);
+const movable=[$('restart'),$('read-transcript'),...Array.from(settings.children).filter(n=>n!==opts),files,nav,opts,$('slide-count')].filter(Boolean);
+const marks=movable.map(n=>{const mark=document.createComment('position');n.before(mark);return mark});
+const wrap=document.createElement('div');wrap.className='phone-pan';stage.before(wrap);
+const magnify=$('magnify');
+function enlarge(on,point=.5){
+ wrap.classList.toggle('big',on);magnify.textContent=on?'Fit slide':'Enlarge';magnify.setAttribute('aria-pressed',String(on));wrap.scrollLeft=on?point*stage.clientWidth-wrap.clientWidth/2:0;
+ if($('zoom')){$('zoom').value='1';$('zoom').dispatchEvent(new Event('change'))}
+}
+function layout(){
+ opts.open=false;if(wrap.classList.contains('big'))enlarge(false);
+ if(mq.matches){
+  wrap.append(stage);bar.append(nav,$('slide-count'),opts);
+  movable.forEach(n=>{if(n!==nav&&n!==opts&&n!==$('slide-count'))tray.append(n)});
+ }else{
+  wrap.after(stage);movable.forEach((n,i)=>marks[i].after(n));
+ }
+}
+layout();mq.addEventListener('change',layout);
+magnify.onclick=()=>enlarge(!wrap.classList.contains('big'));
+wrap.addEventListener('click',e=>{if(!e.target.closest('button,a,input,select,label')&&!getSelection().toString())enlarge(!wrap.classList.contains('big'),(e.clientX-wrap.getBoundingClientRect().left)/wrap.clientWidth)});
+document.addEventListener('click',e=>{if(mq.matches&&opts.open&&!opts.contains(e.target))opts.open=false});
+opts.addEventListener('keydown',e=>{if(e.key==='Escape'){opts.open=false;opts.querySelector('summary').focus()}});
+tray.addEventListener('click',e=>{if(e.target.closest('button'))opts.open=false});
+new MutationObserver(()=>{if(wrap.classList.contains('big'))enlarge(false)}).observe($('slide-count'),{childList:true});
 })();
 </script></body></html>
