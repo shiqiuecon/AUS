@@ -64,9 +64,9 @@ aside #clear-progress{font-size:13px;min-height:44px}
 }
 </style></head>
 <body data-storage-key="qba201-practice_variance-20261109-v2">
-<header class="top"><a href="../?v=mobile-20261224-v1">← QBA201 lectures</a><span>Shi Qiu · Fall 2026</span></header>
+<header class="top"><a href="../?v=focus-v2">← QBA201 lectures</a><span>Shi Qiu · Fall 2026</span></header>
 <main>
-<section class="intro"><p class="eyebrow">VARIANCE TEST · CHI-SQUARE</p><h1>The Chi-Square Test for a Population Variance<br><span class="practice-subtitle">Interactive practice</span></h1><p>Check the assumptions, read a skewed rejection region, and work through tests about consistency.</p><div class="intro-foot"><span>4 independent questions</span><a href="../lecture_variance/?v=mobile-20261224-v1">Open the lecture ↗</a></div></section>
+<section class="intro"><p class="eyebrow">VARIANCE TEST · CHI-SQUARE</p><h1>The Chi-Square Test for a Population Variance<br><span class="practice-subtitle">Interactive practice</span></h1><p>Check the assumptions, read a skewed rejection region, and work through tests about consistency.</p><div class="intro-foot"><span>4 independent questions</span><a href="../lecture_variance/?v=focus-v2">Open the lecture ↗</a></div></section>
 <div class="workspace"><aside><div class="progress-title"><strong>Your practice</strong><span id="progress-text" aria-live="polite">0 of 4 attempted</span></div><progress id="progress" max="4" value="0" aria-label="Questions attempted"></progress><nav id="question-nav" aria-label="Practice questions"></nav><p class="aside-note">Each question is independent. Work is saved in this browser when available; nothing is submitted to your instructor.</p><button class="text-button" id="clear-progress">Clear saved practice</button></aside>
 <section class="question-panel" aria-label="Current question"><div id="question-content"></div><footer class="question-footer"><button class="secondary" id="previous">← Previous</button><span id="position"></span><button class="secondary" id="next">Next →</button></footer></section></div>
 <footer class="site-footer">Questions draw on archived quizzes, finals and homework, with lecture-based extensions where needed. Each solution identifies its source. Business contexts and response formats have been adapted. These are independent, ungraded activities; nothing is submitted to your instructor.</footer>
@@ -228,7 +228,7 @@ render();
 </script>
 <script>(()=>{
 const q=s=>document.querySelector(s), side=q('.workspace aside'),nav=q('#question-nav'),intro=q('.intro'),mq=matchMedia('(max-width:760px)');
-const quick=document.createElement('nav');quick.className='quick-study';quick.innerHTML='<a href="../lecture_variance/?v=mobile-20261224-v1">Lecture</a><a href="../study_variance/?v=mobile-20261224-v1">Examples</a>';q('.top').append(quick);
+const quick=document.createElement('nav');quick.className='quick-study';quick.innerHTML='<a href="../lecture_variance/?v=focus-v2">Lecture</a><a href="../study_variance/?v=focus-v2">Examples</a>';q('.top').append(quick);
 const btn=document.createElement('button');btn.id='phone-progress';btn.type='button';btn.setAttribute('aria-controls','question-nav');btn.innerHTML='<span></span>';side.prepend(btn);
 const count=q('#progress-text'),title=q('.progress-title');
 function update(){const active=nav.querySelector('[aria-current],.active');btn.firstChild.textContent='Question '+(Array.from(nav.querySelectorAll('button')).indexOf(active)+1)+' of '+nav.querySelectorAll('button').length}
