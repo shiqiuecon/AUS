@@ -146,10 +146,27 @@ function goTo(i,autoplay=false){
 }
 async function play(){
  if(ended)goTo(0);note='';started=true;ended=false;const t=++token;
- if(narration){seek(elapsed);audio.playbackRate=speed;playing=true;status();try{await audio.play();}catch(e){if(t===token){playing=false;note='Click Play to start audio, or select silent playback in Options.';status();}return;}}
+ if(narration){if(audio.ended||Math.abs(audio.currentTime-elapsed)>.001)seek(elapsed);audio.playbackRate=speed;playing=true;status();try{await audio.play();}catch(e){if(t===token){playing=false;note='Click Play to start audio, or select silent playback in Options.';status();}return;}}
  else{base=elapsed;origin=performance.now();playing=true;}status();
 }
 function advance(){if(index+1<slides.length)goTo(index+1,true);else{playing=false;audio.pause();elapsed=current().duration;ended=true;note='';status();}}
+// Keep the transport in step with browser-initiated pauses.
+let startupRetry=-1;
+audio.addEventListener('pause',()=>{
+ if(!playing||!narration||audio.ended||!audio.paused)return;
+ const t=token;
+ // Some browsers interrupt a new stream before its first audible frame.
+ // An explicit pause, navigation, or hiding this tab always cancels recovery.
+ if(!document.hidden&&audio.currentTime<.075&&startupRetry!==t){
+  startupRetry=t;
+  setTimeout(async()=>{
+   if(token!==t||!playing||!narration||!audio.paused||audio.ended)return;
+   if(document.hidden){pause('Paused while the tab is hidden');return;}
+   try{await audio.play();}catch(_error){if(token===t)pause('Playback paused. Select Play to resume.');}
+  },180);
+ }else pause('Playback paused. Select Play to resume.');
+});
+window.addEventListener('pagehide',()=>{if(playing)pause();});
 audio.addEventListener('ended',()=>{if(playing&&narration)advance();});audio.addEventListener('error',()=>{if(playing&&narration)pause('Audio failed to load. Try reopening the page or use silent playback.');});
 function tick(){if(playing){elapsed=Math.min(readTime(),current().duration);$('seek').value=elapsed;status();if(!narration&&elapsed>=current().duration)advance();}requestAnimationFrame(tick);}
 $('slide-picker').replaceChildren(...slides.map((s,i)=>{const option=document.createElement('option');option.value=i;option.textContent=`${i+1}. ${s.title}`;return option;}));
