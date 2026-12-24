@@ -108,7 +108,7 @@ body footer.player{box-sizing:border-box;position:sticky;bottom:0;width:100%;max
 }
 </style></head>
 <body>
-  <header class="app-header"><span><a href="../?v=mobile-20261224-v1">QBA201</a> <span class="header-divider">/</span> Lectures 18–19</span><span>Shi Qiu · Fall 2026</span></header><nav id="course-downloads" class="downloads-bar" aria-label="Download lecture materials"><a class="pdf-download" data-download-pdf href="QBA201_lecture_18_19_Slides.pdf?v=b3d54e685791" download="QBA201_lecture_18_19_Slides.pdf">Download slides PDF</a><a data-offline-zip href="QBA201_lecture_18_19_Offline.zip?v=01d5498b4a2b" download="QBA201_lecture_18_19_Offline.zip">Offline lesson (ZIP)</a><a href="../practice_18_19/?v=mobile-20261224-v1">Practice</a><a data-download-catalog href="../downloads/?v=mobile-20261224-v1#18_19">All course downloads</a></nav>
+  <header class="app-header"><span><a href="../?v=sync-14-v1">QBA201</a> <span class="header-divider">/</span> Lectures 18–19</span><span>Shi Qiu · Fall 2026</span></header><nav id="course-downloads" class="downloads-bar" aria-label="Download lecture materials"><a class="pdf-download" data-download-pdf href="QBA201_lecture_18_19_Slides.pdf?v=b3d54e685791" download="QBA201_lecture_18_19_Slides.pdf">Download slides PDF</a><a data-offline-zip href="QBA201_lecture_18_19_Offline.zip?v=988f09aa0bb0" download="QBA201_lecture_18_19_Offline.zip">Offline lesson (ZIP)</a><a href="../practice_18_19/?v=sync-14-v1">Practice</a><a data-download-catalog href="../downloads/?v=sync-14-v1#18_19">All course downloads</a></nav>
   <div class="lesson-layout" id="lesson-layout"><main id="stage" class="stage" aria-label="Estimation and confidence intervals presentation">
     <section class="slide cover" data-title="Estimation and confidence intervals" data-duration="14000" aria-labelledby="title-1">
       <div class="cover-content"><p class="course-line">Quantitative Business Analysis</p><h1 id="title-1">Estimation and<br>confidence intervals</h1><p class="cover-description">Point estimates, uncertainty, and a calculation you can interpret</p><p class="cover-credit">Lectures 18–19 · Shi Qiu</p></div>
@@ -8520,13 +8520,17 @@ z
     else if (index > 0) { const prev = data.slides[Number(slides[index-1].dataset.order)]; goTo(index-1, prev.cues.length-1); }
   }
 
-  function tick() {
+  let lastFollowTime=-1,lastFollowIndex=-1,lastFollowPlay=null;
+ function tick() {
     if (playing) {
       elapsed = Math.min(readTime(), duration());
       updateReveal();
       if (!narration && elapsed >= duration()) advanceSlide();
     }
-    requestAnimationFrame(tick);
+    if(elapsed!==lastFollowTime||index!==lastFollowIndex||playing!==lastFollowPlay){
+ lastFollowTime=elapsed;lastFollowIndex=index;lastFollowPlay=playing;
+ window.dispatchEvent(new Event('qba-playback-frame'));
+ }requestAnimationFrame(tick);
   }
   audio.addEventListener('ended', () => { if (playing && narration) advanceSlide(); });
   audio.addEventListener('error', () => { if (playing && narration) pause('Narration failed to load. Use silent playback or reopen the downloaded HTML.'); });
@@ -8655,7 +8659,7 @@ z
   }
   $('toggle-script').onclick=()=>{show(panel.hidden);if(!panel.hidden&&following)scrollToParagraph($('script-paragraphs').children[active]);};$('close-script').onclick=()=>show(false);
   $('follow-script').onchange=()=>{following=$('follow-script').checked;if(following)scrollToParagraph($('script-paragraphs').children[active]);};
-  show(true);update();setInterval(update,120);
+  show(true);update();window.addEventListener('qba-playback-frame',()=>update());
 })();
 </script>
 <script id="qba-point-highlights-runtime">/* QBA201 slide-point following: positions in the matching PDF, times in actual audio. */
@@ -8685,6 +8689,8 @@ z
      // The native confidence-interval lesson leaves its first teaching block visible at step zero.
      const initial={1:':scope > .definition-list > .definition:first-child',2:':scope > .comparison > div:first-child',3:':scope > .property-row:not([data-step])',4:':scope > .balanced > div:first-child',5:'.critical-table',6:':scope > .formula-center',7:':scope > .statement-row:not([data-step])',8:':scope > .calculation-row:not([data-step])',9:':scope > blockquote',12:':scope > .formula-space:not([data-step])',13:':scope > .lead',14:':scope > .math:not([data-step])',15:':scope > .math:not([data-step])'};
      const nodes=[...slide.querySelectorAll('[data-step]')].filter(n=>Number(n.dataset.step)===s.step&&n.namespaceURI==='http://www.w3.org/1999/xhtml'&&!n.classList.contains('control-step'));
+     if(slide.querySelector('#coverage-chart'))nodes.push(slide.querySelector('#coverage-chart'));
+     if(slide.querySelector('#precision-chart'))nodes.push(slide.querySelector('#precision-chart'));
      if(s.step===0&&initial[s.index])nodes.push(...slide.querySelectorAll(initial[s.index]));
      nodes.filter(n=>!nodes.some(p=>p!==n&&p.contains(n))).forEach((n,i)=>{n.classList.add('qba-point-current');active.push(i);});
     }
@@ -8703,11 +8709,11 @@ z
  }
  toggle.onchange=()=>{enabled=toggle.checked;try{localStorage.setItem('qba201-highlight-points',String(enabled));}catch{}update(true);};
  window.QBAPoints=Object.freeze({getState:()=>({enabled,native:!image,slide:currentSlide,active:active.slice()}),metadata:()=>meta.map(s=>s.highlights||null),refresh:()=>update(true)});
- update();setInterval(update,80);
+ update();window.addEventListener('qba-playback-frame',()=>update());
 })();
 </script><script>(()=>{
 const $=id=>document.getElementById(id),mq=matchMedia('(max-width:760px)'),stage=$('stage'),opts=$('options'),panel=opts.querySelector('.options-panel'),head=document.querySelector('body>header'),files=document.querySelector('body>nav'),nav=document.querySelector('.player .navigation'),settings=opts.parentElement;
-const top=document.createElement('div');top.id='phone-head';top.innerHTML='<a href="../?v=mobile-20261224-v1">‹ QBA201</a><span>Lectures 18–19</span><button id="magnify" aria-pressed="false">Enlarge</button>';head.before(top);
+const top=document.createElement('div');top.id='phone-head';top.innerHTML='<a href="../?v=sync-14-v1">‹ QBA201</a><span>Lectures 18–19</span><button id="magnify" aria-pressed="false">Enlarge</button>';head.before(top);
 const bar=document.createElement('div');bar.className='phone-bar';nav.before(bar);
 const tray=document.createElement('div');tray.className='phone-tray';panel.prepend(tray);
 const movable=[$('restart'),$('read-transcript'),...Array.from(settings.children).filter(n=>n!==opts),files,nav,opts,$('slide-count')].filter(Boolean);
