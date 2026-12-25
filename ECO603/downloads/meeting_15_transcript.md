@@ -416,3 +416,12 @@ Predicting denial conditional on burden within the observed applicant population
 
 Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), because application is a common consequence of burden and readiness. A causal comparison of burden can then mix its relationship with the outcome and selection through readiness. Predicting denial conditional on burden within the observed applicant population remains a legitimate descriptive task. A causal change in burden, or a conclusion about all potential borrowers, requires a clear target and additional identification and selection assumptions. A bounded logit or probit function does not itself close the path.
 
+## Worked example · How large is the approval gap?
+
+A fitted model predicts approval probabilities of 0.20 and 0.30 for two applicant profiles, holding the other inputs fixed.
+
+Would you report a ten percent increase?
+
+Start with a hundred similar applicants. A rise from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=61b3e8397c79&study=69efe4dd7646#example)

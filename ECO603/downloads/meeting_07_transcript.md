@@ -940,3 +940,12 @@ The change is 0.05, or 5 percentage points. Relative to 0.18 it is \(100\times0.
 
 The change is 0.05, or 5 percentage points. Relative to 0.18 it is \(100\times0.05/0.18=27.78\%\). These are different scales. The contrast is predictive unless identification assumptions support a causal claim.
 
+## Worked example · Does one more year always pay the same?
+
+Predicted hourly pay in dollars after x years is 10 plus 2 times x minus 0.05 times x squared. Compare workers whose other inputs are equal.
+
+Who gains more from one additional year, a worker at year 2 or year 10?
+
+Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=61b3e8397c79&study=69efe4dd7646#example)

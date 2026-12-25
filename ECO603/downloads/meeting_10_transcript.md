@@ -290,3 +290,12 @@ A useful description gives the date range, monthly frequency, outcome scale, pol
 
 Then explain the proposed economic comparison and its main uncertainty and identification conditions.
 
+## Worked example · Can a raise buy less?
+
+Annual pay rises from 50,000 to 54,000 dollars. A price index rises from 100 in the base year to 120.
+
+Does purchasing power rise or fall?
+
+Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=61b3e8397c79&study=69efe4dd7646#example)

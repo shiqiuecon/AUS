@@ -1171,3 +1171,12 @@ The reduced-form instrument association would combine the price channel and that
 
 The first stage can remain strong because the tax-to-price arrow has not disappeared. Relevance does not rule out a second route from the instrument to quantity that bypasses price. The reduced-form instrument association would combine the price channel and that additional direct channel. Dividing by the first stage no longer isolates the price response under the original exclusion argument. Use the graph to name a concrete institutional threat and assess it separately from the numerical strength of the first stage.
 
+## Worked example · What would have happened without the policy?
+
+A treated district’s score rises from 40 to 48. A comparison district rises from 60 to 63. Assume no spillovers or early effects and parallel untreated trends, meaning equal changes on average without the policy.
+
+Should we credit the policy with all eight points?
+
+Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=16&v=61b3e8397c79&study=69efe4dd7646#example)

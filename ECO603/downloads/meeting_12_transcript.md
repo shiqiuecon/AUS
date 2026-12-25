@@ -300,3 +300,12 @@ Local projection: a separate future-outcome regression for each horizon
 
 HAC lag 12 in quarterly data: a three-year covariance window
 
+## Worked example · Do two months give two independent signals?
+
+Two monthly errors each have variance 1. We want the variance of their average. Covariance measures how the two errors move together.
+
+If covariance rises from zero to 0.5, does the average become more precise?
+
+When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)

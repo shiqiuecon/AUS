@@ -492,3 +492,12 @@ Residualisation describes which observed linear variation drives a coefficient. 
 
 The route \(X\leftarrow U\rightarrow Y\) is still open. Removing the fitted contributions of R does not condition on the unobserved common cause U. The FWL coefficient identity can hold exactly while that identification problem remains. Residualisation describes which observed linear variation drives a coefficient. Exogeneity concerns whether the remaining comparison is unrelated to relevant omitted outcome determinants under the model. Those are different statements. A clear empirical report can verify the first by calculation while explaining why the second is, or is not, credible.
 
+## Worked example · Which variation is left?
+
+A district has 24 students per teacher and a score of 648. Separate regressions on income predict 22 students per teacher and 650 points.
+
+Where does this district sit after removing the linear association with income?
+
+First remove the part of each variable that income predicts. Then see whether districts with unusually large classes also have unusually low scores.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=61b3e8397c79&study=69efe4dd7646#example)

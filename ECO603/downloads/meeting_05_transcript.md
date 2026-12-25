@@ -392,3 +392,12 @@ Null gain of one: \((2.202592-1)/0.865694=1.389164\).
 
 Separate a policy-relevant magnitude from a test against zero.
 
+## Worked example · Is the effect necessarily large?
+
+A slope estimate is −2 score points per extra student. Its standard error is 1 point. Use a large-sample normal approximation with a valid standard error.
+
+Can we rule out a decline of only one tenth of a point?
+
+The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)

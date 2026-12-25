@@ -649,3 +649,12 @@ The adjusted shock coefficient therefore does not automatically identify a direc
 
 Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news. The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
 
+## Worked example · Does the policy conclusion survive?
+
+A monthly regression estimates a policy coefficient of 0.4. For the same regression the usual standard error is 0.15. A Newey–West standard error allowing for dependence is 0.25.
+
+Will both approximate 95% intervals exclude zero?
+
+The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)

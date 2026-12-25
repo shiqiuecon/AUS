@@ -544,3 +544,12 @@ Real-data sensitivity: staffing slope \(-0.068776\rightarrow-0.093391\).
 
 Compare 420 districts with 419. Investigate the influential case before deciding whether to exclude it.
 
+## Worked example · Does the line move?
+
+For independent observations, the error variance grows with income. On the same sample, the fitted slope is 3. The conventional standard error is 1 and the robust one is 2.
+
+What changes when we allow the variance to differ?
+
+The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=61b3e8397c79&study=69efe4dd7646#example)

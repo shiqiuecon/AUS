@@ -246,3 +246,12 @@ Multiply five hundred by 0.012. The test statistic is six. With q=2, compare it 
 
 The LM statistic is \(500\times 0.012=6\). With \(q=2\) restrictions, the 5% cutoff is \(5.991\). Six is just above the cutoff, so we reject under the stated assumptions. Compare unrounded values when a result is this close.
 
+## Worked example · Can more data fix the wrong slope?
+
+A simulation sets the causal return to schooling at 1. Omitted ability adds 0.5 to the limiting slope, the value estimates approach as samples grow.
+
+Where will repeated estimates cluster as the sample grows?
+
+More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)

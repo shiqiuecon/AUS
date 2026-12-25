@@ -444,3 +444,12 @@ For conviction, every drawn backdoor starts through enforcement, so conditioning
 
 For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route. For conviction, every drawn backdoor starts through enforcement, so conditioning on enforcement blocks those routes in this stated graph. The result is specific to the chosen explanatory variable and assumed arrows. If the real conviction process had another unmeasured parent affecting the outcome, that control set could also be insufficient.
 
+## Worked example · Who received extra teachers?
+
+Districts with low starting scores hire more teachers. Starting scores also predict later scores. Let S denote starting scores, H hiring and Y later scores.
+
+Which path might make hiring look harmful?
+
+Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=61b3e8397c79&study=69efe4dd7646#example)

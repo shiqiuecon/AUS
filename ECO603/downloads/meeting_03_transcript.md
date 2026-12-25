@@ -511,3 +511,12 @@ A direct-effect estimate also needs suitable assumptions about treatment assignm
 
 Conditioning on skills closes the route \(X\rightarrow M\rightarrow Y\), removing a mechanism included in the total-effect question. The direct route \(X\rightarrow Y\) remains in the diagram. A skills-held-fixed comparison therefore concerns a different target. A direct-effect estimate also needs suitable assumptions about treatment assignment, mediator–outcome confounding, intervention meaning, support and the fitted model. Adding a post-training mediator is not, by itself, evidence that these conditions hold. Start with the intended effect, then justify the control choice.
 
+## Worked example · Which way does the slope move?
+
+In a constructed district model, higher income predicts higher scores at a fixed class size. Richer districts also have smaller classes.
+
+Does omitting income make the class size slope more positive or more negative?
+
+Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=61b3e8397c79&study=69efe4dd7646#example)

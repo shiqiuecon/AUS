@@ -296,3 +296,12 @@ Inspect their time plots and consider deterministic trends, stochastic trends an
 
 Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties. Differencing every series automatically is also not a substitute for reasoning.
 
+## Worked example · How much of a shock survives?
+
+A surprise raises a monthly outcome by 8 units. Each month half of the previous deviation carries forward. Hold all subsequent shocks equal across the two paths.
+
+After two months, how far apart are the paths?
+
+Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=61b3e8397c79&study=69efe4dd7646#example)

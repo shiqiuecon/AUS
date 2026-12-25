@@ -291,3 +291,12 @@ Next use each district to compute a squared deviation of score from its average 
 
 OLS with an intercept makes the two sample cross-products zero up to numerical precision. Here SST is about 152109.594, SSR about 144315.484, and reconstructed R squared is about 0.0512401, matching Stata. The overleaf_technical.do reference demonstrates the calculation. These are consequences of minimisation, not evidence that the unknown population error has zero conditional mean.
 
+## Worked example · How many score points?
+
+In this new example, a fitted line predicts a district’s score from its students per teacher. Its slope is −2 score points per additional student per teacher.
+
+What does moving from 22 to 20 predict?
+
+The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=61b3e8397c79&study=69efe4dd7646#example)

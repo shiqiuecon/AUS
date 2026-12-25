@@ -388,3 +388,12 @@ For a propagated innovation, trace the resulting entire input path and combine i
 
 Holding both later inputs fixed blocks the routes through those input nodes. The direct earlier-input-to-current-outcome route remains. Its partial contrast differs from an intervention that also changes later values of the input process. For a propagated innovation, trace the resulting entire input path and combine it with the distributed-lag coefficients. For a one-period imposed regressor increase, specify that all other dates remain fixed. A sum of lag coefficients is meaningful for the stated path and model. The word shock alone does not define which path was changed.
 
+## Worked example · How long does spending matter?
+
+An extra dollar of advertising predicts 3 dollars of sales this month and 2 dollars next month. There are no later effects.
+
+What is the cumulative response to a one-month increase of one dollar?
+
+Follow one extra dollar of spending through time. Add the response this month to the delayed response next month, counting each change once.
+
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=61b3e8397c79&study=69efe4dd7646#example)
