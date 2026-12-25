@@ -116,7 +116,7 @@ The fitted line summarises how these adjusted deviations move together. Its slop
 
 ### 09. Partialling out
 
-Try the comparison before opening the explanation.
+What would be left of wages and schooling after removing their linear relationships with experience?
 
 Suppose we use schooling and experience to explain wages. How would you use FWL to estimate the schooling coefficient?
 
@@ -126,7 +126,7 @@ Name both variables that are residualised and list the identical controls used i
 
 ### 10. Partialling out: explanation
 
-Follow the calculation and interpret its units.
+Use the same workers and the same experience controls for both subtractions.
 
 Regress wages on an intercept and experience and save the residuals. Regress schooling on the same intercept and experience and save those residuals. Regress wage residuals on schooling residuals without another intercept. Its slope equals the schooling coefficient in the full regression on the same observations. Both subtractions must remove exactly the same control columns.
 
@@ -258,17 +258,15 @@ No universal VIF cutoff certifies a causal model.
 
 ### 19. Reconstruct precision and the degrees of freedom
 
-Try the comparison before opening the explanation.
+Count the coefficients, including the intercept, before estimating the error variance.
 
 Run score on str, el and income using schools.csv. Reconstruct s squared as SSR/(n-p), identify p, and explain the staffing VIF. Then compare the full staffing coefficient with the residual-on-residual coefficient. State which equality is algebraic and which variance claims require additional assumptions.
-
-State the assumptions and units alongside the calculation.
 
 **Practice:** Run score on str, el and income using schools.csv. Reconstruct s squared as SSR/(n-p), identify p, and explain the staffing VIF. Then compare the full staffing coefficient with the residual-on-residual coefficient. State which equality is algebraic and which variance claims require additional assumptions.
 
 ### 20. Reconstruct precision and the degrees of freedom: explanation
 
-Follow the calculation and interpret its units.
+Subtract one degree of freedom for each independently fitted coefficient.
 
 Count three slopes and the intercept. That gives four fitted coefficients, so 420 districts leave 416 residual degrees of freedom. Divide the full model's residual sum of squares by 416 to obtain about 107.0691 for the estimated error variance.
 
@@ -294,7 +292,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -320,7 +318,7 @@ Now use the natural log of income. For positive income, this is the power to whi
 
 ### 24. Verify partialling out without misusing its SE: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Matching slopes alone cannot verify the reported standard errors.
 
 The residual staffing coefficient and the full-model staffing coefficient both equal about −0.068776 on the same observations. rx measures staffing minus its fitted prediction from the controls. ry measures score minus its prediction from those same controls.
 
@@ -352,7 +350,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 26. Residual versus error
 
-Try the comparison before opening the explanation.
+Imagine a district hires teachers because its pupils need more help. Would the residuals still sum to zero?
 
 OLS with an intercept gives residuals summing to zero. Does that verify \(E(u\mid X)=0\) in the population?
 
@@ -362,11 +360,17 @@ Use what is observed after fitting to distinguish a residual from the unobserved
 
 ### 27. Residual versus error: explanation
 
-Follow the calculation and interpret its units.
+A check on fitted residuals cannot tell us why districts hired teachers.
 
-No. The zero residual sum is a normal-equation identity imposed by least squares. The unobserved population error and its relation to X are a substantive assumption. OLS can satisfy its sample identities in a badly confounded model.
+Suppose districts hire more teachers when students need extra help. If we leave that need out, it enters the population error and can be related to staffing. Yet least squares with an intercept still makes the residuals sum to zero. That check tells us how the line was fitted. It cannot verify zero conditional mean.
 
-No. The zero residual sum is a normal-equation identity imposed by least squares. The unobserved population error and its relation to X are a substantive assumption. OLS can satisfy its sample identities in a badly confounded model.
+True by construction
+\(\sum_i e_i=0\)
+
+A separate population claim
+\(E(u\mid X)=0\)
+
+If staffing responds to unobserved learning needs, the first equality can hold while the second fails.
 
 ### 28. Matrix notation stacks the same regression equations
 
@@ -442,7 +446,7 @@ Normality is not needed for this theorem.
 
 ### 33. Collinearity
 
-Try the comparison before opening the explanation.
+If two controls move almost together, which part of their variation distinguishes their slopes?
 
 Two controls are highly correlated but neither is an exact linear combination of the others. Does this alone create omitted-variable bias?
 
@@ -452,7 +456,7 @@ Ask whether X still changes after the other regressors have been accounted for. 
 
 ### 34. Collinearity: explanation
 
-Follow the calculation and interpret its units.
+Almost identical controls leave little information about their separate coefficients.
 
 No. Under exogeneity, it need not bias OLS. It can reduce precision because there is little independent regressor variation. Exact collinearity is different: a separate coefficient is not identified in that specification.
 
@@ -472,19 +476,17 @@ Reproducibility of a calculation does not establish its causal assumptions.
 
 ### 36. DAG practice: partialling out and hidden needs
 
-Trace the routes before choosing a control.
+Can the observed allocation rule account for every reason a district receives extra teachers?
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
 ### 37. DAG practice: partialling out and hidden needs: explanation
 
-Explain what conditioning changes in this stated graph.
+Removing the part predicted by the rule can leave an open route through unobserved needs.
 
 The route \(X\leftarrow U\rightarrow Y\) is still open. Removing the fitted contributions of R does not condition on the unobserved common cause U. The FWL coefficient identity can hold exactly while that identification problem remains.
 
@@ -500,4 +502,4 @@ Where does this district sit after removing the linear association with income?
 
 First remove the part of each variable that income predicts. Then see whether districts with unusually large classes also have unusually low scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=4351f1dd57b3&study=ac80d5d561e7#example)

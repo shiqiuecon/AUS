@@ -70,7 +70,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -200,17 +200,15 @@ Breusch–Godfrey LM test for autocorrelation
 
 ### 13. Reproduce and interpret dated residual diagnostics
 
-Try the comparison before opening the explanation.
+Record the residual pattern and the formal test results separately.
 
 Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Report the DW statistic and BG tests at lag orders one and four. Explain the nulls, why four months are not four quarters, and why a diagnostic result does not by itself identify a policy effect.
-
-State the assumptions and units alongside the calculation.
 
 **Practice:** Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Report the DW statistic and BG tests at lag orders one and four. Explain the nulls, why four months are not four quarters, and why a diagnostic result does not by itself identify a policy effect.
 
 ### 14. Reproduce and interpret dated residual diagnostics: explanation
 
-Follow the calculation and interpret its units.
+Distinguish evidence of dependence from evidence about its cause.
 
 Use the same 108-month regression, dates and controls. DW is about 1.200475. The BG statistics are about 13.010 for one lag (p about 0.0003) and 16.907 for four lags (p about 0.0020), rejecting their stated nulls under the reference conditions. DW describes adjacent fitted-residual differences. The BG tests jointly set the specified residual-lag coefficients to zero under their reference assumptions. Four lags mean four months. Record the actual statistics and p-values from your successful run, then distinguish a conditional-mean revision from a covariance correction and from a causal identification argument.
 
@@ -270,13 +268,17 @@ There are 107 pairs because the first of our 108 residuals has no observed prede
 
 ### 18. What an SE adjustment cannot repair
 
-HAC adjusts uncertainty. Any relation between a regressor and the error remains.
+If rising risk prompted the law, changing the standard error cannot explain why officials acted.
 
-The SE adjustment deals with uncertainty, but it does not change which comparison the coefficient describes. Suppose the law is introduced when officials anticipate rising accident risk that our recorded variables do not capture. The law indicator is then related to the error: the endogeneity problem defined earlier. Newey–West leaves that relation, and the OLS coefficient, unchanged.
+Suppose officials introduce a law because they expect accidents to rise. If we cannot observe the risk they saw, it enters the error and helps explain when the law began. That is endogeneity. Changing the standard error leaves this problem in place.
 
 A related problem can arise after adding last month's outcome to the equation. It contains the influence of last month's error. If that error is related to this month's error, the lagged outcome may also be related to the current error. OLS can then be inconsistent: collecting more months does not necessarily make it approach the target coefficient. A different SE formula cannot remove that regressor–error relation.
 
 Check the comparison and the mean model before relying on an uncertainty adjustment. If the remaining concern is error dependence under a valid coefficient model, HAC may address it. If an included variable is related to the error, reconsider the model or the source of the comparison. Apply that sequence next when the question concerns inflation at a future date.
+
+A risk that officials observed and the analyst missed can link the law indicator to the error.
+
+Check the mean model and the policy comparison first. Then choose a standard error that allows for dependence across months.
 
 **Practice:** A lagged outcome is correlated with the current error. What does an HAC option change, and what does it leave?
 
@@ -308,4 +310,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)

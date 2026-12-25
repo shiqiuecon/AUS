@@ -149,3 +149,6 @@ body:has(.lesson-player){padding-bottom:165px}.lesson-bar>a{font:16px Arial,sans
  .equation-formula{font-size:clamp(16px,5.5cqi,1em)}
  .concept-line.equation-row{grid-template-columns:minmax(0,1fr);row-gap:4px}
 }
+
+#script .spoken-sentence.speaking{background:#ffedac;color:#102944;box-shadow:inset 0 -2px #bb8121;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(forced-colors:active){#script .spoken-sentence.speaking{text-decoration:underline}}

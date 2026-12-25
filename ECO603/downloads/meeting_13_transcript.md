@@ -309,17 +309,18 @@ Illustration: \(w_t=v_{t+1}+v_{t+2}\)
 
 ### 18. Pointwise intervals do not cover an entire response path at the same rate
 
-Multiple horizons change the inferential question.
+A confidence statement about one quarter differs from a claim about the whole path.
 
 A pointwise 95-percent interval is designed for one specified horizon considered by itself. Covering every point on a response path is a different event: every horizon's interval must succeed together. For illustration, if nine separate coverage events were independent and each had probability 0.95, their joint probability would be 0.95 to the ninth power, about 0.63.
 
-Actual local-projection estimates across horizons are correlated, so 0.63 is not the coverage probability of this graph. The example shows why individual confidence levels do not automatically provide the same simultaneous confidence level. A claim about the whole path, a peak or a cumulative response needs an inference procedure for that joint quantity, using its covariance and an appropriate reference argument.
+In practice, nearby horizons use much of the same data. Their estimates move together, so the independence calculation is only an illustration. For a claim about the entire path, use a simultaneous confidence band. For a cumulative effect, account for the covariance between the estimates you add.
 
-Pointwise coverage: one stated horizon.
+A pointwise interval covers the response at one specified horizon with the stated long-run frequency.
 
-Simultaneous coverage: the complete stated collection of horizons.
+Nine independent coverage events
+\(0.95^9\approx0.63\)
 
-Illustration only, with independent events: \(0.95^9\approx0.63\).
+Nearby horizons share observations. Use a simultaneous band for the path and the covariance of the estimates for a sum.
 
 ### 19. Controlling a mechanism can change the response being studied
 
@@ -333,7 +334,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -361,7 +362,7 @@ None automatically solves policy endogeneity or shock mismeasurement.
 
 ### 22. Compare a known response with a noisy estimate
 
-Reproduce the evidence, then explain its economic meaning.
+Set the estimated response beside the known response at the same horizon.
 
 Run lab_12.do. In its explicitly constructed quarterly experiment, calculate the true response four quarters after a unit shock. Compare it with the actual horizon-four estimate and approximate interval. Explain what the discrepancy teaches about finite-sample estimates and why the experiment does not identify an observed historical supply shock.
 
@@ -457,19 +458,17 @@ Write the result as part of an empirical report. State that the data are monthly
 
 ### 29. DAG practice: persistent disturbances and HAC
 
-Trace the routes before choosing a control.
+Trace the connection between the two disturbances. Does any route also reach the input?
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
 ### 30. DAG practice: persistent disturbances and HAC: explanation
 
-Explain what conditioning changes in this stated graph.
+Errors can move together across dates even if the inputs are unrelated to them.
 
 Persistence alone need not create endogeneity in this proposed model. It can create dependent outcomes and errors while the relevant input–disturbance mean conditions remain valid. Those are separate questions.
 
@@ -479,7 +478,7 @@ Persistence alone need not create endogeneity in this proposed model. It can cre
 
 ### 31. Choose an uncertainty statement for repeated months
 
-Reproduce the evidence, then explain its economic meaning.
+Predict which column of the regression table will change across the three fits.
 
 Run lab_11.do. Confirm that conventional, robust and Newey–West fits retain the same law coefficient. Compare their SEs and approximate intervals. Explain why a smaller robust SE is possible, why four lags means four months here, and what none of these uncertainty options can establish about law adoption.
 
@@ -489,7 +488,7 @@ Change the Newey–West bandwidth from four to eight months without changing the
 
 ### 32. Choose an uncertainty statement for repeated months: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Changing the uncertainty calculation leaves the same least-squares coefficient in place.
 
 The common law coefficient is about 0.095453. The SEs are about 0.014235, 0.012368 and 0.018898 for conventional, robust and HAC4 inference. Using the common estimate plus or minus 1.96 times each SE gives different approximate intervals without changing the fitted model.
 
@@ -551,7 +550,7 @@ Estimated rho and a misspecified error process require care.
 
 ### 36. Model or inference?
 
-Try the comparison before opening the explanation.
+Which change introduces a new predictor, and which changes only the uncertainty estimate?
 
 Compare adding a lagged regressor, changing OLS SEs to HAC, and fitting Prais–Winsten. Which can change coefficients?
 
@@ -569,7 +568,7 @@ Adding regressors changes the conditional mean model and may change the sample. 
 
 ### 38. A horizon
 
-Try the comparison before opening the explanation.
+Mark the shock date first and count forward in quarters.
 
 In quarterly local projections \(Y_{t+h}=a_h+b_h\,shock_t+\text{controls}+u_{t+h}\), what does \(b_4\) describe?
 
@@ -599,7 +598,7 @@ The appropriate window depends on the dependence structure and the asymptotic ju
 
 ### 41. Mediation is not proven
 
-Try the comparison before opening the explanation.
+What else could explain a smaller coefficient after adding a proposed mechanism?
 
 A shock coefficient becomes smaller after adding current expectations. Does this prove that expectations mediate the causal effect?
 
@@ -609,7 +608,7 @@ Trace the mediated route and the route through other news. A coefficient differe
 
 ### 42. Mediation is not proven: explanation
 
-Follow the calculation and interpret its units.
+A smaller coefficient alone cannot establish how a shock reached the outcome.
 
 No. It is consistent with a mediation story but may reflect confounding, post-treatment conditioning, endogeneity or other specification changes. State the target and the assumptions under which conditioning has a direct-effect interpretation.
 
@@ -629,19 +628,17 @@ Write a time line for the shock, controls and outcome.
 
 ### 44. DAG practice: expectations after a shock
 
-Trace the routes before choosing a control.
+When do expectations change relative to the shock?
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
 ### 45. DAG practice: expectations after a shock: explanation
 
-Explain what conditioning changes in this stated graph.
+Holding expectations fixed can remove part of the response to the shock.
 
 Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news.
 
@@ -657,4 +654,4 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)

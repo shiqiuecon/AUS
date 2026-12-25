@@ -157,15 +157,22 @@ Expression: Pr(deny), predict()
 
 ### 10. A marginal effect is a local probability slope
 
-The slope formulas assume a continuous input enters the index once, with coefficient b. For an indicator, compare zero with one.
+Hold the other inputs fixed. Is the change a small movement along a curve or a switch from zero to one?
 
-For a continuous regressor, a marginal effect is the derivative of the fitted probability with respect to that regressor at stated covariates. In logit it is b times p times one minus p. In probit it is b times the reference density at the index.
+Start with one applicant. Raise the payment burden by a very small amount and see how quickly the predicted probability of denial changes. That local slope is the marginal effect. Mathematically it is a derivative. In logit, multiply the coefficient by the probability and by one minus that probability. In probit, multiply by the normal density at the index.
 
 For a zero-or-one regressor, the meaningful change is usually the probability at one minus the probability at zero, with a specified treatment of other covariates. A derivative treating the indicator as continuous would answer a different mathematical question. Define the change before asking software for an effect.
 
-Logit: \(\partial p/\partial X=b\,p(1-p)\)
+Logit slope
+\(\frac{\partial p}{\partial X}=b\,p(1-p)\)
 
-Binary \(D\): \(p(D=1,X)-p(D=0,X)\)
+Probit slope
+\(\frac{\partial p}{\partial X}=b\,\phi(z)\)
+
+Here \(X\) enters the index \(z\) linearly with coefficient \(b\). The standard normal density is \(\phi\).
+
+Binary switch
+\(p(D=1,X)-p(D=0,X)\)
 
 ### 11. An average marginal effect averages individual slopes
 
@@ -248,7 +255,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
@@ -264,7 +271,7 @@ For the mortgage example, use a payment-burden contrast in percentage points and
 
 ### 17. Compare probabilities on one common scale
 
-Reproduce the evidence, then explain its economic meaning.
+Compare fitted probabilities for the same applicants before and after adding curvature.
 
 Run lab_15.do using mortgages.csv. Read the fitted probit denial probabilities at payment-to-income ratios 0.30 and 0.40, and calculate their difference in percentage points. Explain why multiplying the probit coefficient by 0.10 does not generally give this change. State whether the result measures a causal lending response.
 
@@ -304,7 +311,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 20. Logit coefficient
 
-Try the comparison before opening the explanation.
+Would the same change in log odds have the same probability effect at every starting point?
 
 Why is a logit coefficient of 0.5 not a 50-percentage-point increase in probability?
 
@@ -314,7 +321,7 @@ Name the coefficient’s index scale. Use the two starting-probability examples 
 
 ### 21. Logit coefficient: explanation
 
-Follow the calculation and interpret its units.
+Translate the coefficient into predicted probabilities for a stated comparison.
 
 It is a change in the log odds per unit of the regressor, conditional on the specification. The probability change depends on the starting index and other covariates. Report an explicit prediction contrast or marginal effect, meaning a local probability slope, to discuss probabilities.
 
@@ -360,13 +367,11 @@ In Stata, dydx(pir) requests a probability slope for payment burden. The atmeans
 
 For the mortgage probit model, explain what margins, dydx(pir) averages and what adding atmeans changes. Which reported quantity uses the observed covariate distribution? How should an indicator regressor be handled?
 
-State the assumptions and units alongside the calculation.
-
 **Practice:** For the mortgage probit model, explain what margins, dydx(pir) averages and what adding atmeans changes. Which reported quantity uses the observed covariate distribution? How should an indicator regressor be handled?
 
 ### 25. Distinguish an average slope from a slope at average inputs: explanation
 
-Follow the calculation and interpret its units.
+Averaging slopes across applicants differs from evaluating a single slope at average inputs.
 
 The average marginal effect averages the model’s input-specific local slopes over the observed applications. An atmeans calculation evaluates the slope at a single mean-input vector. Nonlinearity makes them generally different. Use a finite zero-to-one contrast for an indicator, with a clear reference population. Neither fitted probability comparison is automatically causal.
 
@@ -374,7 +379,7 @@ The average marginal effect averages the model’s input-specific local slopes o
 
 ### 26. Average marginal effect
 
-Try the comparison before opening the explanation.
+Decide what to average first, the inputs or the individual slopes.
 
 Distinguish an average marginal effect from the marginal effect evaluated at the mean covariate vector.
 
@@ -384,7 +389,7 @@ Evaluate each applicant’s local slope before averaging. Compare this order wit
 
 ### 27. Average marginal effect: explanation
 
-Follow the calculation and interpret its units.
+For a nonlinear model the order of these two operations matters.
 
 The AME computes an effect at each observation's covariates and averages those effects. The effect at means computes one effect at the vector of average covariates. In nonlinear models the two generally differ, and the average vector can describe no actual person.
 
@@ -396,19 +401,17 @@ Indicator: average the fitted probability differences from changing zero to one.
 
 ### 28. DAG practice: selected applicants and prediction
 
-Trace the routes before choosing a control.
+What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
 ### 29. DAG practice: selected applicants and prediction: explanation
 
-Explain what conditioning changes in this stated graph.
+The sample of applicants can differ systematically from the population of households.
 
 Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), because application is a common consequence of burden and readiness. A causal comparison of burden can then mix its relationship with the outcome and selection through readiness.
 
@@ -424,4 +427,4 @@ Would you report a ten percent increase?
 
 Start with a hundred similar applicants. A rise from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=4351f1dd57b3&study=ac80d5d561e7#example)

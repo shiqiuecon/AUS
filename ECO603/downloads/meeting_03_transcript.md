@@ -38,15 +38,19 @@ These conditions are called the normal equations, the equations characterizing t
 
 ### 04. Sample orthogonality is mechanical
 
-Population exogeneity is a substantive assumption.
+Could an omitted cause of staffing and learning survive both checks?
 
-OLS chooses coefficients to minimize the sum of squared residuals. With an intercept, its fitted residuals add to zero. It also makes the sum of regressor-times-residual products zero for each included regressor. This zero product-sum is called sample orthogonality. It describes how the fitted residuals line up with the columns used to fit the model.
+Imagine that we left learning needs out of the regression. Could the residuals still pass both checks on the screen? Yes. The fitted residuals add to zero with an intercept, and their products with each included regressor add to zero. We call this second property sample orthogonality.
 
 For example, a residual can be positive at one staffing value and negative at another, with the weighted products balancing exactly. That balance follows from the optimization even if omitted learning needs affected staffing choices. The unobserved population errors need not have the corresponding zero conditional mean. A mechanical feature of a fit cannot verify the assignment assumption required for a causal interpretation.
 
-\(\sum_i e_i=0\), \(\sum_i X_i e_i=0\) with an OLS intercept
+Residuals with an intercept
+\(\sum_i e_i=0\)
 
-Orthogonality here means a zero sum of paired products.
+Sample orthogonality
+\(\sum_i X_i e_i=0\)
+
+The second condition means that the paired products sum to zero. It holds even when a missing factor affects staffing and scores.
 
 ### 05. What is hidden in the staffing comparison?
 
@@ -94,21 +98,27 @@ In an earnings example, ability may raise wages and be positively related to sch
 
 ### 09. Predict omitted-variable bias
 
-One factor is omitted. Here \(\gamma\) replaces \(\beta_2\) and \(\delta\) replaces \(\delta_1\).
+Use schooling as \(X\) and ability as the omitted variable. Here \(\gamma\) is the wage slope on ability and \(\delta\) is the ability slope on schooling.
 
 In a wage model, the causal return to schooling is \(\beta\). Ability raises wages by \(\gamma>0\), and the auxiliary regression of ability on schooling has slope \(\delta>0\). Under the scalar model, what is the omitted-variable bias?
 
-Use the longer outcome slope of the omitted factor and its supporting relationship with X. Multiply their signs before inspecting the fitted staffing coefficients.
+First decide which students tend to have more schooling. Then ask whether their higher ability also raises wages. Use those two signs to predict which way the schooling slope moves when we omit ability.
 
 **Practice:** In a wage model, the causal return to schooling is \(\beta\). Ability raises wages by \(\gamma>0\), and the auxiliary regression of ability on schooling has slope \(\delta>0\). Under the scalar model, what is the omitted-variable bias?
 
 ### 10. Predict omitted-variable bias: explanation
 
-Follow the calculation and interpret its units.
+The schooling slope also picks up part of the wage advantage associated with ability.
 
 The short-regression slope is \(\beta+\gamma\delta\), so its bias relative to \(\beta\) is positive. Schooling picks up some of the association between ability and wages. This requires the stated linear model and exogeneity of the remaining error.
 
-The short-regression slope is \(\beta+\gamma\delta\), so its bias relative to \(\beta\) is positive. Schooling picks up some of the association between ability and wages. This requires the stated linear model and exogeneity of the remaining error.
+Bias from omitted ability
+\(\gamma\delta>0\)
+
+Short schooling slope
+\(\beta+\gamma\delta>\beta\)
+
+This comparison assumes the stated linear model and an exogenous remaining error.
 
 ### 11. Check the actual coefficient movement
 
@@ -229,7 +239,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 18. Why adjustment alone cannot guarantee identification
 
@@ -285,7 +295,7 @@ Repeat the omitted-variable decomposition for income, retaining language share i
 
 ### 22. Explain an observed omitted-variable contribution: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Multiply the two supporting slopes and check the result against the observed change in the staffing slope.
 
 The short staffing slope is -2.279808 and the language-adjusted slope is -1.101296. Their difference is -1.178512. The product of the language coefficient -0.649777 and auxiliary slope 1.813719 gives the same difference before rounding.
 
@@ -365,7 +375,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -379,11 +389,11 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
-Try the comparison before opening the explanation.
+Decide whether you want the full effect of training, including what workers learn.
 
 Training changes skills, and skills change earnings. The target is training's total effect. Should post-training skill automatically be included as a control?
 
@@ -393,7 +403,7 @@ Locate the variable in time. Ask whether it precedes the policy and helps determ
 
 ### 30. Confounder or mediator?: explanation
 
-Follow the calculation and interpret its units.
+Holding skills fixed removes a route through which training can raise earnings.
 
 No. Skill is a mediator on a causal path from training to earnings. A direct-effect interpretation needs additional assumptions, not merely an added control.
 
@@ -403,7 +413,7 @@ A direct-effect interpretation requires assumptions about assignment and about c
 
 ### 31. Keep the sample fixed
 
-Try the comparison before opening the explanation.
+Check who remains in the sample when income enters the regression.
 
 A coefficient changes after adding income, but income is missing for 20% of observations. Why can you not attribute the entire change to controlling for income?
 
@@ -491,19 +501,17 @@ Explain these two cases using an economic example.
 
 ### 39. DAG practice: preserve the intended effect
 
-Trace the routes before choosing a control.
+Follow the direct route from training to earnings and the route through skills separately.
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
 ### 40. DAG practice: preserve the intended effect: explanation
 
-Explain what conditioning changes in this stated graph.
+Controlling for skills blocks one way training can affect earnings.
 
 Conditioning on skills closes the route \(X\rightarrow M\rightarrow Y\), removing a mechanism included in the total-effect question. The direct route \(X\rightarrow Y\) remains in the diagram. A skills-held-fixed comparison therefore concerns a different target.
 
@@ -519,4 +527,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=4351f1dd57b3&study=ac80d5d561e7#example)

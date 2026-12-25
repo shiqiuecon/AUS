@@ -164,19 +164,17 @@ For example, describe a fitted two-student ratio difference at fixed language co
 
 ### 12. DAG practice: uncertainty is not adjustment
 
-Trace the routes before choosing a control.
+Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
 ### 13. DAG practice: uncertainty is not adjustment: explanation
 
-Explain what conditioning changes in this stated graph.
+A narrower interval cannot close a path through prior education.
 
 The route through unmeasured motivation remains open after conditioning on education. The common-cause arrows are properties of the proposed causal story, not of the covariance formula. Switching the SE option does not block them.
 
@@ -224,7 +222,7 @@ Example: \(F=\dfrac{(110-100)/2}{100/(100-5)}=4.75\)
 
 ### 16. School staffing: reproduce and explain
 
-Reproduce the evidence, then explain its economic meaning.
+Track the staffing estimate and its uncertainty separately as income enters the regression.
 
 Open the school data and the full task below. Start with the two models in the lab. For each one, use a staffing change from twenty-two to twenty students per teacher and report the predicted score difference. State which variables are held fixed.
 
@@ -234,7 +232,7 @@ Add district income to the model with language share. Use the fitted slope to ca
 
 ### 17. School staffing: reproduce and explain: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Use the change in the coefficient and the change in its standard error to answer different questions.
 
 The file has 420 districts. Score is measured in points and str in students per teacher. A reduction of two students per teacher has a fitted contrast of about +4.56 points in the short regression and +2.20 after adjustment for language composition. Both fits use the same districts, so the movement is a model change.
 
@@ -262,7 +260,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 19. Confidence interval
 
-Try the comparison before opening the explanation.
+Mark zero on a number line. How far is the estimate from zero in standard errors?
 
 An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form a 95% interval.
 
@@ -272,11 +270,20 @@ First calculate the estimate plus and minus 1.96 standard errors. For a zero nul
 
 ### 20. Confidence interval: explanation
 
-At the 5% level, reject because \(2.5>1.96\). The two-sided normal p-value is about \(0.0124\).
+Compare zero with the two endpoints. How large could the effect be?
 
 \(0.30\pm1.96\times0.12\) gives [0.0648,0.5352]. The t ratio is 2.5, so reject zero at approximately 5% under the relevant large-sample assumptions. This says nothing by itself about the economic importance or causal validity of the estimate.
 
-\(0.30\pm1.96\times0.12\) gives [0.0648,0.5352]. The t ratio is 2.5, so reject zero at approximately 5% under the relevant large-sample assumptions. This says nothing by itself about the economic importance or causal validity of the estimate.
+Distance from zero
+\(0.30/0.12=2.5\)
+
+Approximate 95% interval
+\([0.30-1.96(0.12),\ 0.30+1.96(0.12)]\)
+
+Endpoints
+\([0.0648,\ 0.5352]\)
+
+Under the large-sample assumptions, reject zero at 5%. The decision still depends on what these units mean.
 
 ### 21. A rejection is not an effect-size statement
 
@@ -304,7 +311,7 @@ Report the point estimate and interval, explain which practical values remain co
 
 ### 23. Economic versus statistical size
 
-Try the comparison before opening the explanation.
+Decide what one thousandth of an outcome unit would mean to someone affected by this policy.
 
 A precisely estimated policy effect is 0.001 outcome units. Is a small p-value enough to recommend the policy?
 
@@ -314,11 +321,15 @@ Use the outcome units and the decision threshold. A small p-value and a worthwhi
 
 ### 24. Economic versus statistical size: explanation
 
-Follow the calculation and interpret its units.
+A policy recommendation needs a credible effect and a benefit worth its cost.
 
-No. Report the units, realistic policy contrast, interval, policy cost and relevant outcome scale. Statistical detectability alone neither establishes causal validity nor a worthwhile benefit.
+A small p value addresses a question about zero. The policy decision needs a different comparison. What would a gain of one thousandth of a unit be worth to the people affected? Check the units and the confidence interval, then compare the likely benefit with the cost. First make sure the design supports a causal interpretation.
 
-No. Report the units, realistic policy contrast, interval, policy cost and relevant outcome scale. Statistical detectability alone neither establishes causal validity nor a worthwhile benefit.
+How much is a gain of 0.001 units worth to the people affected?
+
+Use the confidence interval to consider a range of benefits. Compare them with the cost.
+
+Explain why the estimate could measure a causal effect before recommending the policy.
 
 ### 25. More observations help only under the relevant conditions
 
@@ -368,7 +379,7 @@ These are different diagnoses.
 
 ### 29. Report magnitude and uncertainty together
 
-Reproduce the evidence, then explain its economic meaning.
+Compare the fitted gain with the ministry’s threshold for a useful improvement.
 
 Run lab_04.do. Use the robust staffing coefficient and SE to construct the approximate 95% interval with the 1.96 rule. Then calculate the estimate and SE for a two-student reduction. Explain how a decision about practical benefits differs from a test of a zero coefficient.
 
@@ -378,7 +389,7 @@ Use the fitted two-student gain to assess a null gain of one score point, rather
 
 ### 30. Report magnitude and uncertainty together: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Use the entire interval to judge whether a worthwhile gain is still plausible.
 
 The robust staffing estimate is -1.101296, with SE 0.432847. The approximate interval is [-1.9497, -0.2529] score points per additional student per teacher. Multiplying the slope by minus two gives 2.2026 points. Its SE is 0.8657, because scaling by a constant scales the SE by its absolute value.
 
@@ -400,4 +411,4 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)

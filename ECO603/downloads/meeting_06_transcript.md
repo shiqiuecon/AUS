@@ -52,7 +52,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=61b3e8397c79). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=4351f1dd57b3). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -86,7 +86,7 @@ The graph uses 300 Stata-generated replications at each sample size, 100 and 1,0
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=61b3e8397c79). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=4351f1dd57b3). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
@@ -122,7 +122,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=61b3e8397c79). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=4351f1dd57b3). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
@@ -162,13 +162,11 @@ Divide the robust standard error in the 105-district sample by the one in the 42
 
 Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two?
 
-State the assumptions and units alongside the calculation.
-
 **Practice:** Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two?
 
 ### 13. Compare sample size and precision in the district data: explanation
 
-Follow the calculation and interpret its units.
+The square-root rule is a benchmark. A different sample can also change the estimated spread.
 
 First compare the sample sizes. We used 105 districts in the fixed random subset and all 420 in the larger fit. That is four times as many observations.
 
@@ -196,7 +194,7 @@ Now use the sample mean plus one divided by n. Its repeated-sample mean is mu pl
 
 ### 15. More data, same bias
 
-Try the comparison before opening the explanation.
+Place the target and the limiting value on a number line. Which gap remains as the sample grows?
 
 An estimator converges to 1.4 while the causal target is 1.0. What happens to the bias problem as n grows?
 
@@ -206,11 +204,20 @@ Compare where each distribution is centered, then compare its spread. A narrower
 
 ### 16. More data, same bias: explanation
 
-Follow the calculation and interpret its units.
+More observations can narrow the spread around the wrong target.
 
-It remains: the estimator is inconsistent for the causal target. Sampling variation may shrink around the wrong limit. Narrow intervals around 1.4 do not repair the design.
+Imagine putting a mark at one, the true effect. As the sample grows, the estimates crowd around one point four. The gap of four tenths stays. We call this estimator inconsistent for the target because it settles at the wrong value.
 
-It remains: the estimator is inconsistent for the causal target. Sampling variation may shrink around the wrong limit. Narrow intervals around 1.4 do not repair the design.
+Causal target
+\(\beta=1\)
+
+Limit of the estimator
+\(\operatorname{plim}\widehat\beta=1.4\)
+
+Persistent gap
+\(1.4-1=0.4\)
+
+The estimator is inconsistent for the causal target. More observations can make a wrong estimate look precise.
 
 ### 17. The OLS large-sample argument separates a stable denominator from random scores
 
@@ -230,11 +237,9 @@ The asymptotic covariance of the scaled estimator is Q inverse, times S, times Q
 
 ### 18. Count the restrictions before choosing an LM reference
 
-Try the comparison before opening the explanation.
+Count how many independent restrictions the test imposes.
 
 A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question?
-
-State the assumptions and units alongside the calculation.
 
 **Practice:** A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question?
 
@@ -254,4 +259,4 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)

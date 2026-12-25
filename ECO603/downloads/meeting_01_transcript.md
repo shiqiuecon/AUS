@@ -186,21 +186,23 @@ Directed: arrows have a direction. Acyclic: no directed loop.
 
 Missing arrows and independent background inputs are assumptions.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 12. Trace a path one connection at a time
 
-To control for \(C\), compare districts with the same \(C\). First trace both routes with no controls.
+Follow the connections first. Then check which way each arrow points.
 
 A path is a sequence of distinct connected nodes. First trace X to Y along the direct arrow. Next trace X back to C and then forward to Y. Both are paths, even though the second traversal goes against the first arrow. Only the first is a directed causal path from staffing to scores.
 
-The second route begins with an arrow pointing into X. We call a path with that beginning a backdoor path. Here C is a common cause of X and Y. Districts with different staffing can therefore have different support even before the staffing mechanism affects learning. Confounding means that such an alternative source of outcome differences contaminates the proposed causal comparison. The distinction is visible before fitting any numerical relationship.
+Look at the arrow pointing into X. A path that starts this way is called a backdoor path. Here, prior support affects both staffing and scores. Even if staffing had no effect, the districts could still have different scores because of prior support. That mixing of two explanations is confounding.
 
-Causal route: \(X\rightarrow Y\)
+Staffing affects scores
+\(X\rightarrow Y\)
 
-Backdoor route: \(X\leftarrow C\rightarrow Y\)
+Prior support affects both
+\(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 13. A common cause creates a backdoor comparison
 
@@ -214,7 +216,7 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 14. An intermediate mechanism is a mediator
 
@@ -228,7 +230,7 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 15. Selection can create a relationship
 
@@ -262,7 +264,7 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 17. Selecting a consequence can also open the route
 
@@ -276,7 +278,7 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 18. Why the observed groups might differ
 
@@ -308,7 +310,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 20. Changing the target can change the required controls
 
@@ -324,7 +326,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 21. Before estimating, state what the data can answer
 
@@ -340,7 +342,7 @@ Before estimating, state what the data can answer
 
 ### 22. Audit the school observations before estimating
 
-Try the comparison before opening the explanation.
+Which row represents one district, and which column tells you how many students share a teacher?
 
 Stata is the statistical software used for our applications. Download the Stata bundle and extract it into one folder. A do-file is a saved text file of Stata commands, which lets you repeat and document an analysis. Save your own commands in that folder and run them from there. A log is a saved record of the commands and their printed results.
 
@@ -358,7 +360,7 @@ Save your commands in a do-file and their printed results in a log.
 
 ### 23. Audit the school observations before estimating: explanation
 
-Follow the calculation and interpret its units.
+Check the unit of observation and the units of each variable before comparing districts.
 
 There are 420 district observations. The variables are district test score, students per teacher, English-learner percentage and district income in thousands of dollars. There are 118 districts with English-learner share above 20 percent. Mean score is about 654.157 and mean staffing ratio about 19.640. The overleaf_technical.do reference prints the summaries. Correct execution, documented units and an explicit population statement are required. Counts alone cannot tell us how districts were chosen or what hiring would do.
 
@@ -380,7 +382,7 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 25. Would the result apply in a new setting?
 
@@ -424,19 +426,19 @@ Choose an improvement by asking which concern it addresses. Better measurement c
 
 ### 28. DAG practice: conviction and arrest
 
-Trace the routes before choosing a control.
+Hold enforcement fixed. Trace the arrows into arrest probability, then repeat for conviction.
 
 In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 
 ### 29. DAG practice: conviction and arrest: explanation
 
-Explain what conditioning changes in this stated graph.
+The two targets have different incoming arrows. Check which route survives the enforcement adjustment.
 
 For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route.
 
@@ -452,4 +454,4 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=4351f1dd57b3&study=ac80d5d561e7#example)

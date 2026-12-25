@@ -141,7 +141,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 11. Check whether fixed effects absorb a regressor
 
@@ -209,7 +209,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=15&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=15&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 16. Parallel trends is about unobserved untreated changes
 
@@ -425,7 +425,7 @@ Discuss why their estimates need not be equal and which changes each model can r
 
 ### 29. Distinguish within-state and endpoint comparisons
 
-Reproduce the evidence, then explain its economic meaning.
+Which years contribute to the estimate in each regression?
 
 Run lab_13.do using panel.csv. Compare the pooled and fixed-effects beer-tax slopes. Translate a ten-cent tax difference under the fixed-effects fit. Then compare the endpoint first-difference result and explain why it need not equal the seven-year fixed-effects estimate.
 
@@ -435,7 +435,7 @@ Change the endpoint first-difference comparison to 1983 and 1988. Use the same 4
 
 ### 30. Distinguish within-state and endpoint comparisons: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+An endpoint change and a comparison using every year need not carry the same information.
 
 The pooled slope with year controls is 0.366336. The state fixed-effects slope with year controls is -0.639980. A 0.10-dollar tax contrast in the latter fit gives -0.063998 fatalities per 10,000 residents. Its uncertainty uses state clusters, reflecting repeated observations within 48 states.
 
@@ -499,13 +499,13 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 35. Exogeneity and exclusion justify the comparison
 
-A strong first stage does not establish either condition.
+Why did the state raise the tax? Could the tax affect cigarette sales without changing prices?
 
-Follow the intended route. A tax changes price, and price changes cigarette sales. To use the tax as an instrument, we need two distinct reasons for trusting that variation.
+Suppose cigarette sales fall when a tax rises. Before we attribute the fall to higher prices, ask two questions. Why did this state raise its tax? Could the tax change sales through a channel other than price?
 
 First, consider why taxes differ. If states with stronger unobserved anti-smoking attitudes choose different taxes, the tax can be related to omitted demand causes. That threatens instrument exogeneity. Next, ask how a change in the tax affects sales. If it triggers an information campaign that affects sales directly, part of the effect bypasses price. That violates exclusion.
 
@@ -517,7 +517,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 36. Derive the simple IV ratio
 
@@ -743,7 +743,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=61b3e8397c79). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=4351f1dd57b3). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -809,7 +809,7 @@ We assume a value for the direct channel and estimate the supporting regression 
 
 ### 50. Reconstruct IV and assess the instrument separately
 
-Reproduce the evidence, then explain its economic meaning.
+Hold income fixed in both supporting regressions before taking their ratio.
 
 Run lab_14.do using cigarettes.csv. Divide the reduced-form tax slope by the first-stage price slope and compare the ratio with ivregress. Explain the coefficient in elasticity units. Then name one concrete exclusion threat that a strong first stage cannot rule out.
 
@@ -819,7 +819,7 @@ Add log real income to the first stage, reduced form and IV equation, using the 
 
 ### 51. Reconstruct IV and assess the instrument separately: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+The first stage and reduced form must use the same sample and controls.
 
 Begin with the no-income comparison. Divide the reduced-form slope, about minus 0.03330, by the first-stage slope, about 0.03073. The ratio is about minus 1.084, matching the dedicated IV estimate. Under the log-log demand model and instrument assumptions, a small one-percent price increase corresponds to approximately 1.08 percent lower quantity.
 
@@ -865,7 +865,7 @@ GPA means grade point average. The variable \(\mathrm{season}\) takes the value 
 
 ### 54. First differences
 
-Try the comparison before opening the explanation.
+Subtract the earlier grade equation from the later one, one term at a time.
 
 In \(GPA_{it}=\beta\,season_{it}+\alpha_i+\lambda_t+u_{it}\) for two semesters, write the differenced equation and say what disappears.
 
@@ -875,7 +875,7 @@ GPA is the student’s grade point average. Subtract the same student’s first-
 
 ### 55. First differences: explanation
 
-Follow the calculation and interpret its units.
+A stable student effect drops out. A change common to all students can remain.
 
 \(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\). The time-invariant \(\alpha_i\) disappears, as do coefficients on time-invariant regressors. Semester effects do not disappear. With two periods they become a common intercept. Time-varying confounding can remain.
 
@@ -883,7 +883,7 @@ Follow the calculation and interpret its units.
 
 ### 56. What year effects absorb
 
-Try the comparison before opening the explanation.
+Does the tax vary across districts within any given year?
 
 \(Tax_t\) is identical across all districts in each year. Can its coefficient be estimated separately in a regression with an intercept and a full set of year effects? Can \(Tax_t\times near_i\) survive?
 
@@ -893,7 +893,7 @@ Try reproducing the common tax column using the year indicators. Then ask whethe
 
 ### 57. What year effects absorb: explanation
 
-Follow the calculation and interpret its units.
+Year indicators already account for a tax that changes only across years.
 
 The common tax column is a linear combination of the year indicators, so its separate coefficient is not identified in that regression. The tax-by-group product can retain variation because it differs across groups within years. Check that it is not reproduced by all the included controls. It describes a differential group slope. It does not recover the absorbed common tax effect.
 
@@ -901,7 +901,7 @@ The common tax column is a linear combination of the year indicators, so its sep
 
 ### 58. DiD arithmetic
 
-Try the comparison before opening the explanation.
+Compute each group’s change first. What change would eligible mothers have experienced without expansion?
 
 In the Head Start teaching diagram, eligible mothers’ employment rises from 40% to 48%. Comparison mothers’ employment rises from 60% to 63%. Calculate DiD in percentage points and on the zero-or-one employment-regression scale. State the untreated-trend assumption.
 
@@ -913,15 +913,23 @@ Work in percentage points before converting to a zero-or-one outcome scale.
 
 ### 59. DiD arithmetic: explanation
 
-Follow the calculation and interpret its units.
+The comparison group supplies the assumed untreated change.
 
 The eligible change is eight percentage points and the comparison change three. The difference is five percentage points, or 0.05 on a zero-or-one outcome scale. Under parallel untreated trends the eligible group’s no-expansion post rate would be 43%. A causal interpretation also requires an unaffected baseline, no spillovers into the comparison group, a well-defined policy, and comparable sampling. The numbers are constructed, not estimates from the Head Start paper.
 
-\((48-40)-(63-60)=5\) percentage points.
+Eligible mothers
+\(48-40=8\)
 
-Binary-outcome regression contrast: \(0.05\).
+Comparison group
+\(63-60=3\)
 
-The untreated eligible post mean is assumed, not observed.
+Implied rate without expansion
+\(40\%+3\%=43\%\)
+
+Estimated effect
+\(48\%-43\%=5\text{ percentage points}\)
+
+The last two steps require parallel untreated trends and a valid comparison group.
 
 ### 60. Doubly robust DiD combines two supporting models
 
@@ -983,7 +991,7 @@ Independent information follows the assignment/error structure, not just the row
 
 ### 63. Cluster choice
 
-Try the comparison before opening the explanation.
+Which observations share the same policy decision?
 
 A policy is assigned to states and repeated outcomes are observed for many districts over years. Why is clustering by district alone potentially insufficient?
 
@@ -993,7 +1001,7 @@ Rows from districts in one state can share the same policy and shocks. Identify 
 
 ### 64. Cluster choice: explanation
 
-Follow the calculation and interpret its units.
+Use the policy assignment level to assess which errors might move together.
 
 Errors and policy exposure may be shared across districts within a state. Start by clustering at the state level if states are the independent units and districts within each state share the policy. Few states require special care, and a universal cluster-count threshold is not a theorem.
 
@@ -1001,19 +1009,17 @@ Errors and policy exposure may be shared across districts within a state. Infere
 
 ### 65. DAG practice: pooling is not within-location identification
 
-Trace the routes before choosing a control.
+Do year indicators remove differences in location quality across homes?
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
 ### 66. DAG practice: pooling is not within-location identification: explanation
 
-Explain what conditioning changes in this stated graph.
+A common time adjustment can leave the route through stable location quality open.
 
 Year indicators do not block \(X\leftarrow C\rightarrow Y\) through stable location quality. Unit fixed effects can cancel an additive stable location component, but they also absorb a proximity indicator that never changes within a unit. Its separate level coefficient is then unavailable.
 
@@ -1033,11 +1039,20 @@ Use the constant-slope model just derived. Divide the outcome-per-instrument slo
 
 ### 68. Wald ratio: explanation
 
-Follow the calculation and interpret its units.
+Dividing the two changes expresses the result per unit of treatment.
 
 The ratio is −0.09 divided by 0.30, or −0.30 outcome units per treatment unit. Under the constant-slope structural model, relevance, instrument exogeneity and exclusion justify the causal interpretation. The reduced-form and first-stage regressions must use compatible controls and observations. A strong first stage alone does not establish instrument validity.
 
-The ratio is −0.09 divided by 0.30, or −0.30 outcome units per treatment unit. Under the constant-slope structural model, relevance, instrument exogeneity and exclusion justify the causal interpretation. The reduced-form and first-stage regressions must use compatible controls and observations. A strong first stage alone does not establish instrument validity.
+Change in the outcome
+\(-0.09\)
+
+Change in treatment
+\(0.30\)
+
+Outcome units per treatment unit
+\(\frac{-0.09}{0.30}=-0.30\)
+
+A causal slope interpretation requires the stated constant-slope model and a relevant, exogenous instrument that satisfies exclusion.
 
 ### 69. Two-stage least squares projects regressors onto the instrument space
 
@@ -1055,7 +1070,7 @@ Population moments: \(E[z_iu_i]=0\), with the required rank condition.
 
 ### 70. Two stages and uncertainty
 
-Try the comparison before opening the explanation.
+Which error belongs in the structural equation after the first stage?
 
 Why not report ordinary OLS standard errors from regressing y on first-stage fitted x?
 
@@ -1065,7 +1080,7 @@ Compare actual X with first-stage fitted X in the residual. The variance calcula
 
 ### 71. Two stages and uncertainty: explanation
 
-Follow the calculation and interpret its units.
+A fitted treatment can recover the slope without giving the correct ordinary regression standard error.
 
 The second-stage fitted regressor is generated, and the relevant structural residual and variance calculation differ from the naive second-stage OLS calculation. Use a proper IV estimator such as ivregress 2sls with a justified covariance option.
 
@@ -1085,7 +1100,7 @@ Residential choice, local resources or school competition may create other relat
 
 ### 73. Unexpected first-stage sign
 
-Try the comparison before opening the explanation.
+Would a negative first stage still change the treatment received?
 
 School availability predicts less attendance at the intended school type. Is a negative first-stage coefficient alone proof that IV is invalid?
 
@@ -1095,7 +1110,7 @@ In this separate school-attendance example, relevance asks for a nonzero slope. 
 
 ### 74. Unexpected first-stage sign: explanation
 
-Follow the calculation and interpret its units.
+The sign tells us the direction. The size and precision tell us how much information the first stage provides.
 
 No. Relevance requires a nonzero first stage, not a prescribed positive sign. An unexpected sign should prompt checks of coding, selection, theory and strength. It does not by itself prove or disprove exclusion or exogeneity.
 
@@ -1151,19 +1166,17 @@ This sequence helps a policy reader assess the strategy rather than treat 2SLS a
 
 ### 79. DAG practice: challenge exclusion with one extra arrow
 
-Trace the routes before choosing a control.
+If tax affects smoking directly, which part of the change in sales can still be attributed to price?
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
 ### 80. DAG practice: challenge exclusion with one extra arrow: explanation
 
-Explain what conditioning changes in this stated graph.
+A direct path from tax to sales undermines the exclusion restriction.
 
 The first stage can remain strong because the tax-to-price arrow has not disappeared. Relevance does not rule out a second route from the instrument to quantity that bypasses price.
 
@@ -1179,4 +1192,4 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=16&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=16&v=4351f1dd57b3&study=ac80d5d561e7#example)

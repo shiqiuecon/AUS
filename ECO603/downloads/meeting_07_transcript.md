@@ -275,11 +275,11 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
-Reproduce the evidence, then explain its economic meaning.
+Compare the same two income levels under each fitted model. Report prices on a common scale.
 
 Run lab_05.do using retail.csv. In the level model, calculate the fitted soda-price contrast for a 20,000-dollar income difference. In the log–log model, calculate the exact contrast for a ten-percent income increase. State the units and the prediction quantity in each answer.
 
@@ -475,11 +475,11 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
-Reproduce the evidence, then explain its economic meaning.
+What changes when zero on the new staffing scale means twenty students per teacher?
 
 Run lab_07.do. Compute the staffing slope for each language-share group and the fitted score contrast for a reduction of two students per teacher in each group, holding income fixed. Use the lincom output to assess the higher-share contrast. Explain why the group slope difference and the group intercept difference answer different questions.
 
@@ -599,17 +599,19 @@ The base model uses three predictors. The expanded model uses nine columns chose
 
 ### 40. Ridge shrinks coefficients with a squared penalty
 
-Accept some bias if it reduces enough estimation variation.
+When two predictors move together, their slopes can change sharply while their combined prediction barely changes.
 
-Highly related predictor columns can produce unstable OLS coefficients. Shrinkage pulls fitted coefficients toward zero. A penalty is an extra cost in the fitting objective. Lambda is the nonnegative number controlling its strength. Ridge adds a squared-coefficient penalty to the usual prediction loss, trading some coefficient bias against reduced sampling variation.
+Suppose two predictors carry almost the same information. A larger slope on one can cancel a smaller slope on the other. Ridge regression makes large slopes costly by adding a penalty based on their squares. The number called lambda sets that cost. Pulling the slopes toward zero introduces bias but can improve predictions for new districts.
 
 The formula uses n training observations, k predictor columns, outcome y, intercept a and slopes b. Index i identifies an observation and j a predictor column. The z columns are standardised: subtracting a training mean and dividing by a training standard deviation, so large numerical units alone do not dictate the penalty. The intercept is not penalised. In the single-standardised-predictor illustration, increasing lambda smoothly shrinks the ridge slope. The real nine-column fit need not follow this simple one-column formula.
 
-Loss: \(L(a,b)=\frac{1}{2n}\sum_i[y_i-a-\sum_j b_jz_{ij}]^2\).
+Mean squared loss scaled by ½
+\(L(a,b)=\frac{1}{2n}\sum_i(y_i-a-\sum_j b_jz_{ij})^2\)
 
-Ridge objective: \(L(a,b)+\frac{\lambda}{2}\sum_j b_j^2\).
+Ridge adds a penalty
+\(L(a,b)+\frac{\lambda}{2}\sum_j b_j^2\)
 
-Standardise predictors using the training sample. Leave the intercept unpenalised.
+Standardise the predictors using the training sample. Increasing the penalty weight \(\lambda\) shrinks the slopes. Leave the intercept unpenalised.
 
 ### 41. Lasso can set a predictor coefficient to zero
 
@@ -693,7 +695,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 46. Exact log change
 
-Try the comparison before opening the explanation.
+A log difference of 0.08 is close to eight percent. How close?
 
 In a log-outcome model, a policy dummy has coefficient 0.08. Give the usual approximate percentage contrast and the exact multiplicative contrast in the fitted exp(linear predictor).
 
@@ -703,7 +705,7 @@ Convert the fitted log difference to a ratio with the exponential, then subtract
 
 ### 47. Exact log change: explanation
 
-Follow the calculation and interpret its units.
+Exponentiating the log difference gives the exact proportional change on the fitted scale.
 
 Approximate: +8%. Exact: \(100[\exp(0.08)-1]=8.3287\%\). This is a contrast in the exponentiated fitted log outcome. A conditional-mean claim in outcome levels additionally needs a justified retransformation treatment of the error distribution.
 
@@ -711,7 +713,7 @@ Approximate: +8%. Exact: \(100[\exp(0.08)-1]=8.3287\%\). This is a contrast in t
 
 ### 48. Elasticity
 
-Try the comparison before opening the explanation.
+Start with a price ratio of 1.10. How does the fitted quantity ratio respond?
 
 In \(\log(quantity)=a-0.7\log(price)+u\), what is the local elasticity? What is the exact fitted quantity change for a 10% price rise?
 
@@ -721,7 +723,7 @@ An elasticity uses percentage changes on both sides. For the finite price increa
 
 ### 49. Elasticity: explanation
 
-Follow the calculation and interpret its units.
+For a finite price increase, raise the price ratio to the elasticity.
 
 The elasticity is −0.7. A 10% price rise multiplies fitted exponentiated log quantity by \(1.1^{-0.7}\). The percentage contrast is \(100[1.1^{-0.7}-1]\), about −6.45%, not exactly −7%. Causal interpretation requires price exogeneity or a valid identification strategy.
 
@@ -756,7 +758,7 @@ The last line assumes independent errors with a common variance. Specify whether
 
 ### 52. Quadratic slope
 
-Try the comparison before opening the explanation.
+Distinguish the slope at one value of X from the gain over several units.
 
 For \(\widehat{score}=500+8X-0.2X^2\), give the slope at \(X=10\) and the turning point. What must be checked before using the turning point?
 
@@ -766,7 +768,7 @@ Differentiate the fitted curve, substitute the requested starting X, and disting
 
 ### 53. Quadratic slope: explanation
 
-Follow the calculation and interpret its units.
+A quadratic has a different slope at each starting value.
 
 The slope is \(8-0.4X\), which equals 4 at \(X=10\). The turning point is \(X=20\), a maximum because the squared coefficient is negative. Check that \(X=20\) lies within the observed and substantively meaningful range. Extrapolated turning points are unreliable.
 
@@ -800,19 +802,17 @@ Use the same outcome and sample. Justify the control set separately.
 
 ### 56. DAG practice: logs and a common cause
 
-Trace the routes before choosing a control.
+Redraw the common cause after changing the measurement scale. Which arrows would disappear?
 
 Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
 ### 57. DAG practice: logs and a common cause: explanation
 
-Explain what conditioning changes in this stated graph.
+Taking logarithms leaves the common cause in place.
 
 The route \(X\leftarrow C\rightarrow Y\) remains. A numerical transformation does not remove the economic mechanism represented by C. A better fit or a convenient elasticity therefore does not establish causal income variation.
 
@@ -840,7 +840,7 @@ This constructed border example uses the same zero-or-one substitution as the sc
 
 ### 60. Interaction contrast: explanation
 
-Follow the calculation and interpret its units.
+The interaction measures the difference between the two slopes.
 
 Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, −0.9. The near-group intercept shift c is a different quantity.
 
@@ -848,7 +848,7 @@ Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, �
 
 ### 61. Uncertainty of a sum
 
-Try the comparison before opening the explanation.
+Can two reported standard errors tell you the uncertainty of their sum?
 
 In the lesson’s interaction model, the higher-group staffing slope is beta one plus beta three. Can its standard error be obtained by adding the two coefficient standard errors?
 
@@ -858,7 +858,7 @@ Use the variance of a sum. A negative covariance can make the sum more precise t
 
 ### 62. Uncertainty of a sum: explanation
 
-Follow the calculation and interpret its units.
+You also need to know how the two estimates move together across samples.
 
 No. Add their variances and twice their covariance, then take the square root. With variances 0.04 and 0.09 and covariance −0.03, the result is the square root of 0.07, about 0.265. Stata’s lincom uses the fitted covariance matrix for the actual model.
 
@@ -902,19 +902,17 @@ In a policy memo, report a feasible change within each group and the evidence fo
 
 ### 66. DAG practice: a binary treatment still needs a control argument
 
-Trace the routes before choosing a control.
+Is the proposed control measured before participation or produced by it?
 
 Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
 ### 67. DAG practice: a binary treatment still needs a control argument: explanation
 
-Explain what conditioning changes in this stated graph.
+Trace which part of the programme effect would be removed by conditioning.
 
 Conditioning on skills blocks the mediated programme route \(X\rightarrow M\rightarrow Y\). It can also open \(X\rightarrow M\leftarrow U\rightarrow Y\), where skills are a collider and ability influences earnings. A regression can consequently mix a changed target with new selection.
 
@@ -934,7 +932,7 @@ Subtract the two probabilities, then multiply by 100 for percentage points. For 
 
 ### 69. Probability scale: explanation
 
-Follow the calculation and interpret its units.
+The relative increase depends on the starting probability.
 
 The change is 0.05, or 5 percentage points. Relative to 0.18 it is \(100\times0.05/0.18=27.78\%\). These are different scales. The contrast is predictive unless identification assumptions support a causal claim.
 
@@ -948,4 +946,4 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=4351f1dd57b3&study=ac80d5d561e7#example)

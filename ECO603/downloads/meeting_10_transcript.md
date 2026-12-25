@@ -180,15 +180,15 @@ The result raises useful applied questions. Could travel, risk behaviour, enforc
 
 ### 11. A date indicator can mix several simultaneous changes
 
-The counterfactual here is the accident path in the same months if the law had never taken effect.
+Suppose both enforcement and reporting changed in July. What would accidents have looked like without the law?
 
-The law starts at a known date. Its indicator separates earlier from later months. Suppose enforcement or reporting changes near the same date. Some of that change could enter the law coefficient. The trend and the month indicators account for the time patterns we wrote down.
+Imagine that a new traffic law and a new reporting system both start in July. Even if driving stays exactly the same, more accidents may appear in the records. A July indicator for the season cannot separate two changes that began on the same date.
 
 Look at the diagram for a proposed explanation. Earlier accidents and economic conditions may affect both adoption and later accidents. Toggle the proposed history and economic controls separately. Trace which backdoor route closes each time. A calendar date by itself cannot account for these prior causes.
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -204,7 +204,7 @@ Inspect whether deviations fade before relying on a trend regression.
 
 ### 13. Interpret the traffic-law coefficient with its timing
 
-Reproduce the evidence, then explain its economic meaning.
+Remove only the linear trend. Keep the same months and the same seasonal controls.
 
 Run lab_09.do using traffic.csv. Verify the monthly date range and sample size. Translate the seat-belt-law coefficient into an exact percentage contrast in exponentiated fitted log accidents. Explain why the trend and month controls do not establish that the law caused this contrast.
 
@@ -244,7 +244,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 16. Frequency and season
 
-Try the comparison before opening the explanation.
+Count observations and distinct months of the year separately.
 
 An accident dataset runs monthly from January 1981 through December 1989. How many observations are there, and why use eleven month indicators with an intercept?
 
@@ -254,7 +254,7 @@ Translate each lag into calendar time using the observation frequency. A month e
 
 ### 17. Frequency and season: explanation
 
-Follow the calculation and interpret its units.
+With an intercept, one month provides the reference for the other eleven.
 
 There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
 
@@ -262,7 +262,7 @@ There are \(9\times12=108\) observations. Eleven indicators compare months with 
 
 ### 18. Before–after is not enough
 
-Try the comparison before opening the explanation.
+Name another change that could have reduced accidents around the date of the law.
 
 Accidents fall after a road-safety law. Why is this not yet evidence of its causal effect?
 
@@ -272,7 +272,7 @@ Describe the accident path that would have occurred under the specified no-law p
 
 ### 19. Before–after is not enough: explanation
 
-Follow the calculation and interpret its units.
+The missing comparison is what accidents would have been in those same months without the law.
 
 Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
 
@@ -298,4 +298,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=4351f1dd57b3&study=ac80d5d561e7#example)

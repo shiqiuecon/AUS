@@ -80,9 +80,10 @@ function updateAudio(relative,animate=relative===undefined&&reading&&!audio?.pau
  const events=c.events||[];
  let count=0;
  while(count<events.length&&events[count].time<=threshold)count++;
- if(count===seenEvents&&part===paragraph)return;
+ if(count===seenEvents&&part===paragraph){trackSentence(c,part,time);return;}
  seenEvents=count;
  focusParagraph(part,part!==paragraph);
+ trackSentence(c,part,time,true);
  const latest=events.slice(0,count).reverse();
  const cue=latest.find(ev=>ev.target==='graph')||null;
  if(cue!==graphCue&&graphKinds.has(current().kind)){
@@ -234,6 +235,28 @@ function buildGraph(s,visual){
  updateGraph();
  $('#zoom-graph').onclick=()=>{const on=$('.graph-stage').classList.toggle('zoomed');$('#zoom-graph').setAttribute('aria-pressed',String(on));$('#zoom-graph').textContent=on?'Fit graph':'Enlarge graph';};
 }
+function sentenceHTML(text,i,clip){
+ const parts=clip?.sentences?.[i];
+ if(!parts?.length)return e(text);
+ return parts.map(([time,start],j)=>`<span class="spoken-sentence" data-from="${time}">${e(text.slice(start,parts[j+1]?.[1]))}</span>`).join('');
+}
+let marked=null,lastSentenceKey='';
+function trackSentence(clip,i,time,force=false){
+ const row=clip.sentences?.[i];
+ if(!row)return;
+ let j=0;
+ while(j+1<row.length&&row[j+1][0]<=time+.02)j++;
+ const key=clip.id+'-'+i+'-'+j+'-'+highlights;
+ if(key===lastSentenceKey&&!force)return;
+ lastSentenceKey=key;
+ marked?.classList.remove('speaking');
+ marked=document.querySelectorAll('#script .script-paragraph')[i]?.querySelectorAll('.spoken-sentence')[j];
+ if(highlights)marked?.classList.add('speaking');
+ if(marked&&following){
+  const box=$('#script'),r=marked.getBoundingClientRect(),b=box.getBoundingClientRect();
+  if(r.bottom>b.bottom-6||r.top<b.top+6)box.scrollTop+=r.top-b.top-12;
+ }
+}
 function focusParagraph(i,scroll=true){
  const buttons=[...document.querySelectorAll('.script-paragraph')];if(!buttons.length)return;
  paragraph=Math.max(0,Math.min(buttons.length-1,i));
@@ -241,7 +264,7 @@ function focusParagraph(i,scroll=true){
  document.querySelectorAll('.point-current').forEach(n=>n.classList.remove('point-current'));
  if(highlights){
   const lines=[...document.querySelectorAll('#slide-body .concept-line')],words=new Set(buttons[paragraph].textContent.toLowerCase().match(/[a-z]{4,}/g)||[]);
-  let target=$('#visual .graph-stage')||$('#visual .stata')||$('#lead:not([hidden])')||$('#slide-title'),best=0;
+  let target=$('#visual .graph-stage')||$('#visual .stata')||$('#lead:not([hidden])')||$('#slide-title'),best=voiceMode()?1:0;
   for(const line of lines){const score=(line.textContent.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>words.has(w)&&!['that','this','with','from','when','have','than','which','their'].includes(w)).length;if(score>best){target=line;best=score;}}
   target?.classList.add('point-current');
  }
@@ -269,7 +292,8 @@ function render(){
  $('#meeting-label').textContent=`${key}. ${lesson.title}`;
  $('#slide-title').textContent=s.title;$('#lead').textContent=s.lead;
  $('#lead').hidden=!s.lead||s.lead===s.title;
- $('#script').innerHTML=s.script.split('\n\n').map((p,j)=>`<button type="button" class="script-paragraph" id="script-${key}-${index+1}-${j+1}" data-paragraph="${j+1}" aria-label="Focus paragraph ${j+1}">${e(p)}</button>`).join('');
+ lastSentenceKey='';marked=null;
+ $('#script').innerHTML=s.script.split('\n\n').map((p,j)=>`<button type="button" class="script-paragraph" id="script-${key}-${index+1}-${j+1}" data-paragraph="${j+1}" aria-label="Focus paragraph ${j+1}">${sentenceHTML(p,j,s.narration)}</button>`).join('');
  $('#script').scrollTop=0;
  $('#script').querySelectorAll('.script-paragraph').forEach((b,j)=>b.onclick=()=>{focusParagraph(j);if(voiceMode()){seekAudio(current().narration.cues[j].time);startAudio();}else if(reading)scheduleReading();});
  $('#slide-body').innerHTML=s.body.length?`<div class="concept-lines">${s.body.map((b,j)=>`<div class="concept-line" data-part="${j+1}">${e(b)}</div>`).join('')}</div>`:'';
@@ -354,7 +378,7 @@ $('#point-highlights').onchange=()=>{
  focusParagraph(paragraph,false);
  const clip=current().narration;
  const latest=voiceMode()?clip.events.filter(event=>event.time<=audioPosition()-clip.offset+.02).reverse():[];
- if(clip)paintSpokenHighlights(clip,paragraph,latest);
+ if(clip){paintSpokenHighlights(clip,paragraph,latest);trackSentence(clip,paragraph,audioPosition()-clip.offset,true);}
 };
 $('#zoom').onchange=()=>{fitSlide();$('#slide-viewport').scrollTo(0,0);};
 window.addEventListener('resize',fitSlide);

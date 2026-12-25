@@ -154,17 +154,17 @@ Inspect time plots and model the source of persistence before interpreting a slo
 
 ### 11. Weak dependence concerns information far apart in time
 
-Draw one random number and repeat it on every date. The distribution stays the same, yet every date reveals the same number.
+How much information would a hundred copies of one random draw give us?
 
 In the stable AR example, an innovation's contribution is multiplied by 0.6 at each additional date. Far-apart observations therefore share less of the same old innovation. This fading connection motivates weak dependence: sufficiently distant observations are related weakly enough for the averaging and limit arguments being used.
 
-Stationarity and weak dependence are separate conditions. A series can have stable distributions while retaining a common random component forever. Conversely, a deterministic trend can violate stationarity without being a random walk. For time-series inference, name both the stability of the process and the conditions limiting dependence. A stationary-looking plot alone does not verify either assumption.
+Now draw one random number and record that same number every month. This series is stationary because its distribution stays the same over time. Yet a hundred copies tell us only what the first draw was. This is why we need a separate condition on dependence.
 
-Weak dependence: sufficiently distant information becomes weak enough for the stated limit result.
+With weak dependence, observations far enough apart share little information in the sense required for the limit result.
 
-Stationarity alone does not guarantee that time averages behave like independent draws.
+The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=61b3e8397c79). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=4351f1dd57b3). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Dynamic completeness is a conditional-mean claim
 
@@ -196,7 +196,7 @@ Mean unpredictability, zero autocovariance and a diagnostic test result are dist
 
 ### 14. Fit a dynamic conditional mean in the same monthly data
 
-Try the comparison before opening the explanation.
+Which month disappears when last month’s outcome becomes a predictor?
 
 Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output.
 
@@ -204,7 +204,7 @@ Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do w
 
 ### 15. Fit a dynamic conditional mean in the same monthly data: explanation
 
-Follow the calculation and interpret its units.
+A lagged outcome requires an earlier observation.
 
 The first lag removes the initial observation, leaving 107 months. The lagged log-accident coefficient is about 0.332658, with four-month Newey–West SE 0.107125, matching the adjoining dynamic-model output.
 
@@ -262,7 +262,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 18. AR long run
 
-Try the comparison before opening the explanation.
+In the new steady state, how does the change this period compare with the change last period?
 
 For \(Y_t=a+0.6Y_{t-1}+0.2X_t+e_t\), what is the long-run response to a permanent unit increase in x under a stable model?
 
@@ -272,7 +272,7 @@ Write the recursion for the difference between two paths. In a stable long run, 
 
 ### 19. AR long run: explanation
 
-Follow the calculation and interpret its units.
+A permanent increase adds a new response each period while earlier responses fade.
 
 The steady-state change solves \(\Delta Y=0.6\Delta Y+0.2\), so \(\Delta Y=0.2/(1-0.6)=0.5\). This calculation assumes a stable dynamic relation and an exogenous permanent x change with other determinants fixed.
 
@@ -280,7 +280,7 @@ The steady-state change solves \(\Delta Y=0.6\Delta Y+0.2\), so \(\Delta Y=0.2/(
 
 ### 20. Trending regression
 
-Try the comparison before opening the explanation.
+Would the two series still move together after accounting for their separate trends?
 
 Two unrelated series both rise over time and produce a high \(R^2\) when regressed on each other. What should you do before interpreting the slope?
 
@@ -290,7 +290,7 @@ A high fit can come from unrelated persistent paths. Ask whether the regression 
 
 ### 21. Trending regression: explanation
 
-Follow the calculation and interpret its units.
+A high share of explained variation can reflect two unrelated trends.
 
 Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties. Differencing every series automatically is also not a substitute for reasoning.
 
@@ -304,4 +304,4 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=4351f1dd57b3&study=ac80d5d561e7#example)

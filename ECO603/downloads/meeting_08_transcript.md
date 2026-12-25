@@ -6,13 +6,15 @@ Match a variance correction, a different estimator or a data audit to the proble
 
 ### 01. Which regression problem needs which response?
 
-The school application lets us distinguish unequal error variance from a misleading conditional-mean comparison. Heteroskedasticity means that error spread changes with observed inputs. It changes the conventional uncertainty calculation without, by itself, creating correlation between a regressor and the population error.
+Can a model predict both groups correctly on average and still miss by much more in one group?
+
+Imagine two groups of districts. Both groups have average errors of zero, but one has many more large misses in either direction. This difference in error variance is called heteroskedasticity. It can make the usual standard errors misleading even when the regression gets the average right.
 
 We first derive robust covariance, then use variance diagnostics and an explicit weighting model. We next consider measurement error, missing observations and influential cases. Those problems can change the coefficient or the population represented. Naming the source of the problem is what makes the choice of method useful.
 
-Variance problem: covariance correction or a justified weighting model.
+Unequal error variance changes how we calculate uncertainty. Weighting needs its own justification.
 
-Measurement and selection problems: revisit the information and assumptions supporting the comparison.
+Measurement error and sample selection can change what the estimated slope measures.
 
 ### 02. Unequal error spread is heteroskedasticity
 
@@ -230,7 +232,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 13. A missing-data assumption should be stated in context
 
@@ -242,7 +244,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 14. Selection on observed inputs needs a conditional-mean argument
 
@@ -278,15 +280,13 @@ Influence: material change in the fitted result when the case changes.
 
 ### 16. Choose the covariance and estimator for the stated problem
 
-Try the comparison before opening the explanation.
+Decide whether each problem affects uncertainty, the fitted coefficients or the comparison itself.
 
 For each case, name what changes and justify it.
 • Unequal district error variances under zero conditional mean
 • Measurement error in staffing
 • Selection related to an unobserved cause of scores
 Does a small robust p-value establish a valid causal comparison?
-
-State the assumptions and units alongside the calculation.
 
 **Practice:** For each case, name what changes and justify it.
 • Unequal district error variances under zero conditional mean
@@ -296,7 +296,7 @@ Does a small robust p-value establish a valid causal comparison?
 
 ### 17. Choose the covariance and estimator for the stated problem: explanation
 
-Follow the calculation and interpret its units.
+Match each correction to the assumption that failed.
 
 Independent-data robust covariance addresses unequal variance without changing OLS coefficients. Measurement error and endogenous selection may alter identification and require additional information or design assumptions. A robust p-value does not establish those assumptions.
 
@@ -378,7 +378,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 23. Do not choose an SE by the resulting significance
 
@@ -390,7 +390,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 24. Robust does what?
 
@@ -422,7 +422,7 @@ Use the separate measurement-error experiment and its independence assumptions. 
 
 ### 27. Measurement error: explanation
 
-Follow the calculation and interpret its units.
+Independent measurement noise can pull a simple regression slope toward zero.
 
 Under classical measurement-error assumptions, the probability limit is \(\beta\dfrac{\operatorname{Var}(X^*)}{\operatorname{Var}(X^*)+\operatorname{Var}(noise)}\), which is between zero and \(\beta\). More observations do not remove this attenuation. The result does not automatically extend to nonclassical error or every multiple-regression setting.
 
@@ -456,7 +456,7 @@ Cook distance: \(D_i=\dfrac{\widehat u_i^2}{p s^2}\dfrac{h_i}{(1-h_i)^2}\).
 
 ### 30. Influence
 
-Try the comparison before opening the explanation.
+Would a district far from the other income values matter if it lay exactly on the fitted line?
 
 A high-income district sits far from the remaining x values. Must it be deleted?
 
@@ -466,7 +466,7 @@ Distinguish an unusual X value from a case that materially changes the fitted li
 
 ### 31. Influence: explanation
 
-Follow the calculation and interpret its units.
+Leverage measures the opportunity to move the line. Influence depends on the observed outcome too.
 
 No. A distant x value can have high leverage. Influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
 
@@ -498,19 +498,17 @@ Record sample restrictions and verify identifiers before merging data.
 
 ### 34. DAG practice: selection on an outcome descendant
 
-Trace the routes before choosing a control.
+Draw the arrows into sample inclusion. Which people are missing when we analyse only selected records?
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
 ### 35. DAG practice: selection on an outcome descendant: explanation
 
-Explain what conditioning changes in this stated graph.
+Conditioning on sample inclusion can connect a regressor to an outcome disturbance.
 
 Y is a collider on \(X\rightarrow Y\leftarrow U\). The observation indicator S is its descendant. Conditioning on \(S=1\) can open the collider path, so the selected sample can violate the disturbance mean assumption even when the original sample satisfied it.
 
@@ -520,7 +518,7 @@ Y is a collider on \(X\rightarrow Y\leftarrow U\). The observation indicator S i
 
 ### 36. Separate simulation truth from estimated evidence
 
-Reproduce the evidence, then explain its economic meaning.
+Write down the known slope and the value the short regression approaches before opening the simulated results.
 
 Run lab_06.do. Identify the known true coefficient in the first experiment, the short-regression probability limit, and the two estimated coefficients from the 4,000-observation data. Then explain the separate measurement-error result. Use the repeated-sample file to check whether a larger sample narrows the distribution around the correct or incorrect target.
 
@@ -530,7 +528,7 @@ Then use the actual schools.csv data. Fit score on staffing, language share and 
 
 ### 37. Separate simulation truth from estimated evidence: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+Compare the estimates with both the true slope and the predicted limit.
 
 The first experiment sets the true direct X coefficient to one. Omitting A produces a probability limit of 1.5. In the generated 4,000-observation dataset, the short estimate is 1.516317 and the controlled estimate is 0.997692. They are estimates, so neither must equal its theoretical target exactly.
 
@@ -552,4 +550,4 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=4351f1dd57b3&study=ac80d5d561e7#example)

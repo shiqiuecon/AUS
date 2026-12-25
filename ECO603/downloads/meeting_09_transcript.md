@@ -48,7 +48,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 ### 05. Contemporaneous exogeneity concerns the current regressor vector
 
@@ -244,15 +244,19 @@ Different null restrictions answer different empirical questions.
 
 ### 19. The sample changes when lags are added
 
-Compare fit and tests on compatible observations.
+With two monthly lags, which dates can both models use?
 
-A two-lag model loses the first two observations if no earlier data are available. Adding more lags can remove still more dates. A comparison between nested models, where one is obtained by restricting coefficients in the other, can be distorted if their apparent fit differences also reflect different samples.
+Imagine that the data start in January. To predict February with two monthly lags, we would need January and the previous December. December is missing. March is the first month we can use. If we compare this model with a shorter one, start both in March.
 
 Define the common estimation window before comparing models or applying a fit-loss test. Record the number of usable observations after each transformation. This is the time-series version of keeping samples fixed in multiple regression: a numerical model comparison is informative only when we know which history each equation actually uses.
 
-A two-lag model loses the first two observations if no earlier data are available.
+February needs
+\(\text{January and December}\)
 
-Define the common estimation window before comparing models or applying a fit-loss test.
+March needs
+\(\text{February and January}\)
+
+If records start in January, fit both models from March onward. Check for additional missing values before comparing their fit.
 
 ### 20. Trace the actual monthly lag pattern
 
@@ -264,7 +268,7 @@ Run lab_10.do. Record the current, one-month-lagged and two-month-lagged unemplo
 
 ### 21. Trace the actual monthly lag pattern: explanation
 
-A reproducible result needs both a calculation and an interpretation.
+The sum combines the current and delayed responses to one change.
 
 The original model uses 106 months. Its three unemployment coefficients add to about minus 0.02178 log-accident units per percentage point of unemployment. The standard error of their sum uses their estimated covariances, which is why we ask Stata for a linear combination.
 
@@ -286,7 +290,7 @@ Further examples, practice and technical derivations for study after the core le
 
 ### 22. Strict exogeneity
 
-Try the comparison before opening the explanation.
+Could this month’s unexpected accident count affect a future policy decision?
 
 Define strict and contemporaneous exogeneity for a time-series regression using \(x_t\) and error \(u_t\). Which is stronger?
 
@@ -296,7 +300,7 @@ Trace the current-error-to-future-policy route. Compare whether future regressor
 
 ### 23. Strict exogeneity: explanation
 
-Follow the calculation and interpret its units.
+Strict exogeneity also restricts the relationship between today’s error and future inputs.
 
 Contemporaneous exogeneity requires \(E(u_t\mid x_t)=0\). Strict exogeneity requires \(E(u_t\mid x_1,\ldots,x_T)=0\) for every t, including future regressors. Strict implies contemporaneous, but the reverse need not hold. These statements use \(x_t\) as the entire regressor vector.
 
@@ -316,19 +320,17 @@ Our current outcome is the recorded statewide count, logged for the fitted compa
 
 ### 25. DAG practice: dated policy feedback
 
-Trace the routes before choosing a control.
+Put an unexpected accident today and a policy response next month on separate dates.
 
 Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=61b3e8397c79). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
 ### 26. DAG practice: dated policy feedback: explanation
 
-Explain what conditioning changes in this stated graph.
+A future policy variable can carry information about today’s error even when all arrows point forward in time.
 
 The route is \(u_t\rightarrow Y_t\rightarrow X_{t+1}\). It provides a reason that the current disturbance can be related to future regressors, which strict exogeneity conditions on. Every causal arrow still moves forward through the policy process.
 
@@ -338,7 +340,7 @@ The route is \(u_t\rightarrow Y_t\rightarrow X_{t+1}\). It provides a reason tha
 
 ### 27. Lag sum
 
-Try the comparison before opening the explanation.
+Separate what happens immediately from what accumulates over three periods.
 
 A finite distributed-lag model has coefficients 0.2, 0.1 and −0.05 on current x, lag 1 and lag 2. Compute the impact and the cumulative response to a one-period unit increase in x.
 
@@ -348,7 +350,7 @@ Write the temporary and permanent paths separately. State whether the sum refers
 
 ### 28. Lag sum: explanation
 
-Follow the calculation and interpret its units.
+The last lag offsets part of the initial increase.
 
 Impact is 0.2. The three-period cumulative response is \(0.2+0.1-0.05=0.25\) outcome units. In this finite-lag model, a permanent unit x increase has a long-run level effect of 0.25 as well. A model also containing earlier outcomes needs a different long-run calculation, developed in Meeting 11.
 
@@ -364,23 +366,21 @@ For the accident application, describe dated unemployment associations rather th
 
 The dated-input DAG adapts the earlier ECO603 distributed-lag diagram. An earlier input can change the outcome directly and through later input values. Holding the later inputs fixed isolates a different route from allowing the input process to propagate naturally. An innovation means a new unpredictable input change here. If that change also moves future inputs, trace its entire input path rather than reading one partial lag coefficient as its total response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 ### 30. DAG practice: partial lag effect or propagated input change?
 
-Trace the routes before choosing a control.
+Would a change in the earlier input also change the later inputs?
 
 An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=61b3e8397c79). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=4351f1dd57b3). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
 ### 31. DAG practice: partial lag effect or propagated input change?: explanation
 
-Explain what conditioning changes in this stated graph.
+Fixing later inputs removes the responses that operate through those inputs.
 
 Holding both later inputs fixed blocks the routes through those input nodes. The direct earlier-input-to-current-outcome route remains. Its partial contrast differs from an intervention that also changes later values of the input process.
 
@@ -396,4 +396,4 @@ What is the cumulative response to a one-month increase of one dollar?
 
 Follow one extra dollar of spending through time. Add the response this month to the delayed response next month, counting each change once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=4351f1dd57b3&study=ac80d5d561e7#example)

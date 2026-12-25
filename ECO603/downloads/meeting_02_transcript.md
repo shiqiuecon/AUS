@@ -61,19 +61,21 @@ Enter the outcome first and the regressors after it.
 
 ### 04. A slope is a change with units
 
-A fitted change equals the slope times the change in the regressor.
+A reduction in the student–teacher ratio is a negative change.
 
-The slope converts a staffing change into a fitted score difference. Delta X means the new ratio minus the old ratio. Delta is the Greek letter used for a change. For a straight line, multiply that change by the slope.
+Suppose the ministry cuts the ratio from twenty two students per teacher to twenty. Which number comes first in the subtraction? Delta means change. Compute the new ratio minus the old one, so delta X is minus two. Now multiply by the slope to predict the change in score.
 
 Here the slope is about minus 2.280 score points per additional student per teacher. Moving from 22 to 20 gives delta X equal to minus two. Multiplying the two negative numbers gives about 4.56 more fitted score points. On the graph we move left and up.
 
 Check the units and the target. The result compares two positions on the fitted line in score points. A claim about what a hiring policy would do needs the causal comparison developed earlier. Try the three-unit increase in the question, then check the explanation.
 
-\(\Delta X=\text{new ratio}-\text{old ratio}\)
+Change in the ratio
+\(\Delta X=20-22=-2\)
 
-\(22\rightarrow20\) gives \(\Delta X=-2\)
+Fitted score change
+\(b_1\Delta X\approx(-2.28)(-2)=4.56\)
 
-Fitted change: \(b_1\Delta X\approx+4.56\) score points
+Moving left on a downward-sloping line raises the fitted score. A hiring effect requires a credible causal comparison.
 
 **Practice:** Use the same slope to calculate the fitted score change when the ratio rises from 20 to 23.
 
@@ -273,7 +275,7 @@ Log-log: \(\widehat{\log Y}=b_0+b_1\log X\). The local elasticity of the exponen
 
 ### 16. Check the normal equations and fit decomposition
 
-Try the comparison before opening the explanation.
+After fitting the line, check the residuals and the share of variation explained. What can those checks establish?
 
 Estimate score on str with an intercept using schools.csv. Verify that the residual sum and staffing-residual cross-product are approximately zero, reconstruct SST and SSR, and recover R squared. Explain why these numerical identities do not establish exogeneity.
 
@@ -283,7 +285,7 @@ State the assumptions and units alongside the calculation.
 
 ### 17. Check the normal equations and fit decomposition: explanation
 
-Follow the calculation and interpret its units.
+The residual checks verify the calculation. The assignment of teachers is a separate empirical question.
 
 After fitting score on staffing with an intercept, check the sum of fitted residuals and the sum of staffing times the residual. Both are close to zero at machine precision. They follow from the way the line was fitted.
 
@@ -299,4 +301,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=61b3e8397c79&study=69efe4dd7646#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=4351f1dd57b3&study=ac80d5d561e7#example)
