@@ -32,7 +32,7 @@ Unbiasedness concerns the average estimate at a given sample size. Consistency c
 
 Imagine repeating a study with a hundred observations. If the average of those estimates equals the target, the estimator is unbiased at that sample size. Now try larger and larger samples. If the estimates gather around the target, the estimator is consistent. A method can start with some bias and still converge to the right value. The short regression in our simulation will illustrate the opposite problem: the estimates can gather tightly around the wrong value.
 
-The probability limit, written plim, is the value the estimates approach in probability. For any fixed distance from that value, the chance of being farther away goes to zero as the sample grows. Here consistency describes an estimator. In the causal lesson, consistency linked the observed outcome to the potential outcome under the policy received.
+Pick a small distance from the target. As the sample grows, the probability that the estimate misses the target by more than that distance must go to zero. If this holds for every positive distance, the target is the probability limit of the estimator. That is what consistency means here. In our earlier causal model, consistency had a different meaning. It linked the outcome we observed to the potential outcome under the treatment actually received.
 
 Unbiasedness: correct repeated-sample mean at a fixed sample size.
 
@@ -52,7 +52,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=4351f1dd57b3). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=f3f4d80fa5eb). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -86,13 +86,13 @@ The graph uses 300 Stata-generated replications at each sample size, 100 and 1,0
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=4351f1dd57b3). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=f3f4d80fa5eb). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
 A small SE can accompany substantial omitted-variable bias.
 
-In the 4,000-observation generated sample, the short slope is 1.516, with SE 0.014. The controlled slope is 0.998. The short estimate is very precise around a value far from the direct coefficient of one.
+In the simulated sample of four thousand observations, the short slope is about one point five two. Its standard error is only zero point zero one four. The controlled slope is about one. Notice how precisely the short regression estimates a quantity far from the direct effect.
 
 Do not interpret the small SE as evidence against the omitted-variable explanation. The SE concerns sampling variation under the fitted comparison. The known population model tells us the comparison targets a different value when ability is omitted. A real application needs a substantive design argument because its true coefficient is not available for this check.
 
@@ -122,7 +122,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=4351f1dd57b3). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=f3f4d80fa5eb). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
@@ -160,7 +160,7 @@ Conventional auxiliary statistic: \(LM=nR^2_{aux}\xrightarrow{d}\chi_q^2\).
 
 Divide the robust standard error in the 105-district sample by the one in the 420-district sample.
 
-Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two?
+Use the technical reference file. Regress scores on the staffing ratio and the share of English learners. Use robust standard errors. Start with the fixed random subset of one hundred and five districts. Repeat with all four hundred and twenty. Compare the staffing variation, slopes and standard errors. Must the smaller sample give a standard error exactly twice as large?
 
 **Practice:** Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two?
 
@@ -170,11 +170,20 @@ The square-root rule is a benchmark. A different sample can also change the esti
 
 First compare the sample sizes. We used 105 districts in the fixed random subset and all 420 in the larger fit. That is four times as many observations.
 
-The smaller fit has a staffing estimate of about minus 0.176 and robust standard error 0.690. The full fit has an estimate of minus 1.101 and standard error 0.433. Divide the smaller standard error by the larger one to get about 1.59.
+In the sample of one hundred and five districts, the slope is about minus zero point one eight. Its robust standard error is about zero point six nine. For all four hundred and twenty districts, the slope is about minus one point one zero and the standard error is about zero point four three. Put the standard error from the smaller sample on top. Divide it by the standard error from the full sample. Using the unrounded values gives a ratio of about one point five nine.
 
 The square-root calculation suggests a ratio near two when information per observation is comparable. This one realised subset has its own staffing distribution and residuals, so its ratio need not be exactly two. Report the estimates and sample composition together, and use the design argument to assess their causal meaning.
 
-The smaller sample has 105 observations and the full sample 420, but its regressor mix and realised residuals differ. The observed ratio need not equal the square-root size ratio of two. The 105-district staffing estimate is about -0.176454 with robust SE 0.689649. The 420-district estimate is about -1.101296 with SE 0.432847. Their observed SE ratio is about 1.593286. Report values from your own successful run. The rate approximation requires comparable information and a valid sampling model. Neither fit establishes a causal staffing effect.
+Standard error in 105 districts
+\(0.689649\)
+
+Standard error in 420 districts
+\(0.432847\)
+
+Ratio of standard errors
+\(\frac{0.689649}{0.432847}\approx 1.59\)
+
+The ratio need not equal two. Staffing variation and the residuals differ across the two samples.
 
 ## Appendix
 
@@ -259,4 +268,4 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)

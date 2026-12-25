@@ -44,7 +44,7 @@ Why would a run matter for uncertainty? Suppose one unrecorded disruption affect
 
 Week 11 used the previous outcome \(Y_{t-1}\). Here it is the previous error \(u_{t-1}\) that carries forward.
 
-To study how errors carry over, consider \(u_t\)=\(\rho\)\(u_{t-1}\)+\(\varepsilon_t\). This is a first-order autoregressive process, abbreviated AR(1). 'Autoregressive' means that a value depends on its own past value, and 'first order' means one earlier period enters directly. Here \(u_t\) is the current error, \(\rho\), read 'rho', is the carry-over coefficient, and \(\varepsilon_t\) is a new, unpredictable change. Such a new change is called an innovation.
+Suppose part of last month's error carries over into this month. Multiply last month's error by the Greek letter rho. Then add a new shock, epsilon. The sum is this month's error. We call this a first order autoregressive process, or A R one. First order means that only the previous error enters directly. The new shock is an innovation because we cannot predict it from the past.
 
 For this illustration, the innovations are independent and average to zero. If \(\rho\)=0.6 and last month's error is two, the part carried into this month is 1.2 before adding the new innovation. A positive \(\rho\) produces persistence: effects remain for several periods. A negative \(\rho\) tends to produce alternating signs. With |\(\rho\)|<1, meaning rho is between −1 and 1, an initial disturbance fades over time rather than growing on its own.
 
@@ -70,7 +70,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -142,7 +142,7 @@ A structured error transformation is developed in the next meeting.
 
 \(\widehat\rho_1\) measures how adjacent residuals move together. A value near zero puts the Durbin–Watson approximation near two.
 
-The Durbin–Watson statistic, abbreviated DW, divides the sum of squared changes in fitted residuals by the sum of squared residuals. Expanding the numerator makes its connection with adjacent residual products visible. Ignoring endpoint differences gives the familiar approximation two times one minus the lag-one residual correlation.
+The Durbin Watson statistic compares changes in residuals with the size of the residuals themselves. Square the change between each pair of adjacent months and add those squares. Divide by the sum of squared residuals. For an approximation, first subtract the lag one residual correlation from one. Then double the result. For example, a correlation of zero point four gives twice zero point six, or one point two.
 
 Values below two suggest positive adjacent residual association and values above two suggest negative association. The exact testing rule has additional conditions and depends on the design. It is not a generic rule that any value different from two proves misspecification. A lagged dependent regressor complicates the classical DW setting. We therefore use the more explicit auxiliary-regression formulation of the Breusch–Godfrey test for a chosen set of residual lags.
 
@@ -210,7 +210,7 @@ Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Repo
 
 Distinguish evidence of dependence from evidence about its cause.
 
-Use the same 108-month regression, dates and controls. DW is about 1.200475. The BG statistics are about 13.010 for one lag (p about 0.0003) and 16.907 for four lags (p about 0.0020), rejecting their stated nulls under the reference conditions. DW describes adjacent fitted-residual differences. The BG tests jointly set the specified residual-lag coefficients to zero under their reference assumptions. Four lags mean four months. Record the actual statistics and p-values from your successful run, then distinguish a conditional-mean revision from a covariance correction and from a causal identification argument.
+Keep the same controls and all one hundred and eight months. The Durbin Watson statistic is about one point two. This suggests positive correlation between adjacent residuals. Now check the joint tests. With one lag, the test statistic is about thirteen. With four lags, it is about seventeen. Both p values are below one percent. Under the test assumptions we reject both null hypotheses. Four lags span four months in these data. Report your exact results and explain what the tests leave unanswered about the policy effect.
 
 Durbin–Watson: \(1.200475\), a descriptive residual check here.
 
@@ -228,7 +228,7 @@ We have seen several reasons why a regression result might need attention. Choos
 
 If a regressor is related to the current error, changing the SE method cannot remove that relation. For example, officials might adopt a law because they anticipate an unrecorded rise in accident risk. This is a problem with the policy comparison, even if the residual dependence is also handled carefully. The study needs a reason why its policy variation can separate the law's effect from that changing risk.
 
-Practise linking a recommendation to the diagnosis: 'The concern is…, so I would…, assuming…'. For each case, explain what your proposed change fixes and what it leaves. This prepares you to assess a new empirical question without choosing a command just because it is labelled robust. Write one connected paragraph about the accident example: name the concern, choose a response, state its assumptions and explain what it cannot establish.
+Try making a recommendation in three steps. Name the problem, choose a response and state the assumption behind it. For example, suppose the mean model is valid but nearby errors are correlated. We could change how we estimate uncertainty if dependence weakens sufficiently with distance. That would still leave us needing evidence about why the law changed. Now write your own recommendation for the accident study.
 
 **Practice:** A policy indicator responds to unobserved accident risk. Is the first remedy a longer HAC window?
 
@@ -310,4 +310,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)

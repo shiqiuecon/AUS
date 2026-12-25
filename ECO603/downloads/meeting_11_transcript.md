@@ -108,7 +108,7 @@ Long-run gap: \(\Delta Y=0.6\Delta Y+0.2\Rightarrow\Delta Y=0.5\), using \(\beta
 
 The fitted lag is a conditional association.
 
-The lagged log-accident coefficient is 0.678, with HAC SE 0.083, in a model containing the lagged outcome, trend and month effects, without the law and economic controls. The later expanded dynamic fit adds those inputs, so its lagged-outcome coefficient need not agree. Its positive magnitude suggests substantial persistence in the fitted outcome after those controls.
+First read the command. We predict log accidents using last month's value, a time trend and month indicators. The lagged log accident coefficient is about zero point six eight. Its standard error is about zero point zero eight. This standard error allows unequal error variances and dependence over time. That is what the letters H A C refer to. Later we add the laws and economic conditions. Watch how the coefficient changes when we change the comparison.
 
 This estimate does not prove that errors are independent or that every other regressor is exogenous. If omitted persistent errors are related to lagged accidents, coefficient consistency can be threatened. The result should motivate a careful dynamic specification and residual analysis. The next serial-correlation lesson separates those model questions from the covariance adjustment used here.
 
@@ -164,7 +164,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=4351f1dd57b3). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=f3f4d80fa5eb). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Dynamic completeness is a conditional-mean claim
 
@@ -208,7 +208,7 @@ A lagged outcome requires an earlier observation.
 
 The first lag removes the initial observation, leaving 107 months. The lagged log-accident coefficient is about 0.332658, with four-month Newey–West SE 0.107125, matching the adjoining dynamic-model output.
 
-This coefficient compares current log accidents at different previous-month values, holding the included calendar and policy inputs fixed. A one-percent difference in previous accidents corresponds locally to about a 0.333-percent difference in the exponentiated current fit. This describes the fitted dynamic relationship. A causal response still requires the model's exogeneity conditions.
+Suppose last month's accident count had been one percent higher, with the calendar, policy and other regressors held fixed. The fitted count on the exponentiated scale would be about one third of one percent higher this month. This is a prediction from the equation. A causal interpretation requires an argument that the lagged count and the other regressors are unrelated to the current error in the required sense.
 
 An autoregressive coefficient between minus one and one is compatible with stability of this specified part of the model. Its estimated value does not establish stationarity of the whole data-generating process or prove that all relevant past information has been included.
 
@@ -274,7 +274,7 @@ Write the recursion for the difference between two paths. In a stable long run, 
 
 A permanent increase adds a new response each period while earlier responses fade.
 
-The steady-state change solves \(\Delta Y=0.6\Delta Y+0.2\), so \(\Delta Y=0.2/(1-0.6)=0.5\). This calculation assumes a stable dynamic relation and an exogenous permanent x change with other determinants fixed.
+What keeps the difference at its new level? Each period carries forward sixty percent of the previous difference. That leaves forty percent to replace. The permanent input increase adds two tenths each period. At the new steady state, forty percent of the gap must equal two tenths. Divide zero point two by zero point four to get zero point five. This calculation assumes a stable model, an exogenous permanent input increase and no change in the other determinants.
 
 The steady-state change solves \(\Delta Y=0.6\Delta Y+0.2\), so \(\Delta Y=0.2/(1-0.6)=0.5\). This calculation assumes a stable dynamic relation and an exogenous permanent x change with other determinants fixed.
 
@@ -304,4 +304,4 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=f3f4d80fa5eb&study=94be8eb17946#example)

@@ -102,7 +102,7 @@ The identity requires the same two-period sample and specification.
 
 With two observations per unit, demeaning produces one half of the change and its negative. OLS on these within deviations therefore gives the same slope as the first-difference regression with compatible time terms. This is a calculation identity, not a statement that every panel specification must agree.
 
-Our application compares a two-period change from 1982 to 1988 with a fixed-effects fit using all seven years. Those are different samples of time variation, so their coefficients can differ. Do not interpret that difference as a failure of the two-period identity. Align the sample, regressors and covariance treatment before making a numerical comparison.
+Our application uses two dates for the difference, nineteen eighty two and nineteen eighty eight. The fixed effects regression uses all seven years. It also uses movements between those endpoints. The slopes can differ because we changed the observations that supply the variation. The equivalence we just proved applies when both methods use the same two dates and compatible time controls.
 
 With two observations per unit, demeaning produces one half of the change and its negative.
 
@@ -141,7 +141,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 11. Check whether fixed effects absorb a regressor
 
@@ -209,7 +209,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=15&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=15&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 16. Parallel trends is about unobserved untreated changes
 
@@ -389,7 +389,7 @@ The policy assignment and shared shocks help determine the appropriate clusterin
 
 The fitted change is \(0.10(-0.63998)=-0.063998\) fatalities per 10,000 residents. The 95% interval includes zero.
 
-The lincom output evaluates a 0.10-unit increase in the recorded tax measure in the two-way fixed-effects model. Its coefficient and interval are in fatalities per ten thousand residents. This is a clearer practical comparison than leaving readers to infer what one unit of the tax variable represents.
+What would a tax increase of ten cents mean in the fitted model? Multiply the slope by one tenth because the tax is recorded in dollars. This gives a decrease of about zero point zero six four fatalities per ten thousand residents. Read the confidence interval in those same units. The estimate compares changes within states after accounting for common year effects.
 
 Explain the within-state adjustment and time effects in the same result sentence or nearby paragraph. Then state the remaining time-varying confounding concern. A panel result can be useful while still requiring this design qualification. The value of the method is that it removes a named stable source of omitted variation.
 
@@ -407,7 +407,7 @@ Explain the within-state adjustment and time effects in the same result sentence
 
 A longer change can use different variation from annual fixed effects.
 
-The regression of state fatality changes on tax changes between 1982 and 1988 gives a slope of -1.041, using 48 state changes. It answers a two-date change comparison. The full fixed-effects fit uses all seven annual observations per state.
+The regression of state fatality changes on tax changes compares nineteen eighty two with nineteen eighty eight. Each state contributes one change. Across forty eight states the slope is about minus one point zero four. The fixed effects model uses all seven observations for each state.
 
 Discuss why their estimates need not be equal and which changes each model can remove. A stable state component cancels in both. State-specific changes across the selected interval can remain in the differenced error. A longer interval does not automatically make those changes unrelated to policy, and the covariance calculation should reflect the actual resulting sample.
 
@@ -429,7 +429,7 @@ Which years contribute to the estimate in each regression?
 
 Run lab_13.do using panel.csv. Compare the pooled and fixed-effects beer-tax slopes. Translate a ten-cent tax difference under the fixed-effects fit. Then compare the endpoint first-difference result and explain why it need not equal the seven-year fixed-effects estimate.
 
-Change the endpoint first-difference comparison to 1983 and 1988. Use the same 48 states, calculate the differences yourself and compare the slope with the original endpoint window. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
+Now change the starting year to nineteen eighty three and keep the endpoint at nineteen eighty eight. Use the same forty eight states. Compute the changes yourself. How much does the slope move when you change the starting year? Save your commands, log and explanation.
 
 **Practice:** Change the endpoint first-difference comparison to 1983 and 1988. Use the same 48 states, calculate the differences yourself and compare the slope with the original endpoint window. Keep your commands, log, output and interpretation.
 
@@ -437,11 +437,11 @@ Change the endpoint first-difference comparison to 1983 and 1988. Use the same 4
 
 An endpoint change and a comparison using every year need not carry the same information.
 
-The pooled slope with year controls is 0.366336. The state fixed-effects slope with year controls is -0.639980. A 0.10-dollar tax contrast in the latter fit gives -0.063998 fatalities per 10,000 residents. Its uncertainty uses state clusters, reflecting repeated observations within 48 states.
+With year controls, the pooled slope is about zero point three seven. Adding state fixed effects gives about minus zero point six four. So a tax increase of ten cents corresponds to about zero point zero six four fewer fatalities per ten thousand residents in the second model. We cluster by state because each state contributes repeated observations.
 
-The 1982-to-1988 first-difference slope is -1.040973. That fit uses only two endpoints. The seven-year fixed-effects fit uses all within-state changes in its specified sample. The familiar equivalence between first differences and fixed effects concerns compatible two-period models, rather than these different samples. Both methods remove stable state components, while changing state-level confounding can remain.
+For nineteen eighty two through nineteen eighty eight, the slope using just the endpoints is about minus one point zero four. The fixed effects fit also uses the changes between those dates. We would expect equal slopes only in the matching two period comparison. Both methods remove stable additive state differences. Neither removes every changing cause of fatalities.
 
-The 1983-to-1988 slope is -0.845389 with robust SE 0.332000 across 48 states. Changing the endpoints changes the dated comparison. It is neither a replication failure nor proof that one window identifies a causal tax effect.
+When we begin instead in nineteen eighty three, the slope is about minus zero point eight five. Its robust standard error is about one third. All forty eight states remain. Changing the starting year changes the comparison. The difference in estimates alone cannot tell us which window identifies a causal effect.
 
 The state fixed effects slope is \(-0.639980\). The 1982–1988 endpoint slope is \(-1.040973\).
 
@@ -465,7 +465,7 @@ Price is chosen in a market, so its variation may be endogenous.
 
 A state with high cigarette prices may also have strong anti-smoking attitudes or other policies affecting sales. A negative price–quantity association can therefore combine a demand response with differences in those omitted determinants. We want to isolate the price response in a stated demand equation rather than assign a causal meaning to every observed price difference.
 
-Instrumental variables, abbreviated IV, uses a proposed outside source of regressor variation under explicit relevance and validity assumptions. Here that proposed source is a sales-tax component in the historical 48-state sample. We first define the outcome, price and tax units, then ask whether the tax predicts price and whether it has other relationships with demand. Finally we reconstruct the estimate from those relationships before interpreting its uncertainty and population meaning.
+Our proposed instrument is part of the sales tax on cigarettes. We have observations for forty eight states. First check how prices and taxes are measured. Then ask two questions. Does this tax predict price? Could it also be related to demand through some other route? If we can defend the assumptions, we can use the price movement associated with the tax to estimate the demand response.
 
 Question: isolate a demand response from other state differences.
 
@@ -499,7 +499,7 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 ### 35. Exogeneity and exclusion justify the comparison
 
@@ -517,7 +517,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 ### 36. Derive the simple IV ratio
 
@@ -561,9 +561,9 @@ Compare OLS and IV through those sources and their assumptions. Their relative s
 
 State the instrument units as recorded in the data.
 
-The Stata variable salestax is the proposed sales-tax instrument. It is constructed as recorded total tax minus cigarette-specific tax, divided by the price index. Its units remain real cents per pack. Deflating changes purchasing-power units. It does not convert cents into dollars.
+Look at the sales tax variable in Stata. Start with the total tax per pack. Subtract the tax specific to cigarettes. Then divide the difference by the price index. We now have a sales tax measure in real cents per pack. Adjusting for inflation changes purchasing power units. We are still measuring cents.
 
-The first-stage coefficient is about 0.03073. A one-real-cent difference in this tax component corresponds to a fitted log-price difference of 0.03073. For a small change, that is approximately a 3.07-percent price difference. This describes the first stage's scale, subject to its linear specification.
+The first stage coefficient is about zero point zero three zero seven three. If the tax is one real cent higher per pack, fitted log price rises by that amount. Multiply by one hundred for the usual small change approximation. This gives a price increase of about three point zero seven percent.
 
 In the IV ratio, the same tax scaling appears in both supporting regressions and cancels. Changing tax units consistently therefore leaves the price elasticity unchanged. It remains essential to label the first-stage units when interpreting that regression on its own.
 
@@ -623,9 +623,9 @@ Two-stage least squares uses the variation predicted by the instruments. IV infe
 
 Manual fitted-regressor OLS is not enough for valid IV SEs.
 
-Two-stage least squares, 2SLS, first extracts regressor variation predicted by the instruments and included exogenous controls, then uses that variation to calculate the structural coefficients. A manual second-stage OLS regression on fitted price can reproduce the coefficient under the matching setup.
+Why does the manual regression get the slope right but the standard error wrong? In the manual regression, the residual uses fitted log price. The structural equation uses the log price that people actually paid. These residuals differ whenever the first stage leaves some price variation unexplained. Use the instrumental variables command to compute uncertainty from the structural residuals.
 
-Its ordinary SE formula does not provide the appropriate IV covariance calculation. Use a dedicated estimator such as ivregress 2sls with a justified covariance option. The command recognises the structural residual and the generated-regressor calculation. This distinction separates a helpful coefficient demonstration from a valid inferential procedure.
+In Stata, use the command shown on the slide and choose the covariance option that fits the sampling design. Verify the coefficient with the manual calculation. Use the dedicated command for the reported standard error.
 
 ivregress 2sls logq (logp = salestax), vce(robust)
 
@@ -743,7 +743,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=4351f1dd57b3). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=f3f4d80fa5eb). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -853,7 +853,7 @@ Further examples, practice and technical derivations for study after the core le
 
 After allowing a common semester change, students must differ in how their season status changes.
 
-Apply the same subtraction to a student rather than a state. GPA means grade point average, a numerical summary of course grades. The regressor season equals one when the student's sport is in season and zero otherwise. Suppose a stable student component captures lasting preparation, while a semester effect captures a common change across students.
+Instead of following a state over time, follow one student for two semesters. The outcome is the student's grade point average. The sports indicator equals one when the student's sport is in season and zero otherwise. Let each student have a fixed level of preparation. Also allow a common change between semesters.
 
 Subtract the student's first-semester equation from the second. The stable preparation component cancels. A semester change remains, as does any change in unobserved study conditions. Compare students whose season status changes in different ways. Students whose status stays the same can help measure the common semester change. If course difficulty or study time changes with the sports season, that time-varying factor can still confound the comparison. Differencing removes the stable additive component, not every reason that participation and grades might move together.
 
@@ -869,7 +869,7 @@ Subtract the earlier grade equation from the later one, one term at a time.
 
 In \(GPA_{it}=\beta\,season_{it}+\alpha_i+\lambda_t+u_{it}\) for two semesters, write the differenced equation and say what disappears.
 
-GPA is the student’s grade point average. Subtract the same student’s first-semester equation from the second. Keep the common semester change.
+Begin with the same student in both semesters. Which terms must have exactly the same value on both dates? Which ones could change? Keep the common semester change when you write the difference.
 
 **Practice:** In \(GPA_{it}=\beta\,season_{it}+\alpha_i+\lambda_t+u_{it}\) for two semesters, write the differenced equation and say what disappears.
 
@@ -955,7 +955,7 @@ A placebo compares two groups that received no training. A difference warns us t
 
 We now reproduce the real-data command in the original DiD deck. Its filter keeps National Supported Work experimental controls and a Current Population Survey comparison sample, dropping actual trainees. The variable experimental identifies the data-source group here. Both retained groups are non-trainees. This is a placebo comparison against a zero training-effect benchmark, rather than an estimate of Head Start or a training-program effect.
 
-The data contain 16,417 people observed in 1975 and 1978. In the command, re is earnings at the observation date. The seven prior covariates are age, education, indicators for Black race, marriage, no degree and Hispanic ethnicity, and earnings in 1974, called re74. These variables describe the comparison. Including them does not establish parallel untreated trends.
+We observe the same sixteen thousand four hundred and seventeen people in nineteen seventy five and nineteen seventy eight. The outcome is earnings in each of those years. We also know earnings in nineteen seventy four, before either observation. Those earlier earnings enter as a control, along with age, education and indicators for race, marital status, lack of a degree and Hispanic ethnicity. Including these controls does not by itself establish parallel trends.
 
 The simple difference in earnings changes is about 867.51 in the file's dollar units. The installed doubly robust command gives about minus 901.27, with standard error 393.61. Its ATET label means average treatment effect on the treated, the same target abbreviation as ATT. Here that software label refers to the designated data-source group, not actual training receipt. The nonzero placebo discrepancies call for scrutiny of overlap, the models and the comparison itself.
 
@@ -1013,7 +1013,7 @@ Do year indicators remove differences in location quality across homes?
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
@@ -1072,7 +1072,7 @@ Population moments: \(E[z_iu_i]=0\), with the required rank condition.
 
 Which error belongs in the structural equation after the first stage?
 
-Why not report ordinary OLS standard errors from regressing y on first-stage fitted x?
+Suppose you regress the outcome on the fitted values from the first stage. The coefficient agrees with two stage least squares. Why might the ordinary standard error from that regression still be wrong?
 
 Compare actual X with first-stage fitted X in the residual. The variance calculation must correspond to the structural estimating problem.
 
@@ -1112,7 +1112,7 @@ In this separate school-attendance example, relevance asks for a nonzero slope. 
 
 The sign tells us the direction. The size and precision tell us how much information the first stage provides.
 
-No. Relevance requires a nonzero first stage, not a prescribed positive sign. An unexpected sign should prompt checks of coding, selection, theory and strength. It does not by itself prove or disprove exclusion or exogeneity.
+A negative slope can still predict attendance. Relevance requires a first stage slope different from zero. Either sign can satisfy this condition. If the sign surprises you, check the coding and ask how schools and families made their choices. The sign alone tells us very little about exclusion or whether the instrument is related to the outcome error.
 
 No. Relevance requires a nonzero first stage, not a prescribed positive sign. An unexpected sign should prompt checks of coding, selection, theory and strength. It does not by itself prove or disprove exclusion or exogeneity.
 
@@ -1170,7 +1170,7 @@ If tax affects smoking directly, which part of the change in sales can still be 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
@@ -1192,4 +1192,4 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=16&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=16&v=f3f4d80fa5eb&study=94be8eb17946#example)

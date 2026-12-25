@@ -92,7 +92,7 @@ Eleven recurring month indicators, not 108 unique date indicators
 
 \(B_t\) and \(S_t\) mark the belt and speed laws. \(W_t\) is the file’s weekend measure, recorded as 12 to 15 per month.
 
-Start on the left. A is the number of accidents in month t, and we model its logarithm. On the right, a is the intercept and g times t is a straight time trend. The month indicators let February through December each have a different level relative to January. M sub m t is one when the date is in month m and zero otherwise. January is the reference month.
+Start on the left. Capital A counts accidents in month t. We take the log of that count. On the right, lowercase a is the intercept. The next term is a linear trend. Now look at the sum. It starts in February because January is the reference month. In March, only the March indicator equals one. Its coefficient gives the fitted March difference relative to January, holding the trend and the other inputs fixed.
 
 Now find the policy and economic inputs. B marks the seat-belt law and S marks the speed law. Uppercase U is unemployment. W is the weekend measure in the file. In 107 of the 108 months it matches the number of Fridays, Saturdays and Sundays combined. We use the recorded values. Lowercase u is the remaining error, so keep the two U's separate.
 
@@ -188,7 +188,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -216,7 +216,7 @@ Refit the traffic model without its linear trend, retaining the same month contr
 
 Return to Week 7. For the law indicator the fitted percentage contrast is \(100[\exp(0.095453)-1]\approx10.02\%\).
 
-The series has 108 months, January 1981 through December 1989. Its seat-belt-law coefficient is 0.095453. The exact fitted multiplicative contrast is 10.0157 percent. It concerns total accidents, rather than deaths or accidents per distance travelled.
+Count the months from January nineteen eighty one to December nineteen eighty nine. There are nine full years, or one hundred and eight months. To interpret the seat belt coefficient, take the exponential of the unrounded estimate, subtract one and multiply by one hundred. The fitted difference on the exponentiated scale is about ten percent. The outcome is total recorded accidents. We have no measure here of deaths or accidents per kilometre driven.
 
 The result compares law states after accounting for the specified trend, seasonal pattern and other included variables. Adoption could coincide with unmeasured enforcement, reporting, exposure or other policy changes. Controlling for the calendar addresses the pattern represented by those controls. A causal statement needs a credible argument about the remaining counterfactual accident path, rather than relying on the law indicator's p-value.
 
@@ -246,7 +246,7 @@ Further examples, practice and technical derivations for study after the core le
 
 Count observations and distinct months of the year separately.
 
-An accident dataset runs monthly from January 1981 through December 1989. How many observations are there, and why use eleven month indicators with an intercept?
+Suppose we observe one total each month, from January nineteen eighty one through December nineteen eighty nine. How many observations do we have? With an intercept, why do we include only eleven month indicators?
 
 Translate each lag into calendar time using the observation frequency. A month effect repeats annually. A linear trend does not repeat.
 
@@ -298,4 +298,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=f3f4d80fa5eb&study=94be8eb17946#example)

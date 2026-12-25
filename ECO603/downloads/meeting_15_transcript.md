@@ -81,7 +81,7 @@ Local slope: \(\partial p/\partial X=b\phi(a+bX)\)
 
 Likelihood evaluates coefficient choices with the observed outcomes held fixed.
 
-Suppose two independent applications have outcomes one and zero. A candidate model assigns denial probabilities 0.8 and 0.2. The probability of the two observed events is 0.8 times one minus 0.2, or 0.64. Another candidate assigns probabilities 0.4 and 0.6, giving 0.4 times one minus 0.6, or 0.16.
+Two independent applications come in. The first is denied. The second is approved. Model A gives the first a denial probability of eight tenths. It gives the second a denial probability of two tenths, so the probability of approval is eight tenths. Multiply eight tenths by eight tenths. The probability of seeing both outcomes is sixty four hundredths. Under model B, each observed event has probability four tenths. Their product is only sixteen hundredths.
 
 With the outcomes held fixed, this product is the likelihood as a function of the model's coefficient choices. The first candidate gives more support to the observed event pattern. Maximum likelihood chooses coefficients that maximize this support within the specified model. The product argument uses conditional independence of applications. Clustered or dependent data require corresponding modeling and inference care. We now write the same calculation for all applications.
 
@@ -180,7 +180,7 @@ Stata reports 0.5665 for the mortgage probit. The two-person logit calculation b
 
 A marginal effect for a continuous predictor is the local probability slope at specified covariates. Because logit and probit are nonlinear, this slope can differ across applicants. An average marginal effect, abbreviated AME, evaluates the slope at each observed applicant's covariates and averages the results. It is not generally the slope at the average covariate values.
 
-For the mortgage data, the average probit slope is about 0.5665 per unit of payment burden. Now switch to a small example to see why the order matters. For a constructed logit with index equal to X, take two applicants at X equal to minus two and plus two. Both have probability slope p times one minus p, about 0.105, so their average slope is about 0.105. Their average X is zero, where the slope is 0.25. The difference comes from the curved probability function. In the formula, j selects the continuous predictor and the evaluation bar means use applicant i's actual covariates before averaging.
+For the mortgage data, the average probit slope is about zero point five six six five per unit of payment burden. Now set that example aside. In the simple logistic model below, the index equals X. Take two applicants. One has X equal to minus two. The other has X equal to positive two. The slopes are the same, about zero point one zero five, so their average is also zero point one zero five. The average input is zero. At zero, the slope is one quarter. The order of averaging matters because the curve bends.
 
 \(AME=\dfrac1n\sum_i\left.\dfrac{\partial p(X)}{\partial X_j}\right|_{X=X_i}\)
 
@@ -209,7 +209,7 @@ dy/dx wrt:  pir
 
 Average partial effect (APE) means average the slopes. Partial effect at the average (PEA) means average the inputs first.
 
-Call applicant i's fitted index z i. G turns that index into a probability and g gives the slope of that curve. If a continuous input enters linearly with coefficient b j and no interaction, its local probability slope is g at the applicant's index times b j.
+Call applicant i's fitted index z. Capital G converts the index into a probability. Lowercase g measures how steep that curve is at the index. Suppose a continuous predictor enters the index once, with coefficient b and no interactions. To get the probability slope, multiply b by the slope of the curve at that applicant's index.
 
 The average partial effect calculates that slope for each applicant and then averages the slopes. It is also called the average marginal effect. The partial effect at the average reverses the order. Average each input first. Use those average inputs to form one index and evaluate the slope there. The curve is nonlinear, so the two calculations can give different values.
 
@@ -255,7 +255,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
@@ -275,7 +275,7 @@ Compare fitted probabilities for the same applicants before and after adding cur
 
 Run lab_15.do using mortgages.csv. Read the fitted probit denial probabilities at payment-to-income ratios 0.30 and 0.40, and calculate their difference in percentage points. Explain why multiplying the probit coefficient by 0.10 does not generally give this change. State whether the result measures a causal lending response.
 
-Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
+Add squared payment burden to the probit index and keep the sample fixed. Calculate the fitted probability at forty percent and subtract the fitted probability at thirty percent. Compare that change with the first model. Save your code and log, then explain your results in your own words.
 
 **Practice:** Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Keep your commands, log, output and interpretation.
 
@@ -313,7 +313,7 @@ Further examples, practice and technical derivations for study after the core le
 
 Would the same change in log odds have the same probability effect at every starting point?
 
-Why is a logit coefficient of 0.5 not a 50-percentage-point increase in probability?
+In a logit model, the coefficient is one half. A student says that a one unit increase in the predictor raises the probability by fifty percentage points. What is wrong with that interpretation?
 
 Name the coefficient’s index scale. Use the two starting-probability examples to explain why no single probability increase follows from the coefficient alone.
 
@@ -365,7 +365,7 @@ Taking logs turns that product into a sum. The log increases with the product, s
 
 In Stata, dydx(pir) requests a probability slope for payment burden. The atmeans option first sets inputs to their sample averages.
 
-For the mortgage probit model, explain what margins, dydx(pir) averages and what adding atmeans changes. Which reported quantity uses the observed covariate distribution? How should an indicator regressor be handled?
+Look at the margins command for the mortgage model. The derivative option asks for the slope with respect to the payment to income ratio. Which slopes does Stata average? What changes when you add the option called at means? Explain how you would handle an indicator instead.
 
 **Practice:** For the mortgage probit model, explain what margins, dydx(pir) averages and what adding atmeans changes. Which reported quantity uses the observed covariate distribution? How should an indicator regressor be handled?
 
@@ -405,7 +405,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
@@ -413,9 +413,7 @@ All observed records are mortgage applicants. In the diagram, payment burden and
 
 The sample of applicants can differ systematically from the population of households.
 
-Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), because application is a common consequence of burden and readiness. A causal comparison of burden can then mix its relationship with the outcome and selection through readiness.
-
-Predicting denial conditional on burden within the observed applicant population remains a legitimate descriptive task. A causal change in burden, or a conclusion about all potential borrowers, requires a clear target and additional identification and selection assumptions. A bounded logit or probit function does not itself close the path.
+Trace the arrows into S, the decision to apply. Both payment burden and financial readiness influence that decision. Application is a collider. We only observe applicants, so we condition on that collider. This opens a path from payment burden through application to readiness and on to denial. We can still predict denial among applicants. A causal claim about payment burden needs a way to address selection. Switching to a logit or probit curve leaves that path open.
 
 Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), because application is a common consequence of burden and readiness. A causal comparison of burden can then mix its relationship with the outcome and selection through readiness. Predicting denial conditional on burden within the observed applicant population remains a legitimate descriptive task. A causal change in burden, or a conclusion about all potential borrowers, requires a clear target and additional identification and selection assumptions. A bounded logit or probit function does not itself close the path.
 
@@ -427,4 +425,4 @@ Would you report a ten percent increase?
 
 Start with a hundred similar applicants. A rise from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=f3f4d80fa5eb&study=94be8eb17946#example)

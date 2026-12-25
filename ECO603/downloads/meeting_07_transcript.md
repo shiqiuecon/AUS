@@ -104,7 +104,7 @@ The outcome units remain dollars, points or whatever its original definition spe
 
 It relates proportional changes in both variables.
 
-Now take logs on both sides. The slope b is the elasticity: the fitted proportional change in the outcome per small proportional change in the input. For a demand slope of minus 0.7, a one-percent price rise corresponds to about a 0.7-percent decline in fitted quantity near the starting price.
+Now take logs on both sides. The slope is the elasticity. It tells us the approximate percentage change in the fitted outcome for a one percent increase in the input. Suppose the price elasticity of demand is minus zero point seven. If price rises by one percent, fitted quantity falls by about seven tenths of one percent. The minus sign tells us the direction.
 
 For a finite change, divide the new input by the old input, then raise the ratio to power b. For a ten-percent price rise, that is 1.1 to the power minus 0.7. Subtract one and multiply by one hundred. The exact fitted change is about minus 6.45 percent. Use the small-change rule to explain the slope and the exact calculation to report a policy-sized change.
 
@@ -116,9 +116,9 @@ The finite percentage difference between the exponentiated fits is \(100\{(X_1/X
 
 A unit-free slope still needs an empirical interpretation.
 
-In this Stata table, lp is the natural log of soda price and li is the natural log of local median family income. Find the li row. Its coefficient is about 0.0375 and its robust standard error about 0.0145.
+Look at the two variable names in the table. The letter L stands for the natural log. P stands for soda price, and I stands for local median family income. Find the income row. Its slope is about zero point zero three seven five. The next column gives the robust standard error, about zero point zero one four five.
 
-Because both variables are logged, a one-percent higher income corresponds locally to about a 0.0375-percent higher exponentiated fitted price. This is a small observed relationship on a proportional scale.
+Both variables are in logs. Imagine an area with one percent higher income. The model predicts a slightly higher price on the exponentiated scale. The increase is only about four hundredths of one percent. That is a small difference in price.
 
 Area costs and market characteristics can also vary with income. The regression describes the price-income comparison in these records. A prediction of how a household transfer would change retailers' prices would require additional evidence about those mechanisms.
 
@@ -180,7 +180,7 @@ A flexible model may provide little evidence of bending.
 
 Read the command before the coefficients. In Stata, the c prefix marks income as continuous. The double-hash operator includes its main term and product. Using income on both sides of that product creates income squared.
 
-Find the squared-income row. The notation minus 7.86 e minus 6 means minus 0.00000786. Its robust standard error is about 0.000833, much larger than the coefficient's magnitude. The fitted quadratic is therefore weak evidence of curvature in these data.
+Find the squared income row. The letter E followed by minus six tells you to move the decimal point six places to the left. The coefficient is about minus eight millionths. The robust standard error is about eight hundred and thirty three millionths. The estimate is small compared with its uncertainty. This gives us little evidence of curvature.
 
 Compare predicted prices over the income range you actually observe. A turning point calculated from such a small and uncertain squared coefficient would be unstable. Choose the specification for the question and check how much its predictions change.
 
@@ -275,13 +275,13 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
 Compare the same two income levels under each fitted model. Report prices on a common scale.
 
-Run lab_05.do using retail.csv. In the level model, calculate the fitted soda-price contrast for a 20,000-dollar income difference. In the log–log model, calculate the exact contrast for a ten-percent income increase. State the units and the prediction quantity in each answer.
+Open the retail data and run the fifth lab file. Start with the model in levels. If two areas differ in income by twenty thousand dollars, how many dollars apart are their fitted soda prices? Now use the model with both variables in logs. Compute the exact percentage change in the fitted price after converting back from logs when income rises by ten percent. Say which price measure each answer describes.
 
 Change the income comparison from 30,000 to 50,000 dollars. Report the level-model dollar contrast and the exact exponentiated-log percentage contrast. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
 
@@ -291,7 +291,7 @@ Change the income comparison from 30,000 to 50,000 dollars. Report the level-mod
 
 Use unrounded coefficients. For the second comparison, income rises from 30,000 to 50,000 dollars.
 
-Income is rescaled by 10,000 in the level model, so the proposed change is two units. The fitted price contrast is two times 0.009073, or 0.018147 dollars. Treating the coefficient as dollars per one dollar of income would give the wrong magnitude.
+One unit of income in this regression means ten thousand dollars. A difference of twenty thousand dollars is two units. Multiply the slope by two. Using the full estimate gives a price difference of about one point eight one cents. Check that you have converted dollars into cents only once.
 
 The log–log income slope is 0.037475. A ten-percent income rise multiplies the exponentiated fitted log price by 1.1 raised to that slope, giving 0.3578 percent. This is a contrast in exponentiated fitted log values. A claim about arithmetic mean prices also requires the retransformation factor to be handled appropriately. These local-income associations do not identify a causal income effect.
 
@@ -469,13 +469,13 @@ For a causal heterogeneity claim, explain how staffing variation is identified w
 
 Suppose we want to evaluate a separate policy that offers teacher hiring to some districts. First use the design conditions from Week One to justify a causal comparison at the same prior characteristics. Fit one outcome equation for districts with the policy and another for districts without it. Then make both predictions for each target district, using that district's own prior characteristics in both equations. Average the prediction differences across the target districts. This is one way to estimate an average effect using regression adjustment.
 
-Now turn to the training diagram. It shows why the timing of a control matters for this method. Let X indicate programme participation, M post-programme skills, Y earnings and U prior ability. Skills can be a mediator between participation and earnings. If prior ability affects both skills and earnings, skills are also a collider on the programme-to-skills-to-ability-to-earnings alternative route. Conditioning on skills can both remove part of the programme mechanism and open selection through ability. The interaction coefficient describes functional-form heterogeneity. The DAG supplies the separate causal control argument.
+Now look at the training diagram. Training can build skills, and skills can raise earnings. On this path, skills are a mediator. Look at the arrow from prior ability into skills. Both training and ability point into skills, so skills are also a collider on a second path. Follow that second path backwards from skills to ability, then forwards to earnings. Conditioning on skills can both block part of the training effect and open this second path. An interaction term alone cannot tell us which variables to control for.
 
 Teacher-hiring example. With a credible design, fit outcome means with and without the policy.
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
@@ -491,7 +491,7 @@ Centre staffing at 20 and refit the same interaction model. Interpret the result
 
 The 95% confidence interval (CI) below concerns the higher group’s two-student change.
 
-The lower-share staffing slope is 0.680060. Adding the interaction coefficient -2.192258 gives the higher-share slope -1.512198. The fitted two-student contrasts are therefore -1.3601 and 3.0244 score points, respectively.
+Start with the lower share group. Its slope is about zero point six eight. Add the interaction coefficient, about minus two point one nine. This gives a slope of about minus one point five one for the higher share group. A reduction of two students per teacher moves us left on both lines. Multiply each slope by minus two. The fitted score falls by about one point three six points in the first group and rises by about three point zero two points in the second.
 
 Use lincom for the second contrast because its uncertainty depends on covariance between the staffing and interaction estimates. The interaction measures a difference in slopes, while the group indicator shifts the intercept. Neither is automatically a causal subgroup treatment effect. The adjusted comparison and the reason for different staffing choices within each group still need to be defended.
 
@@ -523,7 +523,7 @@ This gives the linear model a useful starting interpretation.
 
 An indicator takes value one when an event occurs and zero otherwise. Here Y equals one for a denied mortgage application. If 20 of 100 comparable applications are denied, their average Y is 0.20, which is the observed denial frequency. In the population, the average zero-or-one outcome at a fixed X equals the event probability at that X.
 
-Call this probability p of X. The linear probability model, or LPM, uses a straight-line conditional-mean approximation a plus b times X. With payment-to-income ratio recorded as a fraction, a change from 0.30 to 0.40 is a 0.10-unit change, or ten percentage points of burden. The corresponding fitted probability change is b times 0.10, measured in probability units rather than relative percent.
+The linear probability model fits a straight line to the probability of denial. Call the intercept a and the slope b. Suppose the payment share rises from thirty percent to forty percent. The regressor is a fraction, so the change is one tenth. Multiply b by one tenth to get the fitted probability change. Multiply that change by one hundred to report it in percentage points.
 
 \(Y\in\{0,1\}:\quad E(Y\mid X)=\Pr(Y=1\mid X)=p(X)\)
 
@@ -533,7 +533,7 @@ LPM: \(p(X)\approx a+bX\)
 
 Keep percentage points and percent distinct.
 
-A probability increase from 0.18 to 0.23 is a rise of 0.05, or five percentage points. Relative to the initial 0.18, it is about a 27.8-percent increase. Both statements describe the same two probabilities on different scales.
+Suppose the probability of denial rises from eighteen percent to twenty three percent. Subtract eighteen from twenty three. The increase is five percentage points. For a relative change, divide five by the starting value of eighteen. That gives an increase of about twenty eight percent. We used the same two probabilities for both calculations.
 
 For a regression coefficient, first identify the regressor change and calculate the probability difference. Only then express it in percentage points or relative percent if useful. Saying a probability rises by five percent when the intended meaning is five percentage points can materially change a policy interpretation.
 
@@ -545,9 +545,9 @@ Relative percent: \(100(0.05/0.18)\approx27.8\%\)
 
 Use a feasible ratio change, not an entire unit by default.
 
-In Stata, deny equals one for a denial and zero for an approval. The regressor pir is payment-to-income ratio recorded as a fraction. Its fitted slope is about 0.604, with robust standard error about 0.098.
+In the Stata output, denial is coded as one and approval as zero. Look at the row labelled P I R. Those letters stand for the payment to income ratio. Its fitted slope is about zero point six zero four. Its robust standard error is about zero point zero nine eight.
 
-A whole unit of pir would mean a hundred-percentage-point increase in burden. For the realistic comparison from 0.30 to 0.40, multiply the slope by 0.10. The result is about 0.0604 probability units, or 6.04 percentage points.
+An increase of one full unit would mean a rise of one hundred percentage points in the payment burden. Try a smaller increase. Move from thirty to forty percent. The ratio rises by one tenth. Multiply the fitted slope by one tenth to get about zero point zero six zero four. That is an increase of about six percentage points in the fitted probability of denial.
 
 The straight-line approximation describes denial rates across the observed applicants. Later we compare bounded probability functions on these same inputs. Keep the input scale explicit when reading their coefficients.
 
@@ -589,7 +589,7 @@ Fitting estimates coefficients. Tuning chooses settings using training data. Kee
 
 Suppose a ministry wants a score prediction for another district from the same historical population. A prediction uses available characteristics to forecast an outcome. We reserve 140 of the 420 districts as a test sample and fit using the other 280, the training sample. Test outcomes will be used only to evaluate frozen predictions.
 
-We compare staffing, language share and income with an expanded specification containing their squares and pairwise products. Overfitting means adapting to sample-specific noise rather than a pattern that predicts new observations. Extra columns can improve training fit without improving new predictions. Our target here is an unseen district from this population. Predicting a future year or a new region would require a validation design matching that different task.
+Start with three predictors. Use the staffing ratio, the share of English learners and district income. Then add squares and products of those predictors. A flexible model can start to fit the noise in our training sample. This is overfitting. It can improve the fit on the training districts without helping us predict scores for new districts. To predict a future year, we would need to test our predictions on later observations.
 
 Training: 280 districts for fitting and tuning.
 
@@ -806,7 +806,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -824,7 +824,7 @@ The route \(X\leftarrow C\rightarrow Y\) remains. A numerical transformation doe
 
 The retail example showed why a level difference, a log difference and a local slope answer different questions. A functional form should express a useful comparison over the observed range, with its units stated.
 
-We now let the relationship differ across groups. Indicators encode categories, and interactions allow selected slopes to vary. The same discipline applies: define the comparison first, then calculate fitted values or effects at meaningful inputs.
+We have already allowed slopes to differ across groups. Recall how we did it. An indicator tells us which group a district belongs to. An interaction lets the staffing slope vary by group. Use these ideas in the next example to compare locations near and far from a border.
 
 From curvature to indicators and interactions
 
@@ -906,7 +906,7 @@ Is the proposed control measured before participation or produced by it?
 
 Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
@@ -946,4 +946,4 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=f3f4d80fa5eb&study=94be8eb17946#example)

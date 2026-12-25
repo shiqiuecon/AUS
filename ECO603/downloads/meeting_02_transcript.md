@@ -85,7 +85,7 @@ Moving left on a downward-sloping line raises the fitted score. A hiring effect 
 
 Ordinary least squares (OLS) minimises a loss, the sum of squared residuals labelled SSE in the graph.
 
-Move the slope control to try a flat line and a steep downward line. Watch the number labelled SSE. It is the sum of squared errors, where errors here are fitted residuals. For each of the 420 districts, subtract the fitted score from the observed score, square that difference, then add the squares.
+Try a flat line. Now tilt it downwards. Which line fits the districts better? Look at the three letters S S E on the graph. They stand for the sum of squared errors. For each district, subtract the fitted score from the observed score. Square that residual, then add the squares across all four hundred and twenty districts. The smaller the total, the closer the fit by this measure.
 
 Why square the differences? A residual of four points contributes sixteen, and a residual of minus two contributes four. Both misses add to the loss, and the larger miss adds more.
 
@@ -301,4 +301,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=f3f4d80fa5eb&study=94be8eb17946#example)

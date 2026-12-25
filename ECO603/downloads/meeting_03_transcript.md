@@ -100,7 +100,7 @@ In an earnings example, ability may raise wages and be positively related to sch
 
 Use schooling as \(X\) and ability as the omitted variable. Here \(\gamma\) is the wage slope on ability and \(\delta\) is the ability slope on schooling.
 
-In a wage model, the causal return to schooling is \(\beta\). Ability raises wages by \(\gamma>0\), and the auxiliary regression of ability on schooling has slope \(\delta>0\). Under the scalar model, what is the omitted-variable bias?
+Suppose the true return to schooling is beta. In our wage equation, ability also raises wages. Call its positive coefficient gamma. Now regress ability on schooling. The slope in this second regression is delta, also positive. If we leave ability out of the wage equation, how far does the population slope on schooling move away from beta?
 
 First decide which students tend to have more schooling. Then ask whether their higher ability also raises wages. Use those two signs to predict which way the schooling slope moves when we omit ability.
 
@@ -239,7 +239,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 18. Why adjustment alone cannot guarantee identification
 
@@ -277,7 +277,7 @@ Otherwise a coefficient change can have two explanations.
 
 Suppose income is missing for some districts. A longer regression will drop those observations. Comparing its staffing coefficient with a short regression using all districts changes both the variables and the population represented by the sample. We cannot assign the entire movement to controlling for income.
 
-First determine the observations used by the longer model. Refit the short model on that same set, then compare it with the longer model. Separately report how the complete-data sample differs from the original data. This procedure isolates a model change but does not solve selection caused by missing data. The main application here has complete values for its included variables, so the 420-district comparison remains fixed.
+First find the observations with complete data for the longer model. Refit the short model using only those observations. Now any difference in the slopes comes from the change in specification. Check separately how the sample changed. This comparison cannot undo selection from missing records. In our main example, all four hundred and twenty districts have the required values.
 
 Compare identical observations
 
@@ -297,7 +297,7 @@ Repeat the omitted-variable decomposition for income, retaining language share i
 
 Multiply the two supporting slopes and check the result against the observed change in the staffing slope.
 
-The short staffing slope is -2.279808 and the language-adjusted slope is -1.101296. Their difference is -1.178512. The product of the language coefficient -0.649777 and auxiliary slope 1.813719 gives the same difference before rounding.
+Use the full precision in your software. For the explanation, round to two decimal places. The short slope is about minus two point two eight. The adjusted slope is about minus one point one zero. Subtract the adjusted slope from the short one. The difference is about minus one point one eight. You can check this by multiplying the language coefficient, about minus zero point six five, by the auxiliary slope, about one point eight one.
 
 The identity describes compatible least-squares fits on the same 420 observations. The negative language association and positive staffing–language association make the short staffing slope more negative. Neither component is automatically causal: language share can stand for measured district composition while other background differences remain unobserved. The numerical identity verifies the regression explanation, while the causal interpretation still requires substantive assumptions.
 
@@ -365,7 +365,7 @@ The graph fixes language share at its sample average.
 
 The timing of a control changes its meaning.
 
-A confounder helps explain both the explanatory variable and the outcome before the intervention. A mediator lies on a pathway through which the intervention changes the outcome. For training and earnings, prior education might be a confounder, while skills learned during training might be a mediator.
+Prior education can influence who enters training. It can also affect earnings later on. In this example, education is a confounder because it is a common cause of training and earnings. Now consider skills acquired during training. If training builds those skills and they raise earnings, skills are a mediator. They carry part of the effect of training to earnings.
 
 If the target is training's total effect, holding newly acquired skills fixed removes part of the effect we wanted to measure. The resulting comparison concerns a different question. An observed variable is therefore not automatically a good control because it predicts earnings well. Ask when it was measured, why it is related to treatment and whether it is itself changed by treatment. The causal mechanism comes before the choice of regressors.
 
@@ -375,7 +375,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -389,7 +389,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -505,7 +505,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -527,4 +527,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=f3f4d80fa5eb&study=94be8eb17946#example)

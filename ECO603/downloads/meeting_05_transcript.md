@@ -60,7 +60,7 @@ Robust inference allows unequal variance in large samples. Dependence needs sepa
 
 The proposed value \(b_j^0\) is the value under the null. The symbol \(\sim\) means “has the distribution”.
 
-For the classical exact result, condition on the observed regressors. The errors are independent and normally distributed with mean zero and a common variance. The fit must determine the coefficients uniquely. If the null is true, the difference between the estimate and the proposed value, divided by its conventional standard error, follows a Student t distribution with n minus p degrees of freedom. Here p counts the intercept and all slopes.
+Hold the observed regressors fixed. Assume the errors are independent and normally distributed with mean zero and a common variance. Assume the fit determines the coefficients uniquely. Under the null, subtract the proposed value from the estimate and divide by its conventional standard error. Because we estimate the error variance, we use a Student t distribution. Its degrees of freedom equal the number of observations minus the number of fitted coefficients, including the intercept.
 
 A critical value is a cutoff for that reference distribution. For a two-sided five-percent test, place two and a half percent of the reference probability in each tail. Use the positive cutoff as the multiplier for the matching confidence interval. With many degrees of freedom this cutoff approaches 1.96. Robust standard errors use a large-sample justification developed in the next two meetings.
 
@@ -142,7 +142,7 @@ Combine coefficients in the units of the intended fitted comparison.
 
 A linear contrast is a weighted sum of coefficients. Consider a fitted score comparison that reduces students per teacher by two and increases the English-learner share by five percentage points. Multiply the staffing slope by minus two and the language-share slope by five, then add them. This gives the fitted difference in score points.
 
-The estimates come from the same districts, so their sampling variation can move together. Write a and c for the two fixed weights and b one and b two for the two slope estimates. The variance of the weighted sum is a squared times the first variance, plus c squared times the second variance, plus twice a times c times the covariance. The square root of the estimated variance is the contrast's standard error. Stata's lincom uses these pieces from the fitted model. We still need a separate argument to interpret the contrast as the effect of an intervention.
+Both slopes come from the same districts. Their estimates can move together across samples. We measure that tendency by their covariance. In the formula, the weights are a and c. Here they are minus two and five. Squaring each weight gives four and twenty five. Multiply each variance by its squared weight. Then add the covariance term. Twice the product of the weights is minus twenty, so we subtract twenty times the covariance. Take the square root of the estimated variance to get the standard error of the contrast. Interpreting the contrast as a causal effect requires a separate argument.
 
 Contrast \(\widehat\theta=ab_1+cb_2\). Here \(a=-2\) and \(c=5\).
 
@@ -168,7 +168,7 @@ Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -212,7 +212,7 @@ Use the reference distribution justified by the covariance assumptions.
 
 The models are nested if imposing the restrictions on model \(U\) gives model \(R\).
 
-The restricted model imposes the null equalities. The unrestricted model allows the corresponding coefficients to vary. Both must use the same outcome and observations. SSR is the sum of squared residuals. For a constructed example, let restricted SSR be 110, unrestricted SSR be 100, and let two restrictions remove two parameters. With 100 observations and five unrestricted coefficients, divide the SSR increase per restriction, five, by unrestricted SSR per residual degree of freedom, 100 divided by 95. The F statistic is 4.75.
+How much fit do we lose if we impose both restrictions? Keep the outcome and the observations fixed. In our example, the sum of squared residuals rises from one hundred to one hundred and ten. Divide that increase of ten by two restrictions. This gives five in the numerator. The unrestricted model fits five coefficients to one hundred observations. That leaves ninety five degrees of freedom. The denominator is one hundred divided by ninety five. Divide five by that quantity to get an F statistic of four point seven five.
 
 The general formula uses q for the number of restrictions and p subscript U for all unrestricted coefficients, including the intercept. The classical F reference needs the conventional model assumptions. With unequal variance or dependence, use an appropriately estimated covariance and a justified joint test rather than treating a mechanical SSR calculation as universally valid.
 
@@ -395,13 +395,15 @@ The robust staffing estimate is -1.101296, with SE 0.432847. The approximate int
 
 These calculations quantify uncertainty under the model and inference assumptions. Stata's finite-degree-of-freedom interval can differ slightly from the 1.96 approximation. A recommendation also needs a credible causal comparison, the outcome's educational importance, staffing costs and the relevant population. Rejecting a zero slope does not supply those additional pieces of the decision.
 
-The ratio is (2.202592-1)/0.865694=1.389164. The result does not reject a one-point fitted gain using the approximate two-sided 1.96 rule. This is distinct from the zero-slope question and still needs credible identification for a causal claim.
+We are testing a gain of one point. Subtract one from the fitted gain of about two point two zero. That leaves about one point two zero. Divide this difference by the standard error, about zero point eight seven. Using the unrounded numbers on screen gives a test statistic of about one point three nine. This falls below the two sided cutoff of one point nine six in absolute value. The data are compatible with a gain of one point. They do not establish that hiring teachers caused the gain.
 
-Two-student gain: \(2.202592\), robust SE \(0.865694\).
+Two-student gain and robust standard error
+\(\widehat g=2.202592\quad \mathrm{SE}(\widehat g)=0.865694\)
 
-Null gain of one: \((2.202592-1)/0.865694=1.389164\).
+Test a gain of one point
+\(t=\frac{2.202592-1}{0.865694}\approx1.39\)
 
-Separate a policy-relevant magnitude from a test against zero.
+A gain of one point remains compatible with the data at the five percent level.
 
 ## Worked example · Is the effect necessarily large?
 
@@ -411,4 +413,4 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)

@@ -104,7 +104,8 @@ function paintSpokenHighlights(clip,part,latest){
  const point=latest.find(ev=>ev.target==='point'&&ev.time>=clip.cues[part].time-.03);
  if(point&&highlights){document.querySelectorAll('.point-current').forEach(n=>n.classList.remove('point-current'));document.querySelectorAll('#slide-body .concept-line')[point.part]?.classList.add('point-current');}
  document.querySelectorAll('.spoken-row').forEach(n=>n.classList.remove('spoken-row'));
- const row=latest.find(ev=>ev.target==='row');
+ const row=latest.find(ev=>ev.target==='row'&&ev.time>=clip.cues[part].time-.03);
+ if(row&&point&&point.time>row.time)return;
  if(row&&highlights)document.querySelectorAll('.stata-row').forEach(n=>{if(n.textContent.trim().startsWith(row.row))n.classList.add('spoken-row');});
 }
 function finishAudioSlide(){

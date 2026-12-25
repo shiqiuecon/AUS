@@ -192,7 +192,7 @@ Little variation after adjustment means a weak comparison.
 
 Start with the weighted error sum for the staffing slope. Suppose that, given the regressors, errors from different districts are uncorrelated and each has variance sigma squared. The variance of the weighted sum is sigma squared times the sum of squared weights. Substituting the weights gives sigma squared divided by the sum of squared staffing remainders. Equal conditional error variance is called homoskedasticity.
 
-We estimate sigma squared by the residual sum of squares divided by n minus p. Here n counts districts and p counts all fitted coefficients, including the intercept. The denominator is the residual degrees of freedom, the number of observations left after accounting for fitted coefficients in this calculation. Replace sigma squared by its estimate and take the square root to get the conventional standard error.
+To estimate sigma squared, divide the sum of squared residuals by the residual degrees of freedom. Why do we subtract p from n? We have n districts. Fitting p independent coefficients, including the intercept, imposes p restrictions on the residuals. That leaves n minus p independent pieces of information about the error variance. Substitute this estimate into the variance formula for the slope. Take the square root to get its conventional standard error.
 
 When controls predict staffing very closely, the staffing remainders are small and the same amount of error variation can produce a less precise slope. A control can improve the comparison while leaving less independent variation for estimating the coefficient.
 
@@ -292,7 +292,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -434,7 +434,7 @@ If \(\operatorname{Var}(u\mid X)=\sigma^2I\), \(\operatorname{Var}(\widehat\beta
 
 An efficiency theorem is conditional on a model and a class of estimators.
 
-The Gauss–Markov result compares OLS with other estimators that are linear combinations of the observed outcomes and unbiased conditional on the design matrix. Under zero conditional mean, full rank and error covariance sigma squared I, OLS has the smallest conditional variance in that class. BLUE abbreviates best linear unbiased estimator.
+Which estimators are we comparing? Each one is a weighted sum of observed outcomes and is unbiased given the regressors. Assume full column rank and zero conditional mean. Also assume that, given the regressors, the errors have equal variance and are uncorrelated across observations. The Gauss Markov theorem says that ordinary least squares has the smallest conditional variance in this class for each coefficient. The initials of best linear unbiased estimator spell the word blue.
 
 The result does not compare every conceivable biased or nonlinear procedure, and it does not establish the causal validity of the coefficient. With unequal error variances, OLS can remain unbiased while losing this efficiency guarantee. The appropriate response depends on whether we want a covariance correction or have a credible variance model for weighting. A smaller reported standard error does not by itself validate either choice.
 
@@ -480,7 +480,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -502,4 +502,4 @@ Where does this district sit after removing the linear association with income?
 
 First remove the part of each variable that income predicts. Then see whether districts with unusually large classes also have unusually low scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=f3f4d80fa5eb&study=94be8eb17946#example)

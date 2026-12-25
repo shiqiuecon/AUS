@@ -232,7 +232,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 13. A missing-data assumption should be stated in context
 
@@ -244,7 +244,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 14. Selection on observed inputs needs a conditional-mean argument
 
@@ -334,7 +334,7 @@ Nonsingular means the covariance matrix can be inverted. Redundant restrictions 
 
 The matrix version of the robust formula collects all coefficients at once. Let X have one row for each observation, with the intercept and regressors in its columns. Let x i be the corresponding column of regressor values. The middle term in the displayed H C zero covariance adds a contribution from each observation, weighted by its squared fitted residual. The factors on either side translate those contributions into coefficient uncertainty.
 
-To test several restrictions together, let R have one row of coefficient weights for each of q restrictions. Let r collect their proposed values. Then g is R times the coefficient estimates minus r. If V hat estimates coefficient covariance, R V hat R prime estimates the covariance of g.
+Look at the two symbols that sound alike. Capital R is a matrix. Each row describes one restriction. Lowercase r is a list of the values proposed under the null. Apply the rows of capital R to the estimated coefficients. Subtract the proposed values. Call the resulting differences g. Their estimated covariance is capital R times the estimated coefficient covariance matrix times the transpose of capital R.
 
 The Wald statistic is the squared distance of g from zero, using this covariance to account for different scales and co-movement. With independent restrictions, a nonsingular restriction covariance and the appropriate large-sample conditions, its null reference is chi squared with q degrees of freedom. For a single restriction this distance is the squared t statistic. Use a covariance estimator suited to the sampling and dependence structure.
 
@@ -378,7 +378,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 ### 23. Do not choose an SE by the resulting significance
 
@@ -390,7 +390,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 24. Robust does what?
 
@@ -414,7 +414,7 @@ On the same sample the OLS coefficient does not change. The estimated covariance
 
 Here \(X^*\) is the true input and \(x\) is the reading. Assume both true input and independent noise have positive finite variance.
 
-Observed x equals true \(X^*\) plus mean-zero noise independent of \(X^*\) and the outcome error. If the true slope is positive, where does the estimated slope settle as our sample grows?
+Suppose our recorded input equals the true input plus measurement noise. The noise has mean zero, positive variance and is independent of both the true input and the outcome error. Assume the true input varies and is uncorrelated with the outcome error. If its slope is positive, where will the estimated slope settle as the sample grows?
 
 Use the separate measurement-error experiment and its independence assumptions. Do not carry the omitted-factor experiment into this calculation.
 
@@ -502,7 +502,7 @@ Draw the arrows into sample inclusion. Which people are missing when we analyse 
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -510,7 +510,7 @@ Suppose X and the outcome disturbance U are independent before selection, both a
 
 Conditioning on sample inclusion can connect a regressor to an outcome disturbance.
 
-Y is a collider on \(X\rightarrow Y\leftarrow U\). The observation indicator S is its descendant. Conditioning on \(S=1\) can open the collider path, so the selected sample can violate the disturbance mean assumption even when the original sample satisfied it.
+Both X and the error U affect the outcome Y. Their arrows meet at Y, so Y is a collider. The outcome affects whether a record is observed. That makes the observation indicator S a descendant of the collider. When we keep only observed cases, we condition on S. This can open the path between X and the error, even if they were independent before selection.
 
 If selection instead depends only on included X and carries no extra information about U conditional on X, this particular path is not opened. The conditional slope may remain valid under a correct model and adequate support, although precision and the represented population can change. The selection mechanism, rather than missingness alone, determines the concern.
 
@@ -520,7 +520,7 @@ Y is a collider on \(X\rightarrow Y\leftarrow U\). The observation indicator S i
 
 Write down the known slope and the value the short regression approaches before opening the simulated results.
 
-Run lab_06.do. Identify the known true coefficient in the first experiment, the short-regression probability limit, and the two estimated coefficients from the 4,000-observation data. Then explain the separate measurement-error result. Use the repeated-sample file to check whether a larger sample narrows the distribution around the correct or incorrect target.
+Run the sixth lab file. Start with the simulated sample of four thousand observations. What is the true coefficient in the first experiment? Where does the short regression slope settle as the sample grows? Compare the two estimates with their respective targets. Then explain the separate experiment with measurement error.
 
 Then use the actual schools.csv data. Fit score on staffing, language share and income. Identify the largest Cook distance and compare the staffing slope with and without that district. Cook distance summarises how much omitting a case changes the fitted regression. Report this as sensitivity, not an instruction to delete it. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
 
@@ -530,7 +530,7 @@ Then use the actual schools.csv data. Fit score on staffing, language share and 
 
 Compare the estimates with both the true slope and the predicted limit.
 
-The first experiment sets the true direct X coefficient to one. Omitting A produces a probability limit of 1.5. In the generated 4,000-observation dataset, the short estimate is 1.516317 and the controlled estimate is 0.997692. They are estimates, so neither must equal its theoretical target exactly.
+In the first experiment, the true direct effect is one. Omitting the common cause moves the probability limit to one point five. In the sample of four thousand observations, the short regression gives about one point five two. Adding the missing control gives about one. Each estimate is close to its own target.
 
 The measurement-error experiment is generated separately. Its noisy-regressor estimate is 0.517755, compared with an attenuation limit of one half under its stated variances and independence assumptions. In the repeated-sample graphs, larger samples concentrate the short regression near 1.5 and the controlled regression near one. Precision improves around each model's limit. Sample size does not change a biased design into a valid one.
 
@@ -550,4 +550,4 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=f3f4d80fa5eb&study=94be8eb17946#example)

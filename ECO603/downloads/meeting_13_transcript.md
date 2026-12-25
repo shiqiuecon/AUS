@@ -61,7 +61,7 @@ LM test for autoregressive conditional heteroskedasticity (ARCH)
 
 Find the law coefficient and understand the labels before comparing SEs.
 
-Check the date variable first. The command tsset tells Stata to use the monthly index. This matters when we later ask for lags. The outcome logacc is the log of total accidents. As before, include the trend, month indicators, both law indicators, unemployment and the recorded weekend measure.
+Read the regression command above the table. Each observation represents one month. We model the log of total accidents. Keep the time trend, indicators for the months of the year, both traffic laws, unemployment and the weekend measure. We will use these same variables for all three estimates of uncertainty.
 
 Find beltlaw in the output. Its coefficient is about 0.09545 and its conventional standard error is 0.01424. The constant is the intercept. Calendar-month coefficients compare each month to January. Their rows are in the full output download.
 
@@ -87,7 +87,7 @@ The t column compares a coefficient with zero in standard-error units. The p-val
 
 vce(robust) allows unequal error variance, while preserving the OLS coefficients.
 
-The next command adds vce(robust) to the same regression. This requests heteroskedasticity-robust SEs, the unequal-variance adjustment discussed earlier. The law coefficient remains about 0.09545, while its SE changes from about 0.01424 to 0.01237. The do-file checks that the coefficient is unchanged, so we are comparing uncertainty methods for the same fitted relationship.
+Watch the row for the seat belt law. The law coefficient remains about zero point zero nine five. Only the calculation of uncertainty changes. Allowing unequal error variances reduces the standard error from about zero point zero one four to about zero point zero one two. Compare the standard error in this row with the value on the previous slide.
 
 Why can the line stay while the SE moves? OLS still minimises the same sum of squared residuals on the same observations. The robust option changes how we estimate variation in the resulting coefficient. It allows unequal error variance, but does not generally include the cross-month covariance terms we studied in the averaging example.
 
@@ -225,7 +225,7 @@ The potential efficiency benefit depends on the error model and appropriate regr
 
 Inflation \(\pi_t\) is the rate at which the general price level rises. One period here is one quarter.
 
-Change applications explicitly: we now use a constructed quarterly inflation experiment, not the historical accident data. Inflation is the rate of change of the general price level. We use the Greek letter pi to represent it. Its rule is 0.6 times last quarter's inflation plus 0.8 times the current shock s plus a separate innovation epsilon. The shock and innovation draws are independent across dates and of each other in this experiment.
+What happens to inflation after an unexpected rise in costs? To learn how to estimate that response, we will simulate quarterly data. Inflation measures the rate at which the price level changes. The Greek letter pi denotes inflation. Each quarter carries forward sixty percent of last quarter's inflation. We add eight tenths of a measured shock, S, plus a separate innovation, epsilon. In this simulation, both shocks are independent across dates and independent of each other.
 
 Define the intervention as increasing the current s by one while holding all other external draws and the previous inflation value fixed. The inflation mechanism is then allowed to carry the change forward. Inflation rises by 0.8 immediately, 0.48 next quarter and 0.288 the quarter after. At horizon h, measured in quarters after the initial date, the known response is 0.8 times 0.6 to power h. This response is known because we specified the causal mechanism and its inputs. It is not a fitted historical policy effect.
 
@@ -311,7 +311,7 @@ Illustration: \(w_t=v_{t+1}+v_{t+2}\)
 
 A confidence statement about one quarter differs from a claim about the whole path.
 
-A pointwise 95-percent interval is designed for one specified horizon considered by itself. Covering every point on a response path is a different event: every horizon's interval must succeed together. For illustration, if nine separate coverage events were independent and each had probability 0.95, their joint probability would be 0.95 to the ninth power, about 0.63.
+A pointwise confidence interval targets one horizon. Suppose we construct nine intervals, each with ninety five percent coverage. What is the chance that all nine cover their targets in repeated samples? If the nine coverage events were independent, we would multiply zero point nine five by itself nine times. The answer would be about sixty three percent.
 
 In practice, nearby horizons use much of the same data. Their estimates move together, so the independence calculation is only an illustration. For a claim about the entire path, use a simultaneous confidence band. For a cumulative effect, account for the covariance between the estimates you add.
 
@@ -334,7 +334,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -366,7 +366,7 @@ Set the estimated response beside the known response at the same horizon.
 
 Run lab_12.do. In its explicitly constructed quarterly experiment, calculate the true response four quarters after a unit shock. Compare it with the actual horizon-four estimate and approximate interval. Explain what the discrepancy teaches about finite-sample estimates and why the experiment does not identify an observed historical supply shock.
 
-Then use actual traffic.csv. Add one lag of log accidents to the monthly mean model, retain the calendar and policy controls, and use four-month HAC inference. Report the law coefficient and the stable-model long-run contrast. Explain why this observed application has no known historical causal truth supplied by the simulation. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
+Now open the traffic data. Add last month's log accident count to the regression. Keep the calendar and policy controls. Use a covariance estimate that allows dependence over four months. Report the law coefficient and the implied long run difference under stability. Explain why the simulation cannot tell us the true effect of this law. Save the commands, output and your interpretation.
 
 **Practice:** Use lab_12.do to calculate the known quarterly response at horizon four. Compare it with the estimated response and its approximate interval. Then use traffic.csv to add lagged log accidents to the monthly mean equation with the original controls and four-month HAC inference. Report the law coefficient and stable-model long-run contrast. Explain what can be identified in each study. Retain your commands, log and interpretation.
 
@@ -374,7 +374,7 @@ Then use actual traffic.csv. Add one lag of log accidents to the monthly mean mo
 
 Use Week 11’s permanent-change formula for the monthly law contrast. Divide \(0.065212\) by \(1-0.332658\) using unrounded estimates.
 
-The known response is 0.8 times 0.6 to the fourth power, or 0.10368. The estimated horizon-four coefficient is -0.178410, with SE 0.101311. Its approximate 1.96 interval is [-0.3770, 0.0202]. This particular interval misses the true positive response.
+Four quarters after the shock, the true response in the simulation is positive, about one tenth. Our estimate is negative, about minus zero point one eight. The standard error is about one tenth. The approximate confidence interval runs from minus zero point three eight to positive zero point zero two. Does it include the true response? Look at its upper endpoint. Even that endpoint falls short of the truth.
 
 A coverage statement concerns repeated samples, so a particular estimated response can have the wrong sign and a particular interval can miss the truth. The displayed result has not been replaced with its theoretical target. The independent shock is known by construction in this experiment. Observed macroeconomic work still needs a credible shock measure, appropriate dated controls and justified inference.
 
@@ -462,7 +462,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -490,7 +490,7 @@ Change the Newey–West bandwidth from four to eight months without changing the
 
 Changing the uncertainty calculation leaves the same least-squares coefficient in place.
 
-The common law coefficient is about 0.095453. The SEs are about 0.014235, 0.012368 and 0.018898 for conventional, robust and HAC4 inference. Using the common estimate plus or minus 1.96 times each SE gives different approximate intervals without changing the fitted model.
+Compare the three intervals. They share the same centre because the sample and the regression stayed fixed. Only the standard errors changed. The conventional standard error is about zero point zero one four. Allowing unequal variances gives about zero point zero one two. Including dependence over four months gives about zero point zero one nine. Multiply each by one point nine six to find the corresponding margin of error.
 
 A robust SE can be smaller because its covariance estimate responds to the actual relationship between regressor leverage and error spread. Four covariance lags are four months in this monthly dataset. The option does not add four regressors. HAC allows a specified treatment of remaining time dependence under suitable conditions, while none of these choices makes law adoption exogenous or removes omitted dynamics from the conditional mean.
 
@@ -632,7 +632,7 @@ When do expectations change relative to the shock?
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
@@ -640,7 +640,7 @@ A shock changes expectations and future inflation. Other news affects expectatio
 
 Holding expectations fixed can remove part of the response to the shock.
 
-Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news.
+Expectations play two roles in this diagram. First, the shock changes expectations, which then affect inflation. Conditioning on expectations blocks that part of the effect. Second, both the shock and other news influence expectations. Their arrows meet at expectations, making it a collider. Comparing observations with the same expectations can link the shock to other news that also affects inflation. The adjusted coefficient can therefore change for either reason. A smaller coefficient alone cannot tell us how much of the effect passed through expectations.
 
 The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
 
@@ -654,4 +654,4 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)

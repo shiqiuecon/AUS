@@ -10,7 +10,7 @@ Begin with a dated outcome and a plausible alternative explanation.
 
 Traffic accidents can change after a law for several reasons: policy, travel volume, employment conditions or the time of year. A before-and-after difference combines these influences. Time-series regression uses observations ordered through time to describe a more specific comparison.
 
-Our data are monthly California accident totals from January 1981 through December 1989. A trend is a gradual time pattern. Seasonality is a pattern recurring at the same calendar positions, such as each December. We will identify these patterns, write an equation with explicit timing and inspect actual output. The main question is what the controls explain and what assumption is still needed to describe a policy effect. The calendar must be understood before a coefficient is interpreted.
+We have monthly accident totals for California from January nineteen eighty one through December nineteen eighty nine. Look first for a trend, a gradual movement over time. Then look for seasonality. For example, does the number tend to rise every December? We will account for both patterns before asking whether a change in the law explains the remaining difference.
 
 ### 02. A time-only policy variable compares dates
 
@@ -48,7 +48,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 ### 05. Contemporaneous exogeneity concerns the current regressor vector
 
@@ -150,7 +150,7 @@ The lag coefficients describe additional dated associations. A causal response i
 
 Use illustrative slopes \((0.20,0.10,-0.05)\) for months 0, 1 and 2. Only the first month’s input rises.
 
-Raise the input by one at the starting date only. Keep the rest of the input path fixed. Look across the horizons. At horizon zero, the change enters through the current term, giving 0.20. One period later, that same input is the first lag, giving 0.10. Two periods later it is the second lag, giving minus 0.05. At horizon three the changed input is outside the model's lag window.
+Raise the input by one for just one month. Keep the inputs in every other month fixed. Look across the horizons. At horizon zero, the immediate response is two tenths. In the next month, the increase enters as the first lag. The response is one tenth. In the third month, it enters as the second lag. The response is minus five hundredths. From horizon three onwards, the temporary increase has left the model entirely.
 
 Add the three dated responses to get 0.25. This is the cumulative response to the temporary change. The outcome at the last date on the slide has a change of zero. If an economic shock also moves later input values, trace those changes too. The calculation here fixes that later path by construction.
 
@@ -302,7 +302,7 @@ Trace the current-error-to-future-policy route. Compare whether future regressor
 
 Strict exogeneity also restricts the relationship between today’s error and future inputs.
 
-Contemporaneous exogeneity requires \(E(u_t\mid x_t)=0\). Strict exogeneity requires \(E(u_t\mid x_1,\ldots,x_T)=0\) for every t, including future regressors. Strict implies contemporaneous, but the reverse need not hold. These statements use \(x_t\) as the entire regressor vector.
+Look at the variables after the conditioning bar. The first equation uses only the regressors dated today. The second adds all other dates, including future dates. If the mean error is zero even with the full history, averaging over the other dates leaves zero given today's regressors alone. The reverse can fail. Tomorrow's policy can reveal information about today's accident shock.
 
 Contemporaneous exogeneity requires \(E(u_t\mid x_t)=0\). Strict exogeneity requires \(E(u_t\mid x_1,\ldots,x_T)=0\) for every t, including future regressors. Strict implies contemporaneous, but the reverse need not hold. These statements use \(x_t\) as the entire regressor vector.
 
@@ -324,7 +324,7 @@ Put an unexpected accident today and a policy response next month on separate da
 
 Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=4351f1dd57b3). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
@@ -364,9 +364,9 @@ A useful dynamic report states the data frequency, timing of the X change, immed
 
 For the accident application, describe dated unemployment associations rather than a causal experiment unless the design identifies that variation. For a constructed model with a known shock, explain the known assumptions explicitly. This keeps a graph of responses from carrying a stronger interpretation than its source supports.
 
-The dated-input DAG adapts the earlier ECO603 distributed-lag diagram. An earlier input can change the outcome directly and through later input values. Holding the later inputs fixed isolates a different route from allowing the input process to propagate naturally. An innovation means a new unpredictable input change here. If that change also moves future inputs, trace its entire input path rather than reading one partial lag coefficient as its total response.
+Trace the arrows from the earliest input to the outcome. There is a direct path and there are paths through later inputs. Holding the later inputs fixed blocks those indirect paths. An unexpected change in the first input is called an innovation. If it changes later inputs too, trace those changes as well. The direct coefficient alone then misses part of the response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 ### 30. DAG practice: partial lag effect or propagated input change?
 
@@ -374,7 +374,7 @@ Would a change in the earlier input also change the later inputs?
 
 An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=4351f1dd57b3). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
@@ -396,4 +396,4 @@ What is the cumulative response to a one-month increase of one dollar?
 
 Follow one extra dollar of spending through time. Add the response this month to the delayed response next month, counting each change once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=4351f1dd57b3&study=ac80d5d561e7#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=f3f4d80fa5eb&study=94be8eb17946#example)
