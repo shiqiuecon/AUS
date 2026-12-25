@@ -375,7 +375,7 @@ Actual StataMP numerical output; machine-specific log header omitted.
           el |        420    15.76816    18.28593          0   85.53972
       income |        420    15.31659     7.22589      5.335     55.328
 
-. count if el>20
+. count if el>20 & el<.
   118
 
 . * END audit

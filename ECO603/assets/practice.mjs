@@ -1,7 +1,7 @@
 import {dagSVG,dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset} from './common.mjs?v=fa386f321f8c';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=1a617133da7b';
-import {openExperiment} from './experiment-view.mjs?v=ee83a9ffd654';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=6eefe078d190';
+import {openExperiment} from './experiment-view.mjs?v=7f22adac1fe9';
 const $=s=>document.querySelector(s),select=$('#week-filter'),initial=new URLSearchParams(location.search).get('week'),storageKey='eco603-practice-v1';
 if([...select.options].some(o=>o.value===initial))select.value=initial;
 let notes={},reviewed={},index=0,migrationApplied=false;

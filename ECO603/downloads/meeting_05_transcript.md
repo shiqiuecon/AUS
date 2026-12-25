@@ -168,7 +168,7 @@ Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -319,15 +319,21 @@ Use the outcome units and the decision threshold. A small p-value and a worthwhi
 
 **Practice:** A precisely estimated policy effect is 0.001 outcome units. Is a small p-value enough to recommend the policy?
 
+Suppose one outcome unit is worth 10,000 dirhams per participant, cost is 8 dirhams and the 95% effect interval is [0.0005, 0.0015]. Assume causal identification and fixed values. Translate both endpoints into net benefits.
+
 ### 24. Economic versus statistical size: explanation
 
 A policy recommendation needs a credible effect and a benefit worth its cost.
 
-A small p value addresses a question about zero. The policy decision needs a different comparison. What would a gain of one thousandth of a unit be worth to the people affected? Check the units and the confidence interval, then compare the likely benefit with the cost. First make sure the design supports a causal interpretation.
+What would a gain of one thousandth of a unit be worth? Check the units. At ten thousand dirhams per unit, the estimated benefit is ten dirhams per participant. Subtract eight for cost. That leaves two.
+
+Now value the two ends of the interval. Five to fifteen dirhams of benefits become a loss of three to a gain of seven after costs. A loss is still plausible. First make sure the estimate has a causal interpretation before using it to recommend a policy.
 
 How much is a gain of 0.001 units worth to the people affected?
 
 Use the confidence interval to consider a range of benefits. Compare them with the cost.
+
+With the stated valuation, net benefits range from −3 to 7 dirhams per participant.
 
 Explain why the estimate could measure a causal effect before recommending the policy.
 
@@ -385,17 +391,15 @@ Run lab_04.do. Use the robust staffing coefficient and SE to construct the appro
 
 Use the fitted two-student gain to assess a null gain of one score point, rather than zero. Calculate the corresponding test ratio and explain its economic meaning. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
 
-**Practice:** Use the fitted two-student gain to assess a null gain of one score point, rather than zero. Calculate the corresponding test ratio and explain its economic meaning. Keep your commands, log, output and interpretation.
+**Practice:** Use the fitted two-student gain to assess a null gain of one score point, rather than zero. Calculate the corresponding test ratio and explain its economic meaning. Keep your commands, log, output and interpretation. Treat one point as the cost threshold. Can you exclude a net loss?
 
 ### 30. Report magnitude and uncertainty together: explanation
 
-Use the entire interval to judge whether a worthwhile gain is still plausible.
+Suppose a one-point gain just covers the cost of extra teachers.
 
-The robust staffing estimate is -1.101296, with SE 0.432847. The approximate interval is [-1.9497, -0.2529] score points per additional student per teacher. Multiplying the slope by minus two gives 2.2026 points. Its SE is 0.8657, because scaling by a constant scales the SE by its absolute value.
+Suppose a gain of one score point would just cover the cost of hiring. Cutting the staffing ratio by two gives a fitted gain of about two point two points. Multiplying the slope by minus two multiplies its standard error by two.
 
-These calculations quantify uncertainty under the model and inference assumptions. Stata's finite-degree-of-freedom interval can differ slightly from the 1.96 approximation. A recommendation also needs a credible causal comparison, the outcome's educational importance, staffing costs and the relevant population. Rejecting a zero slope does not supply those additional pieces of the decision.
-
-We are testing a gain of one point. Subtract one from the fitted gain of about two point two zero. That leaves about one point two zero. Divide this difference by the standard error, about zero point eight seven. Using the unrounded numbers on screen gives a test statistic of about one point three nine. This falls below the two sided cutoff of one point nine six in absolute value. The data are compatible with a gain of one point. They do not establish that hiring teachers caused the gain.
+Subtract the one point threshold and divide by the standard error. We get about one point three nine, inside the usual two sided cutoffs. The approximate interval runs from about half a point to three point nine points. Even if the effect were causal, we cannot rule out gains below cost. What evidence would justify treating this association as causal?
 
 Two-student gain and robust standard error
 \(\widehat g=2.202592\quad \mathrm{SE}(\widehat g)=0.865694\)
@@ -403,7 +407,9 @@ Two-student gain and robust standard error
 Test a gain of one point
 \(t=\frac{2.202592-1}{0.865694}\approx1.39\)
 
-A gain of one point remains compatible with the data at the five percent level.
+Approximate 95% interval \([0.51,3.90]\). Can we exclude a gain below cost?
+
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=30&v=d598c25e2a4c). Which gains would cover the cost?
 
 ## Worked example · Is the effect necessarily large?
 
@@ -413,4 +419,4 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)

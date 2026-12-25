@@ -83,13 +83,11 @@ Moving left on a downward-sloping line raises the fitted score. A hiring effect 
 
 ### 05. Choose a line by its errors
 
-Ordinary least squares (OLS) minimises a loss, the sum of squared residuals labelled SSE in the graph.
+Ordinary least squares (OLS) minimises a loss, the sum of squared residuals labelled SSR in the graph.
 
-Try a flat line. Now tilt it downwards. Which line fits the districts better? Look at the three letters S S E on the graph. They stand for the sum of squared errors. For each district, subtract the fitted score from the observed score. Square that residual, then add the squares across all four hundred and twenty districts. The smaller the total, the closer the fit by this measure.
+Tilt the line. Which slope fits the districts best? The graph reports S S R, the sum of squared residuals. For each district, subtract the fitted score from the observed score. Square the difference and add the squares across all districts.
 
-Why square the differences? A residual of four points contributes sixteen, and a residual of minus two contributes four. Both misses add to the loss, and the larger miss adds more.
-
-Every candidate line in this graph passes through the point for the average ratio and average score. For each slope that is the intercept that gives the smallest loss. Ordinary least squares, or OLS, chooses the intercept and slope with the lowest overall loss. Next we will track one district's contribution.
+A residual of four contributes sixteen. Minus two contributes four. Both misses count. For each slope, the line through the sample averages gives the smallest sum. Ordinary least squares chooses the slope that makes this sum as small as possible.
 
 ### 06. Follow one residual
 
@@ -176,11 +174,11 @@ Counterexample: \(P(X=-1)=P(X=0)=P(X=1)=1/3\), \(u=X^2-2/3\).
 
 ### 11. With an intercept, fitted and residual variation add up
 
-SSR here is the same sum of squared residuals labelled SSE in the graph.
+Use the same residual sum of squares (SSR) as on the graph.
 
-Let SST denote total score variation around the sample mean, SSR the sum of squared residuals, and ESS the explained sum of squares around that mean. The graph called our residual sum of squares S S E. Here we call it S S R. Different books interchange the letters for explained and residual variation, so we state our convention. OLS with an intercept makes fitted deviations orthogonal to residuals, meaning their cross-product sums to zero.
+Let S S T denote total variation around the mean. S S R is the sum of squared residuals, the loss you just changed on the graph. E S S is the explained sum of squares, measuring how much the fitted scores vary around the mean.
 
-Write each observed deviation as its fitted deviation plus its residual and square it. Summing leaves ESS plus SSR because the cross term vanishes. R squared is therefore one minus SSR divided by SST, when SST is positive. It describes sample fit. A high value can arise in a confounded model, and it does not measure the size of a policy effect.
+Each deviation from the mean equals a fitted deviation plus a residual. Square that sum. Ordinary least squares with an intercept makes the cross products add to zero. Summing leaves explained plus residual variation. R squared is therefore one minus the residual share, provided total variation is positive.
 
 Total variation
 \(\mathrm{SST}=\sum_i(Y_i-\overline Y)^2\)
@@ -255,23 +253,25 @@ Compare the fitted difference with the four-point causal effect in our construct
   4.559617
 ```
 
+### 15. Logs provide a second measurement scale for a simple regression
+
+The same dollar gain can represent different percentage gains.
+
+What if the same increase in income matters more for an inexpensive product? For a positive price, its natural logarithm is the power to which we raise the number e to get that price. Exponentiation reverses the operation.
+
+A difference in logs is the log of a ratio. If fitted log price rises by one tenth, the fitted price on the original scale is multiplied by about one point one zero five two. That is a rise of ten point five two percent. In Week Seven we ask when this comparison also describes average prices.
+
+For positive prices, \(d=\log P_1-\log P_0=\log(P_1/P_0)\).
+
+If \(d=0.10\), then \(P_1/P_0=\exp(0.10)\approx1.1052\).
+
+Percentage change in the exponentiated fit \(=100[\exp(d)-1]\approx10.52\%\).
+
+Week 7 asks when this also describes the arithmetic mean.
+
 ## Appendix
 
 Further examples, practice and technical derivations for study after the core lesson.
-
-### 15. Logs provide a second measurement scale for a simple regression
-
-Define the logarithm before using percentage language.
-
-The natural logarithm of a positive value is the power of e, about 2.718, that produces it. The exponential reverses that operation. A difference in natural logs is the log of the ratio of the original values. Thus a fitted log-outcome change of d corresponds to a ratio exp of d and a proportional change exp of d minus one.
-
-In a log-level model the coefficient b is the fitted log-outcome change for a one-unit increase in X, so 100 times b is a small-change percentage approximation. In a log-log model b relates proportional changes on both sides and is called an elasticity. These translations concern the fitted log relationship. Later we examine arithmetic mean prediction, zeros and finite changes in detail using the same retail data.
-
-\(\log Y_1-\log Y_0=\log(Y_1/Y_0)\). The proportional change is \(\exp(d)-1\), where \(d\) is the log difference.
-
-Log-level: \(\widehat{\log Y}=b_0+b_1X\). A one-unit rise in \(X\) changes the exponentiated fit by \(100[\exp(b_1)-1]\%\).
-
-Log-log: \(\widehat{\log Y}=b_0+b_1\log X\). The local elasticity of the exponentiated fit is \(b_1\).
 
 ### 16. Check the normal equations and fit decomposition
 
@@ -301,4 +301,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=d598c25e2a4c&study=ca34c0621249#example)

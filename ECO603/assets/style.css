@@ -152,3 +152,12 @@ body:has(.lesson-player){padding-bottom:165px}.lesson-bar>a{font:16px Arial,sans
 
 #script .spoken-sentence.speaking{background:#ffedac;color:#102944;box-shadow:inset 0 -2px #bb8121;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(forced-colors:active){#script .spoken-sentence.speaking{text-decoration:underline}}
+
+.decision-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.decision-controls label,.decision-controls input{width:100%}
+.decision-controls output{font-weight:700;color:#076661}
+.decision-controls [aria-pressed=true]{background:#105861;color:white}
+.decision-track{height:12px;background:#e4efef;border-radius:6px;overflow:hidden}
+.decision-track>div{height:100%;background:#087e83}
+.decision-out{padding:.5rem 1rem 1rem;background:#f1f7f7;color:#16334a}
+@media(prefers-reduced-motion:no-preference){.decision-track>div{transition:width .18s ease-out}}

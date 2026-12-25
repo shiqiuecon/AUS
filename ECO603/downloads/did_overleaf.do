@@ -69,7 +69,7 @@ regress re i.experimental##i.post, vce(cluster person)
 * END placebo_simple
 scalar simple_b=_b[1.experimental#1.post]
 scalar simple_se=_se[1.experimental#1.post]
-* drdid is already installed locally; do not install or update it here.
+* Check which drdid before running the placebo. Reference version 1.71.
 which drdid
 * BEGIN dr
 drdid re age educ black married nodegree hisp re74, ///

@@ -52,7 +52,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=f3f4d80fa5eb). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=d598c25e2a4c). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -86,7 +86,7 @@ The graph uses 300 Stata-generated replications at each sample size, 100 and 1,0
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=f3f4d80fa5eb). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=d598c25e2a4c). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
@@ -122,7 +122,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=f3f4d80fa5eb). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=d598c25e2a4c). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
@@ -158,11 +158,11 @@ Conventional auxiliary statistic: \(LM=nR^2_{aux}\xrightarrow{d}\chi_q^2\).
 
 ### 12. Compare sample size and precision in the district data
 
-Divide the robust standard error in the 105-district sample by the one in the 420-district sample.
+Run subset_setup.do first. It marks the 105 districts with small_sample equal to one.
 
-Use the technical reference file. Regress scores on the staffing ratio and the share of English learners. Use robust standard errors. Start with the fixed random subset of one hundred and five districts. Repeat with all four hundred and twenty. Compare the staffing variation, slopes and standard errors. Must the smaller sample give a standard error exactly twice as large?
+Use the supplied sample setup to select the same one hundred and five districts. Regress score on staffing and language share with robust standard errors. Repeat with all four hundred and twenty districts. Divide the smaller sample's standard error by the larger sample's. Must the ratio be two? Try a different seed. What changes besides sample size?
 
-**Practice:** Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two?
+**Practice:** Run subset_setup.do first. It draws one uniform number per original row with seed 6032711, sorts by draw and ID and marks the first 105 rows. Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two? Divide the smaller sample SE by the full SE. Repeat with a different seed.
 
 ### 13. Compare sample size and precision in the district data: explanation
 
@@ -250,15 +250,19 @@ Count how many independent restrictions the test imposes.
 
 A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question?
 
-**Practice:** A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question?
+**Practice:** A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012000 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question? Treat the supplied value as exact. Could rounding it to three decimals hide a different decision?
 
 ### 19. Count the restrictions before choosing an LM reference: explanation
 
 \(LM=500\times0.012=6\). Two restrictions give the 5% cutoff of 5.991.
 
-Multiply five hundred by 0.012. The test statistic is six. With q=2, compare it with 5.991, so the conventional test narrowly rejects at 5% under its assumptions. A three-degree-of-freedom critical value tests a different restriction count and is incorrect here. Rounding and the reference assumptions matter near the boundary.
+Take the supplied R squared as exact. Five hundred times zero point zero one two equals six. With two independent restrictions, the five percent cutoff is just below six, so we narrowly reject. A third degree of freedom would change the question.
+
+What if the software printed only three decimals? A displayed value of zero point zero one two could mean a statistic anywhere from about five point seven five to six point two five. Use the unrounded result before making a decision.
 
 The LM statistic is \(500\times 0.012=6\). With \(q=2\) restrictions, the 5% cutoff is \(5.991\). Six is just above the cutoff, so we reject under the stated assumptions. Compare unrounded values when a result is this close.
+
+A value printed as 0.012 can give an LM statistic from about 5.75 to 6.25. Use the unrounded value.
 
 ## Worked example · Can more data fix the wrong slope?
 
@@ -268,4 +272,4 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)

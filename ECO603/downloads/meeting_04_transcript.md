@@ -292,7 +292,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -314,35 +314,41 @@ Open the workshop instructions below. First estimate the full staffing model wit
 
 Now use the natural log of income. For positive income, this is the power to which we raise the number e, about 2.718, to recover income. Change the control in both supporting regressions and in the full model. For each version, use the full model for the reported standard error. The FWL identity tells us the slopes agree. Your explanation should say what one residual-plot point represents and which unobserved cause could still affect the staffing comparison.
 
-**Practice:** Replace income by log income in both residualising equations and in the full model. Verify the new slope identity and report uncertainty from the complete model. Keep your commands, log, output and interpretation.
+**Practice:** Replace income by log income in both residualising equations and in the full model. Verify the new slope identity and report uncertainty from the complete model. Keep your commands, log, output and interpretation. Also report the conventional SE of the full fit.
 
 ### 24. Verify partialling out without misusing its SE: explanation
 
-Matching slopes alone cannot verify the reported standard errors.
+Hold the 420 districts and staffing slope fixed. Which change affects each standard error?
 
-The residual staffing coefficient and the full-model staffing coefficient both equal about −0.068776 on the same observations. rx measures staffing minus its fitted prediction from the controls. ry measures score minus its prediction from those same controls.
+The staffing slope is the same in both fits. Why do the standard errors differ? Start with the residual regression. It counts one slope and no intercept. That leaves four hundred and nineteen degrees of freedom.
 
-The manual fit prints standard error 0.275915, while the full fit prints 0.290160. These use different uncertainty procedures. A standard error estimates repeated-sample spread. FWL guarantees the coefficient identity without guaranteeing that every manual spread calculation matches. Use the complete model’s justified uncertainty calculation when reporting that model. Neither matching coefficients nor small residuals establish a causal staffing comparison.
+The full regression counts four coefficients. With four hundred and sixteen degrees of freedom, the conventional standard error rises slightly, to about zero point two seven seven. Now allow unequal variances. The full model's robust standard error is about zero point two nine. Only the last comparison isolates the change in the variance calculation.
 
-Now replace income with its natural log in all three regressions. The full and partialled staffing slopes both equal -0.385338 on 420 districts. The full-model robust SE is 0.289855. Removing different control columns would not be the same FWL calculation.
+Repeat with log income throughout. The two slopes again match. Both steps must remove exactly the same controls.
 
-Original staffing slope: \(-0.068776\).
+Residual fit, one slope and no intercept. \(419\) degrees of freedom, \(\mathrm{SE}=0.275915\).
 
-Manual conventional SE: \(0.275915\). Full-model robust SE: \(0.290160\).
+Full conventional fit. \(0.275915\sqrt{419/416}\approx0.276908\).
 
-Using log income: \(-0.385338\), full-model robust SE \(0.289855\).
+Full robust fit. \(\mathrm{SE}=0.290160\). All three slopes equal \(-0.068776\).
 
-FWL requires the same control columns in both residualising fits.
+With log income in both steps the slope is \(-0.385338\).
+
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=d598c25e2a4c). Change one part of the calculation at a time.
 
 ### 25. From OLS properties to statistical inference
 
-Full rank means each regressor adds some variation beyond the other columns, including the intercept.
+Full rank requires each column to add variation. Income in dollars and in thousands of dollars violates this condition.
 
-We can now separate the calculation of an OLS coefficient from its repeated-sample properties. Full rank makes the sample solution unique, zero conditional mean supports unbiasedness, and additional variance assumptions determine the conventional precision formula.
+Can we estimate two income effects by entering income in dollars and again in thousands of dollars? One column is exactly a multiple of the other. Full rank rules this out. Each column must add some variation beyond the others for a unique solution.
 
-The next meeting uses these ideas for confidence intervals and hypothesis tests. A confidence interval is a range from a procedure intended to cover the coefficient at a stated rate across repeated samples. A hypothesis test assesses a specified population restriction using sample evidence and a reference rule. A causal interpretation still needs the earlier argument about the economic comparison. An interval describes uncertainty around the coefficient in a specified model.
+The mean assumption supports unbiasedness. Additional variance assumptions justify the conventional standard error. Next we use that uncertainty to ask which population slopes are compatible with the data.
 
-From OLS properties to statistical inference
+Unique coefficients require full rank.
+
+Zero conditional mean supports unbiasedness.
+
+Inference needs a justified uncertainty calculation.
 
 ## Appendix
 
@@ -480,7 +486,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -502,4 +508,4 @@ Where does this district sit after removing the linear association with income?
 
 First remove the part of each variable that income predicts. Then see whether districts with unusually large classes also have unusually low scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=d598c25e2a4c&study=ca34c0621249#example)

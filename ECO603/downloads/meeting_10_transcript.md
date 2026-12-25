@@ -50,19 +50,21 @@ Choose an index suited to the economic quantity and state the base year.
 
 ### 04. A nominal-real restriction is a testable statement about coefficients
 
-Here \(P=I/100\) is the price level relative to the base. Money illusion means reacting to money amounts even when purchasing power is unchanged.
+If nominal income \(W\) and prices \(P\) rise 10% together, what must nominal spending \(C\) do to preserve real spending? Here \(P=I/100\).
 
-Suppose the model relates real spending to real income. C is nominal spending and W is nominal income. Write P for the price index divided by one hundred. An index of 125 gives P equal to 1.25. Divide both nominal amounts by P. The first equation says that a one-percent change in real income gives about beta percent change in fitted real spending.
+Suppose nominal income and every price rise by ten percent. Purchasing power stays fixed. If real spending depends only on real income, nominal spending should also rise by ten percent, holding other factors fixed. What does that predict about the slopes?
 
-Expand each log ratio as a difference of logs. Move log P from the left to the right. Nominal log income now has coefficient beta. The price index has coefficient one minus beta.
+Let C be nominal spending, W nominal income and P the price index divided by one hundred. Divide both amounts by P. Expand each log ratio as a difference and move log P to the right. The two slopes are beta and one minus beta.
 
-Fit a model with separate coefficients on log income and log prices. The real-variable equation says their sum should be one. Test that restriction with the uncertainty calculation appropriate for the data. If both nominal income and prices rose in the same proportion, this restricted model would leave real spending unchanged. That is the particular money-illusion question this test addresses.
+Fit a model with separate slopes. Our theory predicts that they sum to one. Test their sum using the covariance between them. Failure to reject leaves the model plausible. It cannot establish why households behave as they do.
 
 \(\log(C/P)=a+\beta\log(W/P)+u\).
 
 \(\log C=a+\beta\log W+(1-\beta)\log P+u\).
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
+
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=d598c25e2a4c). Move nominal income and prices together.
 
 ### 05. A trend is a gradual time pattern
 
@@ -188,7 +190,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -298,4 +300,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=d598c25e2a4c&study=ca34c0621249#example)

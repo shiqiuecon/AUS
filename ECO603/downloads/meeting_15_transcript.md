@@ -127,32 +127,30 @@ To compare the fits, hold the input values and sample fixed. Predict denial prob
 
 ### 09. Predict probabilities at meaningful ratio values
 
-Compare 0.30 with 0.40. The fitted denial probability rises by \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
+Read each model’s probability at 0.30 and 0.40. Subtract within the model, then multiply by 100.
 
-The margins output evaluates the probit model at payment-to-income ratios of 0.30, 0.40 and 0.50. With only this regressor and an intercept, these are direct fitted probabilities at the specified values. In richer models, margins can average predictions over the observed values of other covariates.
+Compare the same applicants and the same two payment burdens. At zero point three zero the probit denial probability is about nine point six percent. At zero point four zero it is about fifteen point seven percent. Use unrounded predictions. The change is six point zero eight percentage points.
 
-Read the probability difference between two rows as a finite contrast, not the derivative at either endpoint. The SE of that difference requires the covariance between the predicted quantities. A dedicated contrast or margins comparison should use the fitted covariance rather than subtract two SEs or assume predictions are independent.
+Now read the logit predictions. The change is six point three six percentage points. Logit predicts a slightly larger increase here. The raw index slopes could not tell us that. For uncertainty about either change, use the covariance between its two predictions.
+
+Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
+
+Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
+
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=9&v=d598c25e2a4c). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
-
-Adjusted predictions                                     Number of obs = 2,380
-Model VCE: Robust
-
 Expression: Pr(deny), predict()
-1._at: pir = .3
-2._at: pir = .4
-3._at: pir = .5
-
-------------------------------------------------------------------------------
-             |            Delta-method
-             |     Margin   std. err.      z    P>|z|     [95% conf. interval]
--------------+----------------------------------------------------------------
-         _at |
           1  |   .0961532   .0069017    13.93   0.000      .082626    .1096803
           2  |   .1569683   .0101166    15.52   0.000     .1371402    .1767965
           3  |   .2387884    .024485     9.75   0.000     .1907987    .2867781
-------------------------------------------------------------------------------
+
+. margins, at(pir=(.3 .4 .5))
+Expression: Pr(deny), predict()
+          1  |   .0942269   .0071278    13.22   0.000     .0802567    .1081972
+          2  |   .1578074   .0105965    14.89   0.000     .1370387    .1785762
+          3  |   .2523377   .0302665     8.34   0.000     .1930163     .311659
 ```
 
 ### 10. A marginal effect is a local probability slope
@@ -215,7 +213,7 @@ The average partial effect calculates that slope for each applicant and then ave
 
 For an indicator, compute the difference between the two fitted probabilities at one and at zero with the other inputs fixed. Then average those differences if the question concerns the average contrast for the observed applicants.
 
-\(z_i\) is the fitted index for applicant \(i\). The function \(g\) gives the slope of the response curve.
+For a continuous input entering index \(z_i\) once and linearly, \(g(z_i)\) is the response curve’s slope.
 
 \(APE_j=AME_j=n^{-1}\sum_i g(z_i)b_j\).
 
@@ -255,7 +253,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
@@ -273,25 +271,25 @@ For the mortgage example, use a payment-burden contrast in percentage points and
 
 Compare fitted probabilities for the same applicants before and after adding curvature.
 
-Run lab_15.do using mortgages.csv. Read the fitted probit denial probabilities at payment-to-income ratios 0.30 and 0.40, and calculate their difference in percentage points. Explain why multiplying the probit coefficient by 0.10 does not generally give this change. State whether the result measures a causal lending response.
+Use the mortgage file and estimate probit and logit on the same applications. After each fit, use margins to predict denial at payment ratios of thirty and forty percent. Subtract within each model and express the changes in percentage points. Why would comparing the two index coefficients be misleading?
 
-Add squared payment burden to the probit index and keep the sample fixed. Calculate the fitted probability at forty percent and subtract the fitted probability at thirty percent. Compare that change with the first model. Save your code and log, then explain your results in your own words.
+Add squared payment burden to the probit index and repeat. Save the commands and log. Explain whether the resulting contrast identifies a causal lending response.
 
-**Practice:** Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Keep your commands, log, output and interpretation.
+**Practice:** Run margins, at(pir=(.3 .4 .5)) after each fit. Compare the two probability changes from 0.30 to 0.40. Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Keep your commands, log, output and interpretation.
 
 ### 18. Compare probabilities on one common scale: explanation
 
 \(2.968(0.10)=0.2968\) is the change in the probit index. To get the probability change, apply \(\Phi\) at both endpoints.
 
-Read the fitted probability at each stated payment burden. At 0.30, the first probit gives about 0.0962. At 0.40 it gives about 0.1570. Subtract, then multiply by one hundred. The probability rises by about 6.08 percentage points for a ten-percentage-point increase in payment burden. Multiplying the probit coefficient by the input change gives a change in the index. The two probabilities come from the curve. We used the full predictions before rounding.
+When the payment ratio rises from thirty to forty percent, probit predicts an increase of six point zero eight percentage points in denial probability. Logit gives six point three six. This is a comparison of fitted probabilities. It cannot tell us what a lender would do if we changed an applicant's payment burden.
 
-Use the same two input values in the quadratic-index probit. Its fitted probability contrast is about 5.98 percentage points. Both models use the same 2,380 applications. Changing the fitted curve changes the prediction slightly. To interpret either contrast as the effect of changing a borrower's burden, we would need evidence about borrower selection and other determinants of lending.
+Now add squared payment burden to the probit index. Recalculate both the input and its square at each endpoint. The difference falls slightly to about five point nine eight percentage points. The local slope also changes because the squared term moves with the input.
 
-Original linear-index probit contrast: 6.0815 percentage points.
+Same 2,380 applicants. Probit rises 6.0815 percentage points and logit 6.3581 points.
 
-Quadratic-index probit contrast: 5.9786 percentage points.
+For probit \(z=a+bx+cx^2\), the local probability slope is \(\phi(z)(b+2cx)\).
 
-Both models use the same 2,380 applications. A more flexible model alone cannot establish a causal effect.
+Recompute both terms at both endpoints. The quadratic probit change is 5.9786 percentage points.
 
 ### 19. Choose the method that addresses the empirical problem
 
@@ -405,7 +403,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
@@ -425,4 +423,4 @@ Would you report a ten percent increase?
 
 Start with a hundred similar applicants. A rise from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=d598c25e2a4c&study=ca34c0621249#example)

@@ -10,7 +10,7 @@ generate int observat=_n
 * BEGIN audit
 count
 summarize score str el income
-count if el>20
+count if el>20 & el<.
 * END audit
 * BEGIN normal_equations
 regress score str

@@ -16,27 +16,31 @@ Compare model-based error transformations with HAC covariance under their stated
 
 ### 02. Use HAC to account for unequal spread and time dependence
 
-Here \(a_t\) is a product, \(h\) the gap in months, \(L\) the largest gap included and \(T\) the final month.
+HAC allows unequal variance and serial dependence. Let \(r_t\) be the input left after controls. Use \(T\) months and gaps \(h\) through \(L\).
 
-Recall how a district slope uses the part of its regressor left after adjusting for controls. For a monthly slope, call that remainder r X at date t. Let a at t be r X times the fitted error at that date. These products record the contribution of each date to uncertainty about the slope.
+Call the input left after removing other predictors r. Multiply it by the fitted residual. This is our sample version of the monthly contribution from Week Eleven. We use these products to estimate uncertainty under unequal variance and serial dependence.
 
-In a sample with dependent months, we add cross-date products as well as the same-date squares. Newey–West adds pairs up to a chosen lag and gives smaller weights to more distant pairs. At lag four, the weights for gaps one through four are 0.8, 0.6, 0.4 and 0.2. Divide by the square of the total squared regressor remainders to put the result in slope-variance units. The displayed expression omits a finite-sample scaling factor.
+At lag four the weights for gaps of one through four months are zero point eight, zero point six, zero point four and zero point two. More distant pairs get zero weight. Divide by the square of the total squared input remainders. The formula omits a small sample adjustment.
 
-H A C stands for heteroskedasticity and autocorrelation consistent. A justified approximation needs a suitable time-series model and dependence conditions. The lag choice should reflect the frequency, expected dependence and available sample. The fitted regression and its coefficient stay fixed when we change only the covariance calculation.
+Four months is an illustration. Compare windows of one, four and eight months on the same observations. For general weak dependence, consistency usually requires the window to grow with the sample while remaining small relative to it. The slope stays fixed throughout.
 
-\(a_t=rX_t\widehat u_t\), where \(rX_t\) is the regressor remainder after the other inputs.
+Estimated contribution \(\widehat s_t=r_t\widehat u_t\)
 
 \(w_h=1-h/(L+1)\) for \(h=1,\ldots,L\). For \(L=4\): \(0.8,0.6,0.4,0.2\).
 
-Variance estimate: \(\dfrac{\sum_t a_t^2+2\sum_{h=1}^L w_h\sum_{t=h+1}^T a_ta_{t-h}}{(\sum_t rX_t^2)^2}\).
+\(\widehat{\operatorname{Var}}(\widehat\beta)=\dfrac{\sum_t\widehat s_t^2+2\sum_{h=1}^L w_h\sum_{t=h+1}^T\widehat s_t\widehat s_{t-h}}{(\sum_t r_t^2)^2}\)
+
+Fixed windows illustrate sensitivity. For general consistency typically \(L\to\infty\) and \(L/T\to0\) with suitable dependence and moments.
 
 ### 03. Predictable error variance is different from a predictable error mean
 
-Volatility clustering means periods of large disturbances tend to occur together, even if the signs are unpredictable.
+Static accident model. The earlier serial correlation tests rejected. Check the mean before relying on this variance test.
 
-A large error yesterday might tell us to expect a larger spread today. It may still tell us nothing about whether today's error will be positive or negative. In the displayed A R C H model, the mean given past information is zero. The variance depends on the previous squared error. A R C H stands for autoregressive conditional heteroskedasticity.
+Large disturbances can cluster even when their signs are unpredictable. In the displayed model, the error averages to zero given the past. Its variance depends on the previous squared error. This is autoregressive conditional heteroskedasticity, or A R C H.
 
-To check that pattern, regress squared fitted residuals on an intercept and lagged squared residuals. With one lag, the null sets alpha one to zero. The actual statistic is about 0.350 and the p-value about 0.554. Under the reference conditions, the data do not give strong evidence for that particular variance pattern. Other forms of changing variance and other threats to the comparison require their own evidence.
+To check that pattern, regress squared residuals on a constant and the previous squared residual. The null sets the lag coefficient to zero. The actual statistic is about zero point three five and the p value is about zero point five five.
+
+Which residuals did we use? These come from the static accident model. We already found serial correlation there. Revisit the mean and residual dynamics before relying on the usual reference distribution. Test the revised residuals again. Even a valid failure to reject this one pattern leaves other forms of changing variance possible.
 
 \(I_{t-1}\): information available through the previous period. \(E[u_t\mid I_{t-1}]=0\).
 
@@ -45,6 +49,8 @@ ARCH(1): \(\operatorname{Var}(u_t\mid I_{t-1})=\alpha_0+\alpha_1u_{t-1}^2\), wit
 Conventional diagnostic: regress residual squares on a constant and their selected lags.
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
+
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=d598c25e2a4c). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -119,6 +125,8 @@ Run newey on the same 108 months with the same outcome and regressors. In the la
 Read the seat-belt law row. The coefficient remains about 0.09545. The Newey–West standard error is about 0.01890, compared with 0.01237 from the unequal-variance-only calculation. The estimated relationship stayed fixed while the estimated uncertainty changed.
 
 Explain why you chose the window in your own analysis. Ask how long shocks can last and whether there are enough observations for the selected range. Here four lags make the comparison concrete. Next we translate the coefficient and its uncertainty into percent units.
+
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=d598c25e2a4c). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -334,7 +342,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -462,7 +470,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -632,7 +640,7 @@ When do expectations change relative to the shock?
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
@@ -654,4 +662,4 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)

@@ -117,6 +117,28 @@ Log pseudolikelihood = -830.09403                       Pseudo R2     = 0.0482
 . * END logit
 . record logit pir
 
+. * BEGIN logit_predictions
+. margins, at(pir=(.3 .4 .5))
+
+Adjusted predictions                                     Number of obs = 2,380
+Model VCE: Robust
+
+Expression: Pr(deny), predict()
+1._at: pir = .3
+2._at: pir = .4
+3._at: pir = .5
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         _at |
+          1  |   .0942269   .0071278    13.22   0.000     .0802567    .1081972
+          2  |   .1578074   .0105965    14.89   0.000     .1370387    .1785762
+          3  |   .2523377   .0302665     8.34   0.000     .1930163     .311659
+------------------------------------------------------------------------------
+
+. * END logit_predictions
 . scalar a_logit=_b[_cons]
 
 . scalar b_logit=_b[pir]
@@ -137,7 +159,6 @@ Number of observations (_N) was 0, now 151.
 . generate double logit=invlogit(a_logit+b_logit*pir)
 
 . export delimited using "output/meeting_15_curves.csv", replace
-(file output/meeting_15_curves.csv not found)
 file output/meeting_15_curves.csv saved
 
 . restore
@@ -148,7 +169,6 @@ file output/meeting_15_curves.csv saved
 . use "output/meeting_15_estimates.dta", clear
 
 . export delimited using "output/meeting_15_estimates.csv", replace
-(file output/meeting_15_estimates.csv not found)
 file output/meeting_15_estimates.csv saved
 
 . display "ECO603_MEETING_15_COMPLETE"

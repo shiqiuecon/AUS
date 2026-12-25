@@ -48,7 +48,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=4&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 ### 05. Contemporaneous exogeneity concerns the current regressor vector
 
@@ -186,11 +186,13 @@ Four covariance lags cover four months here. The mean equation stays the same.
 
 ### 16. Read the observed lag estimates
 
-In Stata, unem is unemployment. L.unem is last month’s value and L2.unem is the value two months ago.
+unem L(1/2).unem uses current unemployment and two earlier months. lag(4) sets the covariance window.
 
-The estimated current-unemployment coefficient is -0.022, followed by lag coefficients -0.003 and 0.003. Their units are log-accident changes per percentage-point unemployment difference, conditional on the included trend and seasonality. The first two lags leave 106 observations.
+Look at the unemployment terms. We use this month and the previous two months to explain accidents. The first two dates lack that history, leaving one hundred and six observations. The estimated current unemployment coefficient is minus zero point zero two two, followed by lag coefficients of minus zero point zero zero three and zero point zero zero three. Each describes a log accident difference per percentage point of unemployment, holding the other inputs fixed.
 
-These estimates use Newey–West uncertainty with four monthly lags, allowing selected residual time dependence under its assumptions. The coefficient bars are observed fitted estimates, not known causal shock responses. A small or differently signed lag should be interpreted with its uncertainty and the complete specification, rather than forced into an expected economic story.
+Now find lag four at the end. That option sets the window for calculating uncertainty. It adds no predictors. Changing this window alone keeps the fitted coefficients and dates fixed.
+
+[Change the covariance window](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=16&v=d598c25e2a4c). Use the static law model from Week 13 to isolate the covariance window.
 
 ```text
 . newey logacc unem L(1/2).unem trend i.month, lag(4)
@@ -264,7 +266,7 @@ Use the distributed-lag file lab_10.do for this Week 9 task. Compare both lag le
 
 Run lab_10.do. Record the current, one-month-lagged and two-month-lagged unemployment coefficients. Calculate their sum and compare it with lincom. Explain the dated response to a one-month, one-percentage-point unemployment increase and the eventual level contrast after a permanent increase. For the extension, use the same trend and month indicators in both fits, keep the same 105 months with an available third lag, and use four-month Newey–West covariance. Compare the two-lag and three-lag sums and their lincom standard errors. Keep your commands, log, output and interpretation.
 
-**Practice:** Run lab_10.do. Record the current, one-month-lagged and two-month-lagged unemployment coefficients. Calculate their sum and compare it with lincom. Explain the dated response to a one-month, one-percentage-point unemployment increase and the eventual level contrast after a permanent increase. For the extension, use the same trend and month indicators in both fits, keep the same 105 months with an available third lag, and use four-month Newey–West covariance. Compare the two-lag and three-lag sums and their lincom standard errors. Keep your commands, log, output and interpretation.
+**Practice:** Reproduce the monthly lag comparison. Report the individual slopes, their sum and its uncertainty on common dates. Which lag choice costs two dates? Complete the independent extension in the practice bank.
 
 ### 21. Trace the actual monthly lag pattern: explanation
 
@@ -283,6 +285,8 @@ Using the same 105 months, the two-lag sum is \(-0.021710\) and the three-lag su
 Four-month HAC SEs: \(0.004251\) and \(0.004219\).
 
 Keep the observations, trend, month indicators and covariance rule fixed.
+
+The two input lags cost two dates. Changing only the covariance window leaves the fit unchanged.
 
 ## Appendix
 
@@ -324,7 +328,7 @@ Put an unexpected accident today and a policy response next month on separate da
 
 Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=25&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
@@ -366,7 +370,7 @@ For the accident application, describe dated unemployment associations rather th
 
 Trace the arrows from the earliest input to the outcome. There is a direct path and there are paths through later inputs. Holding the later inputs fixed blocks those indirect paths. An unexpected change in the first input is called an innovation. If it changes later inputs too, trace those changes as well. The direct coefficient alone then misses part of the response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=29&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 30. DAG practice: partial lag effect or propagated input change?
 
@@ -374,7 +378,7 @@ Would a change in the earlier input also change the later inputs?
 
 An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=30&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
@@ -396,4 +400,4 @@ What is the cumulative response to a one-month increase of one dollar?
 
 Follow one extra dollar of spending through time. Add the response this month to the delayed response next month, counting each change once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=13&v=d598c25e2a4c&study=ca34c0621249#example)

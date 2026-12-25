@@ -45,7 +45,7 @@ export function schoolOverlay(mode,step,value){
  }
  if(mode==='fit'){
    const loss=yy-2*slope*xy+slope*slope*xx;
-   s+=text(835,34,`Slope ${slope.toFixed(2)} · SSE ${Math.round(loss).toLocaleString('en-US')}`,19,'end');
+   s+=text(835,34,`Slope ${slope.toFixed(2)} · SSR ${Math.round(loss).toLocaleString('en-US')}`,19,'end');
    s+=circle(X(mx,14,26),Y(my,600,720),5,gold,1);
  }
  if(mode==='adjustment')s+=text(835,34,step>0?'Navy: adjusted at mean Z · Gold: simple':'Select Next step to adjust the simple fit',17,'end');

@@ -101,7 +101,7 @@ White statistic: \(nR^2_{\mathrm{aux}}\), compared with \(\chi^2_5\).
 
 Distinguish a variance diagnostic from a test of the causal comparison.
 
-**Practice:** Why do BP and White have different degrees of freedom here?
+**Practice:** Use variance.csv and regress score str el with an intercept. Why do BP and White have different degrees of freedom here?
 
 **Explanation:** BP uses two auxiliary slopes. White adds two squares and one product, giving five.
 
@@ -146,7 +146,7 @@ The transformed regression reproduces the weighted coefficient.
 
 Weighting does not remove an omitted common cause.
 
-**Practice:** Which column is easy to forget when transforming the weighted model?
+**Practice:** Use enrol in variance.csv. Which column is easy to forget when transforming the weighted model?
 
 **Explanation:** Multiply the constant column by the square root of enrolment as well.
 
@@ -232,7 +232,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 13. A missing-data assumption should be stated in context
 
@@ -244,7 +244,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 14. Selection on observed inputs needs a conditional-mean argument
 
@@ -292,15 +292,19 @@ Does a small robust p-value establish a valid causal comparison?
 • Unequal district error variances under zero conditional mean
 • Measurement error in staffing
 • Selection related to an unobserved cause of scores
-Does a small robust p-value establish a valid causal comparison?
+Does a small robust p-value establish a valid causal comparison? How could payroll records or a follow-up survey help?
 
 ### 17. Choose the covariance and estimator for the stated problem: explanation
 
 Match each correction to the assumption that failed.
 
-Independent-data robust covariance addresses unequal variance without changing OLS coefficients. Measurement error and endogenous selection may alter identification and require additional information or design assumptions. A robust p-value does not establish those assumptions.
+If only the spread varies across independent districts, robust standard errors can help. If staffing is measured poorly, compare the records with payroll data in a representative validation sample. If some districts never respond, try following them up. Weighting by observed characteristics needs respondents who represent missing districts within those groups and a positive chance of response. A different standard error cannot supply that evidence.
 
-Independent-data robust covariance addresses unequal variance without changing OLS coefficients. Measurement error and endogenous selection may alter identification and require additional information or design assumptions. A robust p-value does not establish those assumptions.
+For unequal spread across independent districts, retain OLS with robust inference under a correct mean.
+
+Check staffing against payroll records in a representative sample.
+
+Follow up nonrespondents. Weighting requires comparability within observed groups and positive response probabilities.
 
 ### 18. Choose a remedy for the named problem
 
@@ -378,7 +382,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 ### 23. Do not choose an SE by the resulting significance
 
@@ -390,7 +394,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 24. Robust does what?
 
@@ -418,15 +422,19 @@ Suppose our recorded input equals the true input plus measurement noise. The noi
 
 Use the separate measurement-error experiment and its independence assumptions. Do not carry the omitted-factor experiment into this calculation.
 
-**Practice:** Observed x equals true \(X^*\) plus mean-zero noise independent of \(X^*\) and the outcome error. If the true slope is positive, where does the estimated slope settle as our sample grows?
+**Practice:** Let \(W=X+M\), where true staffing \(X\) varies and mean-zero noise \(M\) has positive variance and is independent of both \(X\) and the error \(u\). Assume \(E[u\mid X]=0\). With a positive slope, where does simple OLS on recorded staffing settle?
 
 ### 27. Measurement error: explanation
 
 Independent measurement noise can pull a simple regression slope toward zero.
 
-Under classical measurement-error assumptions, the probability limit is \(\beta\dfrac{\operatorname{Var}(X^*)}{\operatorname{Var}(X^*)+\operatorname{Var}(noise)}\), which is between zero and \(\beta\). More observations do not remove this attenuation. The result does not automatically extend to nonclassical error or every multiple-regression setting.
+Let X be true staffing and M the independent measurement noise. Recorded staffing W includes that noise. The new error includes the same noise multiplied by minus beta. Their covariance is therefore minus beta times the noise variance. With a positive slope and noise that varies, the simple regression slope settles between zero and the true slope. More observations cannot remove this attenuation.
 
-Under classical measurement-error assumptions, the probability limit is \(\beta\dfrac{\operatorname{Var}(X^*)}{\operatorname{Var}(X^*)+\operatorname{Var}(noise)}\), which is between zero and \(\beta\). More observations do not remove this attenuation. The result does not automatically extend to nonclassical error or every multiple-regression setting.
+Recorded staffing \(W=X+M\)
+
+\(\operatorname{Cov}(W,u-\beta M)=-\beta\operatorname{Var}(M)\)
+
+\(\operatorname{plim}\widehat b_W=\beta\dfrac{\operatorname{Var}(X)}{\operatorname{Var}(X)+\operatorname{Var}(M)}\)
 
 ### 28. Outcome noise has another role
 
@@ -502,7 +510,7 @@ Draw the arrows into sample inclusion. Which people are missing when we analyse 
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -530,17 +538,15 @@ Then use the actual schools.csv data. Fit score on staffing, language share and 
 
 Compare the estimates with both the true slope and the predicted limit.
 
-In the first experiment, the true direct effect is one. Omitting the common cause moves the probability limit to one point five. In the sample of four thousand observations, the short regression gives about one point five two. Adding the missing control gives about one. Each estimate is close to its own target.
+In the simulation, omitting the common cause moves the target from one to one and a half. The large sample gives about one point five two without the control and about one with it. In the separate measurement error experiment, the estimate is about zero point five two, close to its limit of one half.
 
-The measurement-error experiment is generated separately. Its noisy-regressor estimate is 0.517755, compared with an attenuation limit of one half under its stated variances and independence assumptions. In the repeated-sample graphs, larger samples concentrate the short regression near 1.5 and the controlled regression near one. Precision improves around each model's limit. Sample size does not change a biased design into a valid one.
-
-In the real-data follow-up, the full-sample staffing slope is -0.068776 and the slope excluding the most influential case is -0.093391, using 420 and 419 districts. The corresponding robust SEs are 0.290160 and 0.288784. Check coding and population relevance before deciding whether a valid case belongs in the analysis.
+Now check the actual districts. Number the rows before sorting. Row four hundred and five has the largest Cook's distance, about zero point one six. Leaving it out changes the staffing slope from about minus zero point zero seven to minus zero point zero nine. Investigate the record and explain the sensitivity before deciding whether exclusion is defensible.
 
 The simulation sets the direct effect to 1. Omitting the common cause gives a probability limit of 1.5.
 
 Real-data sensitivity: staffing slope \(-0.068776\rightarrow-0.093391\).
 
-Compare 420 districts with 419. Investigate the influential case before deciding whether to exclude it.
+Original row 405 has the largest Cook’s distance (0.156537). Investigate before excluding it.
 
 ## Worked example · Does the line move?
 
@@ -550,4 +556,4 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=d598c25e2a4c&study=ca34c0621249#example)

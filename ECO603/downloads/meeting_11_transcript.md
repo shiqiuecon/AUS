@@ -164,9 +164,49 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=f3f4d80fa5eb). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=d598c25e2a4c). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
-### 12. Dynamic completeness is a conditional-mean claim
+### 12. Can a long series reveal the slope?
+
+For \(T\) months let \(Y_t=\alpha+\beta X_t+u_t\). Bars are sample means. A long sample can help even when strict exogeneity fails.
+
+Can we learn a slope from a long series even if strict exogeneity fails? Think of today's accident count. Today's surprise enters tomorrow's lagged predictor. Holding the entire predictor path fixed can therefore reveal information about today's error.
+
+For a simple stationary example, let Y be the outcome and X the input. Alpha is the intercept, beta the slope and u the error. Assume a zero mean error, zero covariance between today's input and today's error, and positive input variance. Suppose the relevant sample averages settle at their population values.
+
+Subtract the true slope from the fitted slope. The numerator measures how the input and error move together. It approaches zero. The denominator measures input variation. It approaches a positive number. The ratio therefore approaches zero. That is consistency. The estimate can still be biased in a short sample.
+
+Use a stationary example with finite second moments, \(E[u_t]=E[X_tu_t]=0\) and \(\operatorname{Var}(X_t)>0\).
+
+Assume the law of large numbers holds for these sample moments.
+
+\(\widehat\beta-\beta=\dfrac{T^{-1}\sum_t(X_t-\bar X)u_t}{T^{-1}\sum_t(X_t-\bar X)^2}\)
+
+The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
+
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=d598c25e2a4c). When will more months help you learn the slope?
+
+### 13. Which months contribute to uncertainty?
+
+Let \(h\) count months between observations. Assume a joint central limit theorem for the relevant averages and a finite sum of absolute autocovariances.
+
+How much information does another month add? Subtract the population mean from the input, then multiply by the error. Call this month's contribution small s. Let Q be the input variance and T the number of months.
+
+The long run variance, capital S, includes the variance of one contribution and its covariances with earlier ones. The gap in months is h. Each pair enters twice. If contributions are independent across months, the extra terms vanish. Otherwise they can raise or lower uncertainty.
+
+Suppose the absolute values of these covariances have a finite sum and the time series central limit theorem applies to the relevant averages. Multiply the slope error by the square root of T. Its distribution approaches a normal distribution with variance capital S divided by Q squared. In Week Thirteen we estimate that uncertainty. A regression with a trend or policy break needs its own justification.
+
+Monthly contribution \(s_t=(X_t-E[X_t])u_t\). Write \(Q=\operatorname{Var}(X_t)\).
+
+Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{Cov}(s_t,s_{t-h})\)
+
+\(\sqrt{T}(\widehat\beta-\beta)\xrightarrow{d}N(0,S/Q^2)\)
+
+Check assumptions separately for a trend or policy break.
+
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=d598c25e2a4c). Raise persistence and then increase the number of months.
+
+### 14. Dynamic completeness is a conditional-mean claim
 
 Past information should not predict the remaining mean error.
 
@@ -180,7 +220,7 @@ Dynamic completeness: omitted history adds no conditional-mean prediction for th
 
 A lagged outcome changes both the comparison and the needed assumptions.
 
-### 13. Define the information set before calling an error an innovation
+### 15. Define the information set before calling an error an innovation
 
 First choose a prediction rule \(m_t\). Then ask whether the full information set \(I_t\) improves on it.
 
@@ -194,33 +234,31 @@ For the proposed mean \(m_t\), dynamic completeness requires \(m_t=E[Y_t\mid I_t
 
 Mean unpredictability, zero autocovariance and a diagnostic test result are distinct.
 
-### 14. Fit a dynamic conditional mean in the same monthly data
+### 16. Fit a dynamic conditional mean in the same monthly data
 
 Which month disappears when last month’s outcome becomes a predictor?
 
 Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output.
 
-**Practice:** Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output.
+**Practice:** Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output. Compare the earlier lag slope on the same dates. Which inputs now stay fixed?
 
-### 15. Fit a dynamic conditional mean in the same monthly data: explanation
+### 17. Fit a dynamic conditional mean in the same monthly data: explanation
 
 A lagged outcome requires an earlier observation.
 
-The first lag removes the initial observation, leaving 107 months. The lagged log-accident coefficient is about 0.332658, with four-month Newey–West SE 0.107125, matching the adjoining dynamic-model output.
+Both accident models use the same one hundred and seven months and a four month covariance window. The lag coefficient falls from about zero point six eight to zero point three three when we also hold unemployment, laws and weekend counts fixed. Changing the predictors changes the comparison.
 
-Suppose last month's accident count had been one percent higher, with the calendar, policy and other regressors held fixed. The fitted count on the exponentiated scale would be about one third of one percent higher this month. This is a prediction from the equation. A causal interpretation requires an argument that the lagged count and the other regressors are unrelated to the current error in the required sense.
-
-An autoregressive coefficient between minus one and one is compatible with stability of this specified part of the model. Its estimated value does not establish stationarity of the whole data-generating process or prove that all relevant past information has been included.
+Can yesterday's outcome be unrelated to today's error? Yes, if today's error averages to zero given the past. Persistent omitted shocks can break that argument. Revising the standard error alone cannot restore it. Neither fitted coefficient proves stationarity.
 
 February 1981 through December 1989: 107 months.
 
-Lag slope \(0.332658\), four-month Newey–West SE \(0.107125\).
+Calendar controls only. Lag slope \(0.678336\).
 
-Interpret the lag at fixed calendar and policy inputs.
+Add laws, unemployment and weekend counts. Lag slope \(0.332658\), four-month Newey–West SE \(0.107125\).
 
 A fitted coefficient in the stable range does not prove stationarity or dynamic completeness.
 
-### 16. Add a lagged outcome with its timing made explicit
+### 18. Add a lagged outcome with its timing made explicit
 
 With trend and month controls the lag slope was 0.678. Adding the laws, unemployment and the weekend measure gives 0.333.
 
@@ -248,7 +286,7 @@ The law coefficient now describes a comparison at fixed previous accidents as we
 ------------------------------------------------------------------------------
 ```
 
-### 17. From dynamic completeness to serial-correlation diagnosis
+### 19. From dynamic completeness to serial-correlation diagnosis
 
 An autoregressive model uses past outcomes, while a distributed-lag model describes the time pattern of an input. Stability and appropriate moment conditions are needed before turning those coefficients into long-run statements.
 
@@ -260,7 +298,7 @@ From dynamic completeness to serial-correlation diagnosis
 
 Further examples, practice and technical derivations for study after the core lesson.
 
-### 18. AR long run
+### 20. AR long run
 
 In the new steady state, how does the change this period compare with the change last period?
 
@@ -270,7 +308,7 @@ Write the recursion for the difference between two paths. In a stable long run, 
 
 **Practice:** For \(Y_t=a+0.6Y_{t-1}+0.2X_t+e_t\), what is the long-run response to a permanent unit increase in x under a stable model?
 
-### 19. AR long run: explanation
+### 21. AR long run: explanation
 
 A permanent increase adds a new response each period while earlier responses fade.
 
@@ -278,7 +316,7 @@ What keeps the difference at its new level? Each period carries forward sixty pe
 
 The steady-state change solves \(\Delta Y=0.6\Delta Y+0.2\), so \(\Delta Y=0.2/(1-0.6)=0.5\). This calculation assumes a stable dynamic relation and an exogenous permanent x change with other determinants fixed.
 
-### 20. Trending regression
+### 22. Trending regression
 
 Would the two series still move together after accounting for their separate trends?
 
@@ -288,7 +326,7 @@ A high fit can come from unrelated persistent paths. Ask whether the regression 
 
 **Practice:** Two unrelated series both rise over time and produce a high \(R^2\) when regressed on each other. What should you do before interpreting the slope?
 
-### 21. Trending regression: explanation
+### 23. Trending regression: explanation
 
 A high share of explained variation can reflect two unrelated trends.
 
@@ -304,4 +342,4 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=d598c25e2a4c&study=ca34c0621249#example)

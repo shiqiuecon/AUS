@@ -122,7 +122,7 @@ This comparison assumes the stated linear model and an exogenous remaining error
 
 ### 11. Check the actual coefficient movement
 
-Use the same districts in both regressions.
+On the same districts run regress score str, then regress score str el. Which staffing comparison changed?
 
 The short staffing coefficient is -2.280. Adding English-learner share gives -1.101. The short coefficient is therefore more negative. The longer model estimates a negative language-composition coefficient, while the auxiliary regression finds a positive association between the staffing ratio and language composition.
 
@@ -160,17 +160,17 @@ y1    1.813719  -19.854055
 
 ### 13. Derive the omitted-variable contribution from population moments
 
-Moments are averages such as means or averages of products. Here \(W\) is the omitted factor and \(\alpha_1\) the short slope.
+Moments are averages such as means or averages of products. Here \(Z\) is the omitted factor and \(\alpha_1\) the short slope.
 
-Write the longer population model as Y equals beta zero plus beta one X plus beta two W plus u. Here X is staffing, W a specified omitted characteristic, and u has zero conditional mean given both variables. The short population linear-projection slope is covariance of X and Y divided by variance of X. A linear projection is the best population linear fit in squared-error terms.
+Keep X for staffing and Z for the English learner share. The exact sample product used the same districts in all three regressions. Now ask about population slopes. Assume the error averages to zero given both inputs, and staffing varies.
 
-Taking covariance of X with the longer equation gives beta one times variance of X plus beta two times covariance of X and W. The remaining covariance with u is zero under the stated assumption. Dividing yields the omitted-variable expression. Its population interpretation differs from the exact same-sample OLS identity already checked in Stata. In either case, adding a variable is useful only when it represents the intended comparison.
+Take the covariance of staffing with both sides. The error contributes zero. Divide by the staffing variance. The omitted contribution is the coefficient on Z times the slope of the best straight line predicting Z from X. This works even if the conditional mean of Z is curved. To discuss bias in repeated samples, we must also specify how we draw the sample.
 
-\(Y=\beta_0+\beta_1X+\beta_2W+u\), \(E[u\mid X,W]=0\).
+\(Y=\beta_0+\beta_1X+\beta_2Z+u\), \(E[u\mid X,Z]=0\).
 
-\(\operatorname{Cov}(X,Y)=\beta_1\operatorname{Var}(X)+\beta_2\operatorname{Cov}(X,W)\).
+\(\operatorname{Cov}(X,Y)=\beta_1\operatorname{Var}(X)+\beta_2\operatorname{Cov}(X,Z)\).
 
-\(\alpha_1=\beta_1+\beta_2\operatorname{Cov}(X,W)/\operatorname{Var}(X)\), \(\operatorname{Var}(X)>0\).
+\(\alpha_1=\beta_1+\beta_2\operatorname{Cov}(X,Z)/\operatorname{Var}(X)\), \(\operatorname{Var}(X)>0\).
 
 ### 14. Explain why the estimated slope changed
 
@@ -239,7 +239,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 18. Why adjustment alone cannot guarantee identification
 
@@ -375,7 +375,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -389,7 +389,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -505,7 +505,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -527,4 +527,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=d598c25e2a4c&study=ca34c0621249#example)

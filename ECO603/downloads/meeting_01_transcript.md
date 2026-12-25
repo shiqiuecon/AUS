@@ -132,31 +132,31 @@ A spillover occurs if hiring in one district also changes another district’s s
 
 ### 09. Average effects require a population and an identification argument
 
-Let \({D=1}\) mean hiring to reach 20 students per teacher and \({D=0}\) mean keeping 22. The estimand is the effect we want to learn.
+Compare hiring \((D=1)\) with keeping current staffing \((D=0)\) at fixed prior conditions \(C\).
 
-The two policies now have labels. D equals one means hiring to reach twenty students per teacher. D equals zero means keeping the ratio at twenty two. A variable with these two values is binary. For any district, Y of one is its score under hiring and Y of zero its score under comparison. The average treatment effect, or ATE, averages the difference over the target districts. The average treatment effect on the treated, or ATT, averages the same difference over districts that received the hiring policy. Look at the bar in the ATT formula. It means given that D equals one. E denotes a population average.
+Suppose hiring brings the ratio down to twenty students per teacher. Call that policy D equals one. Keeping the ratio at twenty two is D equals zero. Y of one and Y of zero are the scores a district would have under these two policies. Whose average gain do we want? The average treatment effect, or A T E, covers all target districts. The average treatment effect on the treated, or A T T, covers only those that hired.
 
-To learn about the missing scores, compare districts with the same measured prior characteristics C. Consistency means that the score we observe equals the potential score for the policy the district received. Look at the symbol between the pair of potential scores and D. It means that, given C, the potential scores are independent of the policy assignment. We call this conditional exchangeability. Within C, the two groups have the same distributions of potential scores. Overlap means both policies occur with positive probability within the C values we need. The letter P denotes that probability.
+Start with districts sharing the same prior conditions, C. Overlap means we see both policies in this group. Conditional exchangeability means that within this group, policy assignment is independent of the pair of potential scores. That is what the independence symbol means. It is an assumption about how hiring decisions were made.
 
-Within each such group, subtract the comparison group's observed mean from the hiring group's observed mean. Then average those differences using the target population's distribution of C. That is what E sub C does. Under the stated assumptions this observed comparison determines the ATE. We call this identification. Estimation asks how well a particular sample measures that identified quantity.
+Read the first equality. Under exchangeability, the average potential score under hiring is the same for the whole group and for those who hired. Consistency means that for those who hired, this potential score is the score we observe. That gives the second equality. Repeat for the other policy, then subtract.
 
-All target districts
-\(\mathrm{ATE}=E[Y(1)-Y(0)]\)
+Average those gaps using each group's share of all target districts for the A T E, or its share among hiring districts for the A T T. This is identification. Under our assumptions, observable averages determine the effect. Estimation uses our sample to calculate those averages.
 
-Treated districts
-\(\mathrm{ATT}=E[Y(1)-Y(0)\mid D=1]\)
+All districts  \(\mathrm{ATE}=E[Y(1)-Y(0)]\)
 
-Consistency
-\(Y=Y(D)\)
+Hiring districts  \(\mathrm{ATT}=E[Y(1)-Y(0)\mid D=1]\)
 
-Conditional exchangeability
-\(\bigl(Y(1),Y(0)\bigr)\perp D\mid C\)
+Overlap  \(0<P(D=1\mid C)<1\)
 
-Overlap
-\(0<P(D=1\mid C)<1\)
+Exchangeability  \((Y(1),Y(0))\perp D\mid C\)
 
-Identified average effect
-\({\mathrm{ATE}=E_C\bigl[E(Y\mid D=1,C)}\allowbreak{{}-E(Y\mid D=0,C)\bigr]}\)
+\(E[Y(1)\mid C]=E[Y(1)\mid D=1,C]\)
+
+Consistency \(Y=Y(D)\) gives \(E[Y(1)\mid D=1,C]=E[Y\mid D=1,C]\).
+
+Average the gaps  \(\mathrm{ATE}=E_C[E(Y\mid D=1,C)-E(Y\mid D=0,C)]\).
+
+[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=9&v=d598c25e2a4c). Which districts count more in the average?
 
 ### 10. Read the data before fitting a line
 
@@ -186,7 +186,7 @@ Directed: arrows have a direction. Acyclic: no directed loop.
 
 Missing arrows and independent background inputs are assumptions.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 ### 12. Trace a path one connection at a time
 
@@ -202,7 +202,7 @@ Staffing affects scores
 Prior support affects both
 \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 13. A common cause creates a backdoor comparison
 
@@ -216,7 +216,7 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 14. An intermediate mechanism is a mediator
 
@@ -230,7 +230,7 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 15. Selection can create a relationship
 
@@ -264,7 +264,7 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 17. Selecting a consequence can also open the route
 
@@ -278,7 +278,7 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 18. Why the observed groups might differ
 
@@ -310,7 +310,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 20. Changing the target can change the required controls
 
@@ -326,7 +326,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 21. Before estimating, state what the data can answer
 
@@ -342,21 +342,25 @@ Before estimating, state what the data can answer
 
 ### 22. Audit the school observations before estimating
 
-Which row represents one district, and which column tells you how many students share a teacher?
+Open a new do-file in the extracted folder. Choose an unused log name.
 
-Stata is the statistical software used for our applications. Download the Stata bundle and extract it into one folder. A do-file is a saved text file of Stata commands, which lets you repeat and document an analysis. Save your own commands in that folder and run them from there. A log is a saved record of the commands and their printed results.
+Open Stata, the software we use for the course. Extract the Stata bundle and set the working folder to the extracted files. Open a new do-file, a text file containing commands you can save and run again. Start a log to keep a record of the commands and results.
 
-The file schools.csv stores one district per row. Its columns are score (the average test score in points), str (students per teacher), el (English-learner share in percent) and income (average district income in thousands of dollars). CSV means comma-separated values, a plain-text table format. The command import delimited reads that table. The summarize command reports counts, averages, spread and ranges. “count if el>20” counts rows meeting the stated condition.
+Import the school file. Each row describes one district. Check the score in points, students per teacher, the English learner share in percent and district income in thousands of dollars. Summarize reports counts, averages, spread and ranges.
 
-Use these commands to verify the number of districts, inspect the four variables and count districts with el above 20. Save the do-file and output log. Explain which sampling and causal claims those numerical checks cannot establish.
+Count districts where the English learner share exceeds twenty percent and has a recorded value. Stata puts missing numbers above ordinary numbers. That is why the second condition requires the share to be less than the missing value, written as a dot. Close the log and save your commands. What can these checks tell us about how the districts were selected?
 
-Read schools.csv with import delimited. Use summarize to inspect score, str, el and income.
+log using audit01.log, text
 
-Check for missing values first. Use count if el>20 & el<. to exclude missing percentages in Stata.
+import delimited schools.csv, varnames(1) asdouble
 
-Save your commands in a do-file and their printed results in a log.
+summarize score str el income
 
-**Practice:** Use schools.csv in Stata. Verify the number of districts, inspect score, str, el and income, and count districts with el above 20. Save your commands and output. Explain which sampling and causal claims cannot be verified merely by these counts.
+count if el>20 & el<.
+
+log close
+
+**Practice:** Use schools.csv in Stata. Verify the number of districts, inspect score, str, el and income, and count districts with recorded el above 20. Save your commands and output. Explain which sampling and causal claims cannot be verified merely by these counts.
 
 ### 23. Audit the school observations before estimating: explanation
 
@@ -382,7 +386,7 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 25. Would the result apply in a new setting?
 
@@ -432,7 +436,7 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 
@@ -454,4 +458,4 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=d598c25e2a4c&study=ca34c0621249#example)

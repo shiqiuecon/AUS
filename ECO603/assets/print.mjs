@@ -1,5 +1,5 @@
 import {data,escapeHTML as e,typeset} from './common.mjs?v=fa386f321f8c';
-import {graph,graphKinds,scenarioCaptions,captions,chartControls} from './graphs.mjs?v=070867aca16c';
+import {graph,graphKinds,scenarioCaptions,captions,chartControls} from './graphs.mjs?v=b02d91cd91ad';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
 const {key}=courseLocation(data,location.search,{mapLegacy:false}),lesson=data.lessons[key];
 if(!lesson)throw Error('Unknown meeting');

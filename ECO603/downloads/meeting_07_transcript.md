@@ -275,33 +275,33 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
-Compare the same two income levels under each fitted model. Report prices on a common scale.
+First interpret a 20,000-dollar gain in levels and a 10% rise in logs. Then use identical endpoints.
 
-Open the retail data and run the fifth lab file. Start with the model in levels. If two areas differ in income by twenty thousand dollars, how many dollars apart are their fitted soda prices? Now use the model with both variables in logs. Compute the exact percentage change in the fitted price after converting back from logs when income rises by ten percent. Say which price measure each answer describes.
+First interpret two separate comparisons. In levels, raise income by twenty thousand dollars. In the log model, raise it by ten percent. Now give both fits the same question. When income rises from thirty to fifty thousand dollars, how much does each fitted price rise relative to its own starting value? Calculate both percentages before comparing.
 
-Change the income comparison from 30,000 to 50,000 dollars. Report the level-model dollar contrast and the exact exponentiated-log percentage contrast. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
-
-**Practice:** Change the income comparison from 30,000 to 50,000 dollars. Report the level-model dollar contrast and the exact exponentiated-log percentage contrast. Keep your commands, log, output and interpretation.
+**Practice:** Move from 30,000 to 50,000 dollars in both fits. Compare percentage changes relative to each model’s own starting fit. Save your commands and log.
 
 ### 19. Translate retail coefficients into a useful contrast: explanation
 
 Use unrounded coefficients. For the second comparison, income rises from 30,000 to 50,000 dollars.
 
-One unit of income in this regression means ten thousand dollars. A difference of twenty thousand dollars is two units. Multiply the slope by two. Using the full estimate gives a price difference of about one point eight one cents. Check that you have converted dollars into cents only once.
+In levels the increase is about one point eight one cents. Divide by the fitted price at thirty thousand dollars and multiply by one hundred. That gives about one point seven six percent.
 
-The log–log income slope is 0.037475. A ten-percent income rise multiplies the exponentiated fitted log price by 1.1 raised to that slope, giving 0.3578 percent. This is a contrast in exponentiated fitted log values. A claim about arithmetic mean prices also requires the retransformation factor to be handled appropriately. These local-income associations do not identify a causal income effect.
+In logs the original ten percent increase in income gave about zero point three six percent. For our common comparison, raise five thirds to the income slope, subtract one and convert to percent. The exponentiated fit rises by about one point nine three percent. To interpret that as a change in arithmetic mean price, check how the retransformation factor varies with income.
 
-Now change the starting income to thirty thousand dollars and the ending income to fifty thousand. The level contrast is 0.018147 dollars. The log-log contrast is 1.932756 percent because the income ratio is 5/3. These describe different fitted quantities. An arithmetic-mean price claim requires a suitable retransformation treatment.
+Levels, in dollars  \(2\widehat b=0.018147\)
 
-A 20,000-dollar income difference gives a 0.018147-dollar level-model contrast.
+Relative to the starting fit  \(100(2\widehat b)/(\widehat a+3\widehat b)=1.7628\%\)
 
-From 30,000 to 50,000: exponentiated-log contrast 1.932756%.
+Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
-A fitted log-value ratio needs extra assumptions to be an arithmetic-mean ratio.
+Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
+
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=d598c25e2a4c). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 20. Does the staffing association differ across district groups?
 
@@ -475,7 +475,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
@@ -601,9 +601,9 @@ The base model uses three predictors. The expanded model uses nine columns chose
 
 When two predictors move together, their slopes can change sharply while their combined prediction barely changes.
 
-Suppose two predictors carry almost the same information. A larger slope on one can cancel a smaller slope on the other. Ridge regression makes large slopes costly by adding a penalty based on their squares. The number called lambda sets that cost. Pulling the slopes toward zero introduces bias but can improve predictions for new districts.
+When two inputs are almost identical, adding one to one slope and subtracting one from the other changes predictions very little. Ridge regression makes large slopes costly. It adds the sum of squared slopes times half the penalty weight, lambda, to the loss. Leave the intercept alone.
 
-The formula uses n training observations, k predictor columns, outcome y, intercept a and slopes b. Index i identifies an observation and j a predictor column. The z columns are standardised: subtracting a training mean and dividing by a training standard deviation, so large numerical units alone do not dictate the penalty. The intercept is not penalised. In the single-standardised-predictor illustration, increasing lambda smoothly shrinks the ridge slope. The real nine-column fit need not follow this simple one-column formula.
+Use training means and standard deviations to put predictors on comparable scales. In this one predictor example, increasing lambda smoothly shrinks the slope. For several correlated predictors, the sum of squared slopes cannot increase as the penalty rises, but an individual slope can grow. We accept potential bias if prediction improves on new districts.
 
 Mean squared loss scaled by ½
 \(L(a,b)=\frac{1}{2n}\sum_i(y_i-a-\sum_j b_jz_{ij})^2\)
@@ -611,7 +611,7 @@ Mean squared loss scaled by ½
 Ridge adds a penalty
 \(L(a,b)+\frac{\lambda}{2}\sum_j b_j^2\)
 
-Standardise the predictors using the training sample. Increasing the penalty weight \(\lambda\) shrinks the slopes. Leave the intercept unpenalised.
+Use training means and scales. A higher \(\lambda\) cannot increase the sum of squared slopes. A single slope can grow. Leave the intercept unpenalised.
 
 ### 41. Lasso can set a predictor coefficient to zero
 
@@ -629,7 +629,7 @@ These paths show how the penalties work. The fitted model uses nine correlated c
 
 ### 42. Choose the penalty inside the training sample
 
-Cross-validation reserves the test answers for a later check.
+Run split_setup.do first. Tune on the 280 training districts only. Reserve the other 140 for testing.
 
 Keep the 140 test districts separate. Divide the other 280, the training districts, into five folds. A fold is a group of observations. For each candidate penalty, fit on four folds and predict the fifth. Rotate the held-out fold until every fold has been predicted. Compare the average validation errors across penalties.
 
@@ -645,7 +645,7 @@ Score frozen predictions on the separate 140-district test sample.
 
 ### 43. Compare actual predictions on the same held-out districts
 
-A small error difference is evidence for this run, not a universal ranking.
+Compare all four fits on the same 140 held-out districts. Use split_setup.do for the exact split and penalty settings.
 
 Read the four bars for the same 140 test districts. Three-predictor OLS gives 9.992 score points of root mean squared error. Expanded OLS gives 9.906, ridge gives 9.886 and lasso gives 9.991. Lower means smaller prediction errors under this measure. Ridge comes out slightly ahead on this split.
 
@@ -806,7 +806,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -906,7 +906,7 @@ Is the proposed control measured before participation or produced by it?
 
 Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=f3f4d80fa5eb). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=d598c25e2a4c). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
@@ -946,4 +946,4 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=d598c25e2a4c&study=ca34c0621249#example)

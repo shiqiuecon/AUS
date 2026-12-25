@@ -35,6 +35,9 @@ margins, dydx(pir)
 logit deny pir, vce(robust)
 * END logit
 record logit pir
+* BEGIN logit_predictions
+margins, at(pir=(.3 .4 .5))
+* END logit_predictions
 scalar a_logit=_b[_cons]
 scalar b_logit=_b[pir]
 preserve

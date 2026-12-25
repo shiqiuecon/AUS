@@ -1,11 +1,12 @@
 import {escapeHTML} from './common.mjs?v=fa386f321f8c';
-import {OLSExperiment,coinExperiment,dependenceExperiment,instrumentExperiment} from './experiments.mjs?v=1c137dd1cf27';
+import {timeSlopeExperiment,OLSExperiment,coinExperiment,dependenceExperiment,instrumentExperiment} from './experiments.mjs?v=727d19ef72d7';
 import {playVisualChanges,visualLayer,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 
 const experimentSizes = [16,32,64,100,200,400,800,1000,1600];
 const experimentRuns = 240;
 const experimentPalette = ['#087e83','#b64e3a'];
 const experimentConfig = {
+ slopeTS:{title:'Can a longer series recover the slope?', n:100,setup:'The true slope is one. Both the input and the error have variance one and the same persistence. Start with independent processes. Switch on a common cause that accounts for half the variance of each. The histogram shows 240 fitted slopes.'},
  lln: {
   title:'Run the fair-coin experiment', n:100,
   setup:'Imagine recording one for heads and zero for tails. The graph adds one toss at a time and plots the share of heads so far.'
@@ -103,6 +104,12 @@ function experimentComparison(series,min,max,reference,label) {
 function experimentOutput(kind,settings,context) {
  const {n,seed,rho,strength,scaled}=settings;
  const options={n,seed,reps:experimentRuns};
+ if(kind==='slopeTS'){
+  const draws=timeSlopeExperiment({...options,rho,confounded:scaled}),stats=experimentStats(draws);
+  return experimentComparison([{name:'Fitted slopes',draws}],-1,3,1,'slope estimates')
+   +experimentTable(['Months','Mean slope','Simulated SD','Probability limit'],[[String(n),experimentNumber(stats.mean),experimentNumber(stats.sd),scaled?'1.5':'1']])
+   +'<p>'+(scaled?'The shared cause makes the input–error covariance 0.5. Divide by the input variance of one. The slope approaches 1 + 0.5 = 1.5 even though the direct effect remains one.':'The input and disturbance are independent. Persistence can increase the spread even when the slope is consistent.')+'</p>';
+ }
  if(kind==='lln'){
   const {running}=coinExperiment({...options,reps:1});
   const note=`Of the ${n} tosses, ${Math.round(running.at(-1)*n)} came up heads. The final share is ${experimentNumber(running.at(-1))}.`;
@@ -148,6 +155,7 @@ function experimentOutput(kind,settings,context) {
 }
 
 export function openExperiment(kind,description,context={}) {
+ if(Object.hasOwn(teachingCases,kind))return decisionDialog(kind,description);
  const config=context.ability?{
   ...experimentConfig.ols,
   title:'Does controlling for ability change the limit?',
@@ -156,7 +164,7 @@ export function openExperiment(kind,description,context={}) {
  const dialog=document.createElement('dialog');
  dialog.className='experiment-dialog';
  dialog.setAttribute('aria-labelledby','experiment-title');
- const extra=kind==='dependence'?'<label for="experiment-extra">Persistence <output for="experiment-extra"></output></label><input id="experiment-extra" type="range" min=".0" max=".95" step=".05" value=".8">'
+ const extra=kind==='slopeTS'?'<label for="experiment-extra">Persistence <output for="experiment-extra"></output></label><input id="experiment-extra" type="range" min="0" max=".95" step=".05" value=".6"><label class="experiment-toggle"><input id="experiment-scaled" type="checkbox"> Add a shared cause</label>':kind==='dependence'?'<label for="experiment-extra">Persistence <output for="experiment-extra"></output></label><input id="experiment-extra" type="range" min=".0" max=".95" step=".05" value=".8">'
   :kind==='iv'?'<label for="experiment-extra">First-stage strength <output for="experiment-extra"></output></label><input id="experiment-extra" type="range" min=".02" max="1.02" step=".05" value=".12">'
   :kind==='clt'?'<label class="experiment-toggle"><input id="experiment-scaled" type="checkbox"> Show the scaled difference</label>':'';
  dialog.innerHTML=`<div class="dialog-head"><h2 id="experiment-title">${config.title}</h2><button type="button" class="experiment-close">Close</button></div>
@@ -202,4 +210,58 @@ export function openExperiment(kind,description,context={}) {
  },{once:true});
  updateExperiment();
  dialog.showModal();
+}
+
+const teachingCases={
+ target:['Who counts in the average?','Imagine two groups of districts with average gains of 2 and 6 points under the identification assumptions. Each group is half the population. Vary the first group’s share among those that hired.', 'First group among hiring districts (%)',5,95,5,25],
+ se:['Three standard errors, one slope','Each fit uses the same 420 districts. The slope stays at −0.068776.', ['Residual regression','Full conventional','Full robust']],
+ cost:['Would the gain cover the cost?','Assume for this decision that the gain is causal. The approximate 95% interval extends from 0.51 to 3.90 score points.', 'Cost in score points',0,5,.1,1],
+ retail:['Compare fitted prices','Income starts at 30 thousand dollars. Each model uses its own fitted starting value.', 'Ending income (thousands of dollars)',30,60,1,50],
+ real:['Would real spending change?','Raise nominal income and prices by 10% together. The nominal log model predicts a multiplier of 1.10 raised to the sum of the slopes.', 'Sum of the slopes',0,2,.05,1],
+ window:['One law coefficient, three windows','Actual Stata results for the static accident equation. All fits use 108 months and the same controls. The approximate intervals use a 1.96 multiplier.', ['1 month','4 months','8 months']],
+ diagnose:['Which response addresses the problem?','Choose a case and then a response.', ['Omitted dynamics','Dependent errors','Policy feedback']],
+ cells:['Preschool access and employment','G marks eligibility. P marks the period after expansion. Use the comparison group’s three-point change to infer the missing rate under parallel trends.', ['Comparison, before','Comparison, after','Eligible, before','Eligible, after']],
+ spending:['Does spending fall?','Assume a constant demand elasticity and hold other demand shifters fixed. The controlled estimate is −1.143. Unit elasticity remains compatible with the data.', 'Demand elasticity',-2,0,.05,-1],
+ deny:['Compare denial probabilities','Actual Stata margins on 2,380 applications. Both models start at a payment ratio of 0.30.', ['0.30','0.40','0.50']]
+};
+function decisionDialog(kind,prompt){
+ const [title,setup,control,min,max,step,start]=teachingCases[kind],options=Array.isArray(control);
+ const modal=document.createElement('dialog'),prior=document.activeElement;
+ modal.className='experiment-dialog';
+ modal.setAttribute('aria-labelledby','decision-title');
+ modal.innerHTML='<div class="dialog-head"><h2 id="decision-title">'+title+'</h2><button class="experiment-close">Close</button></div><p class="experiment-prompt">'+escapeHTML(prompt)+'</p><p>'+setup+'</p><div class="decision-controls">'+(options?control.map((label,i)=>'<button type="button" data-choice="'+i+'">'+label+'</button>').join(''):'<label>'+control+' <output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"></label>')+'</div><div class="decision-out" aria-live="polite"></div>';
+ document.body.append(modal);
+ const result=modal.querySelector('.decision-out'),range=modal.querySelector('input');
+ const bar=(label,v,limit,unit='')=>'<p>'+label+' <strong>'+v.toFixed(3)+unit+'</strong></p><div class="decision-track"><div style="width:'+Math.min(100,100*Math.abs(v)/limit)+'%"></div></div>';
+ function show(v){
+  modal.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.choice===v)));
+  if(range)modal.querySelector('output').textContent=v;
+  let body='';
+  if(kind==='target')body=bar('All districts',4,6)+bar('Hiring districts',(2*v+6*(100-v))/100,6)+'<p>Only the hiring weights changed. The two averages agree when both groups have the same shares.</p>';
+  if(kind==='se')body=bar('Standard error',[.2759147,.2769078,.2901597][v],.32)+'<p>'+['Only one slope is counted. This ignores the earlier fitting of controls.','Count the original four coefficients. That leaves 416 degrees of freedom.','Still use the full regression. Now allow unequal variance across independent districts.'][v]+'</p>';
+  if(kind==='cost')body='<h3>Net gain of '+(2.202592-v).toFixed(2)+' points</h3><p>Approximate interval from '+(.51-v).toFixed(2)+' to '+(3.90-v).toFixed(2)+'. '+(v<.51?'The whole interval is positive.':v>3.9?'Even the upper endpoint falls below cost.':'The interval includes zero net gain.')+'</p>';
+  if(kind==='retail')body=bar('Levels',1.7627662*(v-30)/20,4,'%')+bar('Exponentiated log fit',100*(Math.pow(v/30,.037475)-1),4,'%')+'<p>A mean price comparison also requires the retransformation factor.</p>';
+  if(kind==='real')body='<h3>Real spending changes by '+(100*(Math.pow(1.1,v-1)-1)).toFixed(2)+'%</h3><p>Divide the nominal multiplier by 1.10 to remove the price change. At a slope sum of one, real spending is unchanged.</p>';
+  if(kind==='window'){
+   const se=[.01470935,.01889849,.02157958][v];
+   body=bar('Standard error',se,.025)+'<p>Log coefficient 0.09545. Approximate interval ['+(.09545264-1.96*se).toFixed(4)+', '+(.09545264+1.96*se).toFixed(4)+']. The window changes which pairs contribute to uncertainty. It adds no predictors.</p>';
+  }
+  if(kind==='diagnose'){
+   body='<p>'+['Last month’s outcome still predicts the current residual.','The comparison and mean given the regressors are credible. Errors move together over time.','The policy responds to an unobserved cause of accidents.'][v]+'</p><div class="decision-controls">'+['Revise the mean','Revisit covariance','Seek a new design'].map((t,j)=>'<button data-action="'+j+'">'+t+'</button>').join('')+'</div><p role="status"></p>';
+  }
+  if(kind==='cells'){
+   const g=Math.floor(v/2),p=v%2;
+   body=bar('Employment rate',60+3*p-20*g+5*p*g,100,'%')+'<p>60 + 3 × '+p+' − 20 × '+g+' + 5 × '+g+' × '+p+' percentage points.</p><p>'+(v===3?'Without expansion the eligible rate would be 43% under the stated assumptions. The five additional points describe eligibility.':'The interaction contributes zero in this cell.')+'</p>';
+  }
+  if(kind==='spending')body='<h3>Spending elasticity = '+(1+v).toFixed(2)+'</h3><p>A 1% price rise '+(v===-1?'leaves spending unchanged.':(v< -1?'reduces':'raises')+' spending by approximately '+Math.abs(1+v).toFixed(2)+'%.')+' The Anderson–Rubin test of unit elasticity gives p = 0.6914.</p>';
+  if(kind==='deny')body=bar('Probit change',[0,6.08151,14.26352][v],16,' points')+bar('Logit change',[0,6.3580522,15.81108][v],16,' points')+'<p>Subtract probabilities within each fit. Comparing the raw slopes would compare different index scales.</p>';
+  result.innerHTML=body;
+  result.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{result.querySelector('[role=status]').textContent=(+b.dataset.action===v?'Correct. ':'Try again. ')+['Check timing and the exogeneity of a new lag, then retest.','Account for dependence under a justified time-series approximation.','Changing a standard error cannot isolate the policy effect.'][v]});
+ }
+ if(range)range.oninput=()=>show(+range.value);
+ modal.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>show(+b.dataset.choice));
+ modal.querySelector('.experiment-close').onclick=()=>modal.close();
+ modal.onclose=()=>{modal.remove();prior?.focus({preventScroll:true})};
+ show(options?(['deny','window'].includes(kind)?1:0):start);
+ modal.showModal();
 }

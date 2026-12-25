@@ -166,3 +166,20 @@ export function instrumentExperiment({n,strength,reps=240,seed}) {
  }
  return {iv,ols,olsTarget:1+.6/(1+strength**2)};
 }
+
+// Independent stationary AR(1) inputs and disturbances. Both have variance one.
+// In the confounded case X=(H+V)/sqrt(2) and error=(H+W)/sqrt(2).
+// H, V and W are independent copies, so contemporaneous covariance is 1/2.
+export function timeSlopeExperiment({n,seed,reps,rho,confounded=false}){
+ const draws=[],noise=experimentNormal(experimentRandom(seed)),scale=Math.sqrt(1-rho*rho);
+ for(let i=0;i<reps;i++){
+  let h=noise(),v=noise(),w=noise(),sx=0,su=0,sxx=0,sxu=0;
+  for(let j=0;j<n;j++){
+   h=rho*h+scale*noise(); v=rho*v+scale*noise(); w=rho*w+scale*noise();
+   const x=(h+v)*Math.SQRT1_2, u=confounded?(h+w)*Math.SQRT1_2:w;
+   sx+=x; su+=u; sxx+=x*x; sxu+=x*u;
+  }
+  draws.push(1+(sxu-sx*su/n)/(sxx-sx*sx/n));
+ }
+ return draws;
+}

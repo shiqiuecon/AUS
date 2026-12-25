@@ -70,7 +70,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=f3f4d80fa5eb). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -202,15 +202,19 @@ Breusch–Godfrey LM test for autocorrelation
 
 Record the residual pattern and the formal test results separately.
 
-Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Report the DW statistic and BG tests at lag orders one and four. Explain the nulls, why four months are not four quarters, and why a diagnostic result does not by itself identify a policy effect.
+Use the traffic data to reproduce the static model and the residual checks. Report the Durbin Watson statistic and the two Breusch Godfrey tests. Explain what one lag and four lags mean in monthly data. Which decisions would require more information than these tests provide?
 
-**Practice:** Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Report the DW statistic and BG tests at lag orders one and four. Explain the nulls, why four months are not four quarters, and why a diagnostic result does not by itself identify a policy effect.
+Return to the eleven seasonal indicators. Keep the same equation and observations. Test the indicators together using the four month covariance window. Does the earlier conclusion about seasonality survive?
+
+**Practice:** Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Report the DW statistic and BG tests at lag orders one and four. Explain the nulls, why four months are not four quarters, and why a diagnostic result does not by itself identify a policy effect. Decide whether to revise the mean, the covariance or the policy comparison in Q12.1. Repeat the joint test of the eleven month indicators using a four-month window.
 
 ### 14. Reproduce and interpret dated residual diagnostics: explanation
 
-Distinguish evidence of dependence from evidence about its cause.
+The joint seasonal test still rejects at 5% on the same 108 months with Newey–West inference. What else do the residuals tell us?
 
-Keep the same controls and all one hundred and eight months. The Durbin Watson statistic is about one point two. This suggests positive correlation between adjacent residuals. Now check the joint tests. With one lag, the test statistic is about thirteen. With four lags, it is about seventeen. Both p values are below one percent. Under the test assumptions we reject both null hypotheses. Four lags span four months in these data. Report your exact results and explain what the tests leave unanswered about the policy effect.
+In the static accident equation the Durbin Watson statistic is about one point two. Both the one month and four month tests reject no serial correlation at five percent. What should we do next?
+
+If yesterday's outcome still predicts the error, investigate the mean equation and the timing of any new predictor. If the comparison is valid and only the uncertainty calculation is wrong, account for dependence across months. If policy responds to a hidden cause of accidents, we need a new identification strategy. The tests alone cannot choose among these explanations.
 
 Durbin–Watson: \(1.200475\), a descriptive residual check here.
 
@@ -218,7 +222,9 @@ BG(1): \(H_0:\rho_1=0\). \(\chi^2=13.010\), \(p=0.0003\).
 
 BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
-The lag unit is one month. A policy effect requires a separate identification argument.
+Predictable mean, dependent errors and endogenous policy call for different responses.
+
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=d598c25e2a4c). First identify the source of the problem.
 
 ### 15. Choose an action that addresses the actual problem
 
@@ -310,4 +316,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=f3f4d80fa5eb&study=94be8eb17946#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)
