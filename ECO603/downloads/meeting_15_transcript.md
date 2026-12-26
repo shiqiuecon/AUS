@@ -137,7 +137,7 @@ Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
 
-[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=9&v=d598c25e2a4c). Start at a payment ratio of 0.30. Compare changes within each model.
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=9&v=8ffb108b48a8). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
@@ -253,29 +253,39 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
-Connect the question, data, model, assumptions and result.
+An analyst wants to make a claim about an individual borrower. What can the applicant data support?
 
-A useful memo identifies the decision or economic question, defines the observation and variables, explains the comparison and reports a meaningful magnitude with uncertainty. It then states the key assumptions and one limitation that could materially change the conclusion.
+An analyst says that raising a borrower's payment ratio from thirty five to forty five percent will increase the probability of denial by at least ten percentage points. Would you sign that statement?
 
-For the mortgage example, use a payment-burden contrast in percentage points and explain how it was obtained from the fitted model. For a demand, traffic or panel application, use the corresponding economic units. The course's methods differ, but the quality standard is consistent: readers should understand what the number measures and why the comparison could answer the question.
+Choose a probability model and justify it before opening the worked solution. Check the applications near both ratios. Estimate the difference and a ninety five percent interval. The two predictions share fitted coefficients, so account for their covariance.
 
-A useful memo identifies the decision or economic question, defines the observation and variables, explains the comparison and reports a meaningful magnitude with uncertainty.
+Use four sentences. State the comparison, defend your model, report the change with its interval and advise the analyst. Distinguish a prediction among applicants from a causal claim about one borrower. Keep your commands and log.
 
-For the mortgage example, use a payment-burden contrast in percentage points and explain how it was obtained from the fitted model.
+Define the population and the contrast. Choose a probability model and defend one assumption.
+
+Check support near both endpoints. Estimate the change and a 95% interval using the covariance of the two predictions.
+
+Write four sentences. Address the threshold and distinguish a fitted association from a causal effect.
+
+[Practice Q15.4](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.4)
+
+**Practice:** Would a move from 35% to 45% payment burden raise denial by at least ten percentage points? Make your choice before opening the comparison. Save the commands and log.
 
 ### 17. Compare probabilities on one common scale
 
 Compare fitted probabilities for the same applicants before and after adding curvature.
 
-Use the mortgage file and estimate probit and logit on the same applications. After each fit, use margins to predict denial at payment ratios of thirty and forty percent. Subtract within each model and express the changes in percentage points. Why would comparing the two index coefficients be misleading?
+Return to the original thirty and forty percent comparison. Fit probit and logit on the same applications. Use margins after each fit. Subtract within each model and report the changes in percentage points. Why would the two index coefficients be misleading?
 
-Add squared payment burden to the probit index and repeat. Save the commands and log. Explain whether the resulting contrast identifies a causal lending response.
+Add squared payment burden to the probit index. Use Stata's factor variable syntax so that margins changes the square whenever it changes the payment ratio. Recalculate both predictions and save your commands and log.
 
-**Practice:** Run margins, at(pir=(.3 .4 .5)) after each fit. Compare the two probability changes from 0.30 to 0.40. Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Keep your commands, log, output and interpretation.
+[Practice Q15.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.1)
+
+**Practice:** Use probit deny c.pir##c.pir for the quadratic so margins changes both terms. Run margins, at(pir=(.3 .4 .5)) after each fit. Compare the two probability changes from 0.30 to 0.40. Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Keep your commands, log, output and interpretation.
 
 ### 18. Compare probabilities on one common scale: explanation
 
@@ -403,7 +413,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
@@ -417,10 +427,10 @@ Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), beca
 
 ## Worked example · How large is the approval gap?
 
-A fitted model predicts approval probabilities of 0.20 and 0.30 for two applicant profiles, holding the other inputs fixed.
+This new example counts approvals. A fitted model predicts probabilities of 0.20 and 0.30 for two applicant profiles, holding the other inputs fixed.
 
 Would you report a ten percent increase?
 
-Start with a hundred similar applicants. A rise from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
+A new example now counts approvals. With a hundred similar applicants, moving from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=8ffb108b48a8&study=793724b56495#example)

@@ -141,7 +141,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 11. Check whether fixed effects absorb a regressor
 
@@ -285,7 +285,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=20&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=20&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 21. Parallel trends is about unobserved untreated changes
 
@@ -321,6 +321,10 @@ Check spillovers and the population represented at both dates.
 
 A clear policy definition is part of the causal model.
 
+[Practice Q14.6](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.6)
+
+**Practice:** Employment moves from 40% to 48% among eligible mothers and 60% to 63% in the comparison group. Draw the four cells. Predict the untreated eligible rate and explain your assumption.
+
 ### 23. The interaction in a two-by-two DiD equation has a specific meaning
 
 Employment \(Y\), eligibility \(G\), later period \(P\). The model \(Y=a+bP+cG+dGP+u\) fits all four means.
@@ -337,7 +341,7 @@ Without expansion under parallel trends \(0.40+0.03=0.43\).
 
 Observed eligible rate \(0.48\). Extra change \(0.48-0.43=0.05\).
 
-[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=d598c25e2a4c). Choose the group and period. Watch which terms remain.
+[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=8ffb108b48a8). Choose the group and period. Watch which terms remain.
 
 ### 24. Different characteristics can imply different untreated changes
 
@@ -465,15 +469,21 @@ From panel comparisons to instrumental variation
 
 ### 32. Do higher cigarette prices reduce sales?
 
-Price is chosen in a market, so its variation may be endogenous.
+An elasticity gives the percentage response of sales to a small 1% price increase. Spending equals price times quantity.
 
-A state with high cigarette prices may also have strong anti-smoking attitudes or other policies affecting sales. A negative price–quantity association can therefore combine a demand response with differences in those omitted determinants. We want to isolate the price response in a stated demand equation rather than assign a causal meaning to every observed price difference.
+A state with high cigarette prices may also have stronger attitudes against smoking. An association between price and sales can mix a demand response with those differences.
 
-Our proposed instrument is part of the sales tax on cigarettes. We have observations for forty eight states. First check how prices and taxes are measured. Then ask two questions. Does this tax predict price? Could it also be related to demand through some other route? If we can defend the assumptions, we can use the price movement associated with the tax to estimate the demand response.
+Before seeing the estimates, predict the sign of the demand elasticity. That is the percentage response of sales to a one percent increase in price. Spending is price times quantity. How far must sales fall to leave spending unchanged?
+
+Our proposed instrument is a sales tax component. We hope to use the price movement it predicts across forty eight states. Write down one way the tax could affect purchases other than through price. Keep that threat beside your prediction as we examine the evidence.
 
 Question: isolate a demand response from other state differences.
 
 IV stands for instrumental variables. Explain why the proposed source of price variation is credible.
+
+[Practice Q14.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.2)
+
+**Practice:** Before looking at the data, predict the sign of demand elasticity. Which value leaves spending unchanged? Write one way the tax could affect sales outside the price channel.
 
 ### 33. Define the demand equation and its units
 
@@ -503,7 +513,7 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
 
 ### 35. Exogeneity and exclusion justify the comparison
 
@@ -521,7 +531,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
 
 ### 36. Derive the simple IV ratio
 
@@ -678,11 +688,11 @@ Income adjustment can account for observed demand differences under the model. I
 
 ### 44. Hold income fixed in both supporting IV regressions
 
-Compatible controls and observations make the controlled ratio meaningful.
+Use unrounded slopes. Dividing the printed numbers gives only an approximation to the controlled ratio.
 
-Income is a plausible determinant of cigarette demand and can also be related to taxes and prices. Suppose real income is included as an exogenous control under our stated model. It belongs in the price first stage, the quantity reduced form and the structural demand equation. Each regression must use the same 48 states.
+Suppose log real income belongs in demand and is exogenous. Hold it fixed in the price first stage, the quantity reduced form and the structural equation. Keep the same forty eight states.
 
-After controlling for log real income, the tax-to-log-price slope is 0.027395 and the tax-to-log-quantity slope is -0.031323. Their ratio is -1.143375, matching the dedicated two-stage least-squares estimate. It remains a price elasticity under the log-log model and instrument conditions. Adding income changes the comparison. It does not demonstrate that all tax-related demand determinants have been removed. The do-file prints both stages and verifies the identity before reporting IV uncertainty.
+Divide the tax slope for log sales by the tax slope for log price. With unrounded inputs we get an elasticity of about minus one point one four three four. The printed slopes are rounded, so a calculator may differ in the last digits. Use the dedicated instrumental variables fit for uncertainty. Adding income does not settle the exclusion question.
 
 Use the same exogenous income control and 48 states in every supporting equation.
 
@@ -749,7 +759,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=d598c25e2a4c). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=8ffb108b48a8). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -779,7 +789,7 @@ Test the tax coefficient after adjusting the outcome to \(\log Q+\log P\) and co
 
 Anderson–Rubin \(p=0.6914\). Exogeneity and exclusion still need justification.
 
-[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=48&v=d598c25e2a4c). Which elasticities predict falling spending?
+[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=48&v=8ffb108b48a8). Which elasticities predict falling spending?
 
 ```text
 . estat weakrobust, betanull(-1)
@@ -819,11 +829,13 @@ We assume a value for the direct channel and estimate the supporting regression 
 
 Hold income fixed in both supporting regressions before taking their ratio.
 
-Before looking at the numbers, what sign do you expect for the price elasticity of demand? At which elasticity would spending stay fixed? Use the cigarette data. Divide the tax slope in the quantity equation by the tax slope in the price equation. Compare with the instrumental variables estimate.
+Return to your prediction about demand and spending. Reconstruct the elasticity by dividing the tax slope for log sales by the tax slope for log price. Use unrounded estimates. Now hold log real income fixed in both equations and repeat on the same states.
 
-Now hold log real income fixed in both supporting equations and repeat for the same states. Test unit elasticity in each specification. What does a strong first stage leave unresolved about the tax instrument? Save your commands, results and interpretation.
+Test unit elasticity separately in each model. Can you defend a fall in demand more confidently than a fall in spending? Explain why a strong first stage cannot rule out the other route you proposed for the tax to affect sales.
 
-**Practice:** Add log real income to the first stage, reduced form and IV equation, using the same 48 states. Verify the controlled ratio and compare the elasticity with the original no-income result. Keep your commands, log, output and interpretation. Would a 1% price rise reduce spending? Test unit elasticity separately in each specification.
+[Practice Q14.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.2)
+
+**Practice:** Add log real income to the first stage, reduced form and IV equation, using the same 48 states. Verify the controlled ratio and compare the elasticity with the original no-income result. Keep your commands, log, output and interpretation. Would a 1% price rise reduce spending? Test unit elasticity separately in each specification. Revisit your predicted sign, spending threshold and exclusion threat. Use unrounded slopes.
 
 ### 51. Reconstruct IV and assess the instrument separately: explanation
 
@@ -843,15 +855,21 @@ Use the same controls and states in both stages. Justify exclusion separately.
 
 ### 52. Next, change the outcome from a level to a probability
 
-A binary response requires a different interpretation of the fitted function.
+Use one arrow for each direct effect in the story. Explain each route before you check the drawing.
 
-The instrument lesson connected an outcome contrast to variation justified by a substantive assignment argument. We separated relevance, exogeneity and exclusion, reconstructed the simple ratio and explained why a dedicated estimator is needed for uncertainty. These distinctions remain useful when the outcome is a zero-or-one event.
+Test your instrument argument on a new story. A random reminder changes course attendance. Prior experience affects both attendance and employment. Attendance can affect employment too. Draw these arrows before checking your work.
 
-Next we study whether a mortgage application is denied. A straight-line prediction can leave the zero-to-one probability range, while a bounded curve changes how coefficients translate into probabilities. We will build those functions from a numerical index example before interpreting them. Changing the outcome scale alters the model and reported magnitude. A causal comparison still requires the intervention and identification argument.
+Now suppose the reminder also provides job leads. Add one arrow. Explain which assumption is at risk even though the reminder was random.
 
-Next outcome: a zero-or-one event.
+Our next outcome is also a zero or one event. We will compare mortgage denial models on a probability scale. The same distinction matters there. A convincing prediction and a credible causal effect answer different questions.
 
-Compare models on the probability scale after defining their functions.
+First draw the original reminder story. Then consider the added job leads.
+
+Next week, compare models for a zero-or-one outcome on the probability scale.
+
+[Practice Q14.12](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.12)
+
+**Practice:** A training provider randomly chooses which job seekers receive a reminder about a course. The reminder changes attendance. Attending the course affects employment three months later. Previous job experience influences both attendance and later employment. The reminder gives the time and location of the course. Under this story it can affect employment only by changing attendance. Draw and label a DAG for reminder, attendance, previous experience and employment. Trace the path that can confound a comparison of people who attend and people who do not. Now suppose the reminder also gives job leads that help recipients find work even at the same attendance. Add the arrow that represents this change. Which condition for using the reminder as an instrument does it threaten?
 
 ## Appendix
 
@@ -1022,7 +1040,7 @@ Do year indicators remove differences in location quality across homes?
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
@@ -1179,7 +1197,7 @@ If tax affects smoking directly, which part of the change in sales can still be 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
@@ -1201,4 +1219,4 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=8ffb108b48a8&study=793724b56495#example)

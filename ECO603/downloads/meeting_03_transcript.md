@@ -96,6 +96,10 @@ Suppose a left-out factor raises the outcome and is positively related to X. Bot
 
 In an earnings example, ability may raise wages and be positively related to schooling. A regression of wages on schooling alone can then mix the schooling relationship with ability. This example provides an economic reason for the algebra. It does not establish the size of bias in a particular wage dataset, because ability and its relationships would still need to be studied.
 
+[Practice Q03.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=3&q=03.2)
+
+**Practice:** Write the sign of each link and predict the slope change before fitting the two equations.
+
 ### 09. Predict omitted-variable bias
 
 Use schooling as \(X\) and ability as the omitted variable. Here \(\gamma\) is the wage slope on ability and \(\delta\) is the ability slope on schooling.
@@ -160,11 +164,13 @@ y1    1.813719  -19.854055
 
 ### 13. Derive the omitted-variable contribution from population moments
 
-Moments are averages such as means or averages of products. Here \(Z\) is the omitted factor and \(\alpha_1\) the short slope.
+Let \(X\) denote staffing and \(Z\) language share. Assume finite second moments and positive staffing variance. A curved conditional mean still has a best linear approximation.
 
-Keep X for staffing and Z for the English learner share. The exact sample product used the same districts in all three regressions. Now ask about population slopes. Assume the error averages to zero given both inputs, and staffing varies.
+Keep X for staffing and Z for the English learner share. The sample identity used the same districts in three regressions. Now assume the population error averages to zero given both inputs and staffing varies.
 
-Take the covariance of staffing with both sides. The error contributes zero. Divide by the staffing variance. The omitted contribution is the coefficient on Z times the slope of the best straight line predicting Z from X. This works even if the conditional mean of Z is curved. To discuss bias in repeated samples, we must also specify how we draw the sample.
+Take the covariance of staffing with both sides. The error contributes zero. Divide by the staffing variance. The omitted contribution is the coefficient on Z times the slope of the best straight line predicting Z from X.
+
+Earlier the conditional average itself was a straight line. Here we only need a straight line approximation. The conditional average can curve. To discuss expected bias, we also need to specify how we sample districts.
 
 \(Y=\beta_0+\beta_1X+\beta_2Z+u\), \(E[u\mid X,Z]=0\).
 
@@ -239,7 +245,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 18. Why adjustment alone cannot guarantee identification
 
@@ -317,6 +323,10 @@ We next study the properties of the estimator. Partialling out will show exactly
 
 From a control set to the information OLS uses
 
+[Practice Q03.5](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=3&q=03.5)
+
+**Practice:** Income is missing for one district in five. Specify the intermediate regression that separates a sample change from a control change.
+
 ## Appendix
 
 Further examples, practice and technical derivations for study after the core lesson.
@@ -375,7 +385,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -389,7 +399,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -505,7 +515,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -527,4 +537,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=8ffb108b48a8&study=793724b56495#example)

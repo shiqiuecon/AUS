@@ -28,7 +28,7 @@ Estimated contribution \(\widehat s_t=r_t\widehat u_t\)
 
 \(w_h=1-h/(L+1)\) for \(h=1,\ldots,L\). For \(L=4\): \(0.8,0.6,0.4,0.2\).
 
-\(\widehat{\operatorname{Var}}(\widehat\beta)=\dfrac{\sum_t\widehat s_t^2+2\sum_{h=1}^L w_h\sum_{t=h+1}^T\widehat s_t\widehat s_{t-h}}{(\sum_t r_t^2)^2}\)
+\(\widehat{\operatorname{Var}}(\widehat\beta)=\dfrac{\sum_t\widehat s_t^2+2\sum_{h=1}^L w_h\sum_{t=h+1}^T\widehat s_t\widehat s_{t-h}}{(\sum_t r_t^2)^2}\) Before the degrees-of-freedom adjustment.
 
 Fixed windows illustrate sensitivity. For general consistency typically \(L\to\infty\) and \(L/T\to0\) with suitable dependence and moments.
 
@@ -50,7 +50,7 @@ Conventional diagnostic: regress residual squares on a constant and their select
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=d598c25e2a4c). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=8ffb108b48a8). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -118,15 +118,15 @@ In this dataset the robust SE is smaller, not larger. That fact alone does not s
 
 ### 06. Run Newey–West on the same model
 
-newey with lag(4) allows covariance contributions through four months.
+For the law coefficient, \(108-17=91\) residual degrees of freedom. Stata reports \(0.01734746\sqrt{108/91}\approx0.01889849\).
 
-Run newey on the same 108 months with the same outcome and regressors. In the lag option, four means that the covariance calculation uses pairs of months up to four months apart. The mean equation has the same predictors.
+Run Newey West on the same one hundred and eight months. Four specifies the longest gap in the covariance calculation. The predictors stay fixed.
 
-Read the seat-belt law row. The coefficient remains about 0.09545. The Newey–West standard error is about 0.01890, compared with 0.01237 from the unequal-variance-only calculation. The estimated relationship stayed fixed while the estimated uncertainty changed.
+Read the seat belt law row. The coefficient is still about zero point zero nine five. The unadjusted formula gives a standard error of about zero point zero one seven three five. We fitted seventeen coefficients. That leaves ninety one degrees of freedom. Multiply the standard error by the square root of one hundred and eight over ninety one to get Stata's zero point zero one eight nine.
 
-Explain why you chose the window in your own analysis. Ask how long shocks can last and whether there are enough observations for the selected range. Here four lags make the comparison concrete. Next we translate the coefficient and its uncertainty into percent units.
+Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=d598c25e2a4c). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=8ffb108b48a8). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -342,7 +342,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -370,13 +370,17 @@ None automatically solves policy endogeneity or shock mismeasurement.
 
 ### 22. Compare a known response with a noisy estimate
 
-Set the estimated response beside the known response at the same horizon.
+Quarterly inflation after one shock
 
-Run lab_12.do. In its explicitly constructed quarterly experiment, calculate the true response four quarters after a unit shock. Compare it with the actual horizon-four estimate and approximate interval. Explain what the discrepancy teaches about finite-sample estimates and why the experiment does not identify an observed historical supply shock.
+Start with the constructed quarterly inflation experiment. Compare the known response four quarters after one shock with the estimated response and its interval. What does a single miss tell you about coverage over repeated samples?
 
-Now open the traffic data. Add last month's log accident count to the regression. Keep the calendar and policy controls. Use a covariance estimate that allows dependence over four months. Report the law coefficient and the implied long run difference under stability. Explain why the simulation cannot tell us the true effect of this law. Save the commands, output and your interpretation.
+For a separate application, open the monthly accident file and declare the time variable again. Add last month's log accidents to the original equation. Allow for dependence through four months. Report the immediate law coefficient and the long run contrast for a permanent change under stability. Why is the true response unknown here?
 
-**Practice:** Use lab_12.do to calculate the known quarterly response at horizon four. Compare it with the estimated response and its approximate interval. Then use traffic.csv to add lagged log accidents to the monthly mean equation with the original controls and four-month HAC inference. Report the law coefficient and stable-model long-run contrast. Explain what can be identified in each study. Retain your commands, log and interpretation.
+Use lab_12.do. Compare the known response at four quarters with its estimated interval. What can one miss tell us about coverage?
+
+[Practice Q13.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.3)
+
+**Practice:** Monthly accidents under a permanent law. Reopen traffic.csv, declare the monthly date and add lagged log accidents to the original controls. With a four-month covariance window, compare the immediate and stable long-run log contrasts.
 
 ### 23. Compare a known response with a noisy estimate: explanation
 
@@ -388,9 +392,9 @@ A coverage statement concerns repeated samples, so a particular estimated respon
 
 The real-data dynamic fit uses 107 months: the lag coefficient is 0.332658 and the law impact coefficient is 0.065212. The model-implied long-run log contrast is 0.097719 (approximate delta-method SE 0.019357). It assumes stability and a defensible exogenous permanent input change. HAC does not repair endogeneity from an invalid lagged-outcome specification.
 
-Constructed quarterly response: known truth and realised estimate differ.
+Quarterly inflation, one shock. At four quarters the true 0.10368 lies above the estimated upper limit near 0.02. One miss cannot measure repeated-sample coverage.
 
-In the monthly data, the lag coefficient is \(0.332658\) and the law coefficient is \(0.065212\).
+Monthly accidents, permanent law. Here the lag coefficient is \(0.332658\) and the law coefficient is \(0.065212\).
 
 Stable-model long-run log contrast \(0.097719\), approximate SE \(0.019357\).
 
@@ -470,7 +474,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -640,7 +644,7 @@ When do expectations change relative to the shock?
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
@@ -662,4 +666,4 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=8ffb108b48a8&study=793724b56495#example)

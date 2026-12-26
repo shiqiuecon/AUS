@@ -292,7 +292,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -308,33 +308,35 @@ Then state the remaining assumption: the adjusted staffing variation must not be
 
 ### 23. Verify partialling out without misusing its SE
 
-For positive income \(I\), its natural log is the number \(a\) satisfying \(e^a=I\), where \(e\approx2.718\).
+Use lab_03.do for partialling out. Reimport schools.csv in a fresh log for your own calculation. Verify 420 rows.
 
-Open the workshop instructions below. First estimate the full staffing model with language share and income. Predict score from the controls alone and subtract. Predict staffing from those same controls and subtract again. Regress the score remainder on the staffing remainder. Compare the slopes using the same districts.
+Use lab zero three for the partialling out example. For your own run, import the original school data into a fresh session. Check the four hundred and twenty rows. Fit the full model with staffing, language share and income.
 
-Now use the natural log of income. For positive income, this is the power to which we raise the number e, about 2.718, to recover income. Change the control in both supporting regressions and in the full model. For each version, use the full model for the reported standard error. The FWL identity tells us the slopes agree. Your explanation should say what one residual-plot point represents and which unobserved cause could still affect the staffing comparison.
+Remove the part predicted by the controls from both scores and staffing. Regress the score remainder on the staffing remainder without an intercept. Compare the slope with the full fit. Repeat with log income throughout. For each model report both conventional and robust standard errors from the full regression.
 
-**Practice:** Replace income by log income in both residualising equations and in the full model. Verify the new slope identity and report uncertainty from the complete model. Keep your commands, log, output and interpretation. Also report the conventional SE of the full fit.
+[Practice Q04.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=4&q=04.2)
+
+**Practice:** Remove language share and income from both variables. Check the staffing slope against the full fit. Repeat with log income, using the same rows. Give both full-model standard errors for each fit.
 
 ### 24. Verify partialling out without misusing its SE: explanation
 
-Hold the 420 districts and staffing slope fixed. Which change affects each standard error?
+Compare slopes within each specification on the same 420 districts.
 
-The staffing slope is the same in both fits. Why do the standard errors differ? Start with the residual regression. It counts one slope and no intercept. That leaves four hundred and nineteen degrees of freedom.
+Start with income in levels. The residual regression counts just one slope. That leaves four hundred and nineteen degrees of freedom. The full regression counts four coefficients. That leaves four hundred and sixteen. The conventional standard error rises slightly.
 
-The full regression counts four coefficients. With four hundred and sixteen degrees of freedom, the conventional standard error rises slightly, to about zero point two seven seven. Now allow unequal variances. The full model's robust standard error is about zero point two nine. Only the last comparison isolates the change in the variance calculation.
+Now allow unequal variances. The full model's robust standard error is about zero point two nine. Only this last comparison isolates the change in the variance calculation.
 
-Repeat with log income throughout. The two slopes again match. Both steps must remove exactly the same controls.
+Repeat with log income throughout. The staffing slope now rounds to minus zero point three eight five. The full model gives a conventional standard error of about zero point two seven two and a robust one of about zero point two nine. Within each row the two ways of computing the slope agree. Across rows we changed the control.
 
 Residual fit, one slope and no intercept. \(419\) degrees of freedom, \(\mathrm{SE}=0.275915\).
 
 Full conventional fit. \(0.275915\sqrt{419/416}\approx0.276908\).
 
-Full robust fit. \(\mathrm{SE}=0.290160\). All three slopes equal \(-0.068776\).
+Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robust.
 
-With log income in both steps the slope is \(-0.385338\).
+Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=d598c25e2a4c). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=8ffb108b48a8). Change one part of the calculation at a time.
 
 ### 25. From OLS properties to statistical inference
 
@@ -390,9 +392,13 @@ The displayed estimator solves these equations when the columns of X are linearl
 
 \(\begin{aligned}y&=X\beta+u\\[2pt]X&\in\mathbb R^{n\times p}\\[2pt]\beta&\in\mathbb R^{p\times 1}\\[2pt]p&=k+1\end{aligned}\)
 
-Normal equations: \(X^{\prime}(y-X\widehat\beta)=0\).
+Let \(\widehat u=y-X\widehat\beta\). With an intercept and staffing, \(X^\prime\widehat u=(\sum_i\widehat u_i,\sum_i x_i\widehat u_i)^\prime=0\).
 
 Under full column rank, \(\widehat\beta=(X^{\prime} X)^{-1}X^{\prime} y\).
+
+**Practice:** Try the three districts from Week 2. Check both sums using residuals \(-5/3,10/3,-5/3\) at 18, 20 and 22 students per teacher.
+
+**Explanation:** \((-5+10-5)/3=0\) and \((-90+200-110)/3=0\).
 
 ### 29. The residual-maker gives a compact FWL proof
 
@@ -486,7 +492,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -506,6 +512,6 @@ A district has 24 students per teacher and a score of 648. Separate regressions 
 
 Where does this district sit after removing the linear association with income?
 
-First remove the part of each variable that income predicts. Then see whether districts with unusually large classes also have unusually low scores.
+First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=8ffb108b48a8&study=793724b56495#example)

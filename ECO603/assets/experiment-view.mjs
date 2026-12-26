@@ -215,11 +215,11 @@ export function openExperiment(kind,description,context={}) {
 const teachingCases={
  target:['Who counts in the average?','Imagine two groups of districts with average gains of 2 and 6 points under the identification assumptions. Each group is half the population. Vary the first group’s share among those that hired.', 'First group among hiring districts (%)',5,95,5,25],
  se:['Three standard errors, one slope','Each fit uses the same 420 districts. The slope stays at −0.068776.', ['Residual regression','Full conventional','Full robust']],
- cost:['Would the gain cover the cost?','Assume for this decision that the gain is causal. The approximate 95% interval extends from 0.51 to 3.90 score points.', 'Cost in score points',0,5,.1,1],
+ cost:['Would the gain cover the cost?','Hold language share fixed. Assume a causal gain for this decision. Use the normal approximation with 1.96, keeping all digits until the end.', 'Cost in score points',0,5,.1,1],
  retail:['Compare fitted prices','Income starts at 30 thousand dollars. Each model uses its own fitted starting value.', 'Ending income (thousands of dollars)',30,60,1,50],
  real:['Would real spending change?','Raise nominal income and prices by 10% together. The nominal log model predicts a multiplier of 1.10 raised to the sum of the slopes.', 'Sum of the slopes',0,2,.05,1],
  window:['One law coefficient, three windows','Actual Stata results for the static accident equation. All fits use 108 months and the same controls. The approximate intervals use a 1.96 multiplier.', ['1 month','4 months','8 months']],
- diagnose:['Which response addresses the problem?','Choose a case and then a response.', ['Omitted dynamics','Dependent errors','Policy feedback']],
+ diagnose:['Which response addresses the problem?','Name your target and the information you have. Choose a first action, then check the reasoning.', ['Case A','Case B','Case C','Case D']],
  cells:['Preschool access and employment','G marks eligibility. P marks the period after expansion. Use the comparison group’s three-point change to infer the missing rate under parallel trends.', ['Comparison, before','Comparison, after','Eligible, before','Eligible, after']],
  spending:['Does spending fall?','Assume a constant demand elasticity and hold other demand shifters fixed. The controlled estimate is −1.143. Unit elasticity remains compatible with the data.', 'Demand elasticity',-2,0,.05,-1],
  deny:['Compare denial probabilities','Actual Stata margins on 2,380 applications. Both models start at a payment ratio of 0.30.', ['0.30','0.40','0.50']]
@@ -239,7 +239,12 @@ function decisionDialog(kind,prompt){
   let body='';
   if(kind==='target')body=bar('All districts',4,6)+bar('Hiring districts',(2*v+6*(100-v))/100,6)+'<p>Only the hiring weights changed. The two averages agree when both groups have the same shares.</p>';
   if(kind==='se')body=bar('Standard error',[.2759147,.2769078,.2901597][v],.32)+'<p>'+['Only one slope is counted. This ignores the earlier fitting of controls.','Count the original four coefficients. That leaves 416 degrees of freedom.','Still use the full regression. Now allow unequal variance across independent districts.'][v]+'</p>';
-  if(kind==='cost')body='<h3>Net gain of '+(2.202592-v).toFixed(2)+' points</h3><p>Approximate interval from '+(.51-v).toFixed(2)+' to '+(3.90-v).toFixed(2)+'. '+(v<.51?'The whole interval is positive.':v>3.9?'Even the upper endpoint falls below cost.':'The interval includes zero net gain.')+'</p>';
+  if(kind==='cost'){
+   const net=2.202592-v,low=net-1.96*.865694,high=net+1.96*.865694;
+   const near=Math.min(Math.abs(low),Math.abs(high))<.005;
+   const digits=near?6:2;
+   body='<h3>Net gain of '+net.toFixed(2)+' points</h3><p>Approximate 95% interval from '+low.toFixed(digits)+' to '+high.toFixed(digits)+'. '+(low>0?'The whole interval is positive.':high<0?'Even the upper endpoint falls below cost.':'The interval includes zero net gain.')+(near?' The endpoint is within 0.005 points of zero. Rounding early would obscure this very small difference.':'')+'</p>';
+  }
   if(kind==='retail')body=bar('Levels',1.7627662*(v-30)/20,4,'%')+bar('Exponentiated log fit',100*(Math.pow(v/30,.037475)-1),4,'%')+'<p>A mean price comparison also requires the retransformation factor.</p>';
   if(kind==='real')body='<h3>Real spending changes by '+(100*(Math.pow(1.1,v-1)-1)).toFixed(2)+'%</h3><p>Divide the nominal multiplier by 1.10 to remove the price change. At a slope sum of one, real spending is unchanged.</p>';
   if(kind==='window'){
@@ -247,7 +252,7 @@ function decisionDialog(kind,prompt){
    body=bar('Standard error',se,.025)+'<p>Log coefficient 0.09545. Approximate interval ['+(.09545264-1.96*se).toFixed(4)+', '+(.09545264+1.96*se).toFixed(4)+']. The window changes which pairs contribute to uncertainty. It adds no predictors.</p>';
   }
   if(kind==='diagnose'){
-   body='<p>'+['Last month’s outcome still predicts the current residual.','The comparison and mean given the regressors are credible. Errors move together over time.','The policy responds to an unobserved cause of accidents.'][v]+'</p><div class="decision-controls">'+['Revise the mean','Revisit covariance','Seek a new design'].map((t,j)=>'<button data-action="'+j+'">'+t+'</button>').join('')+'</div><p role="status"></p>';
+   body='<p>'+['Forecast this month’s log accidents using information available through last month. Last month’s count helps predict the outcome and is missing from the forecast.','Estimate the original static policy slope. The error averages zero given the regressor path. Errors are correlated over nearby months.','Estimate the causal effect of a law. Adoption responds to an unobserved cause of accidents.','A persistent hidden hazard affects law adoption and accidents. Errors move together over time. You want the causal effect. Which problem comes first?'][v]+'</p><div class="decision-controls">'+['Revise the mean','Revisit covariance','Seek a new design'].map((t,j)=>'<button data-action="'+j+'">'+t+'</button>').join('')+'</div><p role="status"></p>';
   }
   if(kind==='cells'){
    const g=Math.floor(v/2),p=v%2;
@@ -256,12 +261,31 @@ function decisionDialog(kind,prompt){
   if(kind==='spending')body='<h3>Spending elasticity = '+(1+v).toFixed(2)+'</h3><p>A 1% price rise '+(v===-1?'leaves spending unchanged.':(v< -1?'reduces':'raises')+' spending by approximately '+Math.abs(1+v).toFixed(2)+'%.')+' The Anderson–Rubin test of unit elasticity gives p = 0.6914.</p>';
   if(kind==='deny')body=bar('Probit change',[0,6.08151,14.26352][v],16,' points')+bar('Logit change',[0,6.3580522,15.81108][v],16,' points')+'<p>Subtract probabilities within each fit. Comparing the raw slopes would compare different index scales.</p>';
   result.innerHTML=body;
-  result.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{result.querySelector('[role=status]').textContent=(+b.dataset.action===v?'Correct. ':'Try again. ')+['Check timing and the exogeneity of a new lag, then retest.','Account for dependence under a justified time-series approximation.','Changing a standard error cannot isolate the policy effect.'][v]});
+  result.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.action,correct=j===[0,1,2,2][v];
+   const why=['Forecasting. Use predictors known at the forecast date. Test the revised model on later months.','Static comparison. The stated mean remains valid. Keep the slope and allow for serial dependence in its uncertainty.','Identification. Look for comparable groups or policy variation unrelated to the hidden risk.','Identification comes first. Find credible policy variation and justify comparability. Then account for dependence in uncertainty.'][v];
+   const hint=['Changing predictors can change the question. What makes the original comparison valid or invalid?','A covariance estimate changes uncertainty. Can it restore missing information or remove selection?','Which fact here makes policy adoption depend on an unobserved cause?'][j];
+   result.querySelectorAll('[data-action]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+   result.querySelector('[role=status]').textContent=correct?'Correct. '+why:'Try again. '+hint;
+  });
  }
  if(range)range.oninput=()=>show(+range.value);
  modal.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>show(+b.dataset.choice));
  modal.querySelector('.experiment-close').onclick=()=>modal.close();
  modal.onclose=()=>{modal.remove();prior?.focus({preventScroll:true})};
- show(options?(['deny','window'].includes(kind)?1:0):start);
+ if(kind==='real'||kind==='cost'){
+  const launch=modal.querySelector('.decision-controls');
+  launch.hidden=true;launch.style.display='none';
+  const predict=document.createElement('div');
+  predict.className='prediction-choice';
+  const options=kind==='real'?['Falls','Stays fixed','Rises']:['Yes','No'];
+  predict.innerHTML='<p>'+(kind==='real'?'If only real income matters, what happens to real spending?':'If hiring costs one point, does the whole interval cover the cost?')+'</p>'+options.map((x,i)=>'<button data-predict="'+i+'">'+x+'</button>').join(' ');
+  result.before(predict);
+  predict.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   launch.hidden=false;launch.style.display='';
+   predict.textContent=(+b.dataset.predict===1?'Correct. ':'Reconsider. ')+(kind==='real'?'Real income stays fixed. The starting slope sum of one preserves real spending. Try another sum.':'The lower bound is below one. Try a different cost.');
+   show(start);
+  });
+ }else show(options?(['deny','window'].includes(kind)?1:0):start);
  modal.showModal();
 }

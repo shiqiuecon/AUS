@@ -118,7 +118,7 @@ Read the restriction at the top of the Stata output. The test uses the distance 
 
 ### 09. Compute uncertainty for the policy contrast
 
-Stata’s lincom reports a weighted sum of coefficients. In an interaction model one slope can depend on another variable.
+Stata uses a t reference for these 420 districts. The later 1.96 calculation uses the normal approximation.
 
 For a two-student reduction, the fitted change is minus two times the staffing slope. Its SE is twice the slope SE, because multiplying a random estimate by a constant multiplies its standard deviation by the constant's absolute value.
 
@@ -138,11 +138,13 @@ The lincom output supplies the contrast, SE and interval together. State that th
 
 ### 10. A linear contrast uses cross-coefficient covariance
 
-Combine coefficients in the units of the intended fitted comparison.
+Staffing and language share only. Robust contrast −1.046 points (SE 0.883). The technical example adds income and uses conventional uncertainty, giving −2.304 (SE 0.590).
 
-A linear contrast is a weighted sum of coefficients. Consider a fitted score comparison that reduces students per teacher by two and increases the English-learner share by five percentage points. Multiply the staffing slope by minus two and the language-share slope by five, then add them. This gives the fitted difference in score points.
+A linear contrast is a weighted sum of coefficients. Keep the previous model with just staffing and language share. Reduce students per teacher by two and increase the English learner share by five percentage points. Multiply the slopes by minus two and five, then add. The fitted score falls by about one point zero five.
 
-Both slopes come from the same districts. Their estimates can move together across samples. We measure that tendency by their covariance. In the formula, the weights are a and c. Here they are minus two and five. Squaring each weight gives four and twenty five. Multiply each variance by its squared weight. Then add the covariance term. Twice the product of the weights is minus twenty, so we subtract twenty times the covariance. Take the square root of the estimated variance to get the standard error of the contrast. Interpreting the contrast as a causal effect requires a separate argument.
+The two estimates can move together across samples. Their covariance measures that tendency. Multiply each estimated variance by its squared weight. Add twice the product of the weights times their covariance. Here twice the product is minus twenty.
+
+Take the square root for the standard error. With robust uncertainty we get about zero point eight eight. The separate example in the technical file also holds income fixed and uses conventional uncertainty. Check the regression before comparing results.
 
 Contrast \(\widehat\theta=ab_1+cb_2\). Here \(a=-2\) and \(c=5\).
 
@@ -168,7 +170,7 @@ Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -210,15 +212,19 @@ Use the reference distribution justified by the covariance assumptions.
 
 ### 15. Classical fit-loss F tests require matched models
 
-The models are nested if imposing the restrictions on model \(U\) gives model \(R\).
+Fit both models on 420 districts. Dropping language share and income imposes \(q=2\) restrictions. The unrestricted model fits \(p_U=4\) coefficients.
 
-How much fit do we lose if we impose both restrictions? Keep the outcome and the observations fixed. In our example, the sum of squared residuals rises from one hundred to one hundred and ten. Divide that increase of ten by two restrictions. This gives five in the numerator. The unrestricted model fits five coefficients to one hundred observations. That leaves ninety five degrees of freedom. The denominator is one hundred divided by ninety five. Divide five by that quantity to get an F statistic of four point seven five.
+Stay with the same four hundred and twenty districts. The restricted model leaves out language share and income. The unrestricted model includes both. How much does the sum of squared residuals rise when we remove them?
 
-The general formula uses q for the number of restrictions and p subscript U for all unrestricted coefficients, including the intercept. The classical F reference needs the conventional model assumptions. With unequal variance or dependence, use an appropriately estimated covariance and a justified joint test rather than treating a mechanical SSR calculation as universally valid.
+Subtract the unrestricted sum from the restricted sum. Divide by the number of restrictions, q, which is two. For the denominator, divide the unrestricted sum by its residual degrees of freedom. We fitted four coefficients including the intercept, leaving four hundred and sixteen degrees of freedom.
+
+Divide the two quantities. We recover the reported F statistic of about four hundred and sixty five point nine four. The exact classical reference assumes independent normal errors with zero mean and common variance given the inputs. If variances differ, use a robust joint test.
 
 \(F=\dfrac{(SSR_R-SSR_U)/q}{SSR_U/(n-p_U)}\)
 
-Example: \(F=\dfrac{(110-100)/2}{100/(100-5)}=4.75\)
+\(F=\dfrac{(144315.48-44540.73)/2}{44540.73/416}\approx465.94\)
+
+Exact classical F reference with independent, conditionally normal errors of zero mean and common variance. For unequal variances use a robust joint test.
 
 ### 16. School staffing: reproduce and explain
 
@@ -234,17 +240,21 @@ Add district income to the model with language share. Use the fitted slope to ca
 
 Use the change in the coefficient and the change in its standard error to answer different questions.
 
-The file has 420 districts. Score is measured in points and str in students per teacher. A reduction of two students per teacher has a fitted contrast of about +4.56 points in the short regression and +2.20 after adjustment for language composition. Both fits use the same districts, so the movement is a model change.
+On the same four hundred and twenty districts, reducing the ratio by two predicts a gain of four point five six points before adjustment and two point two zero after holding language share fixed. Adding income reduces the fitted gain to about zero point one four, with a robust standard error of zero point five eight.
 
-A suitable ministry statement reports these as adjusted or unadjusted associations. It explains that districts may differ in resources or learning needs that also affect teacher recruitment. A credible intervention comparison would need to address that source of staffing selection. The smaller adjusted estimate does not establish that all remaining selection has been removed.
-
-The income-adjusted gain is 0.137551 points with robust SE 0.580319 on 420 districts. It remains an adjusted association.
+Return to the model with language share alone. Suppose the gain were causal and hiring cost the equivalent of one score point. Would you recommend hiring? Consider the whole interval before you answer. Then name a reason why the causal assumption might fail.
 
 Original two-student fitted gains: +4.56 and +2.20 points.
 
 With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
+
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=17&v=8ffb108b48a8). Which gains would cover the cost?
+
+[Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
+
+**Practice:** Use the language-only adjustment and the 1.96 rule. Suppose hiring costs one point. If the fitted gain were causal, could we exclude a net loss? Give a decision before using the slider.
 
 ### 18. From finite-sample inference to large-sample reasoning
 
@@ -266,7 +276,11 @@ An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form 
 
 First calculate the estimate plus and minus 1.96 standard errors. For a zero null and a two-sided five-percent normal-reference test, check whether zero lies inside that same interval.
 
+[Practice Q05.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.1)
+
 **Practice:** An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form a 95% interval and test whether the population coefficient is zero.
+
+Now use 420 common districts. Removing language share and income from the four-coefficient model raises SSR from 44,540.73 to 144,315.48. Calculate the joint F statistic. Why are two separate tests different?
 
 ### 20. Confidence interval: explanation
 
@@ -284,6 +298,8 @@ Endpoints
 \([0.0648,\ 0.5352]\)
 
 Under the large-sample assumptions, reject zero at 5%. The decision still depends on what these units mean.
+
+For the separate school test, \(F(2,416)\approx465.94\). Test the two restrictions together.
 
 ### 21. A rejection is not an effect-size statement
 
@@ -407,9 +423,9 @@ Two-student gain and robust standard error
 Test a gain of one point
 \(t=\frac{2.202592-1}{0.865694}\approx1.39\)
 
-Approximate 95% interval \([0.51,3.90]\). Can we exclude a gain below cost?
+Normal approximation  \(2.202592\pm1.96(0.865694)\). Compare at full precision before rounding.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=30&v=d598c25e2a4c). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=30&v=8ffb108b48a8). Which gains would cover the cost?
 
 ## Worked example · Is the effect necessarily large?
 
@@ -419,4 +435,4 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=8ffb108b48a8&study=793724b56495#example)

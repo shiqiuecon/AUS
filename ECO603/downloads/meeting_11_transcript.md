@@ -164,7 +164,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=d598c25e2a4c). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=8ffb108b48a8). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Can a long series reveal the slope?
 
@@ -184,27 +184,33 @@ Assume the law of large numbers holds for these sample moments.
 
 The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=d598c25e2a4c). When will more months help you learn the slope?
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=8ffb108b48a8). When will more months help you learn the slope?
+
+**Practice:** For two months with variance 1 each and covariance 0.5, what is the variance of their average? Count both orders of the pair.
+
+**Explanation:** \((1+1+2(0.5))/4=0.75\). Independence would give 0.50.
 
 ### 13. Which months contribute to uncertainty?
 
 Let \(h\) count months between observations. Assume a joint central limit theorem for the relevant averages and a finite sum of absolute autocovariances.
 
-How much information does another month add? Subtract the population mean from the input, then multiply by the error. Call this month's contribution small s. Let Q be the input variance and T the number of months.
+Subtract the population mean from the input and multiply by the error. Call this month's contribution small s. Let Q be input variance and T the number of months.
 
-The long run variance, capital S, includes the variance of one contribution and its covariances with earlier ones. The gap in months is h. Each pair enters twice. If contributions are independent across months, the extra terms vanish. Otherwise they can raise or lower uncertainty.
+The long run variance, capital S, counts the variance of one contribution plus twice the sum of its covariances with earlier contributions. The gap in months is h. Why twice? Each pair enters in both orders.
 
-Suppose the absolute values of these covariances have a finite sum and the time series central limit theorem applies to the relevant averages. Multiply the slope error by the square root of T. Its distribution approaches a normal distribution with variance capital S divided by Q squared. In Week Thirteen we estimate that uncertainty. A regression with a trend or policy break needs its own justification.
+Try a variance of one, a covariance of point two for adjacent months and zero at all longer gaps. What is S? One plus twice point two gives one point four. Adjacent months carry some of the same news.
+
+Assume the absolute covariances have a finite sum and a time series central limit theorem applies. Multiply the slope error by the square root of T. Its distribution approaches a normal distribution with variance S divided by Q squared. A regression with a trend or policy break needs a separate argument.
 
 Monthly contribution \(s_t=(X_t-E[X_t])u_t\). Write \(Q=\operatorname{Var}(X_t)\).
 
-Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{Cov}(s_t,s_{t-h})\)
+Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{Cov}(s_t,s_{t-h})\) For variance 1 and only adjacent covariance 0.2, \(S=1+2(0.2)=1.4\).
 
 \(\sqrt{T}(\widehat\beta-\beta)\xrightarrow{d}N(0,S/Q^2)\)
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=d598c25e2a4c). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=8ffb108b48a8). Raise persistence and then increase the number of months.
 
 ### 14. Dynamic completeness is a conditional-mean claim
 
@@ -236,7 +242,7 @@ Mean unpredictability, zero autocovariance and a diagnostic test result are dist
 
 ### 16. Fit a dynamic conditional mean in the same monthly data
 
-Which month disappears when last month’s outcome becomes a predictor?
+Start with the persistence block in lab_10.do. Both equations include lagged log accidents. Reimport traffic.csv and declare the monthly date.
 
 Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output.
 
@@ -246,9 +252,9 @@ Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do w
 
 A lagged outcome requires an earlier observation.
 
-Both accident models use the same one hundred and seven months and a four month covariance window. The lag coefficient falls from about zero point six eight to zero point three three when we also hold unemployment, laws and weekend counts fixed. Changing the predictors changes the comparison.
+Both accident models use the same one hundred and seven months and four month covariance window. The lag coefficient falls from about zero point six eight to zero point three three when we also hold unemployment, laws and weekend counts fixed.
 
-Can yesterday's outcome be unrelated to today's error? Yes, if today's error averages to zero given the past. Persistent omitted shocks can break that argument. Revising the standard error alone cannot restore it. Neither fitted coefficient proves stationarity.
+Locally, one percent more accidents last month corresponds to about zero point three three percent more in this month's exponentiated fit. That is a conditional comparison. If persistent shocks are missing, last month's outcome may be correlated with this month's error. Changing the standard error cannot solve that problem. Neither fitted coefficient proves stationarity.
 
 February 1981 through December 1989: 107 months.
 
@@ -342,4 +348,4 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=8ffb108b48a8&study=793724b56495#example)

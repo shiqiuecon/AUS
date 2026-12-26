@@ -52,7 +52,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=d598c25e2a4c). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=8ffb108b48a8). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -86,7 +86,7 @@ The graph uses 300 Stata-generated replications at each sample size, 100 and 1,0
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=d598c25e2a4c). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=8ffb108b48a8). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
@@ -95,6 +95,10 @@ A small SE can accompany substantial omitted-variable bias.
 In the simulated sample of four thousand observations, the short slope is about one point five two. Its standard error is only zero point zero one four. The controlled slope is about one. Notice how precisely the short regression estimates a quantity far from the direct effect.
 
 Do not interpret the small SE as evidence against the omitted-variable explanation. The SE concerns sampling variation under the fitted comparison. The known population model tells us the comparison targets a different value when ability is omitted. A real application needs a substantive design argument because its true coefficient is not available for this check.
+
+**Practice:** A fair coin share has standard deviation 0.05 at 100 independent tosses. What happens at 400? Explain using the square root before applying the idea to a slope.
+
+**Explanation:** The denominator doubles. The standard deviation halves to 0.025.
 
 ```text
 . regress y x, vce(robust)
@@ -122,7 +126,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=d598c25e2a4c). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=8ffb108b48a8). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
@@ -158,11 +162,23 @@ Conventional auxiliary statistic: \(LM=nR^2_{aux}\xrightarrow{d}\chi_q^2\).
 
 ### 12. Compare sample size and precision in the district data
 
-Run subset_setup.do first. It marks the 105 districts with small_sample equal to one.
+Run subset_setup.do once for each draw. Keep the marked data in memory.
 
-Use the supplied sample setup to select the same one hundred and five districts. Regress score on staffing and language share with robust standard errors. Repeat with all four hundred and twenty districts. Divide the smaller sample's standard error by the larger sample's. Must the ratio be two? Try a different seed. What changes besides sample size?
+Run the subset setup once. It marks one hundred and five districts. Keep those data in memory. Record their identifiers. Fit the regression on the marked districts and save the robust standard error for staffing. Then fit the same equation on all four hundred and twenty.
 
-**Practice:** Run subset_setup.do first. It draws one uniform number per original row with seed 6032711, sorts by draw and ID and marks the first 105 rows. Use overleaf_technical.do to fit score on str and el for a fixed random 105-district subset and all 420 districts. Independently reproduce both robust fits. Compare sample sizes, staffing variation, coefficients and standard errors. Does the observed SE ratio have to equal two? Divide the smaller sample SE by the full SE. Repeat with a different seed.
+Divide the first standard error by the second. Must this ratio equal two? Change the seed in a copy of the setup and repeat both fits. Check that the selected districts change and the full fit stays the same. Open the technical reference only afterwards. It restores the original draw.
+
+regress score str el if small_sample==1, vce(robust)
+
+scalar se105 = _se[str]
+
+regress score str el, vce(robust)
+
+display se105 / _se[str]
+
+[Practice Q06.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=6&q=06.2)
+
+**Practice:** Record the selected IDs and compare staffing variation. Fit both models below. Change the seed in a copy of the setup and repeat from the original CSV order. Check the IDs change and the full fit stays fixed. Consult the technical reference last.
 
 ### 13. Compare sample size and precision in the district data: explanation
 
@@ -201,21 +217,21 @@ Now use the sample mean plus one divided by n. Its repeated-sample mean is mu pl
 
 \(\widetilde\mu_n=\overline Y_n+1/n\): bias \(=1/n\), but \(\widetilde\mu_n\xrightarrow{p}\mu\).
 
-### 15. More data, same bias
+### 15. More data, wrong limit
 
 Place the target and the limiting value on a number line. Which gap remains as the sample grows?
 
-An estimator converges to 1.4 while the causal target is 1.0. What happens to the bias problem as n grows?
+Put one on the number line as the causal target. Suppose the estimator converges in probability to one point four. Is it consistent for our target? How far away is the limit? Think about whether this information alone gives you the average estimate over repeated samples.
 
-Compare where each distribution is centered, then compare its spread. A narrower distribution can still concentrate on the wrong target.
+[Practice Q06.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=6&q=06.1)
 
-**Practice:** An estimator converges to 1.4 while the causal target is 1.0. What happens to the bias problem as n grows?
+**Practice:** An estimator converges in probability to 1.4. Is it consistent for the causal target of 1? Find the limiting gap. Can we infer its expected bias from that limit alone?
 
-### 16. More data, same bias: explanation
+### 16. More data, wrong limit: explanation
 
 More observations can narrow the spread around the wrong target.
 
-Imagine putting a mark at one, the true effect. As the sample grows, the estimates crowd around one point four. The gap of four tenths stays. We call this estimator inconsistent for the target because it settles at the wrong value.
+The estimates crowd around one point four. The limit exceeds the target by four tenths, so this estimator is inconsistent for one. Bias asks a different question. It compares the expected estimate at a given sample size with the target. A probability limit alone cannot tell us that expectation.
 
 Causal target
 \(\beta=1\)
@@ -226,7 +242,7 @@ Limit of the estimator
 Persistent gap
 \(1.4-1=0.4\)
 
-The estimator is inconsistent for the causal target. More observations can make a wrong estimate look precise.
+Inconsistent for 1. Expected bias requires the sampling expectation at a given sample size.
 
 ### 17. The OLS large-sample argument separates a stable denominator from random scores
 
@@ -272,4 +288,4 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=8ffb108b48a8&study=793724b56495#example)

@@ -1,8 +1,8 @@
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url} from './common.mjs?v=fa386f321f8c';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=b02d91cd91ad';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=6eefe078d190';
-import {openExperiment} from './experiment-view.mjs?v=7f22adac1fe9';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=e3d432ac42cc';
+import {openExperiment} from './experiment-view.mjs?v=d9cd7b20ea01';
 import {bindPlotControls,plotAction} from './plot-controls.mjs?v=f22f0181daf9';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
@@ -105,16 +105,24 @@ function paintSpokenHighlights(clip,part,latest){
  if(point&&highlights){document.querySelectorAll('.point-current').forEach(n=>n.classList.remove('point-current'));document.querySelectorAll('#slide-body .concept-line')[point.part]?.classList.add('point-current');}
  document.querySelectorAll('.spoken-row').forEach(n=>n.classList.remove('spoken-row'));
  const row=latest.find(ev=>ev.target==='row'&&ev.time>=clip.cues[part].time-.03);
+ if(point&&highlights&&following)followPart(document.querySelector('.point-current'));
  if(row&&point&&point.time>row.time)return;
- if(row&&highlights)document.querySelectorAll('.stata-row').forEach(n=>{if(n.textContent.trim().startsWith(row.row))n.classList.add('spoken-row');});
+ if(row&&highlights)document.querySelectorAll('.stata-row').forEach(n=>{if((n.dataset.original||n.textContent).trim().startsWith(row.row)){n.classList.add('spoken-row');if(following)followPart(n);}});
+}
+function followPart(el){
+ if(!el||innerWidth<=720||!reading||Number($('#zoom').value)>1)return;
+ const area=$('#slide-viewport'),a=area.getBoundingClientRect(),r=el.getBoundingClientRect();
+ if(r.bottom>a.bottom-5||r.top<a.top)area.scrollTop+=r.top-a.top-25;
 }
 function finishAudioSlide(){
  if(finishing||!reading)return;finishing=true;
- const practice=!!current().exercise;stopReading();
+ const practice=!!current().exercise;
+ if(practice&&following)followPart($('#slide-exercise'));
+ stopReading();
  if(practice){$('#reading-status').textContent=practiceStatus();}
  else if(index<routeEnd()&&$('#auto-advance').checked){
   goTo(index+1,false);
-  if(current().exercise)$('#reading-status').textContent='Practice: take time to work through the question.';
+  if(current().exercise&&!current().practiceCode)$('#reading-status').textContent='Practice: take time to work through the question.';
   else startAudio();
  }else if(index===routeEnd()){ended=true;stopReading();$('#reading-status').textContent=`End of ${routeName().toLowerCase()}`;}
  finishing=false;
@@ -171,12 +179,53 @@ function updateGraph(transition){
  const out=$('#control-value');
  if(out)out.textContent=s.kind==='chart'?(s.graph.scenario==='sampling'?`n = ${value<.5?100:1000}`:s.graph.scenario==='panel'?`State ${[...new Set(data.datasets.panel.map(r=>r.state))][value]}`:String(value)):s.kind==='fit'?`Slope ${Number(value).toFixed(2)}`:s.kind==='residual'?`District ${value}`:s.kind==='arsim'?`Persistence ${Number(value).toFixed(2)}`:`L = ${value}`;
 }
+// Keep exact source lines for narrated row cues. The dialog preserves all columns.
+function renderStata(box,s){
+ const rows=s.output.split('\n');
+ const keep=rows.filter(line=>line.trim()&&!/^[-+ ]+$/.test(line));
+ const compact=keep.filter(line=>!/^\s*\(\s*\d+\)\s+\d+\.month\s*=/.test(line));
+ const table=compact.map(line=>{
+  let shown=line.trimEnd();
+  if(/^\s*(?:Number of obs|Expression|Note:|H0:)/.test(line))shown=line.trim().replace(/ +/g,' ');
+  if(line.includes('|')&&/\s+\[95% conf\. interval\]/.test(line))shown=line.split('[95%')[0].trimEnd();
+  const fit=line.match(/^(.*?\|\s+[-.\d]+\s+[-.\d]+\s+[-.\d]+\s+[-.\d]+)\s+[-.\d]+\s+[-.\d]+\s*$/);
+  if(fit)shown=fit[1];
+  if(key==='14'&&index===47&&/Note:|default because|identified\./.test(line))return '';
+  if(/^\s*\|\s*$/.test(line))return '';
+  return '<span class="stata-row" data-original="'+e(line.trim())+'">'+e(shown)+'</span>';
+ }).join('');
+ const headline={
+  '08_05':'BP · 2 slopes · statistic 29.50',
+  '08_06':'White · 5 slopes · statistic 42.46',
+  '13_03':'ARCH(1) · p = 0.554',
+  '14_48':'Test −1    ·    estimate −1.143    ·    p = 0.6914',
+  '15_09':'Probit +6.08 points    ·    Logit +6.36 points'
+ }[key+'_'+String(index+1).padStart(2,'0')];
+ box.innerHTML='<div class="output-head"><b>'+(headline||'Stata · selected lines')+'</b><button type="button">Expand output</button></div><pre class="stata key-output" tabindex="0" aria-label="Selected Stata results">'+table+'</pre>'+(s.output_note?'<p class="graph-caption">'+e(s.output_note)+'</p>':'');
+ const opener=box.querySelector('button');
+ opener.onclick=()=>{
+  stopReading();
+  const dlg=document.createElement('dialog');
+  dlg.className='output-dialog';dlg.setAttribute('aria-label','Stata output');
+  dlg.innerHTML='<div class="dialog-head"><h2>Stata output</h2><button>Close</button></div><pre tabindex="0">'+e(s.output)+'</pre><p>'+e(s.output_note||'')+'</p><a href="'+url('downloads/meeting_'+key+'_output.txt?v='+data.revision)+'">Complete numerical output for this week</a>';
+  document.body.append(dlg);dlg.querySelector('button').onclick=()=>dlg.close();
+  dlg.onclose=()=>{dlg.remove();opener.focus({preventScroll:true})};dlg.showModal();
+ };
+}
 function showVisual(){
  const s=current(),visual=$('#visual'),activity=data.activities?.[key]?.[index+1];
  dagExplorer?.dispose();dagExplorer=null;paintPlotControl=null;
- if(s.kind==='output')visual.innerHTML=`<pre class="stata" tabindex="0" aria-label="Actual Stata output">${s.output.split("\n").map(line=>`<span class="stata-row">${e(line)}</span>`).join("")}</pre>${s.output_note?`<p class="graph-caption">${e(s.output_note)}</p>`:''}`;
+ if(s.kind==='output')renderStata(visual,s);
  else if(!graphKinds.has(s.kind))visual.innerHTML='';
  else buildGraph(s,visual);
+ if(s.deferPlot){
+  const hidden=[...visual.children];
+  hidden.forEach(el=>el.style.display='none');
+  const reveal=document.createElement('button');
+  reveal.type='button';reveal.className='activity-button';reveal.textContent='Show the first stage after predicting';
+  reveal.onclick=()=>{stopReading();hidden.forEach(el=>el.style.display='');reveal.remove();fitSlide()};
+  visual.append(reveal);
+ }
  if(activity){
   const button=document.createElement('button');
   button.type='button';button.className='activity-button';button.textContent=activity.label;
@@ -299,6 +348,30 @@ function render(){
  $('#script').querySelectorAll('.script-paragraph').forEach((b,j)=>b.onclick=()=>{focusParagraph(j);if(voiceMode()){seekAudio(current().narration.cues[j].time);startAudio();}else if(reading)scheduleReading();});
  $('#slide-body').innerHTML=s.body.length?`<div class="concept-lines">${s.body.map((b,j)=>`<div class="concept-line" data-part="${j+1}">${e(b)}</div>`).join('')}</div>`:'';
  $('#slide-exercise').innerHTML=s.exercise?`<div class="exercise"><h3>Try it before revealing</h3><p>${e(s.exercise)}</p>${s.answer?`<details><summary>Reveal explanation</summary><p>${e(s.answer)}</p></details>`:''}</div>`:'';
+ const exercise=$('#slide-exercise .exercise');
+ const shortcut=document.querySelector('#go-decision');
+ if(shortcut)shortcut.remove();
+ if(exercise){
+  const jump=document.createElement('button');
+  jump.type='button';jump.id='go-decision';jump.textContent='Try it';
+  jump.onclick=()=>{stopReading();exercise.scrollIntoView({block:'nearest'});exercise.tabIndex=-1;exercise.focus({preventScroll:true})};
+  $('.lesson-route').append(jump);
+ }
+ if(exercise&&s.practiceCode){
+  const a=document.createElement('a');a.className='go-practice';
+  a.href=url('practice.html?week='+Number(key)+'&q='+s.practiceCode+'&v='+data.revision);
+  a.textContent='Open Q'+s.practiceCode+' in practice';exercise.append(a);
+ }
+ if(s.jump){
+  const go=document.createElement('button');go.textContent='Go to the appendix check';
+  go.onclick=()=>goTo(s.jump-1);exercise.append(go);
+ }
+ if(s.splitCheck){
+  const form=document.createElement('form');form.className='split-check';
+  form.innerHTML='<label>Fit on <select required><option value="">Select rows</option><option>All rows</option><option>training == 1</option><option>training == 0</option></select></label> <label>Test rows <input type="number" min="0" max="420" required></label> <button>Check split</button><p role="status"></p>';
+  form.onsubmit=ev=>{ev.preventDefault();form.querySelector('[role=status]').textContent=form.querySelector('select').value==='training == 1'&&form.querySelector('input').valueAsNumber===140?'Correct. Check e(sample) against training before calculating the held-out error.':'Check the training indicator and count the rows excluded from estimation. Leave those rows untouched during tuning.'};
+  exercise.append(form);
+ }
  const position=index-routeStart()+1,count=routeEnd()-routeStart()+1;
  $('#route-label').textContent=s.appendix||routeName();
  $('#appendix-toggle').textContent=inAppendix()?'Back to core':'Open appendix';
@@ -326,10 +399,13 @@ function render(){
 function fitSlide(){
  const view=$('#slide-viewport'),slide=view.querySelector('.slide'),z=Number($('#zoom').value),mobile=innerWidth<=720;
  slide.style.zoom='1';slide.style.width=`${view.clientWidth-6}px`;slide.style.marginLeft='0';
- const available=Math.max(300,innerHeight-355),natural=slide.scrollHeight;
- const readable=dagExplorer ? .85 : 0;
- const fit=mobile?1:Math.max(readable,Math.min(1,available/natural)),scale=fit*z;
- slide.style.zoom=String(scale);slide.style.marginLeft=z===1?`${Math.max(0,(view.clientWidth-(view.clientWidth-6)*scale)/2/scale)}px`:'0';
+ const available=Math.max(285,innerHeight-Math.max(0,view.getBoundingClientRect().top)-$('.lesson-player').offsetHeight-21);
+ if(!mobile)document.querySelector('.workspace').style.setProperty('--room',available+'px');
+ // Use horizontal room before shrinking text. Allow local scrolling on long tasks.
+ const floor=current().kind==='output' ? .86 : dagExplorer ? .85 : .79;
+ const fit=mobile?1:Math.max(floor,Math.min(1,available/Math.max(1,slide.scrollHeight)));
+ slide.style.width=(view.clientWidth-7)/fit+'px';
+ slide.style.zoom=String(fit*z);
  view.classList.toggle('slide-zoomed',z>1);view.dataset.fitScale=String(fit);
 }
 function goTo(n,focus=true){ended=false;stopReading();index=Math.max(0,Math.min(lesson.slides.length-1,n));render();if(focus)$('#slide-title').focus({preventScroll:true});}

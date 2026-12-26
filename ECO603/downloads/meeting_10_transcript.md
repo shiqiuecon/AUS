@@ -44,19 +44,21 @@ Example: \(110/1.25=88\), compared with base-period real income \(100\).
 
 Choose an index suited to the economic quantity and state the base year.
 
-**Practice:** Nominal income is 110 and the base-100 price index is 125. What is real income?
+[Practice Q10.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=10&q=10.2)
 
-**Explanation:** 110 divided by 1.25 is 88, in base-period monetary units.
+**Practice:** First convert 110 at a price index of 125 to base-period income. Then try a different case. Nominal income and all prices rise 10% together. If spending in real terms depends only on purchasing power, predict real and nominal spending.
+
+**Explanation:** The first answer is 110 divided by 1.25, or 88. In the second case purchasing power stays fixed. Real spending is unchanged, so nominal spending rises 10%.
 
 ### 04. A nominal-real restriction is a testable statement about coefficients
 
 If nominal income \(W\) and prices \(P\) rise 10% together, what must nominal spending \(C\) do to preserve real spending? Here \(P=I/100\).
 
-Suppose nominal income and every price rise by ten percent. Purchasing power stays fixed. If real spending depends only on real income, nominal spending should also rise by ten percent, holding other factors fixed. What does that predict about the slopes?
+Suppose nominal income and every price rise by ten percent. Pause before opening the activity. Predict the change in purchasing power. If real spending depends only on real income, what should happen to nominal spending?
 
-Let C be nominal spending, W nominal income and P the price index divided by one hundred. Divide both amounts by P. Expand each log ratio as a difference and move log P to the right. The two slopes are beta and one minus beta.
+Let C be nominal spending, W nominal income and P the price index divided by one hundred. Divide both amounts by P. Expand each log ratio as a difference and move log P to the right. The slopes are beta and one minus beta.
 
-Fit a model with separate slopes. Our theory predicts that they sum to one. Test their sum using the covariance between them. Failure to reject leaves the model plausible. It cannot establish why households behave as they do.
+Fit a model with separate slopes and test whether they sum to one. Under that restriction nominal spending rises ten percent and real spending stays fixed. Use the covariance between the estimates in the test.
 
 \(\log(C/P)=a+\beta\log(W/P)+u\).
 
@@ -64,7 +66,7 @@ Fit a model with separate slopes. Our theory predicts that they sum to one. Test
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=d598c25e2a4c). Move nominal income and prices together.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=8ffb108b48a8). Predict the change in real spending first. Then vary the sum of the two slopes.
 
 ### 05. A trend is a gradual time pattern
 
@@ -105,6 +107,10 @@ The belt-law coefficient compares months with the law in force to months without
 The month indicator \(M_{mt}\) equals one in month \(m\). January is the reference month.
 
 Uppercase \(U_t\) denotes unemployment. Lowercase \(u_t\) denotes the regression error.
+
+[Practice Q10.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=10&q=10.1)
+
+**Practice:** Before reading the law estimates, choose a trend for accidents without the law. What pre-law evidence would make you change it?
 
 ### 08. Inspect the calendar-only regression
 
@@ -190,7 +196,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -300,4 +306,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=8ffb108b48a8&study=793724b56495#example)

@@ -123,9 +123,13 @@ For binary \(X\in\{0,1\}\), with an intercept and both groups present, \(b_1=\ov
 
 The normal equations give two checks on the best line. Each derivative measures how loss changes as one coefficient moves.
 
-Let S be the sum of squared residuals from a proposed intercept b zero and slope b one. A derivative measures how this criterion responds to a very small change in one coefficient, holding the other fixed. A first-order condition sets that derivative to zero at its minimum. Differentiating with respect to the intercept gives a zero sum of residuals. Differentiating with respect to the slope gives a zero sum of X times the residual.
+Let S be the sum of squared residuals. A derivative measures how this loss changes as one coefficient moves slightly, holding the other fixed. At the minimum each derivative is zero.
 
-The first condition implies that the fitted line passes through the sample means. Substitute that intercept into the second condition to obtain the displayed slope: the sum of centred X times centred Y divided by the sum of squared centred X. Positive variation in X makes the solution unique. These normal equations are mechanical properties of OLS with an intercept. They do not establish that the regressor is unrelated to the population error.
+Differentiating with respect to the intercept gives a zero sum of residuals. Differentiating with respect to the slope gives a zero sum of X times the residual. The first condition implies the line passes through the sample means.
+
+Substitute that intercept into each residual. We get centred Y minus the slope times centred X. Because the residuals sum to zero, we can subtract the mean of X from every X in the second condition.
+
+Move the slope term to the other side and divide by the sum of squared deviations of X. We need variation in X for this division. These two checks describe how we fitted the line. They cannot establish a causal effect.
 
 Loss
 \(S(b_0,b_1)=\sum_i(Y_i-b_0-b_1 X_i)^2\)
@@ -138,6 +142,8 @@ Slope condition
 
 Intercept
 \(b_0=\overline Y-b_1\overline X\)
+
+Substitution  \(0=\sum_i (X_i-\bar X)[(Y_i-\bar Y)-b_1(X_i-\bar X)]\)
 
 Slope
 \(b_1=\dfrac{\sum_i(X_i-\overline X)(Y_i-\overline Y)}{\sum_i(X_i-\overline X)^2}\)
@@ -154,7 +160,7 @@ Plug each ratio into your line and subtract the fitted score from the observed s
 
 **Practice:** Find the slope, intercept, fitted scores and residuals for X=(18,20,22) and Y=(680,670,650).
 
-**Explanation:** \(b_1\)=−7.5 and \(b_0\)=816⅔. Fitted scores are 681⅔, 666⅔ and 651⅔. Residuals are −1⅔, +3⅓ and −1⅔, which sum to zero. Small differences from rounding are acceptable.
+**Explanation:** \(\bar X=20\), \(\bar Y=666\tfrac23\). The centred cross-products sum to \(-60\), the squared deviations of X to \(8\). Hence \(b_1=-60/8=-7.5\). \(b_0=816\tfrac23\). Fitted scores are 681⅔, 666⅔ and 651⅔. Residuals are −1⅔, +3⅓ and −1⅔. They sum to zero.
 
 ### 10. Zero conditional mean is stronger than zero covariance
 
@@ -255,11 +261,11 @@ Compare the fitted difference with the four-point causal effect in our construct
 
 ### 15. Logs provide a second measurement scale for a simple regression
 
-The same dollar gain can represent different percentage gains.
+The natural logarithm reverses exponentiation with base \(e\approx2.718\).
 
-What if the same increase in income matters more for an inexpensive product? For a positive price, its natural logarithm is the power to which we raise the number e to get that price. Exponentiation reverses the operation.
+For a positive price, its natural logarithm is the power to which we raise the number e, about two point seven one eight, to recover the price. Exponentiation reverses that step.
 
-A difference in logs is the log of a ratio. If fitted log price rises by one tenth, the fitted price on the original scale is multiplied by about one point one zero five two. That is a rise of ten point five two percent. In Week Seven we ask when this comparison also describes average prices.
+A difference in logs is the log of a ratio. If fitted log price rises by one tenth, the fitted price on the original scale is multiplied by about one point one zero five two. That is a rise of ten point five two percent. In Week Seven we ask when this comparison also describes average prices. Before leaving this lesson, try the second practice question. Predict what changing the units will do to the slope before running the regression.
 
 For positive prices, \(d=\log P_1-\log P_0=\log(P_1/P_0)\).
 
@@ -268,6 +274,10 @@ If \(d=0.10\), then \(P_1/P_0=\exp(0.10)\approx1.1052\).
 Percentage change in the exponentiated fit \(=100[\exp(d)-1]\approx10.52\%\).
 
 Week 7 asks when this also describes the arithmetic mean.
+
+[Practice Q02.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=2&q=02.2)
+
+**Practice:** Predict the effect of measuring staffing in tens. Use the Stata check in the first two appendix slides or work the linked question once.
 
 ## Appendix
 
@@ -282,6 +292,8 @@ Estimate score on str with an intercept using schools.csv. Verify that the resid
 State the assumptions and units alongside the calculation.
 
 **Practice:** Estimate score on str with an intercept using schools.csv. Verify that the residual sum and staffing-residual cross-product are approximately zero, reconstruct SST and SSR, and recover R squared. Explain why these numerical identities do not establish exogeneity.
+
+Before refitting with staffing in tens of students per teacher, predict what changes. Verify the slope, fitted scores and fit measure.
 
 ### 17. Check the normal equations and fit decomposition: explanation
 
@@ -301,4 +313,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=8ffb108b48a8&study=793724b56495#example)

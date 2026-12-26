@@ -70,7 +70,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -154,13 +154,13 @@ Define the model and testing assumptions before turning a descriptive statistic 
 
 As in Week 6, the Lagrange multiplier (LM) test uses an auxiliary fit. \(v_t\) is its unexplained remainder.
 
-Fit the accident equation and save its residuals. The Breusch–Godfrey test, or B G, uses a supporting regression. Predict the current residual from the original regressors and q lags of the residual. Keep the original regressors because the residuals came from that estimated model. In the displayed equation, the X term stands for the sum of those original regressor terms.
+Fit the accident equation and save the residuals. Predict the current residual from the original inputs and q lags of the residual. Read X prime gamma as a weighted sum. Multiply each original input by its supporting coefficient and add the products.
 
-The null says all q residual-lag coefficients are zero. In the conventional L M version, multiply the supporting regression's R squared by its sample size. Under the stated reference conditions, compare the result with chi squared with q degrees of freedom.
+The null says all q residual lag coefficients are zero. The conventional large sample test multiplies the supporting regression's R squared by its sample size. Under the stated conditions the reference is chi squared with q degrees of freedom.
 
-When reporting the test, say which lag orders you used and how the software handles the initial dates. A rejection suggests that the specified residual lags still carry information. Decide whether that evidence points to a change in the mean, a dependence-aware covariance estimate, or further investigation.
+When reporting the test, give the lag order and explain how the initial dates were handled. A rejection tells us those residual lags carry information. Our next step depends on the question we are trying to answer.
 
-\(\widehat u_t=X_t\prime\gamma+\sum_{j=1}^q\rho_j\widehat u_{t-j}+v_t\).
+\(\widehat u_t=X_t^\prime\gamma+\sum_{j=1}^q\rho_j\widehat u_{t-j}+v_t\).
 
 Under \(H_0\colon \rho_1=\cdots=\rho_q=0\), the conventional LM test uses a large-sample \(\chi_q^2\) reference distribution.
 
@@ -202,19 +202,27 @@ Breusch–Godfrey LM test for autocorrelation
 
 Record the residual pattern and the formal test results separately.
 
-Use the traffic data to reproduce the static model and the residual checks. Report the Durbin Watson statistic and the two Breusch Godfrey tests. Explain what one lag and four lags mean in monthly data. Which decisions would require more information than these tests provide?
+Reproduce the static accident model. Record the Durbin Watson statistic and the Breusch Godfrey tests for one and four months. What do they tell us about the residuals?
 
-Return to the eleven seasonal indicators. Keep the same equation and observations. Test the indicators together using the four month covariance window. Does the earlier conclusion about seasonality survive?
+Now consider three jobs. Forecast this month's accidents using information through last month. Estimate a static slope when only the errors are dependent. Assess the effect of a law adopted in response to a hidden risk. For each, write the target and your first action.
 
-**Practice:** Reproduce the diagnostics block in overleaf_technical.do using traffic.csv. Report the DW statistic and BG tests at lag orders one and four. Explain the nulls, why four months are not four quarters, and why a diagnostic result does not by itself identify a policy effect. Decide whether to revise the mean, the covariance or the policy comparison in Q12.1. Repeat the joint test of the eleven month indicators using a four-month window.
+Finally test the eleven month indicators together. Keep all one hundred and eight months and use a four month covariance window. Does the earlier seasonal conclusion survive?
+
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=13&v=8ffb108b48a8). Give the target and available information first. Which action follows?
+
+[Practice Q12.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=12&q=12.1)
+
+**Practice:** Report the monthly residual tests. Decide separately how to improve a one-step forecast, estimate a valid static slope with dependent errors and evaluate a law responding to hidden risk. Retest all eleven month indicators on 108 months with a four-month window.
 
 ### 14. Reproduce and interpret dated residual diagnostics: explanation
 
-The joint seasonal test still rejects at 5% on the same 108 months with Newey–West inference. What else do the residuals tell us?
+Seasonal test on 108 months. F(11, 91) falls from 10.29 to 7.58 with a four-month covariance window. Both reject at 5%.
 
-In the static accident equation the Durbin Watson statistic is about one point two. Both the one month and four month tests reject no serial correlation at five percent. What should we do next?
+The Durbin Watson statistic is about one point two. Both the one month and four month tests reject no serial correlation at five percent. Those results alone cannot tell us what to change.
 
-If yesterday's outcome still predicts the error, investigate the mean equation and the timing of any new predictor. If the comparison is valid and only the uncertainty calculation is wrong, account for dependence across months. If policy responds to a hidden cause of accidents, we need a new identification strategy. The tests alone cannot choose among these explanations.
+For a forecast, include useful information available by last month. For a static slope, the error may average to zero given the input history even when errors move together. Keep that equation and adjust uncertainty for dependence. If policy responds to a hidden cause of accidents, find a more credible comparison first.
+
+The seasonal test gives an F statistic of seven point five eight with the four month window. We still reject the joint seasonal null.
 
 Durbin–Watson: \(1.200475\), a descriptive residual check here.
 
@@ -222,9 +230,9 @@ BG(1): \(H_0:\rho_1=0\). \(\chi^2=13.010\), \(p=0.0003\).
 
 BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
-Predictable mean, dependent errors and endogenous policy call for different responses.
+Name the goal first. Forecast from available history, report a static slope or identify a change caused by policy.
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=d598c25e2a4c). First identify the source of the problem.
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=8ffb108b48a8). First identify the source of the problem.
 
 ### 15. Choose an action that addresses the actual problem
 
@@ -316,4 +324,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=8ffb108b48a8&study=793724b56495#example)

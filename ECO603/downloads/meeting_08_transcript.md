@@ -62,17 +62,19 @@ Gold: average squared residual within each of five language-share ranges.
 
 The Breusch–Pagan (BP) test asks whether staffing and language share help predict squared residuals.
 
-Start with the question about spread. The null of constant variance says that the population errors have the same conditional variance at different staffing ratios and language shares.
+The null of constant variance says that errors have the same conditional variance across staffing ratios and language shares. Fit the mean equation and save its residuals. Square them and regress the squares on both inputs with an intercept.
 
-Use the fitted residuals as information about the errors. Square them, then regress those squares on staffing and language share with an intercept. This is an auxiliary, or supporting, regression. Its R squared tells us how much of the variation in squared residuals those inputs explain.
+Stata multiplies the supporting regression's R squared by the sample size. Why do we need assumptions beyond equal variance? We are studying squared errors. Their variance involves the fourth power of the original errors.
 
-With the I I D option, Stata multiplies that R squared by the sample size. Under the constant-variance null, a correct mean model and suitable independent sampling and moment conditions, compare the result with a chi-squared distribution with two degrees of freedom. The actual statistic is 29.50 and the p-value is below 0.001. That is evidence of unequal spread in this model. The test addresses variance, so it cannot tell us whether staffing is a credible causal comparison.
+One sufficient set of conditions is independent sampling, a correct mean, and no redundant columns. Under the null assume the same error distribution across input values, with a finite fourth moment and variation in the squared error. Normality is unnecessary. Two tested slopes give two degrees of freedom. The statistic of twenty nine point five is strong evidence against constant variance.
 
 \(H_0:\operatorname{Var}(u_i\mid X_i)=\sigma^2\), where \(X_i\) lists the included regressors.
 
 Regress \(\widehat u_i^2\) on an intercept, staffing and language share.
 
 With the iid option, compare \(nR^2_{\mathrm{aux}}\) with \(\chi^2_2\). The two tested slopes give two degrees of freedom.
+
+For the usual chi-square reference assume independent sampling, a correct mean and full-rank auxiliary columns. Under the null a common error distribution with finite fourth moment and positive variance of squared errors suffices. Normality is unnecessary.
 
 ```text
 . estat hettest str el, iid
@@ -89,7 +91,7 @@ Prob > chi2 = 0.0000
 
 ### 06. White allows a broader variance pattern
 
-Squares and products expand the auxiliary variance regression.
+Use the same error and sampling conditions as for the preceding test. Check that the five new slopes are jointly estimable.
 
 The White test uses the original regressors, their squares and their pairwise products to look for a broader pattern in squared residuals. With staffing and language share, this adds staffing squared, language share squared and their product. There are five auxiliary slopes to test jointly. Their units differ, but the joint null is that every slope is zero.
 
@@ -232,7 +234,11 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=12&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+
+[Practice Q08.8](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=8&q=08.8)
+
+**Practice:** Draw the selection diagram on paper. If a low score affects who replies, which arrow would you add? Predict what restricting the sample to replies could do.
 
 ### 13. A missing-data assumption should be stated in context
 
@@ -244,7 +250,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=13&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 14. Selection on observed inputs needs a conditional-mean argument
 
@@ -277,6 +283,10 @@ Leverage: unusual regressor values.
 Large residual: unusual outcome given the fitted predictors.
 
 Influence: material change in the fitted result when the case changes.
+
+[Practice Q08.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=8&q=08.2)
+
+**Practice:** Investigate the most influential district. What evidence could justify correcting it?
 
 ### 16. Choose the covariance and estimator for the stated problem
 
@@ -382,7 +392,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=d598c25e2a4c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=22&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
 
 ### 23. Do not choose an SE by the resulting significance
 
@@ -394,7 +404,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=23&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 ### 24. Robust does what?
 
@@ -510,7 +520,7 @@ Draw the arrows into sample inclusion. Which people are missing when we analyse 
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=d598c25e2a4c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=34&v=8ffb108b48a8). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -556,4 +566,4 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=d598c25e2a4c&study=ca34c0621249#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=8ffb108b48a8&study=793724b56495#example)

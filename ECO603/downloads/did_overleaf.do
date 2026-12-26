@@ -70,6 +70,12 @@ regress re i.experimental##i.post, vce(cluster person)
 scalar simple_b=_b[1.experimental#1.post]
 scalar simple_se=_se[1.experimental#1.post]
 * Check which drdid before running the placebo. Reference version 1.71.
+capture which drdid
+if _rc {
+    display as text "Simulation and simple placebo complete. Optional doubly robust placebo skipped because drdid is unavailable."
+    capture log close
+    exit 0
+}
 which drdid
 * BEGIN dr
 drdid re age educ black married nodegree hisp re74, ///
