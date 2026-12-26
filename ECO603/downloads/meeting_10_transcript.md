@@ -56,7 +56,7 @@ If nominal income \(W\) and prices \(P\) rise 10% together, what must nominal sp
 
 Suppose nominal income and every price rise by ten percent. Pause before opening the activity. Predict the change in purchasing power. If real spending depends only on real income, what should happen to nominal spending?
 
-Let C be nominal spending, W nominal income and P the price index divided by one hundred. Divide both amounts by P. Expand each log ratio as a difference and move log P to the right. The slopes are beta and one minus beta.
+Let C stand for nominal spending. Let W stand for nominal income. To get the price factor P, divide the price index by one hundred. Divide both amounts by P. Expand each log ratio as a difference and move log P to the right. The slopes are beta and one minus beta.
 
 Fit a model with separate slopes and test whether they sum to one. Under that restriction nominal spending rises ten percent and real spending stays fixed. Use the covariance between the estimates in the test.
 
@@ -66,7 +66,7 @@ Fit a model with separate slopes and test whether they sum to one. Under that re
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=8ffb108b48a8). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=1cd156bd2e2c). Predict the change in real spending first. Then vary the sum of the two slopes.
 
 ### 05. A trend is a gradual time pattern
 
@@ -196,7 +196,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -306,4 +306,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=1cd156bd2e2c&study=8d804fb0320e#example)

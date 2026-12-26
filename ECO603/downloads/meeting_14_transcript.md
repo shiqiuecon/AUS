@@ -141,7 +141,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 11. Check whether fixed effects absorb a regressor
 
@@ -285,7 +285,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=20&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=20&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 21. Parallel trends is about unobserved untreated changes
 
@@ -341,7 +341,7 @@ Without expansion under parallel trends \(0.40+0.03=0.43\).
 
 Observed eligible rate \(0.48\). Extra change \(0.48-0.43=0.05\).
 
-[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=8ffb108b48a8). Choose the group and period. Watch which terms remain.
+[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=1cd156bd2e2c). Choose the group and period. Watch which terms remain.
 
 ### 24. Different characteristics can imply different untreated changes
 
@@ -513,7 +513,7 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 ### 35. Exogeneity and exclusion justify the comparison
 
@@ -531,7 +531,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 ### 36. Derive the simple IV ratio
 
@@ -759,7 +759,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=8ffb108b48a8). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=1cd156bd2e2c). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -789,7 +789,7 @@ Test the tax coefficient after adjusting the outcome to \(\log Q+\log P\) and co
 
 Anderson–Rubin \(p=0.6914\). Exogeneity and exclusion still need justification.
 
-[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=48&v=8ffb108b48a8). Which elasticities predict falling spending?
+[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=48&v=1cd156bd2e2c). Which elasticities predict falling spending?
 
 ```text
 . estat weakrobust, betanull(-1)
@@ -1040,7 +1040,7 @@ Do year indicators remove differences in location quality across homes?
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 **Practice:** In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
@@ -1197,7 +1197,7 @@ If tax affects smoking directly, which part of the change in sales can still be 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
@@ -1219,4 +1219,4 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=1cd156bd2e2c&study=8d804fb0320e#example)

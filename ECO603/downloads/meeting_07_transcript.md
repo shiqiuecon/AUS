@@ -275,7 +275,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
@@ -301,7 +301,7 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=8ffb108b48a8). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=1cd156bd2e2c). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 20. Does the staffing association differ across district groups?
 
@@ -475,7 +475,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
@@ -605,7 +605,7 @@ The base model uses three predictors. The expanded model uses nine columns chose
 
 When two predictors move together, their slopes can change sharply while their combined prediction barely changes.
 
-When two predictors are almost identical, their slopes can move in opposite directions with little change in the prediction. Read the inner sum first. Add the nine predictor contributions for one district. Include the intercept and subtract the prediction from the observed score. Now add the squared errors across training districts.
+When two predictors are almost identical, their slopes can move in opposite directions with little change in the prediction. Read the inner sum first. Add the nine predictor contributions for one district. Include the intercept and subtract the prediction from the observed score. Now add the squared errors across training districts. Divide by twice the number of training districts. That gives half the mean squared error, which is the loss in the first equation.
 
 Ridge adds the sum of squared slopes times half the penalty weight, lambda. Leave the intercept alone. Use training means and standard deviations to put inputs on comparable scales. With one predictor a higher penalty shrinks the slope. With several, one slope can grow even though the sum of squared slopes cannot increase.
 
@@ -635,9 +635,9 @@ These paths show how the penalties work. The fitted model uses nine correlated c
 
 Reserve 140 districts for testing. Start with split_setup.do only. Leave prediction.do and the weekly replay closed.
 
-Divide the other two hundred and eighty districts into five training groups, called folds. Fit on four folds and validate on one. Rotate until each fold has been held out. Learn means and scales on the fitting rows each time.
+Set aside one hundred and forty districts for the final test. Divide the other two hundred and eighty districts into five groups, called folds. Fit on four folds and validate on one. Rotate the validation group until each fold has served once. Learn means and scales on the fitting rows each time.
 
-Choose the penalty with training data only. Refit on all training districts. Freeze the model before looking at the test outcomes. The root mean squared error is the square root of the average squared prediction error, in score points.
+Choose the penalty that gives the lowest average validation error. Refit on all training districts. Freeze the model before looking at the test outcomes. How do we measure the test error? Square each prediction error and average the squares. Take the square root to return to score points. This is the root mean squared error.
 
 Stop here. Run only the split setup. Write down your training restriction and count the test districts. Fit one model, check which rows entered the fit and calculate its test error. Explain what would go wrong if you chose the penalty on the test districts. Then compare your result with the next slide.
 
@@ -814,7 +814,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -914,7 +914,7 @@ Is the proposed control measured before participation or produced by it?
 
 Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
@@ -954,4 +954,4 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=1cd156bd2e2c&study=8d804fb0320e#example)

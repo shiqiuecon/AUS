@@ -292,7 +292,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -310,9 +310,13 @@ Then state the remaining assumption: the adjusted staffing variation must not be
 
 Use lab_03.do for partialling out. Reimport schools.csv in a fresh log for your own calculation. Verify 420 rows.
 
-Use lab zero three for the partialling out example. For your own run, import the original school data into a fresh session. Check the four hundred and twenty rows. Fit the full model with staffing, language share and income.
+Open lab zero three to see how we remove the influence of the controls. For your own calculation, start with a fresh copy of the school data. Check that you have four hundred and twenty districts.
 
-Remove the part predicted by the controls from both scores and staffing. Regress the score remainder on the staffing remainder without an intercept. Compare the slope with the full fit. Repeat with log income throughout. For each model report both conventional and robust standard errors from the full regression.
+First, fit the full model with staffing, language share and income. Keep the staffing slope for comparison.
+
+Next, use language share and income to predict scores. Save the residuals. Repeat that step for staffing. Regress the score residuals on the staffing residuals without an intercept. Does the slope match the one you saved?
+
+Repeat the comparison using log income throughout. For each specification, report the conventional and robust standard errors from the full regression.
 
 [Practice Q04.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=4&q=04.2)
 
@@ -336,7 +340,7 @@ Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robus
 
 Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=8ffb108b48a8). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=1cd156bd2e2c). Change one part of the calculation at a time.
 
 ### 25. From OLS properties to statistical inference
 
@@ -492,7 +496,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -514,4 +518,4 @@ Where does this district sit after removing the linear association with income?
 
 First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=1cd156bd2e2c&study=8d804fb0320e#example)

@@ -164,7 +164,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=8ffb108b48a8). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=1cd156bd2e2c). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Can a long series reveal the slope?
 
@@ -184,7 +184,7 @@ Assume the law of large numbers holds for these sample moments.
 
 The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=8ffb108b48a8). When will more months help you learn the slope?
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=1cd156bd2e2c). When will more months help you learn the slope?
 
 **Practice:** For two months with variance 1 each and covariance 0.5, what is the variance of their average? Count both orders of the pair.
 
@@ -196,9 +196,9 @@ Let \(h\) count months between observations. Assume a joint central limit theore
 
 Subtract the population mean from the input and multiply by the error. Call this month's contribution small s. Let Q be input variance and T the number of months.
 
-The long run variance, capital S, counts the variance of one contribution plus twice the sum of its covariances with earlier contributions. The gap in months is h. Why twice? Each pair enters in both orders.
+The long run variance, capital S, counts the variance of one contribution plus twice the sum of its covariances with earlier contributions. The letter h counts the months between the two contributions. A lag of one compares neighboring months. Why twice? Each pair enters in both orders.
 
-Try a variance of one, a covariance of point two for adjacent months and zero at all longer gaps. What is S? One plus twice point two gives one point four. Adjacent months carry some of the same news.
+Try a variance of one, a covariance of point two for adjacent months and zero at all longer gaps. What does that give for capital S? Start with one. Add twice zero point two. The long run variance is one point four. Adjacent months carry some of the same news.
 
 Assume the absolute covariances have a finite sum and a time series central limit theorem applies. Multiply the slope error by the square root of T. Its distribution approaches a normal distribution with variance S divided by Q squared. A regression with a trend or policy break needs a separate argument.
 
@@ -210,7 +210,7 @@ Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=8ffb108b48a8). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=1cd156bd2e2c). Raise persistence and then increase the number of months.
 
 ### 14. Dynamic completeness is a conditional-mean claim
 
@@ -348,4 +348,4 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=1cd156bd2e2c&study=8d804fb0320e#example)

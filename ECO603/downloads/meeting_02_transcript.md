@@ -263,9 +263,13 @@ Compare the fitted difference with the four-point causal effect in our construct
 
 The natural logarithm reverses exponentiation with base \(e\approx2.718\).
 
-For a positive price, its natural logarithm is the power to which we raise the number e, about two point seven one eight, to recover the price. Exponentiation reverses that step.
+Take a positive price. Its natural logarithm tells us which power of the number e gives that price. The number e is about two point seven one eight. Raising e to that power brings us back to the price scale.
 
-A difference in logs is the log of a ratio. If fitted log price rises by one tenth, the fitted price on the original scale is multiplied by about one point one zero five two. That is a rise of ten point five two percent. In Week Seven we ask when this comparison also describes average prices. Before leaving this lesson, try the second practice question. Predict what changing the units will do to the slope before running the regression.
+A difference in logs is the log of a ratio. If fitted log price rises by one tenth, raise e to the power of one tenth. We get a price ratio of about one point one zero five two.
+
+Subtract one from that ratio and multiply by one hundred. That is a rise of about ten point five two percent in the exponentiated fit. In Week Seven we ask when this also describes a change in average prices.
+
+Before leaving this lesson, try the second practice question. Predict what changing the units will do to the slope before running the regression.
 
 For positive prices, \(d=\log P_1-\log P_0=\log(P_1/P_0)\).
 
@@ -313,4 +317,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=1cd156bd2e2c&study=8d804fb0320e#example)

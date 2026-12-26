@@ -101,6 +101,25 @@ function updateAudio(relative,animate=relative===undefined&&reading&&!audio?.pau
  paintSpokenHighlights(c,part,latest);
 }
 function paintSpokenHighlights(clip,part,latest){
+ // During a worked comparison the speaker may stay with the same line across
+ // paragraphs, return to an earlier estimate, or move to the exercise itself.
+ if(current().focus_phrases){
+  const cue=latest.find(e=>e.target==='point'||e.target==='focus'||(e.target==='row'&&e.row!=='__none__'));
+  if(cue){
+   document.querySelectorAll('.point-current,.spoken-row').forEach(el=>el.classList.remove('point-current','spoken-row'));
+   if(!highlights)return;
+   let el;
+   if(cue.target==='row'){
+    el=[...document.querySelectorAll('.stata-row')].find(x=>(x.dataset.original||x.textContent).trim().startsWith(cue.row));
+   }else if(cue.target==='point'){
+    el=document.querySelectorAll('#slide-body .concept-line')[cue.part];
+   }else{
+    el=$({lead:'#lead',exercise:'#slide-exercise .exercise p',plot:'#visual .graph-stage'}[cue.area]);
+   }
+   if(el){el.classList.add(cue.target==='row'?'spoken-row':'point-current');if(following)followPart(el);}
+   return;
+  }
+ }
  const point=latest.find(ev=>ev.target==='point'&&ev.time>=clip.cues[part].time-.03);
  if(point&&highlights){document.querySelectorAll('.point-current').forEach(n=>n.classList.remove('point-current'));document.querySelectorAll('#slide-body .concept-line')[point.part]?.classList.add('point-current');}
  document.querySelectorAll('.spoken-row').forEach(n=>n.classList.remove('spoken-row'));

@@ -70,7 +70,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -154,11 +154,11 @@ Define the model and testing assumptions before turning a descriptive statistic 
 
 As in Week 6, the Lagrange multiplier (LM) test uses an auxiliary fit. \(v_t\) is its unexplained remainder.
 
-Fit the accident equation and save the residuals. Predict the current residual from the original inputs and q lags of the residual. Read X prime gamma as a weighted sum. Multiply each original input by its supporting coefficient and add the products.
+Fit the accident equation and save the residuals. Predict the current residual using the original inputs and earlier residuals. The letter q tells us how many past months to include. For example, if q equals two, include the residuals from the previous two months. Read X prime gamma as a weighted sum. Multiply each original input by its supporting coefficient and add the products.
 
-The null says all q residual lag coefficients are zero. The conventional large sample test multiplies the supporting regression's R squared by its sample size. Under the stated conditions the reference is chi squared with q degrees of freedom.
+The null says that the coefficients on all those earlier residuals are zero. The conventional large sample test multiplies the supporting regression's R squared by its sample size. Under the stated conditions the reference is chi squared with q degrees of freedom.
 
-When reporting the test, give the lag order and explain how the initial dates were handled. A rejection tells us those residual lags carry information. Our next step depends on the question we are trying to answer.
+When reporting the test, give the lag order and explain how the initial dates were handled. A rejection tells us that past residuals help predict the current one. Our next step depends on the question we are trying to answer.
 
 \(\widehat u_t=X_t^\prime\gamma+\sum_{j=1}^q\rho_j\widehat u_{t-j}+v_t\).
 
@@ -208,7 +208,7 @@ Now consider three jobs. Forecast this month's accidents using information throu
 
 Finally test the eleven month indicators together. Keep all one hundred and eight months and use a four month covariance window. Does the earlier seasonal conclusion survive?
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=13&v=8ffb108b48a8). Give the target and available information first. Which action follows?
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=13&v=1cd156bd2e2c). Give the target and available information first. Which action follows?
 
 [Practice Q12.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=12&q=12.1)
 
@@ -218,7 +218,7 @@ Finally test the eleven month indicators together. Keep all one hundred and eigh
 
 Seasonal test on 108 months. F(11, 91) falls from 10.29 to 7.58 with a four-month covariance window. Both reject at 5%.
 
-The Durbin Watson statistic is about one point two. Both the one month and four month tests reject no serial correlation at five percent. Those results alone cannot tell us what to change.
+The Durbin Watson statistic is about one point two. The one month test asks whether the previous residual helps predict this one. The test statistic is about thirteen. The four month test checks four coefficients together and gives about sixteen point nine. Both p values are below five percent. We reject the null of no serial correlation at each of these orders. Those results alone cannot tell us what to change.
 
 For a forecast, include useful information available by last month. For a static slope, the error may average to zero given the input history even when errors move together. Keep that equation and adjust uncertainty for dependence. If policy responds to a hidden cause of accidents, find a more credible comparison first.
 
@@ -232,7 +232,7 @@ BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
 Name the goal first. Forecast from available history, report a static slope or identify a change caused by policy.
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=8ffb108b48a8). First identify the source of the problem.
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=1cd156bd2e2c). First identify the source of the problem.
 
 ### 15. Choose an action that addresses the actual problem
 
@@ -324,4 +324,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=1cd156bd2e2c&study=8d804fb0320e#example)

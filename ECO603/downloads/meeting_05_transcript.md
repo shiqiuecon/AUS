@@ -144,7 +144,11 @@ A linear contrast is a weighted sum of coefficients. Keep the previous model wit
 
 The two estimates can move together across samples. Their covariance measures that tendency. Multiply each estimated variance by its squared weight. Add twice the product of the weights times their covariance. Here twice the product is minus twenty.
 
-Take the square root for the standard error. With robust uncertainty we get about zero point eight eight. The separate example in the technical file also holds income fixed and uses conventional uncertainty. Check the regression before comparing results.
+The square root of the estimated variance gives a robust standard error of about zero point eight eight.
+
+To test whether the contrast is zero, subtract zero from the estimated change and divide by the standard error. The test statistic is about minus one point one eight. We cannot reject a zero change at the five percent level.
+
+The technical file uses a different model. It also holds income fixed and uses conventional standard errors. Check the regression before comparing results.
 
 Contrast \(\widehat\theta=ab_1+cb_2\). Here \(a=-2\) and \(c=5\).
 
@@ -170,7 +174,7 @@ Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -250,7 +254,7 @@ With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=17&v=8ffb108b48a8). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=17&v=1cd156bd2e2c). Which gains would cover the cost?
 
 [Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
 
@@ -425,7 +429,7 @@ Test a gain of one point
 
 Normal approximation  \(2.202592\pm1.96(0.865694)\). Compare at full precision before rounding.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=30&v=8ffb108b48a8). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=30&v=1cd156bd2e2c). Which gains would cover the cost?
 
 ## Worked example · Is the effect necessarily large?
 
@@ -435,4 +439,4 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=1cd156bd2e2c&study=8d804fb0320e#example)

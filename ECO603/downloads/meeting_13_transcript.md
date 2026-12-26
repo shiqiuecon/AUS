@@ -50,7 +50,7 @@ Conventional diagnostic: regress residual squares on a constant and their select
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=8ffb108b48a8). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=1cd156bd2e2c). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -122,11 +122,11 @@ For the law coefficient, \(108-17=91\) residual degrees of freedom. Stata report
 
 Run Newey West on the same one hundred and eight months. Four specifies the longest gap in the covariance calculation. The predictors stay fixed.
 
-Read the seat belt law row. The coefficient is still about zero point zero nine five. The unadjusted formula gives a standard error of about zero point zero one seven three five. We fitted seventeen coefficients. That leaves ninety one degrees of freedom. Multiply the standard error by the square root of one hundred and eight over ninety one to get Stata's zero point zero one eight nine.
+Read the seat belt law row. The coefficient is still about zero point zero nine five. The unadjusted formula gives a standard error of about zero point zero one seven three five. We fitted seventeen coefficients. That leaves ninety one degrees of freedom. Divide one hundred and eight by ninety one. Take the square root of that ratio and multiply the unadjusted standard error by it. Now read the standard error in the seat belt law row. It rounds to zero point zero one eight nine.
 
 Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=8ffb108b48a8). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=1cd156bd2e2c). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -342,7 +342,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -474,7 +474,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -644,7 +644,7 @@ When do expectations change relative to the shock?
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
@@ -666,4 +666,4 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=1cd156bd2e2c&study=8d804fb0320e#example)

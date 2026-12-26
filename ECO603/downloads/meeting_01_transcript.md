@@ -140,9 +140,9 @@ Try a new example. In one group every district gains two points. In another grou
 
 How can we learn those gains? Let C describe conditions before hiring. Overlap means both policies occur within each group. Conditional exchangeability means the policy is independent of the two potential scores given C. The independence symbol expresses this assumption.
 
-Read the first equality. Under this assumption, the average potential score under hiring is the same for the whole group and for those who hired. Consistency means that for those who hired this is the observed score. Repeat for the other policy and subtract.
+Read the first equality. Under this assumption, the average potential score under hiring is the same for the whole group and for those who hired. Consistency means that a hiring district’s observed score equals its potential score under hiring. Apply the same reasoning to districts that kept the original ratio. Subtract the second average from the first.
 
-Average those gaps over groups. E sub C uses each group's population share. For the treated average, use shares among hiring districts instead. Under these assumptions the observed comparisons determine the effect. That is identification. Estimation uses sample data to calculate it.
+Average those gaps over groups. E sub C uses each group's population share. For the treated average, use shares among hiring districts instead. Under these assumptions, we can express the causal effect using observable comparisons. We call this identification. Estimation uses sample data to put a number on that effect.
 
 All districts  \(\mathrm{ATE}=E[Y(1)-Y(0)]\)
 
@@ -158,7 +158,7 @@ Consistency \(Y=Y(D)\) gives \(E[Y(1)\mid D=1,C]=E[Y\mid D=1,C]\).
 
 Average the gaps  \(\mathrm{ATE}=E_C[E(Y\mid D=1,C)-E(Y\mid D=0,C)]\).
 
-[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=9&v=8ffb108b48a8). Which districts count more in the average?
+[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=9&v=1cd156bd2e2c). Which districts count more in the average?
 
 ### 10. Read the data before fitting a line
 
@@ -188,7 +188,7 @@ Directed: arrows have a direction. Acyclic: no directed loop.
 
 Missing arrows and independent background inputs are assumptions.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=8ffb108b48a8). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
 
 ### 12. Trace a path one connection at a time
 
@@ -204,7 +204,7 @@ Staffing affects scores
 Prior support affects both
 \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 13. A common cause creates a backdoor comparison
 
@@ -218,7 +218,7 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 14. An intermediate mechanism is a mediator
 
@@ -232,7 +232,7 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 15. Selection can create a relationship
 
@@ -266,7 +266,7 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 17. Selecting a consequence can also open the route
 
@@ -280,7 +280,7 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 18. Why the observed groups might differ
 
@@ -312,7 +312,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 20. Changing the target can change the required controls
 
@@ -328,7 +328,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 21. Before estimating, state what the data can answer
 
@@ -392,7 +392,7 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 ### 25. Would the result apply in a new setting?
 
@@ -442,7 +442,7 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=8ffb108b48a8). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
 
 **Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 
@@ -464,4 +464,4 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=8ffb108b48a8&study=793724b56495#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=1cd156bd2e2c&study=8d804fb0320e#example)
