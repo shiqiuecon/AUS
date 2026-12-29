@@ -6,10 +6,10 @@ Decide whether collecting more data would solve the problem in an estimate.
 
 ### 01. Can a larger dataset rescue a biased design?
 
-> **Week 5**  Our tests rely on an approximation that can improve with sample size.  
+> **Week 5**  A small standard error gave us a narrow interval. Would we still trust it if the comparison were biased?  
 > **Next**  How does a larger sample differ from more simulation runs?  
 
-Imagine many studies of schooling and earnings. Each bar counts fitted slopes in a range. Compare how tightly they cluster and where the cluster sits as each study grows. We call this large-sample reasoning asymptotics.
+A narrow interval looked persuasive last week. Could the interval get narrower while missing the effect of schooling? Each bar counts estimates in a range. Asymptotics studies what happens as the sample size grows.
 
 Asymptotics studies what happens to statistical procedures as sample size grows. Large administrative datasets often produce small SEs. That is useful when the comparison estimates the intended effect, but it can make a flawed comparison look very convincing. Today we will construct data where the true coefficient is known and observe what increases in sample size actually do.
 
@@ -68,6 +68,10 @@ Estimator consistency: concentration near the target as sample size grows.
 
 In causal analysis, consistency links the observed outcome to the potential outcome under the treatment received.
 
+**Practice:** A rule uses the first observation to estimate the population mean, even when the file grows. Can it be unbiased and inconsistent?
+
+**Explanation:** Yes. With independent draws from one distribution with a finite mean and positive finite variance, the first draw has the right mean. Its distribution never concentrates as the file grows.
+
 ### 05. Put a tolerance around the target
 
 > **Previous**  Consistency asks whether large samples usually put us near the target.  
@@ -115,7 +119,7 @@ For independent draws from the same distribution with a finite expected absolute
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=6279c9e33e56). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=6308a1f2e409). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 08. Can a biased rule converge to the target?
 
@@ -162,15 +166,25 @@ Now use the sample mean plus one divided by n. Its repeated-sample mean is mu pl
 > **Previous**  An unbiased rule can fail to converge, and a biased rule can converge.  
 > **Next**  What puts a fitted slope above or below its true value?  
 
-With \(X=A+V\), ability and the other input are independent and each has variance 1. The variances add. Only ability contributes to the covariance with ability.
+Use the Week 3 omitted-variable calculation. Schooling is \(X=A+V\), where ability \(A\) and the other influence \(V\) are independent, each with variance 1. What fraction of a schooling difference predicts ability?
 
-Variance averages the square of one variable's deviation from its mean. Covariance instead averages the product of two variables' deviations from their means. It is positive when above-average values tend to occur together, negative when they tend to move oppositely, and zero when those products balance. Zero covariance alone is weaker than independence.
+Before running the simulation, use our omitted variable argument. We need two ingredients. How much does ability contribute to earnings? And how much does ability tend to change with schooling?
 
-In our experiment, X is A plus V. A and V are independent, each has mean zero and variance one. X therefore has variance two. Multiplying X by A and averaging gives the variance of A plus the covariance of V and A, or one plus zero. Thus the covariance of X with A is one. These facts provide the supporting slope needed to calculate omitted-variable bias before running a simulation.
+Start with the spread of schooling. It contains two independent sources of variation, each with variance one. Together they give a variance of two.
 
-\(\operatorname{Cov}(X,A)=E[(X-EX)(A-EA)]\)
+Now take the covariance with ability. The ability component contributes its own variance, one. The independent component contributes zero.
 
-\(\begin{aligned}X&=A+V\\[2pt]\operatorname{Var}(X)&=2\\[2pt]\operatorname{Cov}(X,A)&=1\end{aligned}\)
+Divide one by two. In our model, a difference of one unit in schooling predicts half a unit of difference in ability. Check the direction of that regression. We are predicting the missing factor from the included one. How will that half enter the earnings slope?
+
+The independent components add variation. \(\operatorname{Var}(X)=\operatorname{Var}(A)+\operatorname{Var}(V)=2\).
+
+Only ability moves with itself. \(\operatorname{Cov}(X,A)=\operatorname{Var}(A)+\operatorname{Cov}(V,A)=1+0=1\).
+
+To predict ability from schooling, divide by schooling variance. The slope is \(1/2\).
+
+**Practice:** What would the slope be if we reversed the regression and predicted schooling from ability?
+
+**Explanation:** The covariance stays at 1. The denominator becomes \(\operatorname{Var}(A)=1\), so the slope becomes 1. That answers a different question.
 
 ### 11. Write the estimation error as a ratio
 
@@ -222,7 +236,7 @@ What is the limit of the fitted slope?
 > **Previous**  We can take the ratio when the input has positive, finite variance.  
 > **Next**  What if more variation in schooling comes from sources unrelated to ability?  
 
-We set the effect to 1. Why does the regression that leaves out ability approach 1.5 as the sample grows?
+Ability adds one unit to earnings and the previous calculation gave a slope of one half. Use those two numbers to predict where repeated estimates will gather.
 
 The variance of X is two because it adds two independent variance-one components. Its covariance with ability is one. The auxiliary slope of ability on X is therefore one half. Since the direct ability coefficient in Y is one, omitted-variable bias contributes one half to the direct X coefficient of one.
 
@@ -260,7 +274,7 @@ Start with the orange bars for samples of one hundred. Now increase the sample s
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same center. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labor-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=6279c9e33e56). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=6308a1f2e409). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
 
 **Practice:** Switch from 100 to 1,000 observations and then include ability. Which change mainly reduces spread? Which moves the center?
 
@@ -271,7 +285,7 @@ Select the larger sample size. Both collections should become less spread out, b
 > **Previous**  The two clusters narrow around 1.5 without ability and 1 with it.  
 > **Next**  Why does the gap between 1.4 and 1 matter even in large samples?  
 
-Consider a separate estimator with a limit of 1.4. Mark its limit and the target on a number line.
+Now change the example. Suppose another estimator approaches 1.4 while the effect of interest stays at 1. Mark both numbers before judging the estimator.
 
 Put one on the number line as the causal target. Suppose the estimator converges in probability to one point four. Is it consistent for our target? How far away is the limit? Think about whether this information alone gives you the average estimate over repeated samples.
 
@@ -410,7 +424,7 @@ The probability limits are 8 and \(-8\). Both shrink toward zero. This is attenu
 > **Previous**  In this simple model, either slope shrinks toward zero.  
 > **Next**  What shape emerges when we rescale fluctuations in the share of heads?  
 
-Toss a fair coin independently. Compare 55 heads in 100 tosses with 210 heads in 400. Start with shares, since the totals differ.
+Our simulated slopes spread out less in larger samples. For a fair coin tossed independently, compare 55 heads in 100 tosses with 210 in 400. Which share is more unusual?
 
 A larger sample can make estimates less variable. How can we compare a surprise in a small sample with a surprise in a large one? Toss a fair coin. In the smaller study we see fifty five heads in a hundred tosses. In the larger study we see two hundred ten heads in four hundred tosses. That is five percentage points above half in the first study, and two and a half in the second. Across repeated studies the spread also falls by half. Which result is farther from half in standard deviation units?
 
@@ -441,7 +455,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analog: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\) The arrow describes a limiting distribution. The normal curve has mean zero and variance \(\Omega\) under the stated conditions.
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=26&v=6279c9e33e56). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=26&v=6308a1f2e409). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
 
 ### 27. Why multiply by the square root of sample size?
 
@@ -575,7 +589,7 @@ Under the joint hypothesis, suppose the two estimates divided by their standard 
 
 The sum of their squares then has an approximate chi-squared distribution with two degrees of freedom, one per independent direction.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=34&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=34&v=6308a1f2e409).
 
 **Practice:** The standardized estimates are 2 and −2. What is the sum of their squares?
 
@@ -586,19 +600,25 @@ The sum of their squares then has an approximate chi-squared distribution with t
 > **Previous**  A joint check counts departures in both directions and must allow for correlation between estimates.  
 > **Next**  Can experience explain what a schooling-only wage model misses?  
 
-A Lagrange multiplier (LM) test asks whether omitted terms predict the restricted model’s residuals. Use independent observations, zero conditional mean and equal error variance under the null, sufficient variation and finite moments.
+In Week 5 we fitted two models to test a joint claim. Can we learn from the smaller model alone? A Lagrange multiplier (LM) test starts with the fit that imposes the null.
 
-Suppose we want to test whether q additional regressors all have zero coefficients. These are q independent restrictions on the larger model. L M stands for Lagrange multiplier.
+Last week we compared the fit of two regressions. This time, start with the errors the smaller model leaves behind. Can the omitted variables predict those misses?
 
-Start by fitting the smaller model under the null and save its residuals. Run a supporting regression of those residuals on the full set of original and added regressors, including the intercept. The question is whether the additional variables explain systematic variation left after imposing the null.
+Suppose we claim that experience and its square both have zero slopes in a wage model. Fit wages on schooling and an intercept. Keep the residuals.
 
-Multiply the supporting regression's R squared by the sample size. Under the null, independent sampling, a correct conditional mean, equal error variance and the required finite-moment conditions and a unique fit give an approximate chi-squared reference with q degrees of freedom. A chi-squared variable with q degrees of freedom is a sum of squares of q independent standard normal variables. With unequal error spread, use a test that represents that variance structure.
+Predict those residuals using schooling, experience, experience squared and an intercept. Why include schooling again? We want the extra information in experience after allowing for its relationship with schooling.
 
-\(H_0:\gamma_1=\cdots=\gamma_q=0\) for \(q\) independent restrictions.
+Multiply the supporting regression’s R squared by the number of observations. This gives the Lagrange multiplier statistic for this test. Under the stated assumptions and the null, its distribution approaches a chi squared distribution with two degrees of freedom. A large value counts against the two restrictions together.
 
-Use the R squared from regressing those residuals on all inputs in the larger model, including the intercept. This is the auxiliary fit.
+For example, keep schooling and exclude experience and its square from a wage regression. Both excluded slopes are zero under the null, so there are \(q=2\) restrictions.
 
-Under the null and classical conditions, \(LM=nR^2_{\mathrm{aux}}\xrightarrow{d}\chi_q^2\). The arrow means the distribution approaches the stated reference as the sample grows.
+Predict the saved residuals with all inputs in the larger model, including the intercept. Call this supporting regression’s fit \(R^2_{\rm aux}\).
+
+Under the null, with independent sampling, correct linear mean, constant error variance, sufficient variation and finite moments, \(nR^2_{\rm aux}\xrightarrow{d}\chi_q^2\). The arrow denotes convergence in distribution.
+
+**Practice:** Why could a regression of these residuals on schooling and an intercept alone tell us nothing new?
+
+**Explanation:** Least squares has already made residuals sum to zero and their products with schooling sum to zero. The added columns provide the new information.
 
 ### 36. What does the restricted fit leave behind?
 
@@ -795,6 +815,6 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  What if more variation in schooling comes from sources unrelated to ability?

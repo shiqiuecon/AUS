@@ -6,10 +6,10 @@ Report a meaningful effect size with an interval and a justified test.
 
 ### 01. Is the staffing relationship large enough to matter?
 
-> **Week 4**  The spread of a slope across samples tells us how precisely we estimate it.  
+> **Week 4**  Imagine drawing the 420 districts again. The staffing slope would change from sample to sample.  
 > **Next**  Which staffing slope are we testing in the model with language share alone?  
 
-Return to the model with language share as the only control. The graph shows the staffing estimate and its uncertainty. What gain would justify hiring?
+Last week we asked how far the slope might move across samples. Now the ministry needs a decision. At fixed language share, would two fewer students per teacher deliver a four-point gain?
 
 Suppose a ministry would consider a staffing change worthwhile only if it improved learning by a meaningful amount relative to its cost. A fitted coefficient alone cannot say how accurately the sample measures that amount. Another comparable sample could give a different estimate. Statistical inference uses the sample and stated assumptions to quantify that uncertainty and assess claims about a population quantity.
 
@@ -75,7 +75,7 @@ Eight results are at least 2.54 standard errors above zero and seven are at leas
 > **Previous**  To judge the observed distance, compare it with distances we could see if the claim held.  
 > **Next**  How can a negative slope estimate produce a positive test statistic?  
 
-Would a slope this far from zero be unusual if the true staffing slope were zero? Allow a departure in either direction.
+We need a scale for the distance from zero. A robust standard error allows the error variance to differ across independent districts. Its use here relies on a large sample.
 
 A null hypothesis is a precise claim about the population. Here it says the staffing slope is zero. The alternative says it differs from zero, either above or below. To measure the distance from the null, subtract zero from the estimate and divide by its standard error. The result is the t statistic. With a slope near minus 1.101 and a standard error near 0.433, the statistic is about minus 2.54.
 
@@ -107,17 +107,25 @@ The estimate is 0.6 above the null, giving \(t=0.6/0.3=2\). A positive statistic
 > **Previous**  The sign depends on whether the estimate is above or below the proposed value.  
 > **Next**  What changes when we estimate the error variance from the same sample?  
 
-Given the inputs, assume independent normal errors with mean zero and equal variance in a correctly specified linear model with separate predictor variation.
+A distance of 2.54 standard errors means little until we know how often distances that large arise under the null. Which curve should we use?
 
-For the classical exact result, condition on all observed regressors. Assume a correct linear mean, a unique fit and independent normal errors with one common variance. A conventional standard error then gives an exact Student t reference for one coefficient and an F reference for a joint test. The t distribution allows heavier tails than the standard normal, with its shape determined by the residual degrees of freedom.
+Think back to the graph with one slope per sample. Now suppose the null is true. For each sample, measure the distance from the null in standard errors.
 
-Error normality is an assumption about the unexplained outcomes given the regressors. The staffing values themselves can have another distribution.
+The resulting distribution of test statistics is our reference distribution. Its tails tell us how often a large distance occurs under the null.
 
-Heteroskedasticity-robust inference instead permits different error variances. Its usual reference is justified approximately as the sample grows, under suitable independence and moment conditions. If observations share shocks, use a calculation that also represents that dependence. State both the covariance method and the reference used for the test.
+For an exact result, fix the inputs. Assume the linear mean is correct, the slopes are separately determined, and the errors are independent and normal with the same variance. Estimating that common variance adds uncertainty. The conventional statistic follows a Student t distribution, with more probability in the tails than the standard normal.
 
-A Student t curve describes the standardized distance for one claim when we estimate the common variance. An F statistic measures how far several claims miss together.
+What if larger districts have less variable errors? Unequal error variances are called heteroskedasticity. A robust standard error allows that difference. The usual justification is now an approximation for large samples. Shared shocks across districts would require another adjustment.
 
-These conventional reference distributions are exact under those assumptions. Robust tests for unequal variances generally require large samples. Dependence needs separate treatment.
+The reference distribution describes the test statistic across repetitions under the null hypothesis. The reference depends on the assumptions and the standard error.
+
+For a correctly specified linear mean with distinct input variation, assume independent normal errors of mean zero and common variance given the inputs. The conventional statistic then follows a Student \(t\) distribution exactly.
+
+Different conditional error variances are called heteroskedasticity. With independent observations and suitable moments, a robust statistic can use a large-sample normal approximation.
+
+**Practice:** Must the staffing ratio itself have a bell-shaped distribution for the exact result?
+
+**Explanation:** No. We condition on the input values. The normality assumption concerns the errors at those values.
 
 ### 08. Which assumption supplies the reference curve?
 
@@ -139,17 +147,29 @@ With a full set of independent columns, the residual variance estimate adds unce
 > **Previous**  Estimating the variance leads to a Student t reference in the normal model.  
 > **Next**  Can a statistic of 2 lead to different decisions under different references?  
 
-If the null value \(b_j^0\) is right, how far might the estimate wander just by chance? The symbol \(\sim\) means “has the distribution.”
+For one coefficient \(\beta_j\), let \(b_j^0\) be the value stated in the null. We use the exact model from the preceding example. Where should the rejection region begin?
 
-Hold the observed regressors fixed. Assume the errors are independent and normally distributed with mean zero and a common variance. Assume the fit determines the coefficients uniquely. Under the null, subtract the proposed value from the estimate and divide by its conventional standard error. Because we estimate the error variance, we use a Student t distribution. Its degrees of freedom equal the number of observations minus the number of fitted coefficients, including the intercept.
+Suppose the ministry wants a rule that would reject a true null in five percent of repeated studies. How do we turn that goal into a cutoff?
 
-A critical value is a cutoff for that reference distribution. For a two-sided five-percent test, place two and a half percent of the reference probability in each tail. Use the positive cutoff as the multiplier for the matching confidence interval. With many degrees of freedom this cutoff approaches 1.96. Robust standard errors use a large-sample justification developed in the next two meetings.
+Start with the signed distance. Subtract the proposed coefficient from the estimate and divide by the conventional standard error. Under the exact assumptions we just gave, the reference is a Student t distribution.
 
-Under the classical normal-error model and \(H_0:\beta_j=b_j^0\), \(T=(\widehat\beta_j-b_j^0)/SE_j\sim t_{n-p}\).
+Count the fitted coefficients as we did last week. With an intercept and two slopes we use three, leaving four hundred seventeen degrees of freedom.
 
-The critical value \(c\) is the cutoff. Reject when the distance exceeds \(c\). Choose it so \(P(\lvert t_{n-p}\rvert>c)=0.05\) under the null, with 2.5% at each end.
+For a two sided test split the five percent equally between the tails. The positive cutoff is the critical value. Reject if the distance exceeds that cutoff in either direction.
 
-Interval: \(\widehat\beta_j\pm cSE_j\).
+Now vary the proposed coefficient while keeping the same data. Collect every value that passes this test. The result is the matching confidence interval. What determines its width?
+
+Subtract the proposed value and divide by the conventional standard error. Under the null, \(T=(\widehat\beta_j-b_j^0)/SE_j\sim t_{n-p}\). The symbol \(\sim\) means “has the distribution.”
+
+Count the \(p\) fitted coefficients, including the intercept. With \(n=420\) districts and two slopes, \(n-p=417\) residual degrees of freedom.
+
+For a two-sided 5% test, the critical value \(c\) leaves 2.5% in each tail. Reject if \(\lvert T\rvert>c\).
+
+The proposed values that survive the test form the matching 95% confidence interval \(\widehat\beta_j\pm cSE_j\).
+
+**Practice:** Hold the estimate and cutoff fixed. If the standard error doubles, what happens to the interval?
+
+**Explanation:** The margin on each side doubles. The interval is twice as wide and has the same center.
 
 ### 10. Why does the reference distribution matter?
 
@@ -300,7 +320,7 @@ The right tail supports the original alternative. Switching after seeing the sig
 > **Previous**  Switching tails after seeing the sign gives us another chance to reject.  
 > **Next**  How should we judge whether a statistically significant gain matters?  
 
-The estimate is near \(-1.1\). Is it distinguishable from \(-1\)? Use the robust standard error. For this single restriction \(F=t^2\) with 1 and 417 degrees of freedom.
+Test a slope of \(-1\) with a robust standard error. Stata reports an \(F\) statistic, a measure of distance that combines restrictions. For one restriction it squares the signed statistic, \(F=t^2\). Stata uses 1 and 417 degrees of freedom here.
 
 Suppose a one-point change in score per additional student per teacher is a useful policy benchmark. Now test a slope of minus one. The estimate is much closer to minus one than it is to zero.
 
@@ -360,7 +380,7 @@ Multiplication by \(-2\) reverses the sign of an estimation error and doubles it
 
 An interaction lets the slope differ by group. A contrast may then involve several coefficients.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=21&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=21&v=6308a1f2e409).
 
 **Practice:** If the slope’s standard error is 0.5 points per student per teacher, what is the standard error of the gain?
 
@@ -438,6 +458,10 @@ Multiply the staffing slope \(b_1\) by \(a=-2\) and the language slope \(b_2\) b
 \(\operatorname{Var}(\widehat\theta)=a^2\operatorname{Var}(b_1)+c^2\operatorname{Var}(b_2)+2ac\operatorname{Cov}(b_1,b_2)\).
 
 Test \(\theta=\theta_0\) with \((\widehat\theta-\theta_0)/SE(\widehat\theta)\). For zero, \(t\approx-1.18\). Adding income and using conventional standard errors gives −2.304 (SE 0.590).
+
+**Practice:** In this comparison the weights have opposite signs. If the covariance is positive, does it increase or decrease the variance of the contrast?
+
+**Explanation:** It decreases it. The cross term is \(2(-2)(5)\operatorname{Cov}(b_1,b_2)=-20\operatorname{Cov}(b_1,b_2)\). A positive covariance partly offsets the two separate variance terms.
 
 ### 25. Why adding standard errors fails
 
@@ -533,7 +557,7 @@ Heteroskedasticity means the conditional error variance differs across groups. A
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=30&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=30&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -585,7 +609,7 @@ Keep a clear account of the main question and intended specification.
 > **Previous**  One reported p-value leaves out the other chances to find a small one.  
 > **Next**  How does requiring two equal slopes differ from setting both to zero?  
 
-Return to the district model with both controls. The restricted model leaves both out. The unrestricted model keeps both.
+Suppose language share and income might both matter. The unrestricted model includes both. The restricted model imposes the joint null by setting both slopes to zero. What remains?
 
 Ask whether language share and district income both have zero coefficients once staffing is included. That is one joint null with two restrictions. The smaller, restricted equation leaves both controls out. The unrestricted equation includes them. Fit both on the same district observations.
 
@@ -738,7 +762,7 @@ With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=41&v=6279c9e33e56). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=41&v=6308a1f2e409). Which gains would cover the cost?
 
 [Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
 
@@ -795,7 +819,7 @@ Test a gain of one point
 
 The normal approximation gives \(2.202592\pm1.96(0.865694)\), about \([0.51,3.90]\). It includes gains smaller than the cost of 1 point.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=44&v=6279c9e33e56). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=44&v=6308a1f2e409). Which gains would cover the cost?
 
 ### 45. From finite-sample inference to large-sample reasoning
 
@@ -858,6 +882,6 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=7&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=7&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  Can an interval exclude zero and still include gains below a policy target?

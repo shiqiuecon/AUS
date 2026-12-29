@@ -6,7 +6,7 @@ Choose between a within-unit, before-and-after group, or instrumental comparison
 
 ### 01. Can repeated observations improve a policy comparison?
 
-> **Week 13**  Tracking change over time also lets us compare each unit with itself.  
+> **Week 13**  One traffic series gave us changes over time. We now observe separate changes in many states.  
 > **Next**  What identifies a single observation in the state panel?  
 
 Follow 48 states for seven years. Does a state’s traffic fatality rate change when its beer tax changes?
@@ -52,17 +52,25 @@ Next year North raises its tax to 2 and its rate falls to 3. South keeps its tax
 > **Previous**  Stable differences between states can affect a comparison across states in any one year.  
 > **Next**  What disappears when we subtract a state’s earlier outcome?  
 
-For state \(i\) in year \(t\), let \(Y_{it}\) be traffic deaths per 10,000 residents and \(X_{it}\) real beer tax in dollars. Pooling combines the rows. A state fixed effect gives each state its own baseline.
+North started with fewer traffic deaths than South. Could a lasting difference in road conditions explain part of the gap? Let \(i\) identify the state and \(t\) the year.
 
-Use i for a state and t for a year. Y is the fatality rate and X the beer tax. Alpha subscript i is an additive state component that is constant across the observed years, such as a stable part of road conditions. Lambda subscript t is a common year shift. The remaining error u subscript i t can vary across both states and years.
+How could the state with the higher tax have more deaths while deaths fall as the tax rises within a state? Think back to the omitted factor in our school example. This time we observe each unit more than once.
 
-The tax coefficient beta is the target slope in this specification. If stable state factors are related to taxes, a regression pooling all observations without accounting for them can mix their contribution into the tax association. Repeated observations let us subtract the same stable component from itself. The next numerical example shows this cancellation before we apply the general first-difference and demeaning formulas.
+Each row records one state in one year. We want a slope in deaths per ten thousand residents for one additional dollar of real beer tax.
 
-\(Y_{it}=\beta X_{it}+\alpha_i+\lambda_t+u_{it}\)
+Give each state its own starting level. That is its fixed effect. It can capture stable differences in road conditions, even if those differences are related to taxes. A year effect captures a common shift across states.
 
-\(\alpha_i\) captures stable state differences and \(\lambda_t\) captures a common shift in year \(t\).
+Compare North with itself. Its fixed effect appears on both lines and cancels when we subtract. What if North changes its enforcement policy at the same time as its tax? Would that change cancel too?
 
-\(u_{it}\): remaining state-year error.
+Let \(Y_{it}\) be traffic deaths per 10,000 residents and \(X_{it}\) the real beer tax in dollars. Pooling stacks the state-year rows in one file.
+
+Give each state its own baseline, the state fixed effect \(\alpha_i\). Allow a common year shift \(\lambda_t\). \(Y_{it}=\beta X_{it}+\alpha_i+\lambda_t+u_{it}\)
+
+Compare North with itself. The same \(\alpha_i\) appears twice, but the tax, the year shift and the remaining error \(u_{it}\) may change.
+
+**Practice:** Which part of the equation could contain a change in enforcement specific to North?
+
+**Explanation:** If enforcement is omitted and varies within North, it can enter \(u_{it}\). A state baseline and a common year effect do not generally remove that change.
 
 ### 05. Follow one unit across two dates
 
@@ -239,7 +247,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=14&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=14&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 15. What year effects absorb
 
@@ -289,7 +297,7 @@ A separate coefficient needs variation beyond the included controls.
 > **Previous**  The intercept plus a second-year indicator reproduces the entire tax series.  
 > **Next**  Why might errors remain related within a state after fixed effects?  
 
-At each date the mean error must be zero given the state baseline and the whole tax history for this strict exogeneity condition. A fatality surge that prompts next year’s tax increase can violate it.
+Recall the April accident and May patrol example from Week 9. What if a fatality shock prompts next year’s tax increase? Strict exogeneity here conditions on the state baseline and every year’s tax.
 
 A common sufficient mean assumption is that the error at each date averages to zero given the unit's full regressor history and its stable effect. This is a strict-exogeneity condition for the panel model. It rules out, for example, an unobserved current fatality shock that drives future tax changes in a way incompatible with the restriction.
 
@@ -302,7 +310,7 @@ First-difference OLS instead needs its differenced regressor to have the require
 > **Previous**  Changing local risks can still affect both tax decisions and fatalities.  
 > **Next**  How large is the fitted change for a tenth of a tax unit?  
 
-A cluster groups observations whose errors may move together. For a state policy, years within a state can share shocks even after we remove a stable state baseline.
+Subtracting a state baseline does not make seven years of observations independent. A cluster is a group whose errors may move together. Which observations could share a state policy shock?
 
 A cluster is a group whose observations may share errors. When we follow a state over time, unexpected changes in one year may be related to changes in other years. Removing a stable state component from the mean leaves this possibility open. State-clustered standard errors allow dependence within a state, under suitable independence across states and with enough informative states for the approximation.
 
@@ -446,7 +454,7 @@ A new waste incinerator opens. Compare home price changes nearby with changes fa
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=27&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=27&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 [Practice Q14.11](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.11)
 
@@ -470,38 +478,48 @@ Year indicators do not block \(X\leftarrow C\rightarrow Y\) through stable locat
 > **Previous**  Near and far homes may experience different price changes after the opening.  
 > **Next**  How could preschool access change the way a mother uses her time?  
 
-Could Head Start preschool help mothers take paid work? Difference in differences (DiD) subtracts the employment change for comparison mothers from the change for eligible mothers.
+Could access to Head Start preschool help mothers take paid work? A rise in employment after expansion might also reflect a stronger labor market.
 
-Can expanded preschool access allow mothers to take paid work? This is the Head Start policy question in the instructor's reference material. We now build the difference-in-differences method, abbreviated DiD, for that question. Preschool may relax child-care constraints, but mothers can use the released time for work, care or other activities. Economic reasoning motivates a response to measure. It does not determine its size in advance.
+We just used a change over time to remove a stable difference. But what if employment is rising everywhere when preschool expands? We need a second comparison.
 
-For a two-period teaching design, define a group eligible before the expansion and a comparison group not eligible. Observe maternal employment before and after the specified expansion. A difference-in-differences comparison subtracts the comparison group's change from the eligible group's change. The related reading studies Head Start expansions and experimental access, but our simple two-group diagram is a teaching model, not a replication of that paper's full research design.
+Define the eligible group before the expansion. Record its employment rate before and after. Do the same for mothers outside the expansion.
 
-Policy question: preschool access and maternal employment.
+First subtract within each group. This removes a fixed starting difference. Then subtract the comparison group’s change from the eligible group’s change. This is difference in differences. We have four observed rates. We still lack the later rate eligible mothers would have had without expansion.
 
-Define eligibility before the expansion, the comparison population and the two dates.
+The Head Start study motivates the question. We will use a simplified example to see exactly which missing change we need to justify. First, why might preschool affect paid work at all?
 
-Reading: Wikle and Wilson (2023), Access to Head Start and Maternal Labor Supply.
+Define eligibility before the expansion. Compare eligible mothers with a group outside the expansion, both before and after it.
+
+Difference in differences (DiD) subtracts the comparison group’s change from the eligible group’s change. Why might that second change represent what eligible mothers would have experienced without expansion?
+
+The two-group example illustrates the design. The related reading is Wikle and Wilson (2023), Access to Head Start and Maternal Labor Supply.
+
+**Practice:** Could eligible mothers start with a lower employment rate and still have the same change without the program?
+
+**Explanation:** Yes. Two groups can start at different levels and rise by the same number of percentage points. We need a reason to expect the same untreated change.
 
 ### 30. Preschool access changes a household’s feasible choices
 
 > **Previous**  We can compare employment changes for eligible mothers and a comparison group.  
 > **Next**  Is the effect of offering a place the same as the effect of attending?  
 
-Released care time can support paid work or another activity.
+Suppose child care leaves a mother three hours for paid work and other activities. What could she do with three additional hours of preschool?
 
-The diagram adapts the time-allocation illustration in the original Head Start slides. The horizontal axis records home and other non-market time, and the vertical axis paid-work time. In the schematic example, three hours are initially available after required child care. Point E one allocates one hour to other activities and two to paid work.
+Read the horizontal axis as time at home or in other activities. The vertical axis measures hours of paid work. At point E one, a mother uses one of her three available hours at home and two in paid work.
 
-Suppose preschool releases three more hours. One possible choice, E two, keeps other time at one hour and increases paid work to five. Another, E three, keeps paid work at two and increases other time to four. These points illustrate feasible choices, not estimated household responses. Wages, job availability, preferences and the hours covered by preschool affect which choice is made. We therefore need outcome data and a defensible policy comparison.
+Suppose preschool releases three more hours. At point E two, she keeps one hour for other activities and works for five hours.
 
-Axes: home/other time and paid-work time.
+Another choice, E three, keeps paid work at two hours and raises other time to four. Both choices fit the same expansion. Wages, job availability and the timing of care can affect her decision. Even more hours for an employed mother need not change whether she is employed. Which outcome does our employment rate actually count?
 
-Preschool can relax a care constraint without forcing a particular response.
+Read other time across and paid work up. At the initial choice, one hour goes to other activities and two to paid work.
 
-The diagram is a constructed time-allocation illustration.
+With three more hours, she could increase paid work from two hours to five.
 
-**Practice:** Suppose preschool frees three hours of care time. Must paid work increase by three hours?
+She could also keep paid work at two hours. A larger set of choices leaves the actual employment response open.
 
-**Explanation:** No. Some time could go to job search, commuting or other care. Access expands choices without determining how the time is used.
+**Practice:** If a mother already works for pay and increases her hours from two to five, how does her employment indicator change?
+
+**Explanation:** It stays at 1. An employment rate records whether she works. A study of hours could detect a change that the employment rate misses.
 
 ### 31. Which effect would a preschool expansion measure?
 
@@ -535,7 +553,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=32&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=32&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 33. Build the missing path before subtracting
 
@@ -681,21 +699,31 @@ The last two steps require parallel untreated trends and a valid comparison grou
 > **Previous**  The estimated gap is five percentage points, or 0.05 on the probability scale.  
 > **Next**  Can we recover all four employment rates from that one equation?  
 
-Employment \(Y\), eligibility \(G\) and the later period \(P\) are indicators. The product \(GP\) equals one only for eligible mothers after expansion. The model \(Y=a+bP+cG+dGP+u\) fits the four means.
+Reuse the Week 7 switch. Let \(G=1\) for eligible mothers and \(P=1\) after expansion. Employment \(Y\) equals one for a mother who works for pay. When does \(GP\) switch on?
 
-Set G to one for eligible mothers and P to one after expansion. The outcome is one if the mother is employed and zero otherwise. Start with the comparison group. Its employment rate rises from sixty to sixty three percent. That gives an intercept of zero point six and a time change of zero point zero three.
+Think back to the interaction that let a staffing slope differ between groups. Now the input that changes is time.
 
-Eligible mothers start twenty percentage points lower, at forty percent. Under parallel untreated trends and an unaffected baseline, we expect forty three percent without expansion. We observe forty eight percent. The extra five percentage points give the coefficient on the product of G and P. Substitute both indicators to check each cell. Under our design assumptions this measures the effect of eligibility for the expansion. Participation is a different intervention.
+Multiply the eligible group indicator by the later period indicator. The product is one in just one cell, eligible mothers after expansion. In the other three cells it is zero.
 
-\(\widehat Y=0.60+0.03P-0.20G+0.05GP\)
+Start with the comparison group. Its employment rate rises from sixty to sixty three percent. Eligible mothers start twenty percentage points lower, at forty percent.
 
-Comparison group \(0.60\to0.63\). Eligible group starts at \(0.40\).
+Under parallel untreated trends, with an unaffected comparison group and baseline, add the same three points to forty. That gives the missing rate of forty three percent.
 
-Without expansion under parallel trends \(0.40+0.03=0.43\).
+We observe forty eight percent. The extra five percentage points are the interaction coefficient. The four means give us that coefficient directly. Our assumptions are what let us interpret it as an effect of access for the eligible group.
 
-Observed eligible rate \(0.48\). Extra change \(0.48-0.43=0.05\).
+The fitted group means are \(\widehat Y=0.60+0.03P-0.20G+0.05GP\).
 
-[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=40&v=6279c9e33e56). Choose the group and period. Watch which terms remain.
+For \(G=0\), employment rises from 60% to 63%. For \(G=1\), the starting rate is \(0.60-0.20=0.40\).
+
+Under parallel untreated trends and the other design assumptions, the missing rate is \(0.40+0.03=0.43\).
+
+Only the eligible group after expansion gets the extra \(0.05\). Its observed rate is 48%.
+
+[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=40&v=6308a1f2e409). Choose the group and period. Watch which terms remain.
+
+**Practice:** Suppose the eligible group would have gained six percentage points without expansion. Which changes, the fitted interaction or the inferred effect?
+
+**Explanation:** The fitted interaction stays at five percentage points. The alternative missing rate is 46%, so the inferred effect is two percentage points.
 
 ### 41. Recover all four means from one equation
 
@@ -799,19 +827,25 @@ The target is \(0.25(8)+0.75(2)=3.5\) points. Equal weights give 5. The populati
 > **Previous**  Equal weights give rural mothers too little influence in this example.  
 > **Next**  Can city growth alone produce an apparent employment effect?  
 
-A covariate is an observed characteristic, here location before expansion. A fixed city indicator permits a different starting level. To allow a different trend, interact city with the later-period indicator.
+Let \(W_i\) indicate a city location measured before expansion. A covariate is an observed characteristic used in the model. Can one city indicator allow urban employment to grow faster?
 
-Think of W as income measured before expansion. Suppose you put gamma times W in the employment equation for both dates. It contributes the same amount before and after for the same person. When you subtract the two equations, it disappears. The level term cannot describe how the untreated change varies with income.
+Suppose city employment starts ten points higher and is also growing faster. Would adding a city indicator handle both differences?
 
-To allow that variation, model the outcome change as a function of baseline income. In a levels regression, an interaction of baseline income with the post indicator can play the same role under the corresponding specification. Choose a form that represents the untreated trends you think are plausible.
+A single city term adds the same amount before and after. Subtract the two predictions for the same city. That term disappears. It can describe a starting difference, but it cannot account for faster growth.
 
-If the policy effect also differs with income, allow that difference and average the conditional effects for the treated population. Check both parts of the equation: which trends it allows and which effect differences it allows.
+Interact city with the later period indicator. This term is zero before expansion. Afterward it gives cities a separate change. We still need a credible comparison between eligible and comparison mothers within each location.
 
-Time-invariant levels: \(\Delta(\gamma W_i)=0\).
+If the program effect also differs by location, estimate the effects separately and weight them for the eligible population. Now replace location with income measured before expansion. Which households provide a comparison for the poorest eligible families?
 
-Model the untreated change as a function of pre-treatment W.
+Adding \(\gamma W_i\) shifts the level in both periods. It cancels when we subtract. \(\Delta(\gamma W_i)=0\).
 
-Allow appropriate heterogeneity and average for the stated population.
+Let \(P\) mark the later period. The interaction \(\delta W_iP\) contributes zero before expansion and \(\delta\) afterward in cities.
+
+Compare changes within locations. If effects differ, average them using the location shares of eligible mothers.
+
+**Practice:** City employment would grow by 6 points and rural employment by 2. How large is the city-specific change relative to rural areas?
+
+**Explanation:** The city interaction adds 4 percentage points to the rural change of 2. An indicator for city alone would add the same amount at both dates.
 
 ### 47. Why can adding location in levels fail?
 
@@ -959,7 +993,7 @@ No anticipation: the baseline outcome is not already affected by the future inte
 > **Previous**  The service, timing, and effects on other families all shape the comparison.  
 > **Next**  Can a third variable isolate a useful source of price changes?  
 
-How could we study training when motivation affects both enrollment and pay?
+Recall the training graph from Week 3. Motivation may affect both enrollment and earnings. What if we draw lots for an invitation but let workers decide whether to enroll?
 
 Training and earnings may both reflect motivation. Imagine a randomly assigned invitation that encourages some people to enroll. We call the invitation a candidate instrument, a source of variation in training. It must change enrollment. Random assignment helps separate the invitation from motivation. We still need to defend a separate claim. Could the invitation affect earnings even without changing training?
 
@@ -967,7 +1001,7 @@ A randomly assigned invitation is a candidate instrument, a source of variation 
 
 Exclusion means the invitation affects pay only through training. Random assignment alone cannot establish this.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=53&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=53&v=6308a1f2e409).
 
 **Practice:** Which feature threatens exclusion even if invitations are randomly assigned?
 
@@ -1043,14 +1077,14 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=57&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=57&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 ### 58. Exogeneity and exclusion justify the comparison
 
 > **Previous**  A relevant instrument predicts price after accounting for the other controls.  
 > **Next**  How would a tax-funded campaign change the causal diagram?  
 
-The tax predicts prices. Why did the state change the tax? Could the tax also affect cigarette sales without changing prices?
+Carry the invitation argument over to the tax. A first stage tells us tax predicts price. Why did the state change the tax? Could it also change cigarette sales through another route?
 
 Suppose cigarette sales fall when a tax rises. Before we attribute the fall to higher prices, ask two questions. Why did this state raise its tax? Could the tax change sales through a channel other than price?
 
@@ -1064,7 +1098,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=58&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=58&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 ### 59. Draw the exclusion claim for a cigarette tax
 
@@ -1116,6 +1150,10 @@ First stage: \(X=\pi_0+\pi_1Z+v\) This measures how price responds to the tax.
 Reduced form: \(Y=c+\rho Z+\eta,\quad\rho=\beta\pi_1\) This measures how quantity responds. Here \(c\) is the intercept and \(\eta\) is the remaining error.
 
 \(\widehat\beta_{IV}=\widehat\rho/\widehat\pi_1\) Dividing cancels the tax units. Use the same sample and controls in both fits.
+
+**Practice:** If we measured tax in dollars instead of cents, what would happen to the two supporting slopes and their ratio?
+
+**Explanation:** A dollar is 100 cents. Both slopes are multiplied by 100, so the ratio is unchanged. This unit check does not validate the instrument.
 
 ### 62. Wald ratio
 
@@ -1249,6 +1287,10 @@ Structural residual
 \(\widehat u=Y-\widehat\alpha-\widehat\beta X-\widehat\gamma C\)
 
 Two-stage least squares uses the variation predicted by the instruments. IV inference uses the structural residuals.
+
+**Practice:** Why keep income in both stages when the demand equation controls for income?
+
+**Explanation:** Both stages must use the price variation induced by the instrument after accounting for income. Leaving income out of the first stage can give a different fitted price and a different slope.
 
 ### 68. Which residual belongs to the structural equation?
 
@@ -1474,7 +1516,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=79&v=6279c9e33e56). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=79&v=6308a1f2e409). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -1532,7 +1574,7 @@ Test the tax coefficient after adjusting the outcome to \(\log Q+\log P\) and co
 
 The Anderson–Rubin test checks whether tax still predicts that adjusted outcome. With \(p=0.6914\) we cannot reject unchanged spending. Instrument exogeneity and exclusion still need justification.
 
-[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=81&v=6279c9e33e56). Which elasticities predict falling spending?
+[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=81&v=6308a1f2e409). Which elasticities predict falling spending?
 
 ```text
 . estat weakrobust, betanull(-1)
@@ -1584,7 +1626,7 @@ First turn off the direct tax channel. Trace the route through price. Then turn 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=83&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=83&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
@@ -1807,6 +1849,6 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  What if eligible mothers would have gained two extra points anyway?

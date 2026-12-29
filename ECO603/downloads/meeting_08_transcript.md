@@ -6,7 +6,7 @@ Match a variance correction, a different estimator or a data audit to the proble
 
 ### 01. Which regression problem needs which response?
 
-> **Week 7**  A good prediction on average can hide large errors in one group.  
+> **Week 7**  A regression can get two group averages right even if individual misses are larger in one group.  
 > **Next**  What does the widening fan of errors tell us?  
 
 Suppose most errors in large districts are about 2 points and in small districts about 10. Could both groups still be right on average? What would you check first?
@@ -53,7 +53,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 ### 04. Can two groups have one regression line?
 
@@ -92,19 +92,25 @@ Because 3 is one standard deviation, squaring each effect gives its variance con
 > **Previous**  A district’s contribution to slope variance depends on its squared weight and error variance.  
 > **Next**  Which observations contribute most to the variance of a simple slope?  
 
-Given the inputs, assume district errors are uncorrelated. Let \(\sigma_i^2\) be district \(i\)’s error variance and \(w_i=rX_i/\sum_j rX_j^2\) its slope weight.
+Keep the fitted line. In Week 4 the staffing gap \(rX_i\) determined the slope weight \(w_i=rX_i/\sum_j rX_j^2\). Now give each district its own conditional error variance \(\sigma_i^2\).
 
-Recall the weighted sum that gives the staffing slope error. The weights are fixed when we condition on the regressors. If errors across districts are uncorrelated, its variance is a sum. Square each weight, multiply it by that district's error variance, then add. A district with both a large weight and a large error variance can contribute a lot.
+The district with the most variable scores need not contribute the most uncertainty to our staffing slope. What else matters? Recall the staffing gaps from Week Four.
 
-The basic heteroskedasticity robust estimator replaces each unknown variance by the squared fitted residual. H C means heteroskedasticity consistent. This first version is H C zero.
+Square each district’s slope weight and multiply by its own error variance. Add these contributions. This works when errors across districts are uncorrelated given the inputs.
 
-Stata’s usual robust option uses H C one. Multiply H C zero by n divided by n minus p, counting the intercept in p. The fitted line stays the same, so the two calculations use the same residuals. The approximation needs independent sampling and suitable finite moments. We will use a different covariance method when observations share shocks.
+We cannot observe the error variances. Use squared fitted residuals to estimate the weighted sum. One squared residual is a noisy clue about a single district. It is the whole sum we rely on in a large independent sample with suitable moments. This is the basic robust estimate, called H C zero.
 
-With slope weights \(w_i\), \(\operatorname{Var}(\widehat\beta_1\mid\mathcal X)=\sum_i w_i^2\sigma_i^2\).
+Stata uses a version called H C one. It adjusts the variance estimate for the number of coefficients fitted. Take the square root to get the robust standard error. Have we changed any of the predictions?
 
-HC0 is the basic robust estimate. Use squared residuals in the weighted sum \(\sum_i w_i^2\hat u_i^2\).
+For errors uncorrelated across districts given all inputs \(\mathcal X\), \(\operatorname{Var}(\widehat\beta_1\mid\mathcal X)=\sum_i w_i^2\sigma_i^2\).
 
-HC1 multiplies HC0 by \(n/(n-p)\). The same OLS fit supplies the residuals.
+HC means heteroskedasticity consistent. The basic estimate, HC0, uses the fitted residuals \(e_i\) to estimate the sum by \(\sum_i w_i^2 e_i^2\).
+
+Stata’s usual robust option uses HC1, multiplying this variance estimate by \(n/(n-p)\). Count all \(p\) fitted coefficients, including the intercept.
+
+**Practice:** If a district has a staffing gap of zero, what does its squared residual contribute directly to HC0?
+
+**Explanation:** Zero. Its slope weight is zero, even if its squared residual is large.
 
 ### 07. Which observations carry the uncertainty?
 
@@ -270,7 +276,7 @@ The residuals are \(-1,1\) in group A and \(-4,4\) in group B. Both means are ze
 
 Squared residuals measure the size of a miss without letting opposite signs cancel.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=16&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=16&v=6308a1f2e409).
 
 **Practice:** What are the group means of the squared residuals?
 
@@ -281,7 +287,7 @@ Squared residuals measure the size of a miss without letting opposite signs canc
 > **Previous**  Differences in average squared residuals can reveal a pattern in error variance.  
 > **Next**  How do we turn the auxiliary regression fit into a variance test?  
 
-Breusch–Pagan (BP) asks whether the inputs predict squared misses. The iid option uses a version allowing nonnormal errors. A finite fourth moment means the population average of the fourth power exists and is finite.
+Use the Week 6 idea of a supporting regression. Breusch–Pagan (BP) tests whether inputs predict squared misses. The iid option allows nonnormal errors. A finite fourth moment means \(E(u^4)<\infty\).
 
 The null of constant variance says that errors have the same conditional variance across staffing ratios and language shares. Fit the mean equation and save its residuals. Square them and regress the squares on both inputs with an intercept.
 
@@ -409,7 +415,7 @@ The statistic is 9, below 9.488. We did not detect this pattern. A test can have
 > **Previous**  A test can miss a pattern, especially in a small sample.  
 > **Next**  How much weight should a less precise survey receive?  
 
-A larger district average may be less noisy. If errors are uncorrelated across districts and variance falls in proportion to inverse enrollment \(1/n_i\), give precise averages more weight. STR is students per teacher and EL is the English learner percentage.
+Robust standard errors left our line fixed. Now change the fit itself. If a district average has error variance proportional to inverse enrollment \(1/n_i\), which districts should receive more weight? STR is staffing and EL is the English learner percentage.
 
 With robust OLS we keep the fitted line and revise its uncertainty. Weighted least squares, or WLS, changes the line itself. Think of two districts with the same residual. If one receives twice the weight, its squared residual counts twice as much. Give each district a positive weight. Multiply its squared residual by that weight before adding the loss. Districts with larger weights contribute more to the fitting objective.
 
@@ -572,7 +578,7 @@ Show ordinary and weighted estimates on the same observations with suitable robu
 > **Previous**  A model of squared residuals can supply weights that need sensitivity checks.  
 > **Next**  What should guide our choice of standard error?  
 
-Return to unweighted least squares on 420 districts. Compare the conventional staffing standard error of 0.380 with the robust one below.
+Go back to the same unweighted sample of 420 districts. The conventional staffing standard error was 0.380. Before reading the robust table, predict which numbers must stay fixed.
 
 The conventional staffing standard error is 0.380. The heteroskedasticity robust standard error is 0.433. Both commands fit the same line to the same 420 districts, which is why their coefficients agree.
 
@@ -612,7 +618,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=32&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=32&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 33. Robust does what?
 
@@ -745,7 +751,7 @@ If a score is recorded 5 points too high or too low with equal chances independe
 > **Previous**  Noise in the outcome can reduce precision while preserving the slope.  
 > **Next**  What can a survey of higher-income households tell us about saving?  
 
-Now ask which districts report a complete record. In this graph, reporting depends on staffing alone.
+In Week 1, sampling only students present on test day left some students out. Now the unit is a district. Suppose a complete record is available based only on staffing.
 
 Suppose a study observes staffing and scores only for districts that submit complete records. S marks whether the record is observed. In this first diagram, the selection arrow starts at the included staffing input X. Districts at some staffing ratios might be more likely to report complete records. The unobserved error U is independent of X in this proposed model.
 
@@ -753,7 +759,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. Keep track of what determines who responds. Would our argument still work if the outcome itself affected the decision to reply?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=41&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=41&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 [Practice Q08.8](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=8&q=08.8)
 
@@ -789,7 +795,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Think back to selection based only on the input. Here the outcome matters too. Which records are missing, and what could explain their absence? That distinction matters when you use the sample to draw conclusions about all eligible units.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=43&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=43&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 44. What if only large savers reply?
 
@@ -821,21 +827,29 @@ Respondents need \(u>2\) at income 30 but only \(u>-2\) at income 50. This can m
 > **Previous**  A savings cutoff can change the average error at each income.  
 > **Next**  Which path could open when we keep records based on the outcome?  
 
-At a fixed income, suppose the chance of reporting is the same for high and low saving shocks. Could we still estimate a common slope over the incomes we observe?
+Let \(X\) be income, \(u\) an unexpected part of saving and \(S=1\) a reply to the survey. At a given income, do households with unusually high savings reply more often?
 
-Let S equal one when an observation is included in the analyzed file. For the stated linear conditional-mean model, a useful condition is that the error still has mean zero given X and S equal to one. Selection depending only on observed X can preserve that condition when the original conditional mean is correct and selection carries no further error information.
+Suppose high income households reply more often. Does that alone bias our estimate of the saving slope? Use the conditional mean argument from Week Three.
 
-This does not guarantee representativeness or support for every population prediction. Selecting districts by observed enrollment can remove part of the input range. Selection related to an outcome or an unobserved cause can instead alter the conditional error mean. The reason for missingness, the functional form and the target population all matter. A label such as complete cases alone does not establish validity.
+Compare households at the same income. We need the unexpected part of saving to average zero among those who reply.
 
-Suppose some districts have missing income records. You could enter zero for a missing value and add an indicator to mark the missing entries. That keeps those districts in the fit. The indicator still leaves the differences in their true incomes unaccounted for. If income and staffing are related, the staffing slope can be biased even when the income entries go missing by chance. A complete-case fit uses the districts with all required variables. Use the selection argument above to assess that fit.
+Suppose it averages zero before selection. If the chance of replying depends only on income, it still averages zero within each income group that responds. If unusually large savers reply more often even at the same income, that argument breaks down.
 
-An observation enters the sample when \(S=1\). The key condition is \(E[u\mid X,S=1]=0\).
+Even in the first case, respondents can have a very different income mix. Check the range before using their slope elsewhere.
 
-One sufficient restriction: \(P(S=1\mid X,u)=P(S=1\mid X)\), with \(E[u\mid X]=0\).
+A missing input raises another problem. Think of our school regression. Entering zero for missing income and adding an indicator keeps rows in the file. It still leaves differences in true income that might move with staffing and scores.
 
-Preserved conditional coefficients do not imply population representativeness.
+For the same linear mean among respondents, we need \(E[u\mid X,S=1]=0\) at the incomes represented.
 
-Filling missing inputs with zeros and adding an indicator can bias another slope, even if entries go missing by chance.
+One sufficient case is \(E[u\mid X]=0\) with \(P(S=1\mid X,u)=P(S=1\mid X)\). At fixed income, response carries no further information about the error.
+
+Respondents can still have a different income mix. Check which income ranges have replies before extrapolating.
+
+A missing input is a separate issue. Replacing missing income with zero and adding a missing-value indicator can leave other slopes biased.
+
+**Practice:** What if no household below a particular income ever replies?
+
+**Explanation:** The survey contains no direct evidence about the relationship there. Extending a fitted line below the cutoff requires a new assumption.
 
 ### 46. DAG practice: selection on an outcome descendant
 
@@ -846,7 +860,7 @@ Draw the arrows into sample inclusion. Which people are missing when we analyze 
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=46&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=46&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -1165,6 +1179,6 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=4&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=4&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  Which observations contribute most to the variance of a simple slope?

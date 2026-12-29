@@ -6,18 +6,28 @@ Choose a time-series uncertainty method and estimate a response at a named horiz
 
 ### 01. Choose between revising the mean, estimator and covariance
 
-> **Week 12**  Related errors across months can change the precision of the slope.  
+> **Week 12**  Earlier residuals helped predict the current one. What should we do with that information?  
 > **Next**  How can two analysts report the same slope but different intervals?  
 
-The accident residuals were related across months. Should we change the predictors, the way we fit the model, or the standard errors?
+The Week 12 test found that earlier residuals help predict current ones. The ministry wants a forecast and an estimate of the effect of a law. Do the two tasks call for the same change?
 
-The residual diagnostics have shown why an ordered sample needs more than an independent-observation uncertainty formula. We now compare three responses: add justified dynamics to the conditional mean, specify and estimate an error process, or keep the coefficient calculation and estimate a dependence-aware covariance.
+Last week we could partly predict the next accident residual from earlier residuals. What should we do with that information?
 
-The continuing monthly traffic application and the constructed quarterly response example make these choices concrete. Each method needs exogeneity and approximation conditions appropriate to its task. A corrected standard error does not repair an omitted cause, and a fitted error process does not establish a policy experiment.
+For a forecast, suppose the ministry knew about a road closure before the month began. If the closure helps predict accidents, include it in the rule for the expected count.
 
-Revise the conditional mean when the economic model needs additional dynamics.
+Now consider the law. Suppose that same closure began when the law took effect. A drop in accidents could reflect the closure. A different standard error cannot tell us how much of the drop came from the law.
 
-Compare model-based error transformations with HAC covariance under their stated assumptions.
+Finally, suppose the comparison is credible and the remaining errors are related across months. We can keep the slope and change how we estimate its variance. Or we can model that relationship and change how we fit the regression. Start with the option that leaves the slope alone.
+
+For a forecast, ask which information was available at the time. Adding a useful predictor changes the conditional mean.
+
+For the law coefficient, ask whether an omitted cause also moved with the law. If it did, revisit the comparison.
+
+If the comparison is credible, we can keep the slope and adjust its estimated variance for dependence. Modeling the errors explicitly can also change how we fit the line.
+
+**Practice:** Would accounting for correlated errors by itself separate the law from a closure that always coincides with it?
+
+**Explanation:** No. We still need variation or other evidence that separates the two changes.
 
 ### 02. What should change when the residuals are predictable?
 
@@ -47,7 +57,7 @@ If past information predicts the mean error, revisit the forecast itself.
 > **Previous**  Accounting for dependence can change the interval while leaving the slope fixed.  
 > **Next**  How much weight should a pair of months receive in the variance estimate?  
 
-Suppose a policy indicator is 0.5 above its fitted value in each of two months. The accident residuals are 0.04 and −0.02 log points.
+Combine the Week 4 idea of a gap after adjustment with the Week 12 rule for pairs. The policy gaps are both 0.5. The accident residuals are 0.04 and −0.02 log points.
 
 How do we carry a pair of accident residuals into uncertainty about a policy slope? Start with one month. Suppose the law indicator is half a unit above what the other inputs predict. Multiply that half by the residual of four hundredths. We get two hundredths. In the next month, the same input gap goes with a negative residual. Now pair the two monthly contributions. Their product is negative. What if the second residual changed sign? Would that change the squares, the product, or both?
 
@@ -129,7 +139,7 @@ The one-lag variance is \([4+2(0.5)(-3)]/16=1/16\). Squares alone give \(4/16\).
 > **Previous**  Negative products for neighboring months reduce this variance estimate.  
 > **Next**  Can we predict the size of an error even if we cannot predict its sign?  
 
-The weights that fall linearly with the gap between dates are Bartlett weights. Each lag spans one observation period, so check the data frequency.
+In monthly data, lag 4 pairs a month with the month four months earlier. Let \(L\) be the largest lag included and \(k\) the gap between two dates. Bartlett weights fall as the gap grows.
 
 Our maximum lag L must be interpreted using the data frequency, meaning how often we observe the series. These observations are monthly, so lag(4) allows covariance contributions through four months. In quarterly data, one observation covers three months. The same lag option would reach four quarters, or one year.
 
@@ -166,7 +176,7 @@ Conventional diagnostic: regress residual squares on a constant and their select
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\). The large p-value gives little evidence of this one-lag variance pattern. Earlier tests of the signed residuals asked a different question.
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=8&v=6279c9e33e56). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=8&v=6308a1f2e409). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -281,7 +291,7 @@ Read the seat belt law row. The coefficient is still about zero point zero nine 
 
 Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=13&v=6279c9e33e56). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=13&v=6308a1f2e409). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -368,7 +378,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=17&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=17&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 [Practice Q13.9](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.9)
 
@@ -418,17 +428,25 @@ Changing only the covariance leaves the slope fixed. Adding a lag changes the co
 > **Previous**  Changing only the covariance estimate preserves the original fit.  
 > **Next**  What happens to the constant when we subtract 60% of the previous row?  
 
-Now model the errors directly. If each error carries forward a share \(\rho\) of the last error, subtract that share of the whole previous row.
+In Week 11, the outcome carried part of its past forward. Now suppose the error does. If the carryover is \(\rho=0.6\), why subtract 60% of the entire previous row?
 
-Suppose the outcome equation is Y at t equal to an intercept a plus beta times X at t plus u at t. Model the error as rho times the previous error plus a new mean-zero innovation. For a later observation, subtract rho times the entire previous outcome equation from the current equation. The new error is u at t minus rho times the previous u, which equals the innovation.
+What if we are willing to model how the errors move together? Suppose sixty percent of last month’s error carries into this month. We want to remove that part without changing the meaning of the slope.
 
-The left side becomes current Y minus rho times previous Y. The regressor becomes current X minus rho times previous X, and the intercept becomes a times one minus rho. Transforming only the outcome would leave a different model. If the error process and exogeneity assumptions are appropriate, this transformed equation removes that particular error carry-over and can use information more efficiently.
+Write the original equation twice, once for each month. The error rule says that today’s error contains part of the old one plus a fresh innovation.
 
-\(Y_t=a+\beta X_t+u_t,\quad u_t=\rho u_{t-1}+\varepsilon_t\)
+Subtract sixty percent of the earlier equation from the current one. The old error cancels, leaving the innovation. This cancellation depends on the assumed error rule.
 
-\(Y_t-\rho Y_{t-1}=a(1-\rho)+\beta(X_t-\rho X_{t-1})+\varepsilon_t\)
+Apply the subtraction to both sides. The outcome changes, the input changes, and the constant column changes from one to point four. The same slope still multiplies the transformed input. Why would subtracting only from the outcome give us a different model?
 
-The remaining error is \(u_t-\rho u_{t-1}=\varepsilon_t\). Apply the same subtraction to the constant and every input.
+Mean equation \(Y_t=a+\beta X_t+u_t\). Error rule \(u_t=\rho u_{t-1}+\varepsilon_t\), where \(\varepsilon_t\) is a fresh innovation.
+
+Subtract \(\rho\) times the previous equation from today’s. The error becomes \(u_t-\rho u_{t-1}=\varepsilon_t\).
+
+The transformed equation is \(Y_t-\rho Y_{t-1}=a(1-\rho)+\beta(X_t-\rho X_{t-1})+\varepsilon_t\). The constant column also changes.
+
+**Practice:** What happens to the constant column if the carryover is −0.3?
+
+**Explanation:** The transformed constant is \(1-(-0.3)=1.3\). The intercept contribution is \(1.3a\).
 
 ### 22. Transform one row, including the constant
 
@@ -595,7 +613,7 @@ Adding regressors changes the conditional mean model and may change the sample. 
 
 ### 31. Specify the known quarterly data-generating rule
 
-> **Previous**  Adding a predictor or transforming the rows can change the coefficient.  
+> **Previous**  The traffic data do not reveal the true policy effect. A simulation lets us check a known response.  
 > **Next**  How much of the shock remains four quarters later?  
 
 Switch from monthly accidents to simulated quarterly inflation \(\pi_t\), the growth rate of the price level. The cost shock \(s_t\) and other shock \(\varepsilon_t\) are independent of each other and across quarters.
@@ -648,7 +666,7 @@ A horizon \(h\) counts periods ahead. Anchor the shock in quarter 1 of this year
 
 Compare the outcomes in quarter 1 at \(h=0\) and quarter 3 at \(h=2\) with that same shock.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=33&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=33&v=6308a1f2e409).
 
 **Practice:** For a shock in quarter 1, which outcome belongs at horizon four?
 
@@ -659,17 +677,25 @@ Compare the outcomes in quarter 1 at \(h=0\) and quarter 3 at \(h=2\) with that 
 > **Previous**  Changing the horizon changes the outcome date while the shock stays at the starting date.  
 > **Next**  What does the coefficient four quarters ahead measure?  
 
-At each horizon \(h\) fit a separate equation. The intercept is \(a_h\). Use today’s cost shock \(s_t\) and last quarter’s inflation as inputs. The remaining prediction gap is \(u^{(h)}_{t+h}\).
+Week 9 shifted the input dates. Now keep the shock date \(t\) fixed and move the outcome date. A local projection fits one regression for each horizon \(h\).
 
-A local projection estimates a response by fitting a separate regression for each horizon. Let us build two of them. Fix a starting quarter t. At horizon zero, regress that quarter's inflation on its shock and on inflation from the previous quarter. At horizon four, change the outcome to inflation four quarters later. Keep the shock and previous inflation tied to the same starting quarter.
+How would we estimate the response if we could see the shock but did not know the rule that generated inflation? Use a local projection. Fit a separate regression for each horizon.
 
-Read b sub h in the equation. It is the fitted inflation difference h quarters ahead for one additional unit of the starting shock, holding the stated earlier information fixed. A sub h is the horizon's intercept and c sub h multiplies previous inflation. Each horizon has its own error because the outcome date changes.
+Start at impact. Match each quarter’s shock with inflation in that same quarter. Include the previous quarter’s inflation to describe where we started.
 
-In this simulation the shock is independent of the other innovations, so we can compare the fitted response with the known one. With observed data, explain why the measured shock and chosen controls give a credible comparison.
+Move the outcome forward four quarters. Keep the original shock and the earlier inflation value in place. Repeat the comparison for every starting quarter with the required data. This gives a new regression with its own coefficients and error.
 
-\(\pi_{t+h}=a_h+b_hs_t+c_h\pi_{t-1}+u^{(h)}_{t+h}\)
+Read the slope on the original shock. It measures a difference in inflation one year later. In this simulation we know the shock is independent of other innovations. In an application we would have to defend that interpretation. Does this coefficient add up all the changes over the year?
 
-The horizon \(h\) counts quarters ahead. The slope \(b_h\) measures the response to a one-unit shock today.
+For impact, use \(h=0\). Regress today’s inflation \(\pi_t\) on the cost shock \(s_t\), earlier inflation \(\pi_{t-1}\) and an intercept.
+
+For any horizon use \(\pi_{t+h}=a_h+b_hs_t+c_h\pi_{t-1}+u^{(h)}_{t+h}\). Each horizon has its own intercept, slopes and error.
+
+The slope \(b_h\) compares inflation \(h\) quarters later for a one-unit difference in today’s shock, holding earlier inflation fixed.
+
+**Practice:** A shock arrives in the second quarter of 2025. At horizon four, which quarters supply the outcome and the earlier control?
+
+**Explanation:** The outcome is inflation in the second quarter of 2026. The earlier control remains inflation in the first quarter of 2025.
 
 ### 35. The horizon coefficient has outcome-per-shock units
 
@@ -808,7 +834,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=42&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=42&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 43. Initial information and post-shock information have different roles
 
@@ -834,7 +860,7 @@ Expectations respond to the shock and influence later inflation. Trace this mech
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=44&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=44&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 [Practice Q13.10](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.10)
 
@@ -858,7 +884,7 @@ Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on
 > **Previous**  Holding expectations fixed can block one mechanism and introduce selection.  
 > **Next**  How do we decide what to revise in a time-series model?  
 
-A real shock may have to be estimated first. That creates uncertainty in the input itself. An outside instrument aims to isolate changes in the shock unrelated to other causes of future inflation.
+A simulated shock was recorded when we generated it. If we instead estimate the surprise from a forecasting equation, what could still be mixed into it?
 
 In the simulation, the independent shock is observed exactly because we generated it. In applied macroeconomics, a shock may instead be inferred from a first regression, a statistical decomposition or a separate source of economic variation. An inferred shock contains estimation uncertainty and may mix the intended innovation with other economic news.
 
@@ -1108,6 +1134,6 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=7&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=7&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  What stays the same across all three accident regressions?

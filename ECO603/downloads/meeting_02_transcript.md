@@ -6,7 +6,7 @@ Fit a line and report what a realistic change in its predictor would imply.
 
 ### 01. What do people with 14 years of schooling earn?
 
-> **Week 1**  Week 1 asked what hiring would change. First learn to describe what we see.  
+> **Week 1**  We could observe each district under only one policy. We face the same problem with workers and schooling.  
 > **Next**  Where should we put the average for each group?  
 
 Before we ask what a policy would change, how can we describe the people we observe?
@@ -17,7 +17,7 @@ Each dot represents one worker in a population of six. This is a hypothetical ex
 
 Select 14 years. One earns 34,000 dollars a year. The other earns 42,000.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=1&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=1&v=6308a1f2e409).
 
 **Practice:** If you report one average for this group, whose earnings should you include?
 
@@ -38,7 +38,7 @@ A conditional mean is an average within a specified group. Here we group workers
 
 Compare the three group averages. What stays the same from one step to the next?
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=2&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=2&v=6308a1f2e409).
 
 **Practice:** A seventh worker joins the 14-year group and earns 44 thousand dollars. Which average changes?
 
@@ -86,7 +86,7 @@ The slope is the rise divided by the run. Here \(\dfrac{38-30}{14-12}=4\) thousa
 
 The next two groups give the same slope. One straight line passes through all three means.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=4&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=4&v=6308a1f2e409).
 
 **Practice:** Use just the groups at 12 and 16 years. Would you draw a different line?
 
@@ -120,7 +120,7 @@ At 12 years the average is 30 thousand dollars. One step to the right adds 4, gi
 
 Interpolation uses a model to fill in a value between observed groups. Here we assume a straight line between them.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=6&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=6&v=6308a1f2e409).
 
 **Practice:** At 15 years, is 42 thousand dollars a group average in these data?
 
@@ -131,7 +131,7 @@ Interpolation uses a model to fill in a value between observed groups. Here we a
 > **Previous**  A prediction between groups depends on the shape we chose for the line.  
 > **Next**  Which parts of the picture do the letters stand for?  
 
-Let \(X\) count years of schooling. Measure annual earnings in thousands of dollars.
+At 12 years the line gives 30. How far down does the line go if we follow it back to zero? Let \(X\) count years of schooling. Earnings are in thousands of dollars.
 
 Let's write the line we just drew. We measure earnings in thousands of dollars. Use the letter X for years of schooling. Start with thirty and add four for every year beyond twelve. Expanding the brackets gives minus eighteen plus four times X. The intercept is the height of the line when X is zero. Would we predict negative earnings for a person with no schooling? Zero is far outside our data. Here the intercept positions the line. The point at twelve years is much more useful.
 
@@ -141,7 +141,7 @@ Expand the brackets. Since \(30-48=-18\), the same line gives \(-18+4X\).
 
 The intercept is the height at \(X=0\). Extending the line outside the observed range is extrapolation.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=7&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=7&v=6308a1f2e409).
 
 **Practice:** Does the negative intercept tell us that a worker without schooling loses 18,000 dollars a year?
 
@@ -152,21 +152,31 @@ The intercept is the height at \(X=0\). Extending the line outside the observed 
 > **Previous**  The slope is 4 and the intercept is −18. The prediction at 12 years is easier to interpret.  
 > **Next**  How do we measure the part the line misses for one worker?  
 
-Simple linear regression uses a straight line for one input. Read the Greek letter \(\beta\) as beta. Its two subscripts label the starting height and the slope.
+Why does a worker earn 42 when the line says 38? Simple linear regression separates a straight line for one input from an individual gap. All earnings here are in thousands of dollars.
 
-We can now give the picture its technical name. Simple linear regression uses a straight line to describe how an outcome varies with one explanatory variable. Here the outcome is annual earnings and the explanatory variable is schooling. Pick a worker. The little letter i labels that worker. Read the equation from left to right. Actual earnings equal a starting height, plus the slope times years of schooling, plus an individual gap. We call that gap the error. Which two numbers in our example play the roles of beta zero and beta one?
+Our line goes through the group averages. How can it describe a worker who earns more than the average? We need a way to keep track of the difference.
 
-For worker \(i\), \(Y_i\) is annual earnings in thousands and \(X_i\) is years of school. The explanatory variable \(X\) is also called a regressor.
+Pick the worker earning forty two thousand dollars. The small letter i identifies this worker. Y is annual earnings in thousands of dollars. X is years of schooling, our one explanatory variable, or regressor.
 
-\(Y_i=\underbrace{\beta_0+\beta_1 X_i}_{\text{height of line}}+u_i\)
+Read beta zero as the intercept. It sets the height at zero years, well outside these groups. Beta one is the slope. Each additional year raises the height of the line by four thousand dollars.
 
-The error \(u_i\) is actual earnings minus the line’s height. Our two population coefficients are the intercept \(\beta_0=-18\) and slope \(\beta_1=4\).
+The error is the part of this worker’s earnings left over after subtracting the height of the line. Adding it back gives actual earnings. This is our simple linear regression model.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=8&v=6279c9e33e56).
+At fourteen years, the line gives thirty eight. The worker earns forty two. The gap is four thousand dollars. The number four appears twice. Which four would change if we chose the other worker at fourteen years?
 
-**Practice:** What does the equation say about the worker earning 42 at 14 years?
+For worker \(i\), the outcome \(Y_i\) is earnings. The input \(X_i\), also called a regressor, is years of schooling.
 
-**Explanation:** The line gives \(-18+4(14)=38\). Actual earnings are \(42=38+4\). The last 4 is a gap for one worker, while the slope 4 compares groups.
+Read \(\beta\) as beta. The intercept is \(\beta_0=-18\). The slope is \(\beta_1=4\) per year.
+
+Add the error \(u_i\) to the line to recover actual earnings. \(Y_i=\underbrace{\beta_0+\beta_1X_i}_{\text{line}}+u_i\)
+
+At 14 years, \(42=-18+4(14)+4\). Which 4 is the slope?
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=8&v=6308a1f2e409).
+
+**Practice:** Choose worker C, earning 34. Which 4 changes?
+
+**Explanation:** The slope stays at 4 thousand dollars per year. The error is now \(34-38=-4\) thousand dollars. The worker changed. The group comparison stayed the same.
 
 ### 09. Why are the two errors different?
 
@@ -181,7 +191,7 @@ At 14 years the line gives 38. The higher earner in that group has error \(u_i=4
 
 The other worker has error \(34-38=-4\). The sign tells us which side of the line the worker is on.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=9&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=9&v=6308a1f2e409).
 
 **Practice:** Do the two errors cancel? Does that make each worker’s earnings predictable?
 
@@ -217,7 +227,7 @@ Try slope 2 through the point \((14,38)\). The three group errors average \(-4,0
 
 If \(E[u\mid X=x]=0\) at every observed level, then \(E[Y\mid X=x]=\beta_0+\beta_1x\). An overall average of zero is too weak.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=11&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=11&v=6308a1f2e409).
 
 **Practice:** The line with slope 2 still passes through the middle mean. How far off is it at 16 years?
 
@@ -243,7 +253,7 @@ The levels are 34, 38 and 42. This line overpredicts by 4 at 12 years and underp
 > **Previous**  A line can get the overall average right and miss the averages within groups.  
 > **Next**  Why can the same worker have two different gaps?  
 
-Hide one worker in each group. A sample is the part of the population we observe.
+Last week the sample depended on which cards we drew. Here, hide one worker at each schooling level. Will a fitted line through this smaller sample still give 38 at 14 years?
 
 In real work, we rarely observe a whole population. Suppose our sample contains only the three highlighted workers. We need a line that we can calculate from those three observations. The fitted line is the line we estimate using our sample. For now, take the blue line as given. Later we will choose it by measuring how far it misses the points. A hat over a coefficient means we estimated it. At fourteen years the fitted value is forty thousand dollars. How does that compare with the population average?
 
@@ -253,7 +263,7 @@ A hat marks an estimate. Our rule for calculating estimates is the estimator. He
 
 At 14 years, \(-37+5.5(14)=40\). The population line gives 38. Other samples can give different fits.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=13&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=13&v=6308a1f2e409).
 
 **Practice:** Which part is an estimate and which part is the rule for finding it?
 
@@ -274,7 +284,7 @@ Sample residual \(e_i=Y_i-\widehat Y_i=42-40=2\). This gap uses the fitted line.
 
 We can compute the residual from data. The population coefficients, called parameters, are usually unknown.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=14&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=14&v=6308a1f2e409).
 
 **Practice:** Our data include the worker earning 50 at 16 years. Find the residual and the population error.
 
@@ -295,7 +305,7 @@ Suppose family resources help pay for school and also help a worker find a bette
 
 This common cause can create a positive slope even if schooling has no effect on earnings.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=15&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=15&v=6308a1f2e409).
 
 **Practice:** If resources were the only common cause, what comparison would address this path?
 
@@ -306,7 +316,7 @@ This common cause can create a positive slope even if schooling has no effect on
 > **Previous**  A descriptive slope can mix the effect we want with differences in family resources.  
 > **Next**  Which district columns should enter the first fit?  
 
-Try two made-up district scores at one staffing ratio.
+Switch from workers to districts. Keep the input fixed as we did for schooling. Which average score would a line have to match at this staffing ratio?
 
 At twenty students per teacher, suppose the only two possible scores are sixty and eighty, each equally likely. Their average is seventy. This is a conditional mean because we have fixed the staffing ratio. Could we observe a score of eighty even if our model gets that mean exactly right? Yes. An individual outcome can differ from its group average.
 
@@ -314,7 +324,7 @@ At \(X=20\) students per teacher, scores \(Y=60\) and \(Y=80\) are equally likel
 
 Here \(E[Y\mid X=20]=70\). The line can get the average right and still miss both districts.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=16&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=16&v=6308a1f2e409).
 
 **Practice:** If the true conditional mean is 70, what does an observed score of 80 imply?
 
@@ -371,7 +381,7 @@ For the constant, \(b_0=\widehat\beta_0\approx698.933\). We use \(b\) as shortha
 
 At 22 students per teacher, \(\widehat Y=698.933-2.279808(22)\approx648.78\) points.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=19&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=19&v=6308a1f2e409).
 
 **Practice:** Which part of the line changes the fitted score as you move from 22 to 20 students per teacher?
 
@@ -400,7 +410,7 @@ The fitted score rises from 648.78 to 653.34 points. Moving left on this line ta
 
 A hiring effect requires a credible comparison of the same districts under different staffing policies.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=20&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=20&v=6308a1f2e409).
 
 **Practice:** Use the same slope to calculate the fitted score change when the ratio rises from 20 to 23.
 
@@ -441,7 +451,7 @@ The change is \(-2\). The fitted gain is \((-2.5)(-2)=5\) points. Predictions ri
 > **Previous**  A negative slope times a negative change gives a positive fitted gain.  
 > **Next**  Why square the gaps when comparing two lines?  
 
-Tilt the line to minimize the sum of squared residuals (SSR). This rule is called ordinary least squares (OLS).
+A residual is a vertical miss from our fitted line. Opposite misses can cancel. Ordinary least squares (OLS) chooses the line with the smallest sum of squared residuals (SSR).
 
 Tilt the line. Which slope fits the districts best? The graph reports S S R, the sum of squared residuals. For each district, subtract the fitted score from the observed score. Square the difference and add the squares across all districts.
 
@@ -484,7 +494,7 @@ Now choose another district and repeat the steps. The same rule applies to every
 > **Previous**  A dot above the line has a positive residual and one below has a negative one.  
 > **Next**  Why did the sample line for three workers have slope 5.5?  
 
-Call the current vertical gaps \(e_i\) and their average \(\bar e\). Move every prediction up by \(a\).
+Keep the tilt fixed and slide the line up or down. Call the current residuals \(e_i\), with average \(\bar e\). Raise each prediction by \(a\).
 
 The new gap is \(e_i-a\). Its square is \(e_i^2-2ae_i+a^2\). With \(n\) observations, the old gaps add to \(n\bar e\).
 
@@ -509,7 +519,7 @@ Try slope 4. The squared gaps add to \((-4)^2+2^2+2^2=24\).
 
 At slope 5.5, the same sum is \((-1)^2+2^2+(-1)^2=6\). Smaller is better.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=27&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=27&v=6308a1f2e409).
 
 **Practice:** Compare slopes 5 and 6 with 5.5. Which wins? Recover its intercept.
 
@@ -520,27 +530,29 @@ At slope 5.5, the same sum is \((-1)^2+2^2+(-1)^2=6\). Smaller is better.
 > **Previous**  A smaller sum of squared residuals gives a better fit to the same three workers.  
 > **Next**  What remains to minimize once we choose the intercept?  
 
-Which way do the dots lean? A district above the average ratio but below the average score pulls the slope down. A bar marks a sample average and \(\sum_i\) adds over observations.
+We found a slope of 5.5 by trying lines. Can one calculation give us that slope? A bar marks an average. \(\sum_i\) means add over the workers.
 
-Start with the numerator. Subtract the average ratio from each district's ratio and the average score from its score. A bar denotes a sample average. Multiply the two deviations to get a cross-product, then add those products. A ratio above average paired with a score below average contributes a negative product.
+We tried several slopes. Here is a calculation that finds the best one without guessing. Stay with the same three workers.
 
-The denominator adds the squared ratio deviations. Divide the numerator by this denominator to obtain the slope. Negative products dominating the numerator give a downward slope.
+Center each variable. That means subtract its average. The first worker has two fewer years of schooling than average and earns twelve thousand dollars less than average.
 
-Now get the intercept. Subtract the slope times the average ratio from the average score. This puts the line through the two sample averages. Finally check the available variation. Without variation in the ratio the denominator is zero, and the data cannot determine a separate slope.
+Multiply those two negative gaps. We get positive twenty four. The middle worker contributes zero and the last contributes twenty. Together that gives forty four. Now divide by the sum of squared schooling gaps. Four plus zero plus four gives eight. The slope is five and a half thousand dollars per year.
 
-The same formula applies to a binary regressor, a variable coded zero or one. In a simple regression with an intercept and both groups present, the fitted slope equals the observed average outcome in group one minus the observed average in group zero. The study design determines whether that gap measures a causal effect. Why do these formulas work? Start with the sum of squared residuals and see how each choice changes it.
+Find the intercept by making the line pass through the two averages. Forty minus five and a half times fourteen gives negative thirty seven.
 
-Subtract each sample mean. Multiply the two deviations in each row and add. Divide by the sum of squared input deviations. \(b_1=\dfrac{\sum_i(X_i-\bar X)(Y_i-\bar Y)}{\sum_i(X_i-\bar X)^2}\)
+What if everyone had fourteen years of schooling? The denominator would be zero. With no horizontal spread, many different slopes could pass through the one group average. Next, we will see why this rule minimizes the sum of squared misses.
 
-Put the line through the sample averages.  \(b_0=\overline Y-b_1\overline X\)
+Center each value by subtracting its mean. Schooling gaps are \((-2,0,2)\). Earnings gaps are \((-12,2,10)\).
 
-Without regressor variation, the slope cannot be separately estimated.
+Multiply within each row. Divide the total by the sum of squared schooling gaps. \(b_1=\frac{\sum_i(X_i-\bar X)(Y_i-\bar Y)}{\sum_i(X_i-\bar X)^2}=\frac{44}{8}=5.5\)
 
-For binary \(X\in\{0,1\}\), with an intercept and both groups present, \(b_1=\overline Y_{X=1}-\overline Y_{X=0}\).
+Put the line through the averages. \(b_0=\bar Y-b_1\bar X=40-5.5(14)=-37\)
 
-**Practice:** Check the formula for the three workers. The schooling deviations are −2, 0, 2 and the earnings deviations are −12, 2, 10.
+If all workers had the same schooling, every input gap would be zero. We could estimate a mean, but the data would give us no slope.
 
-**Explanation:** The products add to \(24+0+20=44\). The squared schooling deviations add to \(4+0+4=8\). The slope is \(44/8=5.5\) thousand dollars per year.
+**Practice:** Suppose the last worker earned 54 instead of 50. Predict the direction of the slope change, then check it.
+
+**Explanation:** The last worker is above average in schooling. Raising earnings there makes the slope steeper. The numerator rises by \(2(54-50)=8\) because centered schooling sums to zero. The slope becomes \(52/8=6.5\). As another check, replace schooling by a zero-or-one indicator. With an intercept and both groups present, the fitted heights equal the two group averages. Their difference, group 1 minus group 0, is the slope.
 
 ### 29. What is left after choosing the intercept?
 
@@ -605,6 +617,10 @@ Substitution  \(0=\sum_i (X_i-\bar X)[(Y_i-\bar Y)-b_1(X_i-\bar X)]\)
 
 Slope
 \(b_1=\dfrac{\sum_i(X_i-\overline X)(Y_i-\overline Y)}{\sum_i(X_i-\overline X)^2}\)
+
+**Practice:** If the residuals add to zero, could changing the slope still improve the fit? Which sum would you check?
+
+**Explanation:** Yes. Shifting the line has been checked. To check a tilt, calculate \(\sum_i X_i\widehat u_i\). A nonzero value means a small change in the slope can lower the loss.
 
 ### 32. Where is the bottom of the squared loss?
 
@@ -872,7 +888,7 @@ The slope is \(23/14\). The sum of residuals is \(10-6(23/14)=1/7\). The familia
 > **Previous**  Without an intercept, the residuals can have a nonzero sum.  
 > **Next**  How can different slopes describe the same change in study time?  
 
-A star marks a new unit. Multiply each input by \(c\) or each outcome by \(a\). If we double the staffing numbers, why does halving the slope preserve predictions?
+A star marks a new unit. Multiplying every input by \(c\) changes the horizontal scale. Multiplying every outcome by \(a\) changes the vertical scale. Which change affects the intercept?
 
 Suppose staffing X is recorded in students per teacher, and define X star as c times X for a nonzero constant c. Replacing X with X star in the same regression divides its coefficient by c. Multiplying that coefficient by X star recovers the same contribution to every fitted score. For example, doubling the recorded staffing numbers halves their fitted slope.
 
@@ -1094,6 +1110,6 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=28&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=28&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  What does hiring two teachers change in a district with 440 students?

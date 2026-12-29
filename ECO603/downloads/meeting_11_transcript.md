@@ -6,18 +6,28 @@ Use persistence and stationarity to decide what a fitted time-series relationshi
 
 ### 01. When is a persistent time series stable enough for the model?
 
-> **Week 10**  Even after removing a trend or a seasonal pattern, shocks can persist.  
+> **Week 10**  One price returned to trend after a surprise. The other kept the change.  
 > **Next**  How much of a one-time shock carries into each new period?  
 
-A storm raises accidents this month. Next month the storm is gone. Could a road closure keep accidents above their usual level? How long the surprise matters is its persistence.
+Last week one price returned to its trend while another kept a surprise forever. Now imagine a storm that closes a road. How long might the accident count stay unusually high?
 
-A lagged outcome can carry a shock forward for several periods. Our next question is whether this propagation settles into a stable process and whether past information still helps predict the remaining error. Stationarity concerns stability of distributions or moments. Weak dependence concerns restrictions on information shared across distant dates.
+Compare two months after the same storm. The rain has stopped, but traffic is still using a detour. Would we expect accidents to return to normal immediately?
 
-We now introduce an autoregressive model, which predicts an outcome using its own past values. We compare a fading response with a random walk, in which new shocks accumulate permanently, and then examine a finite-memory moving-average example. We then make dynamic completeness explicit. These are assumptions and modeling questions, not conclusions that follow from seeing a smooth line in the data.
+The length of time a surprise continues to matter is called persistence. Imagine two paths with the same later events. Only one has the storm. Follow the gap between them.
 
-Ask whether the statistical pattern is stable over time and how much earlier months can tell us about the next one.
+Suppose we expect ten extra accidents this month and half the gap remains each month. Next month the gap is five. A month later it is two and a half. An average across possible outcomes can be a fraction even though each accident count is a whole number.
 
-Then ask whether the conditional mean has used the relevant past information.
+To describe this pattern, we can use the previous accident count to help predict the current one. A model that uses past values of the outcome itself is called autoregressive. Let us see where the fraction one half goes in the equation.
+
+Persistence describes how long a surprise matters. Compare two otherwise identical paths, one with the storm and one without.
+
+Suppose the storm adds 10 accidents this month and half the gap remains each month. The next two gaps are 5 and 2.5 in expected counts.
+
+An autoregressive model uses past values of the outcome to predict its current value. Can it describe the shrinking gap?
+
+**Practice:** What if all ten extra accidents were still expected one month later? Which fraction of the initial gap would remain?
+
+**Explanation:** The fraction is one. One month of data alone cannot tell us whether the gap will last forever.
 
 ### 02. An AR(1) model carries the outcome forward
 
@@ -33,6 +43,10 @@ Set rho to 0.6 and give the series a one-unit innovation, holding later innovati
 \(Y_t=a+\rho Y_{t-1}+\varepsilon_t\)
 
 One innovation with \(\rho=0.6\): \(1,0.6,0.36,0.216,\ldots\)
+
+**Practice:** Compare two paths with the same later shocks. A surprise opens a gap of 5 today. With a carryover fraction of 0.6, what gaps remain over the next two dates?
+
+**Explanation:** The next gap is \(0.6(5)=3\). One period later it is \(0.6(3)=1.8\). These are differences between paths, not predicted levels.
 
 ### 03. What does a long-run mean have to satisfy?
 
@@ -87,7 +101,7 @@ Take each month’s deviation from its mean. Multiply the deviations at two date
 
 The average product in the population is their covariance. For the same series at different dates, this is autocovariance. The lag is the gap between dates.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=5&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=5&v=6308a1f2e409).
 
 **Practice:** Sales are 2 above the mean and then 3 below it. What does this pair contribute to the lag-one average?
 
@@ -98,19 +112,25 @@ The average product in the population is their covariance. For the same series a
 > **Previous**  Autocovariance measures how deviations in one series move together across dates.  
 > **Next**  How much variation comes from past outcomes and how much from new shocks?  
 
-For the usual AR(1) with fresh shocks of positive variance, \(|\rho|<1\) makes past shocks fade. The starting value also matters.
+When can we use January and February to learn about the link between June and July? Both pairs are one month apart. First remove any predictable seasonal pattern.
 
-A series can fluctuate from month to month and still have stable statistical features. Under covariance stationarity, its mean and finite variance stay the same over time. The covariance of two dates depends on their distance apart. For example, the covariance of January and February is the same as the covariance of June and July.
+Can we pool evidence from different parts of a calendar? Think of the deviations left after accounting for predictable seasonal differences.
 
-In the autoregression, when the absolute value of rho is below one, the effects of older shocks get smaller. With independent mean-zero shocks of constant finite variance, a stationary regime exists. To start in that regime, the initial value must have the appropriate distribution. Starting from a fixed arbitrary value can give an adjustment period.
+Covariance stationarity says that the mean and variance stay fixed and finite. The covariance between January and February must match the covariance between June and July because both pairs are one month apart. The actual observations can be quite different.
 
-For our calculations, we need stable means, variances, and covariances. Strict stationarity asks a different question. Does the entire joint distribution stay the same when we shift all the dates together?
+In our autoregression, shocks fade when the absolute value of the carryover coefficient is below one. But suppose we start every simulation at exactly zero. The starting variance is zero. After a random shock the variance is positive. For stability from the start, draw the initial value from the stable distribution, independently of future shocks.
 
-Covariance stationarity requires a constant finite mean and variance. Covariance between two dates can depend on their distance but not their location on the calendar.
+Strict stationarity asks for more than a check of these summaries. Would shifting the dates preserve the whole joint distribution? We will compare the two definitions directly.
 
-With independent identical shocks of finite variance and \(\lvert\rho\rvert<1\), starting the process in its stable distribution gives a stationary AR(1).
+Covariance stationarity means a constant finite mean and variance. Covariance between dates depends only on their distance apart.
 
-Strict stationarity concerns full joint distributions.
+For an AR(1) with \(\lvert\rho\rvert<1\) and independent, identically distributed innovations of finite variance, start in the stable distribution. A fixed starting value can leave an adjustment period.
+
+Strict stationarity asks whether shifting all the dates together preserves the entire joint distribution.
+
+**Practice:** If the covariance between adjacent dates is positive, can the series still be covariance stationary?
+
+**Explanation:** Yes. Adjacent dates may be correlated. Their covariance must be the same wherever we place the pair, and the other stability conditions must hold.
 
 ### 07. Solve for the variance at a stable distribution
 
@@ -462,7 +482,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=26&v=6279c9e33e56). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=26&v=6308a1f2e409). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 27. Is a constant distribution enough for averaging?
 
@@ -484,23 +504,27 @@ Generally it does not. This strictly stationary process keeps dependence at all 
 > **Previous**  Averaging copies of a single draw leaves the original draw unchanged.  
 > **Next**  What if the current input and error stay correlated as the sample grows?  
 
-For \(T\) months let \(Y_t=\alpha+\beta X_t+u_t\). Bars are sample means. A long sample can help even when strict exogeneity fails.
+Week 9 showed how a future decision might reveal today’s error. Can the slope still approach its target? For \(T\) months take \(Y_t=\alpha+\beta X_t+u_t\). Bars denote sample averages.
 
-Can we learn a slope from a long series even if strict exogeneity fails? Think of today's accident count. Today's surprise enters tomorrow's lagged predictor. Holding the entire predictor path fixed can therefore reveal information about today's error.
+Recall the patrol decision. May can reveal something about April. That can break our proof of unbiasedness. Does it also rule out consistency?
 
-For a simple stationary example, let Y be the outcome and X the input. Alpha is the intercept, beta the slope and u the error. Assume a zero mean error, zero covariance between today's input and today's error, and positive input variance. Suppose the relevant sample averages settle at their population values.
+Consider a stationary example with a varying input. Assume the current error averages zero and has zero covariance with the current input. Neither assumption mentions the next patrol decision.
 
-Subtract the true slope from the fitted slope. The numerator measures how the input and error move together. It approaches zero. The denominator measures input variation. It approaches a positive number. The ratio therefore approaches zero. That is consistency. The estimate can still be biased in a short sample.
+Use the slope error from Week Six. The top is an average of products of centered inputs and errors. The bottom measures the spread of inputs.
 
-Use a stationary example with finite second moments, \(E[u_t]=E[X_tu_t]=0\) and \(\operatorname{Var}(X_t)>0\).
+The key extra assumption is that these averages settle at their population values despite dependence. The numerator then approaches zero and the denominator approaches a positive number.
 
-Assume the law of large numbers holds for these sample moments.
+Their ratio approaches zero in probability. This gives consistency. We have learned something about long histories without claiming that the estimate is right on average in a short sample. How would we measure uncertainty if neighboring months still share shocks?
 
-\(\widehat\beta-\beta=\dfrac{T^{-1}\sum_t(X_t-\bar X)u_t}{T^{-1}\sum_t(X_t-\bar X)^2}\)
+Assume a stationary process with finite second moments, \(E(u_t)=E(X_tu_t)=0\), and positive input variance.
 
-The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
+Use the Week 6 slope error. \(\widehat\beta-\beta=\dfrac{T^{-1}\sum_t(X_t-\bar X)u_t}{T^{-1}\sum_t(X_t-\bar X)^2}\)
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=28&v=6279c9e33e56). When will more months help you learn the slope?
+Assume a law of large numbers for these averages. The numerator approaches zero and the denominator approaches \(\operatorname{Var}(X_t)>0\).
+
+Then \(\widehat\beta\xrightarrow{p}\beta\). The arrow means convergence in probability. The estimate can still be biased in short samples.
+
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=28&v=6308a1f2e409). When will more months help you learn the slope?
 
 **Practice:** Once averages settle, how does dependence affect precision? Two monthly contributions have variance 1 each and covariance 0.5. Find the variance of their average, counting both orders of the pair.
 
@@ -526,7 +550,7 @@ The limiting slope differs from the target by \(0.6/3=0.2\). A longer history ca
 > **Previous**  In this example, the fitted slope stays 0.2 above its target in the limit.  
 > **Next**  How do we carry this sum of covariances into uncertainty about a slope?  
 
-Think of a contribution to the slope as the product of a month’s centered input and its error. Take three months. Each contribution has variance 1.
+Recall the covariance term in a two-slope contrast. Now the two quantities come from different months. A month contributes its centered input times its error. Each of three monthly contributions has variance 1.
 
 In a long series, a slope can settle near its target while neighboring months still move together. How does that affect uncertainty? Start with just three monthly contributions to the slope. Each has variance one. Give adjacent months a covariance of one fifth. January and March have zero covariance. When we square a sum, every pair appears twice. We have two neighboring pairs, so the variance of the sum rises from three to three point eight. How many neighboring pairs would we have in a full year?
 
@@ -561,7 +585,7 @@ Long-run variance adds covariance in both time directions. \(S=\operatorname{Var
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=31&v=6279c9e33e56). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=31&v=6308a1f2e409). Raise persistence and then increase the number of months.
 
 ### 32. Count both directions in the covariance sum
 
@@ -583,7 +607,7 @@ It is \(2+2(0.3-0.1)=2.4\). Using only 2 would miss a net positive contribution 
 > **Previous**  Each pair enters twice because we can count the dates in either order.  
 > **Next**  What happens if we leave yesterday’s input out of the prediction?  
 
-Suppose accident forecasts are usually too low after a busy holiday. The calendar could still improve our predictions. A dynamically complete mean leaves no such predictable average error given the information we chose.
+Suppose we underpredict accidents after busy holidays. Past information is still useful. A dynamically complete conditional mean leaves no predictable average error given the information we chose.
 
 Imagine that you have used the included variables to predict the average accident count for a month. Would earlier travel or enforcement data improve that prediction? A model is dynamically complete relative to a stated set of information when the remaining history in that set adds no mean prediction. The condition depends on which information is available.
 
@@ -752,6 +776,10 @@ We next inspect what the fitted errors still remember across dates. Residual cor
 
 Check whether residuals in neighboring months move together. A pattern can point to a missing predictor or to a disturbance that lasts several months.
 
+**Practice:** If an omitted holiday indicator predicts the sign of next month’s error, what should we reconsider first?
+
+**Explanation:** Reconsider the conditional mean and the information available at the forecast date. A different standard error cannot correct the forecast itself.
+
 ## Appendix
 
 Further examples, practice and technical derivations for study after class.
@@ -792,6 +820,6 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  What mean can the process sustain from one date to the next?

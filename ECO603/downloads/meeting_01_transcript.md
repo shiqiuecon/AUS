@@ -64,7 +64,7 @@ South ranks higher by score. North gains 6 points and South gains 2. If the goal
 > **Previous**  The lowest predicted score need not imply the largest gain from hiring.  
 > **Next**  How does giving each student equal weight change the average?  
 
-One row is one district. A subscript \(i\) tells us which district. This sample contains 420 districts observed in one period.
+Each row is one district. The small label \(i\) identifies the row. A sample is the set we observe, here 420 districts. The population is the full group we want to learn about.
 
 Before writing an equation, decide what one row in the dataset represents. This is the unit of observation. Here it is a school district. We have 420 observations, so we write n=420, where n is the number of observations. We do not have one observation for every student or every classroom.
 
@@ -118,7 +118,7 @@ The pupil mean is \((100\times60+900\times80)/1000=78\). The target population d
 > **Previous**  Larger districts count more when we give each student equal weight.  
 > **Next**  Can two surveys tell us how much each student improved?  
 
-Identify the unit and whether the same units return over time.
+Start with one row. Now add a year of observations. Can we match the same district across the two dates?
 
 A cross section records different units at a particular time, such as the school districts in our application. A time series records an ordered sequence for a unit or an aggregate. Pooled cross sections combine samples from different dates without requiring the same people or firms to return. A panel follows identified units across dates.
 
@@ -154,26 +154,30 @@ We can compare school means over time. Individual changes require linked pupils.
 > **Previous**  Without a way to match students, we can only compare groups.  
 > **Next**  Who might a random sample of students on test day miss?  
 
-Think of drawing one district at random. A joint distribution describes which score and staffing combinations are possible and how likely each is.
+Imagine putting one card for each district in a box. Each card gives a score and a staffing ratio. Draw a card, replace it and mix before drawing again.
 
-A random variable is a quantity whose value is uncertain before we observe it. A probability is a chance, measured between zero and one. A probability distribution describes the possible values and their chances. A joint distribution describes combinations of variables: here, which score and staffing values occur together in a district. These population descriptions differ from the particular values in our observed file.
+What is uncertain before we draw a district? Its score is a random variable. The chance of drawing a score above seven hundred is a probability. Zero means impossible in this box, and one means certain.
 
-Independent observations do not provide information about one another's random outcomes under the sampling model. Identically distributed means that each observation follows the same joint distribution of the measured variables. The abbreviation iid combines independent and identically distributed. A random sample, in the convention used here, consists of independent draws from one population distribution.
+Read both numbers on the card. The list of possible score and staffing pairs, together with their chances, is their joint distribution. The two numbers on one card can be closely related.
 
-Neighboring districts may share shocks, and later observations in a time series can depend on earlier ones. A file restricted to large districts can also represent a different population from a file covering all districts. These cases need an explicit sampling argument. A large number of rows does not establish independence or population representativeness.
+Put the card back and mix well. Knowing the first draw tells us nothing about the next. Each draw uses the same probabilities. We call these draws independent and identically distributed. In real data, a funding cut shared by neighbors could make their outcomes move together.
 
-Random sample: \((Y_i,X_i)\), \(i=1,\ldots,n\), are independent draws from one joint distribution.
+A random variable has an uncertain value before the draw. The chance of an event is its probability, between 0 and 1.
 
-Independent draws give no information about one another. Identically distributed draws use the same probability rule. Together these properties are called iid.
+The joint distribution gives the possible pairs \((Y_i,X_i)\) and their probabilities. The two numbers on one card can be related.
 
-A shared shock, such as a surprise funding cut affecting many districts, can make their scores move together.
+Independent draws from the same distribution are called independent and identically distributed (iid). Independence concerns the draws, even when the same card appears twice.
+
+**Practice:** If the score and staffing ratio on the same card tend to move together, does that violate independence across draws?
+
+**Explanation:** No. Replacing and mixing the cards makes successive draws independent in this experiment. It leaves the relationship within a card intact.
 
 ### 09. Who is missing from the sampling list?
 
 > **Previous**  A shared shock can link observations even in a large sample.  
 > **Next**  How could prior support change both the number of teachers and the scores we observe?  
 
-Schools draw names at random from pupils present on test day.
+The cards we put in the box matter. Suppose schools draw names at random from a list of students present on test day.
 
 A pupil with frequent absences is less likely to enter the list.
 
@@ -188,21 +192,27 @@ A larger sample can give a more reliable average for students present that day. 
 > **Previous**  Random selection among those present leaves out absent students.  
 > **Next**  Why might two ways of lowering the staffing ratio give different results?  
 
-Imagine prior support \(C\) helps fund teachers and helps pupils learn. The other staffing and learning inputs are \(V\) and \(U\). Assume all three are independent.
+Let \(X\) be students per teacher and \(Y\) the district score. Suppose prior support \(C\) affects both. Other influences on staffing and learning are \(V\) and \(U\).
 
-Imagine a district in which staffing and learning follow two simple rules. X is students per teacher. C is a prior support index, V is another staffing input, and U is another learning input. The staffing rule is X equals 22 minus C plus V. The score rule is Y equals 700 minus twice X plus five times C plus U. These are assumed teaching rules, not estimates from the California data.
+Where could the link between the two numbers on one card come from? Imagine a district with extra financial support.
 
-Calling these structural equations means that we interpret them as mechanisms that continue to operate when another mechanism is changed. A complete model also describes the background inputs. For this illustration, take C, V and U as independent: learning one of them gives no information about the others. The same support index nevertheless affects both staffing and scores. For a district with C equal to two, V equal to two and U equal to three, the rules produce X equal to 22 and a score of 669.
+Start with staffing. More support pays for teachers. One extra unit of support lowers the number of students per teacher by one, keeping other staffing influences fixed.
 
-Staffing: \(X=22-C+V\)
+Now read the score rule. One fewer student per teacher adds two points. Support can also buy books. At the same staffing ratio, each unit of support adds five points directly.
 
-Learning: \(Y=700-2X+5C+U\)
+Try the numbers shown. Twenty two minus two plus two leaves a ratio of twenty two. Subtract forty four from seven hundred, then add ten and three. The score is six hundred sixty nine.
 
-\(C=2,V=2,U=3\Rightarrow X=22,Y=669\)
+These are assumed rules. We call them structural equations because we assume we can replace the staffing rule and still use the same learning mechanism. In this example the three background inputs are independent. Which rule changes when the ministry hires teachers?
 
-In this teaching model, one more unit of support lowers the ratio by 1. At the same ratio it adds 5 score points directly.
+Staffing rule \(X=22-C+V\). More support can fund additional teachers, lowering the ratio.
 
-**Practice:** Keep the other inputs unchanged. How much does the lower ratio add to the direct gain?
+Score rule \(Y=700-2X+5C+U\). Support can also improve learning directly.
+
+With \(C=2\), \(V=2\) and \(U=3\), the first rule gives \(X=22\). Then \(Y=700-44+10+3=669\).
+
+A structural equation describes a mechanism we assume stays in place when we replace a different rule. Assume independent background inputs \(C,V,U\) here.
+
+**Practice:** Increase support by one unit and keep the two other inputs fixed. How much does the lower ratio add to the direct gain?
 
 **Explanation:** One fewer pupil per teacher adds 2 points under the score rule. The total change is 7 points.
 
@@ -223,7 +233,7 @@ Plan B changes the pupil group and possibly another district’s classes. Define
 
 ### 12. Define the intervention before its counterfactual
 
-> **Previous**  Hiring teachers and moving students change different things.  
+> **Previous**  Both plans reach a ratio of 20. To isolate hiring, keep enrollment fixed.  
 > **Next**  Which of a district’s two possible scores do we get to observe?  
 
 An intervention specifies the action. Hire teachers at fixed enrollment to reach 20 students per teacher. The resulting score under this alternative is the counterfactual.
@@ -375,7 +385,7 @@ Consistency means we observe the score for the policy received, \(Y=Y(D)\). So \
 
 Do the same for \(D=0\). Weight the gaps by population shares. \(\mathrm{ATE}=E_C[E(Y\mid D=1,C)-E(Y\mid D=0,C)]\).
 
-[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=19&v=6279c9e33e56). Which districts count more in the average?
+[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=19&v=6308a1f2e409). Which districts count more in the average?
 
 **Practice:** What would change if we wanted the ATT instead?
 
@@ -456,7 +466,7 @@ Each node stands for a variable, such as the number of teachers hired or minutes
 
 An arrow proposes a direct causal link in this model. Its length and direction tell us neither the size nor the sign of the effect.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=6308a1f2e409).
 
 **Practice:** Draw the first arrow. Would smaller classes prove it belongs there?
 
@@ -477,7 +487,7 @@ A parent points to a child. Attention is a parent of the score.
 
 An ancestor can reach a descendant by one or more forward steps. Hiring reaches the score through attention.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=6308a1f2e409).
 
 **Practice:** Select a node. Is hiring a parent of the score here?
 
@@ -498,7 +508,7 @@ A directed acyclic graph (DAG) has arrows and no directed cycles.
 
 Use separate nodes for hiring before the test and hiring after the test.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=26&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=26&v=6308a1f2e409).
 
 **Practice:** Try both return arrows. Which one respects the calendar?
 
@@ -517,7 +527,7 @@ Assume these are the only two ways the grant works.
 
 Start with the grant. Draw one arrow for each direct link.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=27&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=27&v=6308a1f2e409).
 
 **Practice:** Draw the graph, then explain why there is no separate grant-to-score arrow.
 
@@ -540,7 +550,7 @@ Acyclic means no directed loop. A path is open if it can transmit association. A
 
 Assume no hidden common causes beyond those drawn. A missing arrow rules out a direct link in this model.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** What does a missing arrow from support to scores rule out here?
 
@@ -559,7 +569,7 @@ A path links distinct nodes. You may trace a link in either direction when looki
 
 In a fork, two arrows leave a common cause. Walking backward along one arrow never reverses its causal meaning.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=29&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=29&v=6308a1f2e409).
 
 **Practice:** Trace the path from hiring through prior support to scores. Is it directed from hiring to scores?
 
@@ -570,7 +580,7 @@ In a fork, two arrows leave a common cause. Walking backward along one arrow nev
 > **Previous**  A fork can connect hiring to scores even if hiring has no causal effect.  
 > **Next**  Which path could link staffing and scores even if hiring had no effect?  
 
-Can a ten-point score gap disappear within each support group?
+Compare the four districts that hired with the four that did not. Then compare districts within each support group. Why might the first gap disappear?
 
 Here are eight districts. The four with less support score sixty each. The four with more support score eighty each. Three of the four districts that hire have more support. Only one of the four that do not hire has more support. Compare the two averages. Now hold support fixed. That is what conditioning means here. Within either support group, the score gap disappears. The ten point gap came entirely from mixing the groups in different proportions.
 
@@ -578,7 +588,7 @@ All four low-support districts score 60. All four high-support districts score 8
 
 Conditioning here means comparing districts at the same support level. It changes the comparison and leaves the arrows intact.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=6308a1f2e409).
 
 **Practice:** Calculate each hiring group’s average. Repeat within each support level.
 
@@ -601,7 +611,7 @@ Staffing affects scores
 Prior support affects both
 \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 32. Draw the story before naming the path
 
@@ -633,7 +643,7 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=33&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=33&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 **Practice:** When we compare districts at fixed support, do we erase the arrow from support to staffing?
 
@@ -644,7 +654,7 @@ Conditioning changes who we compare. An intervention changes how a variable is d
 > **Previous**  Holding support fixed blocks the path through that common cause.  
 > **Next**  What if staffing affects scores through teacher attention?  
 
-If more attention explains the entire gain, what does fixing attention remove?
+Holding prior support fixed removed a difference that existed before hiring. Should we also hold teacher attention fixed if it changes because of hiring?
 
 Now replace the common cause with a chain. Suppose hiring adds two minutes of attention per pupil. Each extra minute raises the score by three points. Assume there is no other effect of hiring. How much does the score change? Follow the arrows forward. Two times three gives six points. Now hold attention fixed. The six points disappear from this comparison too. This time we have removed the very effect we wanted to measure.
 
@@ -652,7 +662,7 @@ Hiring adds 2 minutes of attention per pupil. Each minute adds 3 points. Assume 
 
 The total effect allows attention to change. Fixing attention blocks this chain.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=34&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=34&v=6308a1f2e409).
 
 **Practice:** Predict the score gain, then hold attention fixed. Is this the same reason the gap fell in the fork?
 
@@ -673,7 +683,7 @@ Staffing \(X\) changes attention \(M\), which changes the score \(Y\). The chain
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 36. What does holding tutoring fixed remove?
 
@@ -728,7 +738,7 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=38&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=38&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 39. Can admission create an association?
 
@@ -760,7 +770,7 @@ With high need, 25 of 50 are motivated. Without high need, all 25 are. Admission
 > **Previous**  Admission can link need and motivation even if they started out independent.  
 > **Next**  What does a record tell us about the award decision?  
 
-An award \(S\) can leave a record \(R\). A variable we reach by following arrows forward is a descendant. What if we select applicants with records?
+An award \(S\) can leave a record \(R\). A descendant is a variable reached by following arrows forward. If we select on the record, what do we learn about the award?
 
 Suppose scholarship status determines whether a usable award record exists. The record indicator is a descendant of scholarship selection: following an arrow forward from selection reaches the record. Add this fourth node to the previous diagram. We still want the relationship between preparation and need.
 
@@ -770,7 +780,7 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=40&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=40&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 41. Select an award or select its record
 
@@ -785,7 +795,7 @@ Each pair of preparation and need values occurs once. Either trait qualifies the
 
 A collider has two incoming arrowheads on this path. Conditioning on the collider or its descendant opens this path.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=41&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=41&v=6308a1f2e409).
 
 **Practice:** Compute the share with need among applicants without and with strong preparation, first for all four, then for recorded applicants.
 
@@ -804,7 +814,7 @@ Interior nodes lie between the endpoints. At a collider, both path arrows point 
 
 At any other interior node, conditioning blocks the path. One block anywhere is enough.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=42&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=42&v=6308a1f2e409).
 
 **Practice:** Select admission. Then hold grades fixed. Finally, try holding only need fixed.
 
@@ -823,7 +833,7 @@ Trace every path between tutoring and scores. One open path permits an associati
 
 When all paths are blocked, the endpoints are d-separated. The model implies conditional independence. Within each control group, knowing tutoring tells us nothing more about the distribution of scores.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=43&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=43&v=6308a1f2e409).
 
 **Practice:** Add the grades-to-score arrow. Which control blocks both routes, even among admitted students?
 
@@ -844,14 +854,14 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=44&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=44&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 45. Why the observed groups might differ
 
 > **Previous**  Setting the ratio removes the arrows into staffing in the policy graph.  
 > **Next**  Which comparison keeps the gain through attendance?  
 
-Could a difference that predates hiring influence both staffing and scores?
+The grant story suggested a common cause. In the district data, could the share of students learning English play that role?
 
 What could explain the score differences around the line? Consider the share of students who are English learners. This means students developing their English skills. Write Z for this share. It is measured as a percentage, so a district with 15 English learners out of 100 students has Z=15. A change from 15% to 16% is one percentage point.
 
@@ -880,7 +890,7 @@ Keep the route through attendance open. Both tutoring choices must occur within 
 
 An estimator is a calculation rule. It is unbiased if repeated samples give the target on average.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=46&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=46&v=6308a1f2e409).
 
 **Practice:** Try grades, admission and attendance. Can the graph alone guarantee an unbiased estimate?
 
@@ -899,7 +909,7 @@ Treat training as enrollment. Assume only the direct links stated above.
 
 Target the total effect of enrollment on later pay. Compare a complete dataset with a file containing only respondents.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=47&v=6279c9e33e56).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=47&v=6308a1f2e409).
 
 **Practice:** Draw all six links. Choose controls with full data. Try the same plan for respondents alone.
 
@@ -922,7 +932,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=48&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=48&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 49. Which path survives control for arrest?
 
@@ -956,7 +966,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=50&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=50&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 51. DAG practice: conviction and arrest
 
@@ -969,7 +979,7 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=51&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=51&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 [Practice Q01.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=1&q=01.3)
 
@@ -992,6 +1002,8 @@ For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobse
 
 > **Previous**  The path from arrest through shared background remains open.  
 > **Next**  What can a grant lottery tell us if some winners decline?  
+
+A ministry wants one number. Before we fit a line, state which districts it covers and what change in staffing it is meant to describe.
 
 Put the elements of the school study together before choosing a regression. Name the population, the teacher-hiring intervention and the score outcome. Then choose one prior district difference that could affect both staffing and learning.
 
@@ -1138,6 +1150,6 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=22&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=22&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  If more attention explains the entire gain, what does fixing attention remove?

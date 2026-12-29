@@ -6,18 +6,28 @@ Estimate a binary-outcome model and report effects on the probability scale.
 
 ### 01. How should we model a mortgage decision probability?
 
-> **Week 14**  With a yes-or-no outcome, we can study the probability of the event.  
+> **Week 14**  Choosing an instrument required a story about the comparison. We still need that care when the outcome is a yes or no.  
 > **Next**  How does switching the event from denial to approval change the rate?  
 
-In Week 7 we coded denial as 1 and approval as 0. A straight line can predict a chance below zero or above one. How can we turn a weighted score, called an index, into a valid probability?
+In Week 7 we coded mortgage denial as 1 and approval as 0. The straight line could predict a chance below zero. What part of that model can we keep?
 
-Our outcome is mortgage denial, coded one for denial and zero otherwise. The earlier linear probability model treated its conditional mean as a linear function of payment burden and the chosen controls. We now use the same application to introduce logit and probit probability models.
+Imagine a bank tells an applicant the predicted chance of denial is negative. Something has gone wrong. Which part of our earlier model do we need to change?
 
-Their fitted indexes pass through smooth curves that keep probabilities between zero and one. We will define the curves and the scales of their coefficients, explain maximum likelihood, and translate estimates into probability comparisons. Keeping the data and the prediction task fixed makes those differences easier to see.
+Start with a hundred comparable applications and twelve denials. Code denial as one. The average is twelve hundredths, so the observed denial rate is twelve percent.
 
-Same mortgage application and zero-or-one outcome.
+We can still multiply each input by its coefficient and add the intercept. Call that number an index. Think of it as a score. A score of minus two makes sense even though a probability of minus two does not.
 
-Compare probability models and interpretable contrasts on the same observations.
+The new step is to pass that score through a curve that returns a probability. Logit and probit are named for two different choices of curve. Before trying either, check which event the number one represents.
+
+Among 100 comparable applications, 12 denials give an average of \(12/100=0.12\). The event we code as 1 determines what that average measures.
+
+Keep the intercept and weighted sum of inputs. Call the result an index, or score. A score of −2 is possible.
+
+Convert the score into a probability using a curve. Logit and probit use different curves, each keeping the prediction between 0 and 1.
+
+**Practice:** If a score is negative, should we automatically record a predicted probability of zero?
+
+**Explanation:** No. The curve assigns the probability. For the logit and probit models a finite negative score still gives a positive probability.
 
 ### 02. Which event is coded one?
 
@@ -39,15 +49,25 @@ The mean is 0.20 for denial and 0.80 for approval. With the second coding an inc
 > **Previous**  The same 100 decisions give a denial rate of 20% and an approval rate of 80%.  
 > **Next**  Can we read a bank’s raw index as a denial probability?  
 
-Return to denial as the event. Compute the index \(z\) from the payment ratio \(X\), intercept \(a\), and slope \(b\). Then convert \(z\) to a probability \(p\).
+In Week 7 a straight line gave a predicted probability directly. What if the line gives a score first? Let \(X\) be payment divided by income and write \(z=a+bX\).
 
-A linear index is the intercept plus the coefficient-weighted predictors. With one predictor, call it z equal to a plus b times X. The index can be any real number. To obtain a probability, pass it through an increasing S-shaped function that returns a value between zero and one.
+Think of two tasks. Rank the applications by a score, then convert each score into a probability. What goes wrong if we report the score itself as a probability?
 
-For the logistic function, an index of zero gives probability one half, an index of minus two gives about 0.119 and an index of two gives about 0.881. The same index change does not produce a constant probability change along the curve. This is the key difference from the LPM. How does each model turn an index into a probability? Watch what happens to the slope as you move away from the middle of the curve.
+The index is just the straight line we already know. Multiply payment burden by its slope and add the intercept. We can get a negative score, or a score larger than one.
 
-Index: \(z=a+bX\)
+The logistic curve solves the range problem. Start with a score of zero. The exponential of zero is one. Add one in the denominator and we get one half. For any score the exponential stays positive, so the probability stays between zero and one.
 
-The logistic curve is S-shaped. At \(z=-2,0,2\) the probabilities are about \(0.119,0.500,0.881\). The two rises happen to match here. Will the next one match?
+Move the score from minus two to zero and then to two. In this symmetric example the two increases match. Predict what happens if we move the same distance again.
+
+The index \(z\) is a score. Its intercept is \(a\) and its slope is \(b\). The score can be negative or greater than 1.
+
+The logistic curve converts the score to a denial probability. \(p=1/[1+\exp(-z)]\). At \(z=0\), the exponential is 1, giving \(p=1/2\).
+
+At \(z=-2,0,2\), the probabilities are about \(0.119,0.500,0.881\). These two increases happen to match. Will the next increase match?
+
+**Practice:** A student reports an index of 2 as a 200% chance of denial. What should the report say?
+
+**Explanation:** The index is a score. The fitted logistic probability at a score of 2 is about 0.881, or 88.1%.
 
 ### 04. What is an index doing inside a probability model?
 
@@ -94,19 +114,27 @@ From 2 to 4, it rises from 88.1% to 98.2%. The same two-unit step adds only 10.1
 > **Previous**  Near the upper limit there is little probability left to gain.  
 > **Next**  How do logit and probit convert an index into a probability?  
 
-Why does a threshold model always give a number between zero and one?
+Why do these curves flatten near zero and one? Suppose the application results in denial when its score \(z\) reaches an unobserved threshold \(T\).
 
-Imagine a score that combines income and debt. To convert it into a probability, compare it with a random threshold. Suppose thirty percent of thresholds fall at or below the score. Then the probability of crossing the threshold is thirty percent. This fraction is what a cumulative distribution function reports. Even a very large score cannot push that fraction above one.
+Why did the same increase in the score have a smaller effect near the top of the curve? Imagine a model in which the score must reach a threshold for denial. The threshold can vary across applications for reasons we do not observe.
 
-An event occurs when the index \(z\) reaches or exceeds a random threshold \(T\).
+Picture a hundred equally likely thresholds. If the current score reaches thirty of them, the predicted chance of denial is thirty percent.
 
-The cumulative distribution function \(F(z)=P(T\leq z)\) gives the fraction of thresholds at or below \(z\).
+The cumulative distribution function gives the probability that the threshold falls at or below a particular score. We assume the same threshold distribution for the applicants we compare.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=6&v=6279c9e33e56).
+Raise the score by one unit. Only thresholds between the old and new scores add to the probability. The logistic and normal curves put more thresholds near the middle. Which parts of the curve should be steepest?
 
-**Practice:** If 30% of thresholds are at or below the index, what is the model probability of the event?
+For illustration, imagine 100 equally likely thresholds. If 30 are at or below the score, the model gives a 30% probability of denial.
 
-**Explanation:** It is 0.30. Raising the index can only add qualifying thresholds. The fraction can never exceed one.
+The cumulative distribution function (CDF) counts probability up to a cutoff. For a common threshold distribution, \(F(z)=P(T\le z)\).
+
+Raising the score adds only the thresholds it crosses. The same increase can cross many in the middle and few near the ends.
+
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=6&v=6308a1f2e409).
+
+**Practice:** If the score now reaches 37 of those 100 thresholds, by how many percentage points did the denial probability change?
+
+**Explanation:** It rose from 30% to 37%, an increase of 7 percentage points. The new level is 37%. The change in probability is 0.07.
 
 ### 07. Logit and probit keep fitted probabilities in range
 
@@ -277,7 +305,7 @@ The first gain is 19.15 percentage points and the second is 1.66. Near the upper
 > **Previous**  An index increase of 0.5 adds far less probability near the upper limit.  
 > **Next**  What factor does an approval contribute to the likelihood?  
 
-The first applicant is denied and the second approved. Assume independent decisions. The likelihood is the probability each candidate model assigns to this observed sequence.
+Two independent decisions are observed, a denial followed by an approval. The likelihood is the probability a model assigns to these observed outcomes given the inputs. Which model gives the pair more support?
 
 Two independent applications come in. The first is denied. The second is approved. Model A gives the first a denial probability of eight tenths. It gives the second a denial probability of two tenths, so the probability of approval is eight tenths. Multiply eight tenths by eight tenths. The probability of seeing both outcomes is sixty four hundredths. Under model B, each observed event has probability four tenths. Their product is only sixteen hundredths.
 
@@ -370,7 +398,7 @@ The log likelihoods are about \(-1.091\) and \(-1.273\). The first is larger. Th
 > **Previous**  Taking logs preserves the ranking of positive likelihoods.  
 > **Next**  What if one cutoff predicts every denial and approval correctly?  
 
-Try the common-probability model with five independent decisions instead of three. Two applicants are denied. Give each application the same denial probability \(p\).
+As a check on the software’s objective, fit a single denial probability \(p\) to five independent decisions. Two applicants are denied. Does the optimum recover the sample share from Week 7?
 
 The log likelihood is \(2\log p+3\log(1-p)\). Its slope is \(2/p-3/(1-p)\).
 
@@ -448,7 +476,7 @@ Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
 
-[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=26&v=6279c9e33e56). Start at a payment ratio of 0.30. Compare changes within each model.
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=26&v=6308a1f2e409). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
@@ -610,7 +638,7 @@ The average marginal effect averages the model’s input-specific local slopes o
 > **Previous**  Averaging individual slopes preserves the observed mix of applicants.  
 > **Next**  How should we compare a predictor that switches from zero to one?  
 
-Return to a move from 0.30 to 0.40. Read each curve at both payment ratios and subtract. How does the result compare with using a single local slope?
+In Week 7 we saw that a local slope can miss the change along a curve. Compare payment ratios of 30% and 40%. How does subtracting the two probabilities differ from using the average local slope?
 
 For a continuous ratio increase of 0.10, multiplying a derivative by 0.10 is a local approximation. In an S-shaped model the slope changes along that movement. Calculating fitted probabilities at both endpoints gives the exact contrast within the fitted model.
 
@@ -695,7 +723,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=39&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=39&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 40. DAG practice: selected applicants and prediction
 
@@ -706,7 +734,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=40&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=40&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 [Practice Q15.5](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.5)
 
@@ -728,7 +756,7 @@ Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), beca
 > **Previous**  A useful prediction among applicants can leave the causal question unresolved.  
 > **Next**  Does adding a squared term change the prediction from 30% to 40%?  
 
-For the lender’s claim, use payment ratios of 35% and 45%. What do these applications tell us about a particular borrower?
+A lender claims that moving the payment ratio from 35% to 45% raises denial by at least ten percentage points. Choose your model before opening the worked example. Which applicants make this comparison credible?
 
 An analyst says that raising a borrower's payment ratio from thirty five to forty five percent will increase the probability of denial by at least ten percentage points. Would you sign that statement?
 
@@ -802,7 +830,7 @@ They describe observed applicants under the fitted model. People who stayed away
 > **Previous**  People who never apply may differ from those whose decisions we observe.  
 > **Practice**  What comparison would you defend, and what assumption does it need?  
 
-Start with the claim you want to make. Which part of the problem is about prediction, which is about a causal comparison, and which is about uncertainty?
+Return to the first district question. Predicting tomorrow’s score, estimating a hiring effect and measuring uncertainty each require a different argument. Which evidence would you ask the ministry for now?
 
 Multiple regression accounts for stated observed differences. Fixed effects remove stable unit components. IV uses instrument-induced variation under additional assumptions. Dynamic models represent dated adjustment, and robust, HAC or clustered covariance methods address specified uncertainty structures. Logit and probit provide bounded probability functions.
 
@@ -898,6 +926,6 @@ Would you report a ten percent increase?
 
 A new example now counts approvals. With a hundred similar applicants, moving from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  How should we compare a predictor that switches from zero to one?

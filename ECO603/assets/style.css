@@ -515,3 +515,19 @@ table.worked-grid { width:auto; min-width:min(72%,720px); max-width:100%; border
 @media(min-width:1090px){
  .slide:has(.regression-lab) #slide-body .katex{display:inline-block;white-space:nowrap}
 }
+
+/* Keep the data and the spoken calculation in view together. A zoomed
+   chart takes the full panel, as on a phone. */
+@media screen and (min-width:1090px) {
+ .slide:has(#visual .paired-figure:not(.zoomed)){
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto 1fr;column-gap:20px;align-items:start
+ }
+ .slide:has(.paired-figure:not(.zoomed)) :is(#slide-title,#lead){grid-column:1/-1}
+ .slide:has(.paired-figure:not(.zoomed)) #visual{grid-row:3/5;grid-column:1;min-width:0}
+ .slide:has(.paired-figure:not(.zoomed)) :is(#slide-body,#slide-exercise){grid-column:2;min-width:0}
+ .slide:has(.paired-figure:not(.zoomed)) .concept-line{font-size:20px;line-height:1.24;padding:4px 10px}
+ .slide:has(.paired-figure:not(.zoomed)) .concept-lines{gap:6px;margin:5px 0}
+ .slide:has(.paired-figure:not(.zoomed)) .exercise{padding-top:5px;margin-top:5px}
+ .slide:has(.paired-figure:not(.zoomed)) .exercise :is(p,h3){margin:3px 0}
+}

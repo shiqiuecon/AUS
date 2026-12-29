@@ -6,10 +6,10 @@ Distinguish residual dependence from a missing part of the mean equation.
 
 ### 01. Why can the same estimate have different uncertainty?
 
-> **Week 11**  Predictable errors can signal that we left useful past information out.  
+> **Week 11**  We used earlier accidents to predict later ones. Did we leave anything predictable in the errors?  
 > **Next**  How much independent information can 24 months of road repairs give us?  
 
-Monthly observations may share information. The uncertainty calculation must account for this dependence.
+Last week we traced a shock through the outcome. Now follow the part our model missed. Could one road closure leave several positive errors even after we account for the calendar?
 
 Return to California's 108 monthly accident counts. Suppose road conditions or enforcement stay unusual for several months. After we account for the recorded variables, the errors in adjacent months may still move together. We call correlation between errors at different dates serial correlation.
 
@@ -39,7 +39,7 @@ Several errors may reflect one disruption. The number of rows can overstate the 
 > **Previous**  Four long disruptions may account for many months of unusual traffic.  
 > **Next**  Does a seasonal accident pattern mean that the errors are related?  
 
-The static model predicts the current log accident count without an earlier accident count. The sum adds a seasonal term for the current month, using January as the reference. What pattern remains?
+Return to the Week 10 model. This static equation leaves earlier accident counts out of the prediction. The month indicators compare each season with January. Do the remaining misses still move together?
 
 We keep the monthly accident equation from Meeting 10 fixed. A is total accidents and log A its logged outcome. B and S indicate the seat-belt and speed-law states. Uppercase U is unemployment. W is the recorded weekend measure we checked in Week Ten. Each included predictor has its own coefficient, and lowercase u is the remaining error. Keeping uppercase unemployment U distinct from lowercase error u matters in both the equation and the timing argument.
 
@@ -235,7 +235,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=13&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=13&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 ### 14. Which part of the analysis is threatened?
 
@@ -324,7 +324,7 @@ Each monthly error has variance 4. If independent, their average has variance 2.
 
 If the second error repeats the first exactly, their average is the first error.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=18&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=18&v=6308a1f2e409).
 
 **Practice:** Under exact repetition, what is the variance of the two-month average?
 
@@ -335,19 +335,25 @@ If the second error repeats the first exactly, their average is the first error.
 > **Previous**  Two equal monthly variances can produce very different uncertainty about the average.  
 > **Next**  Why can a shared shock make a change easier to estimate?  
 
-In a simple regression with an intercept, hold the entire input history \(X\) fixed. Month \(t\) has slope weight \(a_t/S\). Each pair of weights therefore has denominator \(S^2\).
+For a simple regression with an intercept, hold the whole input history \(X\) fixed. Set \(a_t=X_t-\bar X\) and \(S=\sum_t a_t^2>0\). Each slope weight is \(w_t=a_t/S\).
 
-In simple regression, center the regressor by subtracting its sample average. Call the result a at each date, and call the sum of its squared values S. The slope's estimation error is the sum of a times u divided by S. Thus each date's error enters the estimated slope with weight a divided by S.
+Positive dependence made a simple average less precise. Must it do the same to a regression slope?
 
-The displayed variance has two parts. Inside the brackets, multiply each variance by its squared centered input. For each pair, add twice their covariance times the two centered inputs. Divide the entire sum by S squared just once. Think back to the variance of a sum. Here the regression gives the dates different weights.
+Use the weights from Week Four. A month with an input below its sample mean gets a negative slope weight. A month above the mean gets a positive one. The slope error is the weighted sum of monthly errors.
 
-Positive covariance between errors can actually lower the variance of a slope. If the two dates have weights with opposite signs, the product of those weights is negative. The sign of the covariance alone cannot tell you how the uncertainty changes. You also need to know the weights.
+Start with the contribution of each month separately. Square the weight and multiply by that month’s error variance. Then use last week’s rule for pairs. Multiply the covariance by both weights and count the pair twice.
 
-Let \(a_t=X_t-\overline X\), \(S=\sum_t a_t^2\).
+Now compare a low input month with a high input month. The weights have opposite signs. A shared positive surprise can cancel in a difference even though it reinforces an average. What would change if the two inputs were both above their mean?
 
-\(\operatorname{Var}(b_1\mid X)=S^{-2}[\sum_t a_t^2\operatorname{Var}(u_t\mid X)+2\sum_{t<s}a_ta_s\operatorname{Cov}(u_t,u_s\mid X)]\).
+The slope error is a weighted sum. \(b_1-\beta_1=\sum_t w_t u_t\).
 
-Both regressor weights and cross-date error covariance affect precision.
+Add the individual variances and the contribution of every pair. \(\operatorname{Var}(b_1\mid X)=\sum_t w_t^2\operatorname{Var}(u_t\mid X)+2\sum_{t<s}w_tw_s\operatorname{Cov}(u_t,u_s\mid X)\).
+
+For a positive covariance the pair adds variance when the weights have the same sign and subtracts variance when they have opposite signs.
+
+**Practice:** With weights −1 and 1 and error covariance 0.5, what does this pair contribute beyond the two variance terms?
+
+**Explanation:** The pair adds \(2(-1)(1)(0.5)=-1\). The full variance also includes both individual contributions.
 
 ### 20. Can positive dependence reduce uncertainty?
 
@@ -554,19 +560,25 @@ Adjacent errors share no innovation. Errors twelve months apart share one. Exami
 > **Previous**  Errors a year apart may share shocks even if consecutive months do not.  
 > **Next**  Which coefficients do we test when we include two residual lags?  
 
-Can the previous \(q\) residuals help predict this one after keeping the original inputs? The Breusch–Godfrey (BG) test uses a second regression to check this. Its unexplained part is \(v_t\). This is a Lagrange multiplier (LM) test.
+Can earlier residuals predict the current residual after accounting for the original inputs? The Breusch–Godfrey (BG) test applies the Week 6 Lagrange multiplier idea to this question.
 
-Fit the accident equation and save the residuals. Predict the current residual using the original inputs and earlier residuals. The letter q tells us how many past months to include. For example, if q equals two, include the residuals from the previous two months. Read X prime gamma as a weighted sum. Multiply each original input by its supporting coefficient and add the products.
+Think back to our test for omitted experience terms. We asked whether extra variables explain the residuals from a smaller regression. Now the extra variables are earlier residuals.
 
-The null says that the coefficients on all those earlier residuals are zero. The conventional large sample test multiplies the supporting regression's R squared by its sample size. Under the stated conditions the reference is chi squared with q degrees of freedom.
+Fit the accident equation first and save the residuals in date order. For April, use the original April predictors together with the March and February residuals to predict the April residual. Repeat for each usable month.
 
-When reporting the test, give the lag order and explain how the initial dates were handled. A rejection tells us that past residuals help predict the current one. Our next step depends on the question we are trying to answer.
+The null sets both residual lag coefficients to zero. The coefficients on the original inputs are free to adjust. If we include four earlier months, we test four restrictions together.
 
-\(\widehat u_t=X_t^\prime\gamma+\sum_{j=1}^q\rho_j\widehat u_{t-j}+v_t\).
+Multiply the number of observations used in this supporting regression by its R squared. Under the stated conditions use a chi squared reference with one degree of freedom per restriction. Record how the first months were handled. A rejection alone cannot tell us which lag matters.
 
-Under \(H_0\colon \rho_1=\cdots=\rho_q=0\), the conventional LM test uses a large-sample \(\chi_q^2\) reference distribution.
+For two lags write \(e_t=c+\text{original predictor terms}+\rho_1 e_{t-1}+\rho_2 e_{t-2}+v_t\). Here \(e_t\) is the saved residual, \(c\) the new intercept and \(v_t\) the new error.
 
-\(X_t^\prime\gamma\) combines the original inputs with auxiliary coefficients. The usual reference needs a valid mean model, constant error variance and regular large-sample conditions.
+Test \(H_0:\rho_1=\rho_2=0\). For \(q\) lags test all \(q\) lag coefficients together. Keep the original predictors in the supporting regression.
+
+The conventional statistic is \(nR^2\) from that regression. Its large-sample \(\chi_q^2\) reference requires a valid mean model, constant error variance and regular large-sample conditions under the null.
+
+**Practice:** For a four-lag rejection, can we conclude that the fourth lag alone matters?
+
+**Explanation:** No. The test examines a group of four restrictions. An effect at the first lag could also lead to rejection.
 
 ### 33. Construct the diagnostic regression
 
@@ -588,7 +600,7 @@ Regress the current residual on a constant, unemployment, the policy indicator a
 > **Previous**  We test both lags together while keeping unemployment and the policy indicator.  
 > **Next**  Why might a hand calculation differ from the software result?  
 
-Under the usual null conditions, suppose the auxiliary fit uses 100 observations and \(R^2=0.072\).
+Use the two-lag test you just specified. Under the usual null conditions, suppose its supporting regression uses 100 observations and gives \(R^2=0.072\).
 
 Multiply the auxiliary fit share by the number of rows used in that regression. Compare \(nR^2\) with 5.991 for two restrictions.
 
@@ -653,7 +665,7 @@ Breusch–Godfrey LM test for autocorrelation
 > **Previous**  Both tests find evidence of dependence in the fitted accident model.  
 > **Next**  How should a forecaster and a policy analyst use the test results?  
 
-The accident regression contains calendar indicators but still shows residual dependence.
+Return to the four-lag rejection. It tells us that earlier residuals carry information. Which two different stories could explain the same pattern?
 
 List one omitted mean mechanism and one disturbance process that could each produce the result.
 
@@ -676,7 +688,7 @@ Now consider three jobs. Forecast this month's accidents using information throu
 
 Finally test the eleven month indicators together. Keep all one hundred and eight months and use a four month covariance window. Does the earlier seasonal conclusion survive?
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=38&v=6279c9e33e56). Give the target and available information first. Which action follows?
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=38&v=6308a1f2e409). Give the target and available information first. Which action follows?
 
 [Practice Q12.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=12&q=12.1)
 
@@ -703,7 +715,7 @@ BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
 For forecasting, test a useful lag on future months. For a credible static slope, allow for dependence in the standard error. For policy responding to hidden risk, first investigate assignment.
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=39&v=6279c9e33e56). First identify the source of the problem.
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=39&v=6308a1f2e409). First identify the source of the problem.
 
 ### 40. How would a residual check change for a forecast?
 
@@ -812,6 +824,6 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  Which covariance would give the two-month average a variance of 0.75?

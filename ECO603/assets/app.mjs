@@ -289,6 +289,7 @@ function buildGraph(s,visual){
  const caption=s.kind==='chart'?(scenarioCaptions[scenario]||captions[scenario]):captions[s.kind];
  const hint=plotAction(scenario);
  visual.innerHTML=`${spec?dagExplorerHTML(spec,s.graph.id,value,'lesson-dag'):`<div class="graph-stage"></div><p class="graph-caption">${e(caption)}</p>${hint?`<p class="plot-action">${e(hint)}</p>`:''}`}<div class="graph-control">${controls}</div>`;
+ if(['fwl','headstartTime'].includes(scenario))visual.querySelector('.graph-stage').classList.add('paired-figure');
  const pauseGraph=()=>{
   if(reading)stopReading();
   if(animating)stopAnimation();

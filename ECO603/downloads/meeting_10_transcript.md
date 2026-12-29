@@ -6,7 +6,7 @@ Choose units, trends and calendar controls for a dated policy comparison.
 
 ### 01. What do the units and calendar controls change?
 
-> **Week 9**  A dated policy comparison depends on what happened before and after the law.  
+> **Week 9**  We dated the traffic laws and their lags. Now consider what else changes with the calendar.  
 > **Next**  How much growth does a five-point rise in a price index represent?  
 
 Suppose reported accidents rise as fuel prices rise. Has driving become more expensive relative to other goods? Start with what prices buy. Then ask how recurring travel patterns enter the law comparison.
@@ -24,7 +24,7 @@ Calendar specification: trends, seasonality and dated indicators.
 > **Previous**  The measurement scale and calendar controls answer different questions.  
 > **Next**  How can we turn three basket costs into a price index?  
 
-A value of 125 on a base-100 index means 25 percent above its base.
+In Week 7 we compared a new price with its starting price. Now give the starting period a value of 100. An index of 125 means the price level is 25% above that base.
 
 A dated monetary series can rise because quantities or prices change. An index number expresses a level relative to a chosen base period. Divide the current level by its base-period level and multiply by 100. The base value is therefore 100. An index of 125 means that the indexed level is 25 percent above its base.
 
@@ -179,7 +179,11 @@ Use \(\log(C/P)=\log C-\log P\) and the same rule for real income. If only purch
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=6279c9e33e56). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=6308a1f2e409). Predict the change in real spending first. Then vary the sum of the two slopes.
+
+**Practice:** If the income slope is 0.7, what price slope would keep the prediction consistent with unchanged purchasing power?
+
+**Explanation:** The price slope must be \(1-0.7=0.3\). Testing this restriction requires the uncertainty of the sum, including the covariance between the two estimates.
 
 ### 10. Where does the coefficient on prices come from?
 
@@ -231,15 +235,25 @@ The new line is \((a-b\log c)+b\log P_t^*\). With an unrestricted intercept the 
 > **Previous**  An unrestricted intercept absorbs the change in the log price scale.  
 > **Next**  Does a fixed yearly increase in the count imply a fixed growth rate?  
 
-Return to California. Even without a new law, accidents may rise gradually. Let \(A_t\) count accidents in month \(t\). The coefficient \(g\) gives the fitted log change per month.
+Accidents were already rising before the law. Should we compare the next observation with last month or with the continuation of that rise? Let \(A_t\) count accidents in month \(t\).
 
-A deterministic linear trend is a fitted change at a constant rate as the time index increases. In a level outcome, its coefficient is in outcome units per period. In a log outcome, it describes a constant log change per period, approximately a percentage rate for small coefficients.
+Suppose accidents were rising before the traffic law. Even without the law, next month might already have a higher count. What path would we expect the series to follow?
 
-This is one way to represent gradual changes in exposure, population or reporting, but it does not measure each mechanism separately. A trend control is therefore a modeling assumption. It can help separate a gradual pattern from a policy-date shift only insofar as that pattern is adequately represented by the chosen function.
+A deterministic trend gives us one possible path using the date alone. In this equation the input is the month number. Each new month adds the same amount to fitted log accidents.
 
-\(\log A_t=a+gt+u_t\)
+Apply the log conversion from Week Seven. Take the exponential of the monthly slope, subtract one and multiply by a hundred. That gives the exact percentage change in the fitted count on the original scale.
 
-Small-change interpretation: about \(100g\)% per month For example, \(g=0.01\) means roughly 1% monthly growth in the exponentiated trend.
+For a slope of zero point zero one, the increase is about one percent each month. More driving could explain it. Changes in reporting could also explain it. Before attributing any break to a law, ask whether a straight trend describes the earlier months well.
+
+A deterministic trend is a predictable function of the date. For a straight trend in log accidents, \(\log A_t=a+gt+u_t\). The intercept is \(a\), the monthly log change is \(g\), and \(u_t\) is the remaining deviation.
+
+From \(t\) to \(t+1\) the fitted log change is \(g\). Convert each fitted log back to a count by taking its exponential. The percentage change is \(100[\exp(g)-1]\%\).
+
+If \(g=0.01\), the fitted count grows by about 1% per month. Predicting the arithmetic mean also requires information about the errors.
+
+**Practice:** With a monthly log slope of 0.01, is the fitted increase over 12 months exactly 12%?
+
+**Explanation:** The log change is \(12(0.01)=0.12\). On the original scale the change is \(100[\exp(0.12)-1]\approx12.75\%\).
 
 ### 14. Does a straight line imply a constant growth rate?
 
@@ -291,7 +305,7 @@ The levels can move together simply because time advances. A regression includin
 > **Previous**  Income and prices may rise together even if their deviations are unrelated.  
 > **Next**  How can we distinguish a recurring July peak from gradual growth?  
 
-Use the same income and house price series. Does a calendar trend explain why they rise together?
+Use the Week 4 residual calculation on the same income and house price series. This time the control is the calendar date. What remains after removing each trend?
 
 Fit each on an intercept and time over identical dates. Save the two residual series.
 
@@ -471,7 +485,7 @@ This baseline helps us see what the policy model is adding. It does not establis
 > **Previous**  Calendar terms alone give a monthly log trend of about 0.00275.  
 > **Next**  What can we learn from one small February coefficient?  
 
-Fit the full model with trend, seasons, unemployment, both laws and the weekend measure. The command testparm checks all eleven seasonal slopes together. This robust calculation allows unequal spread but does not yet account for correlation across months.
+Use the Week 5 joint test. With January as the base, testparm tests all eleven month slopes together, holding the trend, both laws, unemployment and weekend measure fixed. The robust option here allows unequal spread but leaves serial dependence unaddressed.
 
 The null for a seasonal joint test is that all eleven calendar-month coefficients are zero, conditional on the other regressors. The alternative is that at least one contributes a difference. This is not the same as selecting whichever month has the largest t statistic.
 
@@ -518,7 +532,7 @@ Use a joint test of all eleven month coefficients, with an uncertainty calculati
 > **Previous**  Comparing February with January leaves the other months untested.  
 > **Next**  How would we interpret a negative law coefficient in a separate log model?  
 
-Now inspect the law and unemployment rows from the full regression behind the seasonal test. The outcome is the log of total recorded accidents.
+Now read the law and unemployment rows from that same fit. Week 9 distinguished counts from rates. Here the outcome is log total recorded accidents. What denominator would a risk per driver require?
 
 The seat-belt-law coefficient is 0.095, and the unemployment coefficient is -0.021. Both are from the stated log-accident equation with trend, seasonal indicators and observed controls. A positive law coefficient here concerns total reported accidents, not a finding that safety equipment causes fatal injuries.
 
@@ -575,7 +589,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=31&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=31&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 32. Before–after is not enough
 
@@ -614,7 +628,7 @@ Each normally rises by one dollar a month. A surprise adds five dollars today.
 
 Tomorrow price A returns to its old trend. Price B remains five dollars above its old trend.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=34&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=34&v=6308a1f2e409).
 
 **Practice:** After subtracting the old trend, what are tomorrow’s deviations for A and B?
 
@@ -625,15 +639,25 @@ Tomorrow price A returns to its old trend. Price B remains five dollars above it
 > **Previous**  Removing a predictable drift can leave a persistent shock in the remaining series.  
 > **Next**  Would adding a squared time term establish what happens without the law?  
 
-A series is nonstationary if features such as its mean or variance change with the date. In a simple random walk each new value equals the last value plus a new shock. Those surprises accumulate.
+In the two price paths, subtracting the same rising line left different patterns. What happens when a new surprise arrives every month?
 
-A straight time trend assumes a predictable drift of a constant amount per period. A nonstationary process has statistical features that change with the calendar, such as a growing variance. Some series instead accumulate unexpected changes. If a new disturbance permanently changes the level each month, the path can wander far above or below any fitted straight line. Subtracting a deterministic trend does not remove this accumulation.
+The first price returned to its old path. The second kept the entire surprise. What if it also keeps every new surprise?
 
-We introduce stationarity and a random-walk model in the next meeting to describe the distinction precisely. For now, inspect the time plot and ask whether deviations appear to fade or remain. A calendar control addresses only the pattern it represents. It does not by itself justify treating the remaining observations as independent or interpreting a law indicator as the effect of a policy intervention.
+Subtract the predictable calendar trend. That removes the regular increase of one dollar per month. It leaves the surprises.
 
-A fixed calendar drift and accumulated unexpected changes are different mechanisms.
+Now imagine each new deviation equals the last deviation plus a fresh independent shock. This is a simple random walk. Start at zero and give each shock mean zero and variance one.
 
-Inspect whether deviations fade before relying on a trend regression.
+After one month the variance is one. After twelve months we have added twelve independent shocks, so the variance is twelve. The mean is still zero. Because the spread changes with the date, the process is nonstationary. Next week we will ask what happens when only part of each surprise survives.
+
+A deterministic trend can be removed by subtracting its fitted calendar pattern. The remaining fluctuations can still be related over time.
+
+In a simple random walk, \(Y_t=Y_{t-1}+u_t\). Start from a fixed value. Each shock \(u_t\) is independent with mean zero and variance 1.
+
+After one month the variance is 1. After twelve it is 12. A changing variance makes this process nonstationary, even though its mean stays fixed.
+
+**Practice:** Would subtracting a known straight line from this random walk make its variance constant?
+
+**Explanation:** No. Subtracting a fixed number at a date changes its mean. The variance at that date is unchanged.
 
 ### 36. Would a flexible trend settle the causal question?
 
@@ -790,6 +814,6 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  What if monthly pay rises just as fast as the cost of the basket?

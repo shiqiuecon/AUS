@@ -6,10 +6,10 @@ Show which variation identifies the fitted slope and why its precision can chang
 
 ### 01. What makes an OLS comparison informative and precise?
 
-> **Week 3**  An adjusted slope uses the part of staffing that the controls cannot predict.  
+> **Week 3**  Two districts can differ in staffing even after we account for income and language share.  
 > **Next**  How can two districts change rank after we account for income?  
 
-Suppose income and language share predict 20 students per teacher but we see 18. Can this two-student gap help us estimate the staffing slope?
+Last week we held income and language share fixed. Suppose they predict 20 students per teacher but we see 18. How does that gap of −2 help determine the adjusted slope?
 
 Two districts with the same measured income and language composition can still have different staffing. Which part of the staffing data drives the adjusted slope? We will isolate that part by subtracting what the controls predict.
 
@@ -39,7 +39,7 @@ The first is five points above its prediction. The second is five below. Subtrac
 > **Previous**  A lower score can be farther above its predicted value than a higher score.  
 > **Next**  Why subtract a prediction from staffing as well as from scores?  
 
-Use income and English learner share to predict the score. Call the leftover score gap \(rY\). What does its sign tell us?
+Use the same subtraction as in Week 2. Here the fitted score uses only income and English learner share. Call the score residual \(rY\). What does its sign tell us?
 
 To isolate the score variation beyond the controls, first fit score using language share, income and an intercept, leaving staffing out. For each district, subtract this fitted score from its observed score. Call the resulting score remainder rY. It is measured in score points and can be positive or negative.
 
@@ -138,15 +138,25 @@ Score gaps are \((5,-5,2,-2)\). Higher staffing ratios go with lower scores with
 > **Previous**  Within both groups, higher staffing ratios go with lower scores.  
 > **Next**  Which group contributes more to the slope for our four districts?  
 
-Both sets of gaps average zero. Regress score gaps on staffing gaps through the origin \((0,0)\) when staffing gaps vary. This is the Frisch–Waugh–Lovell (FWL) calculation.
+Plot the score gaps \(rY\) against the staffing gaps \(rX\). Both average zero because both fits used an intercept. Which earlier slope formula can we use?
 
-Fit the score remainder r Y on the staffing remainder r X through the origin. The Frisch–Waugh–Lovell theorem, or F W L, says that this slope equals the staffing slope from the full model on the same districts.
+Imagine changing the labels on the axes of our first scatterplot. Zero now means the value predicted by the controls. A district in the upper left has fewer students per teacher and higher scores than its controls predict. That district pulls the slope down.
 
-To see why, multiply the full fitted equation by r X and sum over districts. The intercept and control terms disappear because r X has zero product sums with those inputs. The full residual term also disappears: r X is a linear combination of included inputs, and each has zero product sum with the full residual. The product sum with staffing equals the sum of squared r X. This follows because staffing is its prediction from the controls plus r X. Subtracting the control prediction from scores also leaves the product sum with r X unchanged. Dividing gives the displayed slope.
+Use the simple slope formula from Week Two. Both sets of gaps already average zero, so we can multiply them directly. Divide the sum of products by the sum of squared staffing gaps.
 
-The identity tells us which district differences determine the estimate. Whether those differences are suitable for a causal comparison depends on the control argument from the previous week.
+Why does this work? Last week we saw that residuals have zero product sums with the inputs used to fit them. The staffing gaps therefore balance against every control. Subtracting the part of scores predicted by those controls leaves the numerator unchanged.
 
-\(\widehat\beta_1=\dfrac{\sum_i rX_i rY_i}{\sum_i rX_i^2}\) The Frisch–Waugh–Lovell theorem gives the same staffing slope as the full regression on these districts.
+The theorem on the slide is often called F W L, after the initials of the three authors. This slope equals the staffing slope in the full regression on the same districts. We have explained which comparisons determine the number. We still need our graph to judge whether those comparisons are credible.
+
+The gaps are already centered. With staffing variation, \(\widehat\beta_1=\frac{\sum_i rX_i rY_i}{\sum_i rX_i^2}\).
+
+The staffing gaps have zero product sums with the controls. Subtracting any fitted combination of those controls from scores leaves the numerator unchanged.
+
+The Frisch–Waugh–Lovell (FWL) theorem gives the full regression’s staffing slope when we use the same rows and controls.
+
+**Practice:** If we add the same five points to every score, what happens to this slope?
+
+**Explanation:** The intercept in the score regression rises by five points. The score gaps are unchanged, so the slope is unchanged too. To see why the formula works, multiply the full fitted equation including its residual by \(rX_i\) and sum. The intercept, controls and residual contribute zero. Since \(X_i\) equals its control prediction plus \(rX_i\), the staffing term contributes \(\widehat\beta_1\sum_i rX_i^2\).
 
 ### 09. Recover the partial slope from four districts
 
@@ -320,7 +330,7 @@ Jar A has one score per district.
 
 Jar B has one fitted slope per fresh sample of the same size, drawn and analyzed the same way.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=18&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=18&v=6308a1f2e409).
 
 **Practice:** Which slips describe sampling uncertainty about the staffing slope?
 
@@ -331,15 +341,25 @@ Jar B has one fitted slope per fresh sample of the same size, drawn and analyzed
 > **Previous**  The spread of repeated slope estimates measures how much the estimate varies across samples.  
 > **Next**  How do we measure the spread of three equally likely slope estimates?  
 
-A random quantity can take different values when we repeat a draw. Are we drawing districts or entire samples?
+Suppose a second research team repeats our study. Each team gets a file of districts and reports one staffing slope. What would we plot to study precision?
 
-A distribution describes the possible values of a random quantity and how often they occur. The distribution of district scores concerns variation among districts. An estimator is a rule that calculates a coefficient from sample data. An estimate is the numerical value it gives in one sample. Its sampling distribution describes the slopes that rule would produce across repeated comparable samples.
+Imagine making two graphs. What would count as one dot on each graph?
 
-These are different objects. A large spread of scores does not itself tell us how much the estimated slope varies across samples. Sample size, error variation and usable regressor variation all matter for the estimator's spread. We use repeated samples as a way to understand uncertainty even though the empirical study usually provides one observed dataset.
+On the first graph each district contributes one test score. Wide differences tell us how much scores vary across districts.
 
-An outcome distribution describes scores across districts. A sampling distribution describes estimates across repeated samples of the same size drawn in the same way.
+On the second graph each research team contributes just one number, the fitted staffing slope from its entire sample. The distribution of these estimates over possible repetitions is called the sampling distribution.
 
-These are different objects.
+Keep the sample size, the drawing rule and the regression the same. The closer those slopes usually fall to their own average, the more precise the estimate. They might all be close to the wrong number. Which graph could tell us about precision? Could either graph alone rule out a missing common cause?
+
+One score per district gives a distribution of outcomes. Its horizontal axis measures score points.
+
+One slope per sample gives a sampling distribution. Its axis measures score points per additional student per teacher.
+
+Keep the sampling rule, sample size and estimation method fixed. The spread of the slopes measures sampling uncertainty.
+
+**Practice:** If 100 teams each use 420 districts and report one slope, how many slopes go into the second graph?
+
+**Explanation:** There are 100 slope estimates. Each uses 420 observations. A tight cluster can still be centered away from the target.
 
 ### 20. What varies in a repeated sample?
 
@@ -395,34 +415,46 @@ Residual degrees of freedom: \(n-p\), with \(p=k+1\) including the intercept.
 > **Previous**  Taking the square root of the variance restores the original units.  
 > **Next**  When do the fitted slopes average to the population slope?  
 
-Suppose the estimated slope is −2 with a standard error of 0.5. Its distance from −1 is 1 point, or two standard errors.
+Suppose a slope estimate is −2 and its standard error is 0.5. How far is the estimate from −1, measured in standard errors?
 
-Imagine sampling comparable districts again and refitting the staffing slope. The estimate would change across samples. A standard error estimates the spread of those slope estimates. It has the same units as the slope, score points per student per teacher. In the regression with language share, the reported robust standard error is about 0.433.
+A one point gap might be large or small. We need a scale. Think of the graph of slopes we would get from repeated samples.
 
-Here robust refers to a calculation that allows different error spreads for districts with different regressor values, under suitable independent sampling and large-sample conditions. We call this unequal spread heteroskedasticity. We will study the calculation in the variance lesson.
+The standard error estimates the spread of those slopes. To standardize a gap, divide it by the standard error. Here, minus two is one point below minus one. Divide by one half. Our estimate is two standard errors below the proposed value.
 
-For a test or an interval, we also need a reference distribution. This describes the standardized estimation error under stated assumptions. In the standard normal reference, about 95 percent of the distribution lies between minus 1.96 and plus 1.96. That is where the familiar interval multiplier comes from.
+In the actual district regression, the robust standard error is about zero point four three three. Robust means the calculation allows different error variances across districts. We call this heteroskedasticity. For now we assume independent districts and a large sample.
 
-SE: estimated repeated-sample standard deviation of the coefficient.
+A bell curve called the standard normal gives us a reference. About ninety five percent of it lies within one point nine six units of zero. Before using that fact to judge a gap, we need to know where our slopes are centered.
 
-A standard normal is a bell-shaped reference distribution with mean 0 and variance 1. About 95% lies between −1.96 and 1.96. Week 5 asks when we can use a reference distribution.
+The standard error (SE) estimates the spread of the slope across samples. Standardize the gap by dividing it by the SE. \(\frac{-2-(-1)}{0.5}=-2\)
+
+In our district regression with language share, the robust SE is about 0.433. It allows the error variance to differ across districts, a condition called heteroskedasticity.
+
+A standard normal distribution is a bell curve with mean 0 and variance 1. About 95% lies between −1.96 and 1.96. Week 5 asks when that comparison is justified.
+
+**Practice:** Keep the gap at −1 but double the standard error to 1. What is the standardized gap?
+
+**Explanation:** It is now −1. The estimate is one standard error below the proposed value.
 
 ### 24. Unbiasedness concerns repeated samples
 
 > **Previous**  A standard error estimates how much the slope varies across samples.  
 > **Next**  How does each district’s error enter the slope estimate?  
 
-At fixed regressors, repeat the sampling of outcomes. Unbiased means the estimates average to the target coefficient.
+Use staffing gaps \(rX_i\) from the full set of controls. Keep all input values, denoted by \(\mathcal X\), fixed. If we could draw new outcomes, where would the slopes be centered?
 
-Keep the observed regressor values fixed for this calculation. Let r X be the staffing remainder from the same controls. Write each district's weight as its r X divided by the sum of squared r X. Apply the preceding product-sum argument to the population equation, where the unknown coefficient multiplies staffing and the unobserved error remains. The fitted slope equals the population slope plus the weighted sum of those errors.
+A precise estimate can still miss its target. To study the center, keep the districts’ inputs fixed and imagine drawing their outcomes again.
 
-Conditional on all regressor values, these weights are fixed. If every error has conditional mean zero given those values, the weighted sum has conditional mean zero. This gives conditional unbiasedness. For an independent sample, the assumption that each observation's error has mean zero given its own regressors gives this zero mean for the full set of regressors. A unique slope needs variation in r X. Precision is a separate question about how much the weighted sum varies.
+Look at the weight on a score. Divide that district’s staffing gap by the sum of all squared staffing gaps. A district with a gap of zero has no direct weight in this slope.
 
-Let \(\mathcal X\) denote all observed regressor values. Put \(w_i=rX_i/\sum_j rX_j^2\). Districts far from their predicted staffing receive larger weights in absolute value.
+Substitute the population equation for the scores. The control terms disappear for the same reason as before. The staffing term gives the true slope. What remains is a weighted sum of the population errors.
 
-\(\widehat\beta_1-\beta_1=\sum_i w_i u_i\).
+If every error averages zero given all the inputs, this weighted sum also averages zero. The weights stay fixed across these repetitions. That is conditional unbiasedness. It describes the average of the estimates. It gives no guarantee about how close any single estimate will be.
 
-If \(E(u_i\mid\mathcal X)=0\) for each \(i\), then \(E(\widehat\beta_1\mid\mathcal X)=\beta_1\).
+With positive remaining variation, the weight on score \(i\) is \(w_i=rX_i/\sum_j rX_j^2\). Its sign comes from the staffing gap.
+
+Substitute the population equation into the slope formula. The controls drop out. \(\widehat\beta_1-\beta_1=\sum_i w_i u_i\)
+
+If \(E(u_i\mid\mathcal X)=0\) for every district, then \(E(\widehat\beta_1\mid\mathcal X)=\beta_1\). This is conditional unbiasedness.
 
 **Practice:** If −3, −2 and −1 are equally likely estimates of a true slope of −2, is the estimator unbiased?
 
@@ -618,6 +650,10 @@ In the conventional equal-error-variance formula, this overlap inflates the coef
 
 No universal VIF cutoff certifies a causal model.
 
+**Practice:** If the other controls explain three quarters of the staffing variation, by what factor does the conventional standard error rise, holding error variance and total staffing variation fixed?
+
+**Explanation:** The variance multiplier is \(1/(1-0.75)=4\). The standard error is multiplied by \(\sqrt{4}=2\). This does not decide whether omitting a control is justified.
+
 ```text
 . quietly regress score str el income
 
@@ -707,7 +743,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualization is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=41&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=41&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 42. DAG practice: partialing out and hidden needs
 
@@ -718,7 +754,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualizing staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=42&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=42&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualizing staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -790,7 +826,7 @@ Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robus
 
 Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=46&v=6279c9e33e56). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=46&v=6308a1f2e409). Change one part of the calculation at a time.
 
 ### 47. Make the computation reproducible
 
@@ -933,6 +969,6 @@ Where does this district sit after removing the linear association with income?
 
 First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  How could we apply the two subtractions to wages and schooling?

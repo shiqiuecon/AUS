@@ -6,7 +6,7 @@ Choose a specification for a realistic comparison and check whether it predicts 
 
 ### 01. Do prices differ by the same amount or the same percent?
 
-> **Week 6**  More data cannot fix a model that answers the wrong question.  
+> **Week 6**  A large sample estimates a slope precisely only under suitable conditions. We still have to choose its units.  
 > **Next**  Which retail records can we use, and how do we measure income?  
 
 Compare the same retail records in dollars and percentages. How much does the choice of scale matter for soda prices?
@@ -62,17 +62,25 @@ That is a small dollar difference even when a statistical test detects a relatio
 > **Previous**  The line predicts about 0.9 cent more per soda for each extra $10,000.  
 > **Next**  What happens when we log the price but leave income in dollars?  
 
-A soda rises from 2 to 2.20 dollars. The price ratio is 1.10. Compare the shortcut of 100 times the log change with the exact increase.
+The price of a soda rises from 2 dollars to 2.20. Would a twenty-cent increase mean the same thing for a four-dollar item?
 
-A natural logarithm changes the scale of a positive number. Think of it as answering which power of the number e, about 2.718, produces the original number. A price of one has log zero. A price of two has log about 0.693. The exponential function reverses this operation: exponentiating 0.693 gives about two. We use natural logs throughout.
+If two stores raise their prices by twenty cents, which customers see a bigger percentage increase?
 
-The useful property is that subtracting logs gives the log of a ratio. If price rises from two to 2.20, its ratio is 1.10 and its log change is about 0.09531. Exponentiating the log change and subtracting one recovers the proportional change, 0.10 or ten percent. A log change is close to a proportional change when the change is small, but they are not identical. We can now interpret a regression with a logged outcome without confusing the two scales.
+Divide by the starting price. At two dollars the increase is ten percent. At four dollars it is only five percent. Comparing dollar changes alone hides that difference.
 
-\(\log(1)=0,\quad \log(2)\approx0.693,\quad \exp(0.693)\approx2\)
+Use the log rule from Week Two. Subtracting the two log prices gives the log of their ratio. For the soda, the ratio is one point one. Its log is about zero point zero nine five three.
 
-\(\log(2.20)-\log(2)=\log(1.10)\approx0.09531\)
+To get back to the ratio, use the exponential. Subtract one and multiply by a hundred to recover ten percent. Using the log change directly gives about nine and a half percent. Keep those two answers separate when you read the next regression.
 
-\(100\{\exp(0.09531)-1\}\approx10\%\)
+The same 20 cents means \(0.20/2=10\%\) for the first item and \(0.20/4=5\%\) for the second.
+
+Use the log rule from Week 2. For the soda, \(\log(2.20)-\log(2)=\log(1.10)\approx0.09531\).
+
+Undo the log to get a ratio. \(100[\exp(0.09531)-1]\approx10\%\). The shortcut of multiplying the log change by 100 gives about 9.53%.
+
+**Practice:** Which price change would give the four-dollar item the same log change as the soda?
+
+**Explanation:** A rise of 40 cents gives a price of 4.40 dollars. Both prices are then multiplied by 1.10.
 
 ### 05. A log–level model gives a proportional outcome contrast
 
@@ -443,7 +451,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 ### 25. Translate retail coefficients into a useful contrast
 
@@ -475,7 +483,7 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=6279c9e33e56). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=6308a1f2e409). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 27. Compare predictions for the same realistic change
 
@@ -574,15 +582,25 @@ Predictions are 20, 23 and 27. The large-minus-medium gap is 4. With medium as b
 > **Previous**  Changing the base store changes the coefficients but preserves fitted prices.  
 > **Next**  What does each group’s line look like at a fixed income?  
 
-Let \(X\) be students per teacher, \(D\) indicate the higher English learner group and \(W\) be income. Can the staffing slope differ across the two groups?
+Suppose two district groups have different staffing slopes. Let \(D\) equal 1 for the higher English learner group and 0 otherwise. Can we make an extra slope apply only when \(D=1\)?
 
-Let X be the staffing ratio, D the zero-or-one higher-language-share group indicator, and W district income. Y remains the test score. Multiplying X by D gives an interaction regressor: it is zero for group zero and equals X for group one. This permits the fitted staffing slope to differ by group.
+In Week Three we held other inputs fixed and read one staffing slope. What if staffing matters more in one group than in the other?
 
-In the equation, beta zero is the group-zero intercept, beta one its staffing slope, beta two the group-one intercept shift and beta three the group-one slope shift. Gamma is the income slope, assumed common to both groups in this specification, and u is the remaining error. Define these roles before reading coefficients. The next step is simply to substitute D equal to zero and one, so that the two fitted lines can be seen directly.
+Use the group indicator as a switch. Multiply the staffing ratio by that indicator. At twenty students per teacher, the product is zero in the first group and twenty in the second. That product is called an interaction.
 
-\(Y_i=\beta_0+\beta_1X_i+\beta_2D_i+\beta_3X_iD_i+\gamma W_i+u_i\) The interaction \(XD\) is zero for group 0 and equals staffing for group 1. Only group 1 gets the extra slope \(\beta_3\).
+Now put both the group indicator and the product into the score equation. Keep the same income slope in both groups.
 
-The group term \(\beta_2D_i\) shifts the starting height. The product term changes the slope. The income term \(\gamma W_i\) is common to the groups.
+The indicator by itself shifts the starting height. The product changes the tilt. Beta three measures the difference between the two staffing slopes. To recover the second slope we must add that difference to the first slope. Try switching the indicator off and on before looking at the two fitted lines.
+
+Multiply staffing \(X\) by the group indicator. The interaction \(XD\) equals zero in group 0 and equals \(X\) in group 1.
+
+For score \(Y\) and income \(W\), write \(Y_i=\beta_0+\beta_1 X_i+\beta_2 D_i+\beta_3 X_i D_i+\gamma W_i+u_i\).
+
+At fixed income the intercept shifts by \(\beta_2\). The staffing slope shifts by \(\beta_3\), from \(\beta_1\) to \(\beta_1+\beta_3\). The income slope \(\gamma\) is common.
+
+**Practice:** If the reference slope is 1 and the interaction coefficient is −3, which slope applies in group 1?
+
+**Explanation:** The slope is \(1+(-3)=-2\). The coefficient of −3 describes how much the slope changes between groups.
 
 ### 34. Substitute zero and one before interpreting
 
@@ -675,7 +693,7 @@ The distinction matters in policy applications where one group responds differen
 > **Previous**  For the higher-share group the fitted score rises by about 3 points.  
 > **Next**  How do we test the higher-share staffing slope as a single quantity?  
 
-\(V_{11}\) and \(V_{33}\) are the variances of the staffing and interaction estimates. \(V_{13}\) is their covariance. It measures how those estimates move together across samples.
+Use the Week 5 contrast with both weights equal to 1. Here \(V_{11}\) and \(V_{33}\) are the two coefficient variances, and \(V_{13}\) is their covariance. Does its sign matter?
 
 The higher-group slope adds the staffing and interaction coefficients. Across repeated samples the two estimates can move together. Their covariance measures this co-movement as the average product of their deviations from their respective means.
 
@@ -789,7 +807,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 ### 45. Turn an interaction into two policy contrasts
 
@@ -828,7 +846,7 @@ Centering changes the reference point, not the predictions.
 > **Previous**  At a ratio of 20, the higher-share group’s fitted score is 15 points lower.  
 > **Next**  Why can an average of zeros and ones represent a probability?  
 
-The district indicator was an input. For mortgage applications the indicator is the outcome. We start with a line and return to bounded probabilities in Week 15.
+We just used a zero-or-one variable to select an input slope. Now let it record the outcome. Among similar applicants, what does the average of those zeros and ones measure?
 
 A lender records whether each mortgage application is denied. Code denial as one and non-denial as zero. In the historical sample, payment-to-income ratio measures the proposed payment burden as a fraction. An applicant at 0.40 would devote forty percent of the measured income to the stated payment measure.
 
@@ -985,29 +1003,32 @@ The base model uses three predictors. The expanded model uses nine columns chose
 > **Previous**  We reserve 140 districts to test predictions made using the other 280.  
 > **Next**  Should a prediction method favor income in dollars over income in thousands?  
 
-A new outcome adds fresh error. If the estimated mean has variance 4 and independent new noise has variance 9, the prediction error variance is 13. Here \(x_0\) lists the inputs and \(\hat V\) estimates coefficient covariance.
+A ministry asks for the average score at a given staffing ratio and for the score of one new district at that ratio. Both predictions are 650. Should both have the same margin of error?
 
-Let x zero be a stated input vector including the intercept. Its fitted conditional mean is x zero prime b. Let V hat be the estimated covariance matrix of the coefficients. The estimated variance of our fitted mean is x zero prime V hat x zero. This measures uncertainty in estimating the regression mean at those inputs.
+You have predicted six hundred fifty points. The ministry asks how far off that prediction could be. First ask what they are trying to predict.
 
-A new individual outcome also contains a new error. Under a correctly specified homoskedastic independent-observation model with the new error independent of the fitted sample, its prediction-error variance adds sigma squared. An individual prediction interval is therefore wider than a confidence interval for the mean at the same inputs. With unequal variance, dependence or a different prediction population, the extra error term and the approximation need a model appropriate to that task.
+For the average score of districts with these inputs, only the fitted mean needs to be estimated. Suppose its variance across samples is four. Its standard error is two score points.
 
-Fitted mean
-\(\widehat m_0=x_0^{\prime}b\)
+For a single new district, even a perfectly known mean would leave an individual error. Suppose that error is independent of the fitting sample and has variance nine. Recall the variance of a difference. Independence makes the covariance zero, so the two variances add to thirteen.
 
-Estimated variance
-\(\widehat{\operatorname{Var}}(\widehat m_0)=x_0^{\prime}\widehat Vx_0\)
+Take the square root. We get about three point six score points. A prediction interval for the new district has to allow for both sources of uncertainty. Which one could remain even with a huge training sample?
 
-New observation
-\(\widehat{\operatorname{Var}}(Y_0-\widehat m_0)=x_0^{\prime}\widehat Vx_0+s^2\)
+Assume a correct mean model. The fitted mean has variance 4 in squared score points. Its standard error is \(\sqrt{4}=2\) points.
 
-The last line assumes independent errors with a common variance. Specify whether you want a mean or a new individual outcome.
+The new district has its own error. Assume it is independent of the fitted sample and has variance 9. The prediction error has variance \(4+9=13\).
+
+The prediction error has standard deviation \(\sqrt{13}\approx3.61\) points. At the same reference multiplier, the prediction interval is wider.
+
+**Practice:** Suppose a larger training sample cuts the variance of the fitted mean from 4 to 1. The new error variance stays at 9. What changes?
+
+**Explanation:** The standard error of the fitted mean falls to 1 point. The new prediction error still has standard deviation \(\sqrt{1+9}\approx3.16\) points.
 
 ### 57. What does a change of units cost?
 
 > **Previous**  A new outcome adds its own random error to uncertainty about the mean.  
 > **Next**  Can nearly identical training predictions hide very different slopes?  
 
-Should a prediction method favor income in dollars over income in thousands?
+In Week 2 we could rescale an input and keep the same predictions. Try this with income. What if we charge the model for the size of the coefficient?
 
 Suppose income rises by a thousand dollars. A slope of two points per thousand dollars is just two thousandths of a point per dollar. The prediction is identical. A penalty is an extra cost for large coefficients. Would it treat those two numbers alike? No. Measure predictors in comparable units using the training data before you penalize their coefficients.
 
@@ -1015,7 +1036,7 @@ A slope of \(2\) per thousand dollars is \(0.002\) per dollar. Either predicts 2
 
 A penalty adds a cost based on coefficient size to the fitting objective. Units now matter even if predictions agree.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=57&v=6279c9e33e56).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=57&v=6308a1f2e409).
 
 **Practice:** With the same penalty multiplier, which slope pays a larger squared penalty?
 
@@ -1026,7 +1047,7 @@ A penalty adds a cost based on coefficient size to the fitting objective. Units 
 > **Previous**  Put predictors on comparable scales using training data before penalizing coefficients.  
 > **Next**  How can a penalty stabilize a model with closely related predictors?  
 
-Suppose two standardized predictors are nearly identical. A model with slopes 6 and −4 gives almost the same predictions as one with slopes 1 and 1.
+Standardize each input by subtracting its training mean and dividing by its training standard deviation. For two nearly identical inputs, compare slopes of 6 and −4 with slopes of 1 and 1.
 
 Why might we pay for large slopes? Imagine two predictors that move almost together after we put them on a common scale. When both equal one, slopes of six and minus four add two to our prediction. Slopes of one and one give the same two. But if the first predictor alone rises by a tenth, the two predictions move very differently. Now add the squares of the slopes. Which pair costs more? If both pairs fit equally well, which pair does this penalty favor?
 
@@ -1177,9 +1198,9 @@ Choose the penalty within the training sample. Evaluate the selected model on th
 
 No test-error ranking identifies a causal staffing effect.
 
-**Practice:** Does this one test split establish a universally best estimator?
+**Practice:** If the model with the smallest training error loses on the 140 test districts, which result speaks to predicting another district? Would one split settle the ranking?
 
-**Explanation:** No. These small RMSE differences describe this particular evaluation.
+**Explanation:** The untouched test group better represents performance on new districts from the same population. A different split could reverse a close ranking. If we tune the model again using those 140 outcomes, we need fresh data to evaluate the revised choice.
 
 ### 66. Predictive selection does not choose a causal adjustment set
 
@@ -1269,7 +1290,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=71&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=71&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -1371,7 +1392,7 @@ Is the proposed control measured before participation or produced by it?
 
 A program affects earnings in two ways. It has a direct effect and also builds skills that affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two paths change when you hold skills fixed? Would adding a group interaction solve either problem?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=79&v=6279c9e33e56). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=79&v=6308a1f2e409). Try an available control and trace which routes open or close.
 
 **Practice:** Training affects skills and earnings. Skills also affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two changes can occur when we hold skills fixed? Would a group interaction resolve them?
 
@@ -1398,6 +1419,6 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=6279c9e33e56&study=83c4faec88bf#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=6308a1f2e409&study=4f759bd411f4#example)
 
 **Next**  How does one extra hour change predicted output in a production model?
