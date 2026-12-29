@@ -52,7 +52,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=1cd156bd2e2c). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=4&v=e9c0eabfcb61). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 05. Measure co-movement before calculating the limit
 
@@ -86,7 +86,7 @@ The graph uses 300 Stata-generated replications at each sample size, 100 and 1,0
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same centre. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labour-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=1cd156bd2e2c). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=7&v=e9c0eabfcb61). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centred on the direct effect?
 
 ### 08. Read one large generated sample
 
@@ -126,7 +126,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analogue: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=1cd156bd2e2c). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=9&v=e9c0eabfcb61). Increase the sample size with the raw share on screen. Then switch to the scaled difference and try the same sizes. What happens to the spread in each view?
 
 ### 10. Square-root sample-size gains require a comparable sampling model
 
@@ -292,4 +292,4 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=1cd156bd2e2c&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=e9c0eabfcb61&study=8d804fb0320e#example)

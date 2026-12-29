@@ -275,7 +275,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
@@ -301,7 +301,7 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=1cd156bd2e2c). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=e9c0eabfcb61). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 20. Does the staffing association differ across district groups?
 
@@ -475,7 +475,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
@@ -814,7 +814,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=1cd156bd2e2c). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -914,7 +914,7 @@ Is the proposed control measured before participation or produced by it?
 
 Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=1cd156bd2e2c). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
@@ -954,4 +954,4 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=1cd156bd2e2c&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=e9c0eabfcb61&study=8d804fb0320e#example)

@@ -1,3 +1,4 @@
+import {mountVisualSteps} from './visual-steps.mjs?v=2b6ce3847cb3';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url} from './common.mjs?v=fa386f321f8c';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=b02d91cd91ad';
@@ -356,6 +357,7 @@ function scheduleReading(){
 }
 function readAlong(){if(reading){stopReading();return;}if(ended){ended=false;goTo(routeStart(),false);}if(voiceMode()){startAudio();return;}reading=true;$('#play').textContent='Pause';$('#play').setAttribute('aria-pressed','true');focusParagraph(paragraph);scheduleReading();}
 function render(){
+ classroom.refresh(index+1);
  stopAnimation();invalidateGraphCue();step=0;progress=1;paragraph=0;
  const s=current();
  $('#meeting-label').textContent=`${key}. ${lesson.title}`;
@@ -488,4 +490,8 @@ const release=()=>{drag=null;viewport.classList.remove('panning');};viewport.add
 document.addEventListener('keydown',ev=>{if(document.querySelector('dialog[open]')||ev.target.closest('input,textarea,select,button,summary,a,[role="button"]'))return;if(ev.code==='Space'){ev.preventDefault();readAlong();}if(ev.key==='ArrowRight'||ev.key==='PageDown'){ev.preventDefault();moveWithinRoute(1);}if(ev.key==='ArrowLeft'||ev.key==='PageUp'){ev.preventDefault();moveWithinRoute(-1);}if(ev.key==='Home'){ev.preventDefault();goTo(routeStart());}if(ev.key==='End'){ev.preventDefault();goTo(routeEnd());}if(ev.key==='ArrowDown'){ev.preventDefault();nextStep();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopReading();stopAnimation();}});
 window.ECODeck=Object.freeze({getState:()=>({index,step,paragraph,playing:reading,speed,slides:lesson.slides.length,mode:voiceMode()?'audio':'reading',audioTime:audio?Math.max(0,audioPosition()-(current().narration?.offset||0)):0,audioDuration:current().narration?.duration||0,audioStatus:audio?{ready:audio.readyState,seeking:audio.seeking,paused:audio.paused,seekable:[...Array(audio.seekable.length)].map((_,i)=>[audio.seekable.start(i),audio.seekable.end(i)])}:null,dagState:current().kind==='causal'?value:null}),goTo:(i)=>goTo(i),play:readAlong,pause:stopReading,focusParagraph,metadata:()=>lesson.slides.map(s=>({title:s.title,script:s.script,kind:s.kind}))});
+// Save the requested view before render() normalizes old slide bookmarks.
+const requestedAnimation=location.hash==='#animate';
+const classroom=mountVisualSteps({key,data,typeset,goTo,pause(){stopReading();stopAnimation();clearGraphReveal();}});
 render();
+if(requestedAnimation)classroom.open();

@@ -215,3 +215,72 @@ body:has(.lesson-player){padding-bottom:165px}.lesson-bar>a{font:16px Arial,sans
  .slide .exercise p{font-size:18px;line-height:1.35}
  .slide .exercise h3{font-size:19px}
 }
+
+/* In-class visual explanations. Reserve space for the longest caption so
+   advancing one step never moves the chart or the presentation controls. */
+.motion-launch { display:inline-flex; align-items:center; gap:10px; font-family:Arial,sans-serif }
+.lesson-route .motion-launch button { font-size:14px; font-weight:600; }
+.lesson-route #motion-here { color:white; background:#05696c; border-radius:5px; text-decoration:none; padding:5px 10px }
+.lesson-route #motion-here::before { content:'▶'; margin-right:.45em; font-size:.8em }
+.lesson-route #motion-here:hover, #motion-dialog #motion-next:hover { background:#144c57 }
+#motion-dialog { color:var(--ink); padding:18px clamp(16px,3vw,60px); width:min(96vw,1600px); max-width:none; max-height:96dvh; border:0; border-radius:12px; margin:auto; box-shadow:0 20px 60px #09283b44; font:16px/1.35 Arial,sans-serif; overflow:auto; overscroll-behavior:contain }
+#motion-dialog::backdrop { background:rgb(12 36 52 / 59%) }
+#motion-dialog [hidden]{ display:none!important }
+#motion-dialog button { font:600 clamp(15px,1.2vw,21px)/1.15 Arial,sans-serif; padding:.6em .95em; min-height:41px; border-color:#9aafb9; border-radius:6px }
+#motion-dialog button:focus-visible { outline-offset:2px }
+.motion-head,.motion-nav { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+#motion-location { margin-right:auto; font-size:clamp(15px,1.25vw,22px); font-weight:600; color:#06676b }
+#motion-title { margin:12px 0; font:700 clamp(24px,min(2.55vw,4.9vh),48px)/1.13 Georgia,serif; letter-spacing:-.015em; text-wrap:balance }
+#motion-choices:not([hidden]) { display:grid; gap:9px; margin:22px 0 }
+#motion-dialog #motion-choices button { display:grid; grid-template-columns:6em 1fr auto; align-items:center; gap:1rem; text-align:left; padding:1em; border-color:var(--line) }
+#motion-choices span { color:#05696c }
+#motion-choices strong { font:600 clamp(19px,1.7vw,29px)/1.16 Georgia,serif }
+#motion-dialog #motion-stage { display:block; width:100%; height:clamp(244px,min(49dvh,36vw),670px); border:1px solid #dae5e8; padding:3px; background:#f9fcfc; cursor:pointer }
+#motion-dialog #motion-stage:focus-visible { outline:2px solid #0e7279; outline-offset:0 }
+#motion-stage svg { display:block; width:100%; height:100%; font-family:Arial,sans-serif; font-variant-numeric:tabular-nums }
+#motion-caption { display:block; font:clamp(19px,min(1.76vw,3.25vh),33px)/1.29 Georgia,serif; padding:.5em 0; min-height:4.95em; text-wrap:pretty }
+#motion-caption .katex { font-size:1em }
+.motion-nav { border-top:1px solid var(--line); padding-top:12px }
+#motion-count { flex:1; text-align:center; font-size:clamp(16px,1.5vw,24px); font-weight:600; font-variant-numeric:tabular-nums }
+#motion-dialog #motion-next { color:#fff; background:#05696c; border-color:#05696c; min-width:7em }
+#motion-dialog #motion-auto { min-width:7.8em }
+@media(max-height:760px) and (min-width:851px) {
+ #motion-dialog { padding-block:12px }
+ #motion-title { font-size:clamp(23px,2.32vw,32px); margin:8px 0 }
+ #motion-dialog #motion-stage { height:45dvh }
+ #motion-caption { font-size:clamp(18px,2.9vh,22px) }
+}
+@media(max-width:850px) {
+ #motion-dialog { width:98vw; padding:12px; max-height:99dvh }
+ #motion-dialog button { padding:9px 10px; min-height:42px; font-size:15px }
+ #motion-dialog #motion-stage { height:39vw; min-height:0; padding:0 }
+ #motion-title { font-size:clamp(22px,3.6vw,28px) }
+ #motion-count { flex-basis:100%; order:-1 }
+ .motion-head,.motion-nav { gap:6px; justify-content:space-between }
+ #motion-location { flex-basis:100% }
+ #motion-dialog #motion-next,#motion-dialog #motion-auto { min-width:0 }
+ #motion-caption { min-height:0; font-size:19px }
+ #motion-dialog #motion-choices button { padding:.7em; grid-template-columns:auto 1fr; gap:10px }
+ #motion-choices span:last-child { display:none }
+}
+@media(max-width:430px) {
+ #motion-dialog .motion-nav { display:grid; grid-template-columns:1fr 1fr }
+ #motion-count { grid-column:1 / -1 }
+ #motion-dialog #motion-stage { height:42vw }
+}
+@media(max-height:520px) and (orientation:landscape) {
+ #motion-dialog { padding:6px 12px; max-height:100dvh }
+ #motion-location { flex-basis:auto; font-size:13px }
+ #motion-dialog button { font-size:14px; padding:6px; min-height:33px }
+ #motion-title { margin:4px 0; font-size:19px }
+ #motion-dialog #motion-stage { height:46dvh; min-height:0 }
+ #motion-caption { font-size:16px; min-height:0; padding:4px 0 }
+ #motion-count { order:0; flex:1 }
+ .motion-nav { padding-top:5px }
+}
+@media(max-width:720px) {
+ .slide .concept-lines { grid-template-columns:minmax(0,1fr); min-width:0 }
+ .slide .concept-line { min-width:0; overflow-x:auto }
+}
+
+#motion-dialog #motion-stage[aria-disabled="true"] { cursor:default }
