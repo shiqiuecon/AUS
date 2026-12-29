@@ -15,7 +15,7 @@ Suppose a ministry would consider a staffing change worthwhile only if it improv
 
 We continue with the same staffing contrast and outcome units, then build a standard error, an interval and a test in that order of reasoning. An interval helps describe which magnitudes remain compatible with the estimated uncertainty. A test evaluates a specific proposed coefficient under a reference model. The decision also needs a credible causal comparison and a practical benefit threshold. Neither is supplied by the software's uncertainty columns.
 
-Question: how accurately does the sample measure the relevant magnitude?
+Imagine that extra teachers must raise average scores by at least 4 points to justify the cost. Which gains are consistent with the data?
 
 Inference adds an uncertainty argument to the fitted estimate.
 
@@ -34,10 +34,14 @@ The adjusted staffing slope is -1.101 points per additional student per teacher.
 
 Before calculating a test, state the exact target.
 
+**Practice:** At fixed language share, what gain does the line predict for two fewer students per teacher?
+
+**Explanation:** Multiply −1.101 by −2 to get about 2.20 points. The estimate alone falls short of 4. We still need to assess uncertainty.
+
 ### 03. Translate the policy threshold into slope units
 
 > **Previous**  At fixed language share, one more student per teacher predicts 1.10 fewer points.  
-> **Next**  How unusual is the estimated slope if the population slope is zero?  
+> **Next**  If the true slope were zero, how often might we see a result this far away?  
 
 For this example the ministry needs a gain of at least four points from two fewer students per teacher. Call the fitted staffing slope \(b\).
 
@@ -49,9 +53,26 @@ Solve \(-2b\ge4\). What happens to the inequality sign?
 
 Dividing by a negative number reverses the sign. The threshold is \(b\le-2\). Testing zero answers a different question.
 
-### 04. State a null before calculating a p-value
+### 04. Unusual compared with what?
 
 > **Previous**  A four-point gain requires a slope of −2 or below in this comparison.  
+> **Next**  How unusual is the estimated slope if the population slope is zero?  
+
+Imagine a population in which the staffing slope really is zero. Our samples still give different slopes.
+
+What if the true staffing slope were zero? We could still get a negative estimate in our sample. Suppose we repeat the study a thousand times in an imaginary population where the slope is zero. In each study, count how many standard errors separate the estimated slope from zero. In eight of these studies the estimate is at least two point five four standard errors above zero. In seven it is at least that far below. If either direction matters, how many results should we count? What did we assume about the true slope to get that number?
+
+In an illustration, repeat the study 1,000 times under that claim. On each run measure how many standard errors the estimate is above or below zero.
+
+Eight results are at least 2.54 standard errors above zero and seven are at least 2.54 below. Count both directions if either would surprise us.
+
+**Practice:** What fraction is at least that far from zero? Is it the chance the zero claim is true?
+
+**Explanation:** The fraction is \(15/1000=0.015\). This simulated frequency assumes the claim is true. It cannot tell us the probability that the claim itself is true.
+
+### 05. State a null before calculating a p-value
+
+> **Previous**  To judge the observed distance, compare it with distances we could see if the claim held.  
 > **Next**  How can a negative slope estimate produce a positive test statistic?  
 
 Would a slope this far from zero be unusual if the true staffing slope were zero? Allow a departure in either direction.
@@ -60,13 +81,13 @@ A null hypothesis is a precise claim about the population. Here it says the staf
 
 Imagine repeating the study under the null and the assumptions that justify the test. For this two-sided test, the p-value is the reference probability of a statistic at least 2.54 units away from zero in either direction. We use it to judge how unusual the data would be under that claim. The calculation assumes the null in order to measure that probability.
 
-The null \(H_0\) says \(\beta_1=0\). The alternative \(H_1\) says \(\beta_1\ne0\).
+The null hypothesis \(H_0\) is the claim we test, \(\beta_1=0\). The alternative \(H_1\) allows a departure either way, \(\beta_1\ne0\).
 
-Measure the distance in standard errors. \(t=\dfrac{\widehat\beta_1-0}{SE(\widehat\beta_1)}\approx\dfrac{-1.101}{0.433}\approx-2.54\).
+The test statistic \(t\) is the signed distance in standard errors. Here we use a robust standard error. \(t=\dfrac{\widehat\beta_1-0}{SE(\widehat\beta_1)}\approx\dfrac{-1.101}{0.433}\approx-2.54\).
 
 The two-sided p-value is the probability, under the null and reference assumptions, of a statistic at least this far from zero in either direction.
 
-### 05. Which result would count against the claim?
+### 06. Which result would count against the claim?
 
 > **Previous**  A two-sided p-value counts departures at least as large in either direction.  
 > **Next**  Which error assumptions justify an exact test in a small sample?  
@@ -81,12 +102,12 @@ Express that distance in standard errors. Which direction is the departure?
 
 The estimate is 0.6 above the null, giving \(t=0.6/0.3=2\). A positive statistic is possible even when the fitted slope is negative.
 
-### 06. Normal-error exact inference and robust approximations differ
+### 07. Normal-error exact inference and robust approximations differ
 
 > **Previous**  The sign depends on whether the estimate is above or below the proposed value.  
 > **Next**  What changes when we estimate the error variance from the same sample?  
 
-A joint test checks several claims together. Its F statistic compares the size of the departures with their uncertainty.
+Given the inputs, assume independent normal errors with mean zero and equal variance in a correctly specified linear model with separate predictor variation.
 
 For the classical exact result, condition on all observed regressors. Assume a correct linear mean, a unique fit and independent normal errors with one common variance. A conventional standard error then gives an exact Student t reference for one coefficient and an F reference for a joint test. The t distribution allows heavier tails than the standard normal, with its shape determined by the residual degrees of freedom.
 
@@ -94,11 +115,11 @@ Error normality is an assumption about the unexplained outcomes given the regres
 
 Heteroskedasticity-robust inference instead permits different error variances. Its usual reference is justified approximately as the sample grows, under suitable independence and moment conditions. If observations share shocks, use a calculation that also represents that dependence. State both the covariance method and the reference used for the test.
 
-Exact conventional t/F: normal, independent, equal-variance errors under the linear model.
+A Student t curve describes the standardized distance for one claim when we estimate the common variance. An F statistic measures how far several claims miss together.
 
-Robust inference allows unequal variance in large samples. Dependence needs separate treatment.
+These conventional reference distributions are exact under those assumptions. Robust tests for unequal variances generally require large samples. Dependence needs separate treatment.
 
-### 07. Which assumption supplies the reference curve?
+### 08. Which assumption supplies the reference curve?
 
 > **Previous**  The classical exact test assumes independent normal errors with common variance.  
 > **Next**  How do we choose the cutoff for a two-sided test?  
@@ -113,7 +134,7 @@ What changes when we estimate that variance from the same sample?
 
 With a full set of independent columns, the residual variance estimate adds uncertainty. The exact statistic follows a Student t distribution with observations minus fitted coefficients as degrees of freedom.
 
-### 08. State the reference distribution before choosing a critical value
+### 09. State the reference distribution before choosing a critical value
 
 > **Previous**  Estimating the variance leads to a Student t reference in the normal model.  
 > **Next**  Can a statistic of 2 lead to different decisions under different references?  
@@ -126,11 +147,11 @@ A critical value is a cutoff for that reference distribution. For a two-sided fi
 
 Under the classical normal-error model and \(H_0:\beta_j=b_j^0\), \(T=(\widehat\beta_j-b_j^0)/SE_j\sim t_{n-p}\).
 
-Choose \(c\) from \(P(|t_{n-p}|>c)=0.05\). This leaves 2.5% in each tail.
+The critical value \(c\) is the cutoff. Reject when the distance exceeds \(c\). Choose it so \(P(\lvert t_{n-p}\rvert>c)=0.05\) under the null, with 2.5% at each end.
 
 Interval: \(\widehat\beta_j\pm cSE_j\).
 
-### 09. Why does the reference distribution matter?
+### 10. Why does the reference distribution matter?
 
 > **Previous**  A symmetric two-sided 5 percent test places 2.5 percent in each tail.  
 > **Next**  How do we turn one tail area into a two-sided p-value?  
@@ -155,7 +176,7 @@ Normal | 1.960 | 2 | Reject
 
 The t test with 10 degrees of freedom does not reject. The normal test rejects. Choose the reference from the assumptions and sampling design before looking at the outcome.
 
-### 10. Where does the second tail enter?
+### 11. Where does the second tail enter?
 
 > **Previous**  The test cutoff depends on the reference distribution the assumptions justify.  
 > **Next**  How do we build and interpret a 95 percent confidence interval?  
@@ -170,12 +191,12 @@ Calculate the two-sided p-value. What probability does it describe?
 
 It is \(0.035+0.035=0.07\). Under the null and the assumed model, seven percent of repeated statistics would be at least this far from zero in either direction.
 
-### 11. Build a confidence interval step by step
+### 12. Build a confidence interval step by step
 
 > **Previous**  For a symmetric continuous reference we add the two matching tail areas.  
 > **Next**  Can an interval exclude zero and still include gains below a policy target?  
 
-Combine the estimate with a stated reference rule.
+For a new estimate of 0.30 and a standard error of 0.12, allow a margin of \(1.96(0.12)=0.2352\) on either side.
 
 Start at the estimate, 0.30 in this constructed example. The standard error is 0.12. If the large-sample normal approximation is appropriate, multiply 0.12 by 1.96. The resulting margin is 0.2352. Subtract it from 0.30 to get 0.0648, then add it to get 0.5352.
 
@@ -183,7 +204,9 @@ Think of drawing another comparable sample. Its estimate and its standard error 
 
 Approximate 95% interval with a justified normal reference: \(\widehat\beta\pm1.96\operatorname{SE}(\widehat\beta)\).
 
-### 12. A precise gain can still miss a policy target
+This gives \([0.0648,0.5352]\). Across repeated samples, a valid 95% procedure covers the fixed population coefficient about 95% of the time.
+
+### 13. A precise gain can still miss a policy target
 
 > **Previous**  Coverage measures how often repeated intervals contain the fixed target.  
 > **Next**  How do we test zero for an estimate of 0.30 with a standard error of 0.12?  
@@ -202,7 +225,7 @@ The interval excludes zero.
 
 It includes gains below 2. The lower endpoint matters for this decision.
 
-### 13. Confidence interval
+### 14. Confidence interval
 
 > **Previous**  A positive gain may still fall short of the minimum worthwhile improvement.  
 > **Next**  What do the two endpoints tell us about a zero coefficient?  
@@ -215,7 +238,7 @@ First calculate the estimate plus and minus 1.96 standard errors. For a zero nul
 
 **Practice:** An estimate is 0.30 with a robust standard error of 0.12. Use the large-sample 1.96 rule to form a 95 percent interval and test whether the population coefficient is zero.
 
-### 14. Confidence interval: explanation
+### 15. Confidence interval: explanation
 
 > **Previous**  The interval and the test use the same estimate, standard error and cutoff.  
 > **Next**  How does a directional question change which tail counts?  
@@ -235,12 +258,12 @@ Endpoints
 
 Under the large-sample assumptions, reject zero at 5%. The decision still depends on what these units mean.
 
-### 15. One-sided alternatives must express a prior scientific question
+### 16. One-sided alternatives must express a prior scientific question
 
 > **Previous**  The interval excludes zero, but the practical importance depends on units.  
 > **Next**  What if the estimate points the opposite way from the planned alternative?  
 
-The direction of the alternative changes the tail probability.
+If only a gain above an announced target would justify expansion, specify that direction before seeing the data. The upper tail contains values above the observed statistic.
 
 A two-sided alternative asks whether a coefficient differs from a stated value in either direction. A one-sided alternative asks whether it is greater, or whether it is smaller. For a greater-than alternative, a large positive test statistic is evidence against the null. A large negative statistic is not evidence in the proposed direction.
 
@@ -257,7 +280,7 @@ Upper-tail p-value
 
 Choose the direction before inspecting the estimate.
 
-### 16. What would a wrong-direction result mean?
+### 17. What would a wrong-direction result mean?
 
 > **Previous**  The research question should determine the direction before we see the estimate.  
 > **Next**  Are the staffing data compatible with a slope of minus one?  
@@ -272,7 +295,7 @@ Would switching tails now preserve the intended error probability?
 
 The right tail supports the original alternative. Switching after seeing the sign gives two chances to reject. Report the unexpected sign and distinguish any new analysis.
 
-### 17. Test a substantively meaningful value
+### 18. Test a substantively meaningful value
 
 > **Previous**  Switching tails after seeing the sign gives us another chance to reject.  
 > **Next**  How should we judge whether a statistically significant gain matters?  
@@ -292,7 +315,7 @@ Read the restriction at the top of the Stata output. The test uses the distance 
             Prob > F =    0.8151
 ```
 
-### 18. A rejection is not an effect-size statement
+### 19. A rejection is not an effect-size statement
 
 > **Previous**  The estimate can be far from zero and still be close to minus one.  
 > **Next**  Could an interval containing zero also allow a large gain?  
@@ -307,12 +330,12 @@ A statistically significant result passes a chosen testing threshold.
 
 For a staffing decision, translate the slope into a feasible ratio change and compare the implied learning difference with costs and relevant alternatives.
 
-### 19. A confidence interval can contain an important effect
+### 20. A confidence interval can contain an important effect
 
 > **Previous**  A decision also needs a realistic change in staffing and a cost comparison.  
 > **Next**  If we remove two students per teacher, how should the uncertainty change?  
 
-Failing to reject is not proof of no effect.
+Suppose the interval for a score gain is \([-1,6]\) and 4 points would justify hiring. Which possibilities are still open?
 
 If an interval includes zero and also includes effects large enough to matter, the evidence may be too imprecise for the decision. It is inaccurate to report that the study established no relationship. It is also inaccurate to select a large value from the interval and present it as the estimated effect.
 
@@ -322,7 +345,7 @@ If an interval includes zero and also includes effects large enough to matter, t
 
 Report the point estimate and interval, explain which practical values remain compatible with the model and discuss what data would improve precision.
 
-### 20. Scale the comparison and its uncertainty
+### 21. Scale the comparison and its uncertainty
 
 > **Previous**  An imprecise estimate can leave both zero and useful effects plausible.  
 > **Next**  How does Stata measure uncertainty for a two-student reduction?  
@@ -337,18 +360,18 @@ Multiplication by \(-2\) reverses the sign of an estimation error and doubles it
 
 An interaction lets the slope differ by group. A contrast may then involve several coefficients.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=20&v=8323aaf610ab).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=21&v=6279c9e33e56).
 
 **Practice:** If the slope’s standard error is 0.5 points per student per teacher, what is the standard error of the gain?
 
 **Explanation:** \(|-2|\times 0.5=1\) score point. An interaction, where one slope depends on another variable, may require combining several coefficients.
 
-### 21. Compute uncertainty for the policy contrast
+### 22. Compute uncertainty for the policy contrast
 
 > **Previous**  Multiplying an estimate by a constant multiplies its standard error by the absolute value of that constant.  
 > **Next**  Why do we reverse the interval endpoints for a reduction in staffing ratio?  
 
-Stata uses a t reference for these 420 districts. The later 1.96 calculation uses the normal approximation.
+The lincom command combines estimated coefficients. Here it multiplies the staffing slope by −2. Stata reports a t reference. We later compare the normal approximation using 1.96.
 
 For a two-student reduction, the fitted change is minus two times the staffing slope. Its SE is twice the slope SE, because multiplying a random estimate by a constant multiplies its standard deviation by the constant's absolute value.
 
@@ -368,7 +391,7 @@ An interaction lets a slope depend on another variable. For that comparison, the
 ------------------------------------------------------------------------------
 ```
 
-### 22. Do the interval endpoints need to switch places?
+### 23. Do the interval endpoints need to switch places?
 
 > **Previous**  Multiplying the slope by −2 doubles its standard error.  
 > **Next**  How do we measure uncertainty when staffing and language share both change?  
@@ -393,12 +416,12 @@ Gain after multiplying by −2 | 4.8 | 1.6
 
 The two products are 4.8 and 1.6. The interval is \([1.6,4.8]\). Multiplying the slope by a fixed number scales its standard error by the absolute value.
 
-### 23. A linear contrast uses cross-coefficient covariance
+### 24. A linear contrast uses cross-coefficient covariance
 
 > **Previous**  Multiplying by a negative number reverses the order of the endpoints.  
 > **Next**  How does negative covariance affect the uncertainty of a sum?  
 
-Staffing and language share only. Robust contrast −1.046 points (SE 0.883). The technical example adds income and uses conventional uncertainty, giving −2.304 (SE 0.590).
+Reduce staffing ratios by 2 and raise English learner share by 5 percentage points. The fitted change is −1.046 points with robust SE 0.883. How do the two slopes move together across samples?
 
 A linear contrast is a weighted sum of coefficients. Keep the previous model with just staffing and language share. Reduce students per teacher by two and increase the English learner share by five percentage points. Multiply the slopes by minus two and five, then add. The fitted score falls by about one point zero five.
 
@@ -410,13 +433,13 @@ To test whether the contrast is zero, subtract zero from the estimated change an
 
 The technical file uses a different model. It also holds income fixed and uses conventional standard errors. Check the regression before comparing results.
 
-Contrast \(\widehat\theta=ab_1+cb_2\). Here \(a=-2\) and \(c=5\).
+Multiply the staffing slope \(b_1\) by \(a=-2\) and the language slope \(b_2\) by \(c=5\). Their sum estimates the comparison \(\theta\), so \(\hat\theta=ab_1+cb_2\).
 
 \(\operatorname{Var}(\widehat\theta)=a^2\operatorname{Var}(b_1)+c^2\operatorname{Var}(b_2)+2ac\operatorname{Cov}(b_1,b_2)\).
 
-Test \(\theta=\theta_0\) with \((\widehat\theta-\theta_0)/SE(\widehat\theta)\) and the justified reference.
+Test \(\theta=\theta_0\) with \((\widehat\theta-\theta_0)/SE(\widehat\theta)\). For zero, \(t\approx-1.18\). Adding income and using conventional standard errors gives −2.304 (SE 0.590).
 
-### 24. Why adding standard errors fails
+### 25. Why adding standard errors fails
 
 > **Previous**  Uncertainty about a sum depends on how its estimates move together.  
 > **Next**  What changes if we subtract the second estimate instead?  
@@ -431,7 +454,7 @@ Compute the variance of the sum before taking a square root.
 
 The variance is \(0.09+0.16+2(-0.06)=0.13\). The standard error is about 0.361. Adding the two standard errors would give 0.7.
 
-### 25. Use the same estimates for a different policy
+### 26. Use the same estimates for a different policy
 
 > **Previous**  Negative covariance reduces the variance of a sum of two estimates.  
 > **Next**  How should we report the staffing interval against a one-point target?  
@@ -446,7 +469,7 @@ Does negative covariance still reduce uncertainty?
 
 The variance becomes \(0.09+0.16-2(-0.06)=0.37\). The standard error is about 0.608. The sign of the policy weights changed.
 
-### 26. Write an uncertainty statement for a policy reader
+### 27. Write an uncertainty statement for a policy reader
 
 > **Previous**  Negative covariance increases the variance of the difference.  
 > **Next**  What would a gain of one thousandth of a unit be worth in dirhams?  
@@ -463,7 +486,11 @@ A concise result sentence names the adjusted comparison, gives a feasible policy
 
 For example, describe a fitted two-student ratio difference at fixed language composition and give its robust interval in score points.
 
-### 27. Economic versus statistical size
+**Practice:** If one point just covers the cost, does the interval settle the hiring decision even if we trust the causal comparison?
+
+**Explanation:** No. The interval includes gains above one point and gains below it.
+
+### 28. Economic versus statistical size
 
 > **Previous**  The interval excludes zero but includes gains below one point.  
 > **Next**  Which net benefits remain plausible after we subtract the cost?  
@@ -478,12 +505,12 @@ Use the outcome units and the decision threshold. A small p-value and a worthwhi
 
 Suppose one outcome unit is worth 10,000 dirhams per participant, cost is 8 dirhams and the 95% effect interval is [0.0005, 0.0015]. Assume causal identification and fixed values. Translate both endpoints into net benefits.
 
-### 28. Economic versus statistical size: explanation
+### 29. Economic versus statistical size: explanation
 
 > **Previous**  The policy comparison requires a value per unit and a cost per participant.  
 > **Next**  Can changing how we calculate uncertainty fix a training comparison?  
 
-A policy recommendation needs a credible effect and a benefit worth its cost.
+Each participant gains an estimated \(0.001(10{,}000)-8=2\) dirhams after cost. Can we rule out a loss?
 
 What would a gain of one thousandth of a unit be worth? Check the units. At ten thousand dirhams per unit, the estimated benefit is ten dirhams per participant. Subtract eight for cost. That leaves two.
 
@@ -497,20 +524,20 @@ With the stated valuation, net benefits range from −3 to 7 dirhams per partici
 
 Explain why the estimate could measure a causal effect before recommending the policy.
 
-### 29. DAG practice: uncertainty is not adjustment
+### 30. DAG practice: uncertainty is not adjustment
 
 > **Previous**  The estimated net gain is two dirhams, but a loss is still plausible.  
 > **Next**  Which path stays open after we account for prior education?  
 
-Which part of the comparison would change if we held prior education fixed?
+Heteroskedasticity means the conditional error variance differs across groups. A robust standard error can allow that difference. What does holding prior education fixed change?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=29&v=8323aaf610ab). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=30&v=6279c9e33e56). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-### 30. DAG practice: uncertainty is not adjustment: explanation
+### 31. DAG practice: uncertainty is not adjustment: explanation
 
 > **Previous**  The training diagram asks what else could affect both participation and pay.  
 > **Next**  How often might ten tests find a small p-value just by chance?  
@@ -523,7 +550,7 @@ On an unchanged model and sample, the OLS coefficient remains the same while the
 
 The route through unmeasured motivation remains open after conditioning on education. The common-cause arrows are properties of the proposed causal story, not of the covariance formula. Switching the SE option does not block them. On an unchanged model and sample, the OLS coefficient remains the same while the estimated covariance, intervals and tests can change. Robust inference addresses uncertainty under appropriate conditions. A credible causal comparison needs an additional argument about motivation or a design that addresses its role.
 
-### 31. How often would a search produce a small p-value?
+### 32. How often would a search produce a small p-value?
 
 > **Previous**  Changing standard errors leaves the path through motivation open.  
 > **Next**  How should we report a result selected from many model fits?  
@@ -538,12 +565,12 @@ Find the chance of at least one rejection. What would change for related specifi
 
 It is \(1-0.95^{10}\approx0.401\). Specifications on the same observations are usually dependent. The exact number requires their joint behavior.
 
-### 32. Avoid repeated specification searches for a preferred p-value
+### 33. Avoid repeated specification searches for a preferred p-value
 
 > **Previous**  Here the chance of at least one false rejection in ten tests is about 40%.  
 > **Next**  How can we test the language and income coefficients together?  
 
-The search changes what an isolated test can mean.
+With ten independent tests of true nulls at 5%, the chance of at least one false rejection is \(1-0.95^{10}\), about 40%. What if only the smallest p-value is reported?
 
 Suppose you try several control sets and report only the one that gives a p-value below five percent. Even if every test is calculated correctly on its own, the reported result was selected from several chances to find an unusually large statistic.
 
@@ -553,7 +580,7 @@ If an analyst tries many outcomes, control sets and sample restrictions and repo
 
 Keep a clear account of the main question and intended specification.
 
-### 33. A joint hypothesis asks whether several restrictions hold together
+### 34. A joint hypothesis asks whether several restrictions hold together
 
 > **Previous**  One reported p-value leaves out the other chances to find a small one.  
 > **Next**  How does requiring two equal slopes differ from setting both to zero?  
@@ -570,7 +597,7 @@ Example joint null: \(H_0:\beta_{el}=0,\ \beta_{income}=0\).
 
 Estimate the restricted and unrestricted models on the same observations.
 
-Use the reference distribution justified by the covariance assumptions.
+Prob > F is the upper-tail probability under the joint null. Stata rounds very small values to 0.0000. Use the reference justified by the error assumptions.
 
 ```text
 . test el income
@@ -582,7 +609,7 @@ Use the reference distribution justified by the covariance assumptions.
             Prob > F =    0.0000
 ```
 
-### 34. How many restrictions are there?
+### 35. How many restrictions are there?
 
 > **Previous**  Setting both slopes to zero imposes two restrictions on the district model.  
 > **Next**  How does the joint test compare the two models on the same districts?  
@@ -597,12 +624,12 @@ Which claim allows both slopes to have the same positive value?
 
 Equality alone imposes one restriction, \(\beta_1-\beta_2=0\). Both slopes could be positive. Setting each slope to zero imposes two independent restrictions.
 
-### 35. Classical fit-loss F tests require matched models
+### 36. Classical fit-loss F tests require matched models
 
 > **Previous**  Equal slopes impose one restriction and allow a shared nonzero value.  
 > **Next**  How much fit do we lose per restriction in the 105-row example?  
 
-Fit both models on 420 districts. Dropping language share and income imposes \(q=2\) restrictions. The unrestricted model fits \(p_U=4\) coefficients.
+Compare the loss in fit per restriction with the larger model’s estimate of error variance. Both fits use 420 districts. R denotes the restricted model, U the unrestricted one, with \(q=2\) restrictions and \(p_U=4\) coefficients.
 
 Stay with the same four hundred and twenty districts. The restricted model leaves out language share and income. The unrestricted model includes both. How much does the sum of squared residuals rise when we remove them?
 
@@ -622,7 +649,7 @@ Exact classical F reference with independent, conditionally normal errors of zer
 
 **Explanation:** The joint test asks whether both slopes are zero at once. It uses their joint uncertainty. Rejecting whenever either separate test rejects gives two chances to reject and ignores how the estimates move together.
 
-### 36. Build the numerator of the joint test
+### 37. Build the numerator of the joint test
 
 > **Previous**  The classical test scales the loss per restriction by estimated error variance.  
 > **Next**  Is that loss large relative to the unexplained variation?  
@@ -649,7 +676,7 @@ Fit loss | 40 | —
 
 The loss is \((240-200)/2=20\). The larger model can reproduce every fit of the restricted one when the rows and outcome agree.
 
-### 37. Scale the fit loss against noise
+### 38. Scale the fit loss against noise
 
 > **Previous**  Dropping two terms raises the squared loss by 20 per restriction.  
 > **Next**  What if the larger model drops rows with missing values?  
@@ -664,7 +691,7 @@ Divide the earlier loss of 20 by the residual variance estimate. Compare with th
 
 The denominator is \(200/100=2\), so \(F=10\). Reject the two restrictions jointly. This result does not identify which individual restriction fails.
 
-### 38. Can we use the same comparison when rows change?
+### 39. Can we use the same comparison when rows change?
 
 > **Previous**  Rejecting the joint claim leaves open which individual restriction fails.  
 > **Next**  How does adding income change the fitted gain and its uncertainty?  
@@ -679,7 +706,7 @@ Which regression must be run again before making the comparison?
 
 Fit the restricted regression again on the unrestricted estimation sample. For unequal error variances use a suitable robust joint test on the matched data.
 
-### 39. School staffing: reproduce and explain
+### 40. School staffing: reproduce and explain
 
 > **Previous**  We must refit the restricted model on the same observations.  
 > **Next**  How does the estimated gain compare across the three staffing models?  
@@ -694,7 +721,7 @@ Add district income to the model with language share. Use the fitted slope to ca
 
 **Practice:** Add income. Recalculate the gain and its robust standard error. Report the comparisons and one possible source of confounding. Keep the commands, log and output.
 
-### 40. School staffing: reproduce and explain: explanation
+### 41. School staffing: reproduce and explain: explanation
 
 > **Previous**  All three staffing models use the same two-student reduction.  
 > **Next**  What should we check before comparing two confidence intervals?  
@@ -711,13 +738,15 @@ With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=40&v=8323aaf610ab). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=41&v=6279c9e33e56). Which gains would cover the cost?
 
 [Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
 
 **Practice:** Use the language-only adjustment and the 1.96 rule. Suppose hiring costs one point. If the fitted gain were causal, could we exclude a net loss? Give a decision before using the slider.
 
-### 41. Check the reference distribution and scale
+**Explanation:** The approximate interval for the gain is 0.51 to 3.90 points. With a cost equivalent to one point, the lower end implies a loss.
+
+### 42. Check the reference distribution and scale
 
 > **Previous**  Adding income cuts the fitted gain from about 2.20 to 0.14 points.  
 > **Next**  With language share as the only control, can we rule out a net loss?  
@@ -732,7 +761,7 @@ Before interpreting an interval, identify whether it concerns a coefficient, a f
 
 Also check whether the displayed interval uses a normal approximation or a t reference and whether the covariance option matches the observations.
 
-### 42. Report magnitude and uncertainty together
+### 43. Report magnitude and uncertainty together
 
 > **Previous**  Check the quantity, units and reference distribution for each interval.  
 > **Next**  How far is the estimated gain from that one-point threshold?  
@@ -747,7 +776,7 @@ Use the fitted two-student gain to assess a null gain of one score point, rather
 
 **Practice:** Compute the gain and standard error for two fewer students per teacher. Test a gain of one point. If one point covers hiring costs, can you exclude a net loss? Save your commands, log, output and interpretation.
 
-### 43. Report magnitude and uncertainty together: explanation
+### 44. Report magnitude and uncertainty together: explanation
 
 > **Previous**  A gain of one point would just cover the assumed hiring cost.  
 > **Next**  What changes when exact small-sample assumptions are too strong?  
@@ -764,14 +793,16 @@ Two-student gain and robust standard error
 Test a gain of one point
 \(t=\frac{2.202592-1}{0.865694}\approx1.39\)
 
-Normal approximation  \(2.202592\pm1.96(0.865694)\). Compare at full precision before rounding.
+The normal approximation gives \(2.202592\pm1.96(0.865694)\), about \([0.51,3.90]\). It includes gains smaller than the cost of 1 point.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=43&v=8323aaf610ab). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=44&v=6279c9e33e56). Which gains would cover the cost?
 
-### 44. From finite-sample inference to large-sample reasoning
+### 45. From finite-sample inference to large-sample reasoning
 
 > **Previous**  The interval includes gains below cost even if the comparison is causal.  
 > **Week 6**  What happens as the sample grows if a cause is missing from the model?  
+
+Does the estimate move toward the target as we add observations? Then can we use a bell curve to judge the uncertainty that remains?
 
 A test begins with a stated population restriction and an uncertainty estimate that matches the sampling model. A confidence interval expresses the precision of the coefficient, while its units and a decision-sized contrast express economic magnitude.
 
@@ -783,12 +814,12 @@ An exact test needs a specific error model. When that model is too restrictive, 
 
 Further examples, practice and technical derivations for study after class.
 
-### 45. More observations help only under the relevant conditions
+### 46. More observations help only under the relevant conditions
 
 > **In class**  Large samples can justify approximate tests under suitable sampling conditions.  
 > **Next**  When should we improve the design instead of collecting more observations?  
 
-The information gain depends on what the observations add.
+For independent observations under stable conditions, the standard error often falls with the square root of sample size.
 
 With independent, suitably informative observations and stable variance, sampling uncertainty often decreases at a square-root rate as sample size grows. Roughly quadrupling the sample can halve an SE in that setting. This is an approximation, not a promise for any enlarged database.
 
@@ -796,7 +827,9 @@ Repeating highly dependent information may add less precision. Increasing observ
 
 Illustrative rate: \(\operatorname{SE}\propto n^{-1/2}\)
 
-### 46. Use the evidence to identify the next useful step
+Moving from 100 to 400 observations multiplies the standard error by \(\sqrt{100/400}=1/2\).
+
+### 47. Use the evidence to identify the next useful step
 
 > **Previous**  Four times as many independent observations can halve a standard error.  
 > **Week 6**  What happens as the sample grows if a cause is missing from the model?  
@@ -811,9 +844,13 @@ An imprecise but credible comparison may benefit from more informative observati
 
 These are different diagnoses.
 
+**Practice:** A very precise estimate ignores the learning needs that prompted hiring. Would doubling the number of districts address this?
+
+**Explanation:** No. Seek earlier measures of need or a more credible source of variation in hiring.
+
 ## Worked example · Is the effect necessarily large?
 
-**Class slide 11**  Move from a confidence interval to a decision. Compare the range of plausible slopes with a useful improvement.
+**Class slide 12**  Move from a confidence interval to a decision. Compare the range of plausible slopes with a useful improvement.
 
 A slope estimate is −2 score points per extra student. Its standard error is 1 point. Use a large-sample normal approximation with a valid standard error.
 
@@ -821,6 +858,6 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=8323aaf610ab&study=a8d9f2549e7f#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=7&v=6279c9e33e56&study=83c4faec88bf#example)
 
 **Next**  Can an interval exclude zero and still include gains below a policy target?

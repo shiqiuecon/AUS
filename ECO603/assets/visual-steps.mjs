@@ -3,7 +3,7 @@
 export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,listen,seek,time,resync}){
  const scenes=new Map();
  const add=(id,title,question,frames,draw,source='Illustration')=>{
-  if(id.slice(0,2)===key)scenes.set(data.lessons[key].studyMap?.[+id.slice(3)]??+id.slice(3),{title,question,frames,draw,source});
+  if(id.slice(0,2)===key)scenes.set(data.lessons[key].motionTargets?.[+id.slice(3)]??data.lessons[key].studyMap?.[+id.slice(3)]??+id.slice(3),{title,question,frames,draw,source});
  };
  const ink='#163552',sea='#006f70',warm='#b14a25',muted='#54697a',rule='#cbd9df',light='#e5f3f0',sand='#fff0df';
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -69,12 +69,12 @@ export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,l
  card(626,260,373,'20 students per teacher',k?'673 points':'?',k?sea:ink)+
  label(618,177,['Original policy','Gain of 4 points','Only one score'][k],warm));
  add('01_09','Who receives the weight?','Can the average gain change if neither group’s gain changes?',[
-  'Every district in the first group gains two points. Every district in the second gains six.',
+  'Each urban district gains two points and each rural district gains six.',
   'The two groups are equally large. Across all districts the average gain is four points.',
-  'Three quarters of hiring districts belong to the second group. The average gain among hiring districts is five points.'
- ],k=>card(222,66,350,'First group','+2 points')+card(638,66,350,'Second group','+6 points',warm)+
+  'Three quarters of hiring districts are rural. The average gain among hiring districts is five points.'
+ ],k=>card(222,66,350,'Urban districts','+2 points')+card(638,66,350,'Rural districts','+6 points',warm)+
  all([0,1,2,3],i=>{const a=i<(k===2?1:2),x=93+171*i;return rect(x,145,158,74,a?sea:warm,6,'group'+i)+label(x+79,193,a?'+2':'+6','white')})+
- label(430,279,['Each block is a quarter of all districts','All districts · 4 points','Hiring districts · 5 points'][k]));
+ label(430,279,['Each block is a quarter of all districts','All districts     E[gain] = 4 points','Hiring districts     E[gain | D = 1] = 5 points'][k]));
  add('01_13','Close a backdoor path','Which route remains when we hold prior support fixed?',[
   'Trace the direct arrow from staffing to score. Prior support also affects each of them.',
   'Staffing and scores share a cause. That open route can mix the staffing effect with differences in support.',

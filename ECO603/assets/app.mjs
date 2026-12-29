@@ -1,6 +1,6 @@
 import {mountLine} from './earnings.mjs?v=bd6b528e7bb2';
 import {mountFoundation} from './foundations.mjs?v=88b4cd338b30';
-import {mountVisualSteps} from './visual-steps.mjs?v=5e3db9ccd7b2';
+import {mountVisualSteps} from './visual-steps.mjs?v=c00fc1b312d4';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url,classLesson,classTable,pageThread} from './common.mjs?v=880417748f58';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=4ce00fc5b90e';

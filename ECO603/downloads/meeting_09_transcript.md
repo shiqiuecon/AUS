@@ -9,7 +9,7 @@ Specify the timing of a regression and recover a response over several dates.
 > **Week 8**  Observation order matters when an earlier event affects a later outcome.  
 > **Next**  What does a policy indicator compare in a single monthly series?  
 
-Follow one state across months. Does the pattern around the law look different from changes we see at the same time every year?
+This time series follows one state month by month. Look for a trend, a gradual change, and seasonality, a pattern that repeats each year. Does the law date stand out?
 
 Traffic accidents can change after a law for several reasons: policy, travel volume, employment conditions or the time of year. A before-and-after difference combines these influences. Time-series regression uses observations ordered through time to describe a more specific comparison.
 
@@ -20,13 +20,13 @@ We have monthly accident totals for California from January nineteen eighty one 
 > **Previous**  Travel, employment and seasonal patterns can change when a law starts.  
 > **Next**  Can the total number of accidents rise while risk per trip falls?  
 
-Time controls can remove useful variation as well as confounding.
+Code the law as 0 before it starts and 1 afterward. Every observation in this state belongs to one side of the change.
 
 A dated policy indicator takes the same value for every observation at a particular date. In a single monthly series, its coefficient compares dates before and after the change, conditional on the other included inputs. Other events occurring at the same dates can therefore be mixed into that coefficient.
 
 A calendar specification chooses which common changes are represented, such as a gradual trend or a recurring seasonal pattern. It cannot identify a policy effect merely by naming a date. Later panel comparisons add units as well as dates and require us to check which policy variation survives the chosen controls.
 
-A date-based policy contrast can mix several simultaneous changes.
+If unemployment also falls at that date, a before-and-after comparison mixes the changes. A separate indicator for every single date would absorb the law indicator too.
 
 Calendar controls and an identification argument have distinct roles.
 
@@ -35,7 +35,7 @@ Calendar controls and an identification argument have distinct roles.
 > **Previous**  The fitted law coefficient compares dates after adjusting for other inputs.  
 > **Next**  What does one observation represent in the California data?  
 
-Exposure can change while individual risk stays fixed.
+Exposure means how much driving takes place. Suppose 100 trips produce 2 accidents and 200 trips produce 3. What happened to risk per trip?
 
 Total accidents can rise because there is more driving, even if risk per trip falls. A rate divides a count by an exposure measure, such as vehicle distance or population, depending on the target. Choosing the denominator changes the question and can introduce its own measurement problems.
 
@@ -44,6 +44,8 @@ Our current outcome is the recorded statewide count, logged for the fitted compa
 Total accidents can rise because there is more driving, even if risk per trip falls.
 
 Our current outcome is the recorded statewide count, logged for the fitted comparison.
+
+The count rises, but accidents per 100 trips fall from 2 to 1.5.
 
 ### 04. Define the monthly unit and time index
 
@@ -95,7 +97,7 @@ It describes a current association. A policy prediction needs an argument about 
 > **Previous**  A same-month slope alone cannot tell us next year’s policy response.  
 > **Next**  How would we draw a police budget that responds to crime?  
 
-Return to accidents. Could a surprise this month change next month’s policy? Mark each decision with its date.
+Label the unexpected cause \(u_t\), this month’s accidents \(Y_t\) and next month’s policy \(X_{t+1}\). Could the first change the last?
 
 Before writing a time-series assumption, put the decision on a timeline. Let X be policy and Y accidents. Current policy can affect current accidents. An unexpectedly dangerous month can raise current accidents, and policymakers may respond by changing next month's policy. In the diagram, u is the unexpected current cause and the subscripts identify dates.
 
@@ -105,7 +107,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=7&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=7&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
 
 ### 08. Draw police and crime in calendar order
 
@@ -135,7 +137,7 @@ Patrols are fixed at the start of month \(t\). Unexpected accidents occur later 
 
 The city responds with more patrols in month \(t+1\). Later controls can reveal something about the earlier error.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=9&v=8323aaf610ab).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=9&v=6279c9e33e56).
 
 **Practice:** Which variable can reveal the current surprise because of the policy response?
 
@@ -144,7 +146,7 @@ The city responds with more patrols in month \(t+1\). Later controls can reveal 
 ### 10. Contemporaneous exogeneity concerns the current regressor vector
 
 > **Previous**  Feedback can undermine assumptions about the whole regressor history even when decisions precede current surprises.  
-> **Next**  What information do strict and sequential exogeneity each use?  
+> **Next**  What could a later patrol plan reveal when we sort the April records?  
 
 At month \(t\), compare months with the same observed law status, unemployment and calendar controls. Do the remaining accident shocks average zero within those comparisons?
 
@@ -156,12 +158,29 @@ This is a statement about the error's mean, not full independence of every varia
 
 Contemporaneous condition: \(E(u_t\mid x_t)=0\) The condition uses the inputs in this month’s equation.
 
-### 11. Strict and sequential exogeneity condition on different information
+### 11. Which months are we allowed to see?
 
 > **Previous**  The current condition uses the inputs in this month’s regression row.  
+> **Next**  How does the assumption change if we include future information?  
+
+April patrols were scheduled in March. Suppose the city adds extra patrols in May exactly when April accidents exceed the forecast.
+
+Imagine looking at a completed calendar. The city adds patrols in May exactly when April accidents exceed the forecast. First cover the May column. Among months with the same past and current plans, suppose the positive and negative April surprises balance. Now uncover May. Keep only the records showing extra patrols. In this group, can the April surprises still balance? They are all positive. We learned about April from a later decision, even though nobody in May could have changed what happened in April.
+
+Keep May covered. In April some forecast errors are positive and others negative. Suppose they average zero among months with the same past and current patrol plans.
+
+Reveal that May has extra patrols. By the rule, April accidents must have exceeded the forecast. Our group now contains only positive April errors.
+
+**Practice:** Could a May decision predict an April surprise in the records without causing it?
+
+**Explanation:** Yes. The surprise causes a later response. That response tells us something about the earlier surprise when we sort the completed records.
+
+### 12. Strict and sequential exogeneity condition on different information
+
+> **Previous**  Knowing future decisions can narrow the comparison to months with positive errors.  
 > **Next**  What could a future police budget reveal about current crime?  
 
-Suppose an unexpectedly bad month leads to a new law next month. Then tomorrow’s policy can tell us something about today’s error. Which assumption is at risk?
+In the patrol example the May plan reveals April’s surprise. Let \(t\) be the current month and \(T\) the last month in the file. Does our assumption include decisions after \(t\)?
 
 Read the two lists after the conditioning bar. Lowercase x at a date is the list of included regressors then. Capital T is the last date. Strict exogeneity asks the average error at date t to be zero even when we know every regressor value through T, including future choices.
 
@@ -173,7 +192,7 @@ Strict: \(E(u_t\mid x_1,\ldots,x_T)=0\) Strict exogeneity also conditions on fut
 
 Sequential: \(E(u_t\mid x_1,\ldots,x_t)=0\) Sequential exogeneity uses only past and current inputs.
 
-### 12. Which conditioning set includes the police response?
+### 13. Which conditioning set includes the police response?
 
 > **Previous**  Only strict exogeneity among these conditions includes future inputs.  
 > **Next**  How would you compare strict exogeneity with the current-month condition?  
@@ -188,7 +207,7 @@ What would a high future staffing level tell us about the current surprise?
 
 The future decision can reveal information about today’s error. This can violate strict exogeneity even if the current error has mean zero given past and current staffing.
 
-### 13. Strict exogeneity
+### 14. Strict exogeneity
 
 > **Previous**  A response in next year’s budget can reveal this year’s unexpected crime.  
 > **Next**  Why does the zero mean assumption for all dates imply the current one?  
@@ -201,7 +220,7 @@ Trace the current-error-to-future-policy route. Compare whether future regressor
 
 **Practice:** Define strict and contemporaneous exogeneity for a time-series regression using \(x_t\) and error \(u_t\). Which is stronger?
 
-### 14. Strict exogeneity: explanation
+### 15. Strict exogeneity: explanation
 
 > **Previous**  The accident example lets us ask which dates belong in each information set.  
 > **Next**  Why might an earlier outcome predict today’s regression error?  
@@ -212,12 +231,14 @@ Look at the variables after the conditioning bar. The first equation uses only t
 
 Contemporaneous exogeneity requires \(E(u_t\mid x_t)=0\). Strict exogeneity requires \(E(u_t\mid x_1,\ldots,x_T)=0\) for every t, including future regressors. Strict implies contemporaneous, but the reverse need not hold. These statements use \(x_t\) as the entire regressor vector.
 
-### 15. Past outcomes can contain past errors
+Keep the current inputs fixed and average over all possible earlier and later input histories. If every history gives mean zero, their weighted average is zero too.
+
+### 16. Past outcomes can contain past errors
 
 > **Previous**  Averaging over the other dates preserves a conditional mean of zero.  
 > **Next**  How does correlation between adjacent errors affect a lagged outcome?  
 
-A persistent shock still matters later. Serial correlation means errors at different dates have nonzero correlation.
+A storm disrupts travel for two months. Last month’s accident count carries part of that surprise. Serial correlation means errors at different dates are correlated.
 
 A lagged outcome is the outcome from an earlier date. If it enters the current regression, it includes the influence of earlier unobserved shocks. When those shocks are related to the current error, the lagged outcome can be endogenous in the current equation.
 
@@ -227,7 +248,7 @@ A lagged outcome is the outcome from an earlier date.
 
 This is a reason to model timing explicitly rather than assume lagging a variable always makes it safe.
 
-### 16. Which error does a lagged outcome contain?
+### 17. Which error does a lagged outcome contain?
 
 > **Previous**  A past outcome carries earlier shocks that may still matter today.  
 > **Next**  How does a series of months differ from a sample of independent districts?  
@@ -242,12 +263,12 @@ Is it enough that the lag was observed before the current outcome?
 
 The covariance is \(\operatorname{Cov}(u_{t-1},u_t)\). A lagged outcome can be correlated with the current disturbance even though it is already observable.
 
-### 17. Time ordering changes the meaning of a sample
+### 18. Time ordering changes the meaning of a sample
 
 > **Previous**  The past error can link yesterday’s outcome with today’s disturbance.  
 > **Next**  Which assumptions give us unbiased slopes and conventional standard errors?  
 
-One realized history can contain strongly related observations.
+We observe one 108-month history. A road closure in March can affect April too. Treating the two months as independent draws would ignore their shared disruption.
 
 A cross section records different units, often at a common date, and a simple sampling argument may treat them as independent draws. A time series instead records one ordered history. Neighboring months can share weather, travel conditions or persistent policy influences. Treating its rows as independent simply because a regression command accepts them would ignore that history.
 
@@ -257,12 +278,12 @@ An ordered history can share information across dates.
 
 Justify averaging and uncertainty for the process, rather than treating rows as independent.
 
-### 18. Finite-sample OLS assumptions apply to the complete regressor path
+### 19. Finite-sample OLS assumptions apply to the complete regressor path
 
 > **Previous**  Neighboring months can share information because they belong to one history.  
 > **Next**  Why do future observations matter for a slope estimated today?  
 
-Temporal dependence and regressor-error dependence are different restrictions.
+Assume each input has separate variation. A zero conditional mean given the entire input history gives unbiased OLS. Conventional variance also needs equal conditional variances and zero conditional covariances across dates.
 
 Write the outcome at date t as the intercept, the sum of the included regressor terms and the error at that date. Call the collection of regressor values at every observed date the regressor path. A unique OLS fit needs each included regressor to have some variation that the others cannot reproduce exactly.
 
@@ -274,7 +295,7 @@ Conditional mean: \(E(u_t\mid\mathcal X)=0\) for each \(t\).
 
 Conventional variance: \(\operatorname{Var}(u_t\mid\mathcal X)=\sigma^2\) and \(\operatorname{Cov}(u_t,u_s\mid\mathcal X)=0\) for \(s\ne t\).
 
-### 19. Where does a finite-sample argument use the future?
+### 20. Where does a finite-sample argument use the future?
 
 > **Previous**  The mean and covariance assumptions play different roles.  
 > **Next**  Could unemployment help explain accidents months later?  
@@ -289,18 +310,18 @@ Which values of the regressor must be fixed to treat every weight as known?
 
 The mean and denominator use the entire path. A zero error mean given that path delivers conditional unbiasedness when the denominator is positive. Conditioning on this month alone is weaker.
 
-### 20. Does unemployment affect accidents only this month?
+### 21. Does unemployment affect accidents only this month?
 
 > **Previous**  The regression weights use the sample mean and variation across all dates.  
 > **Next**  How do a lag, a first difference and a horizon differ?  
 
-Preview the accident estimates. Each bar gives the slope on unemployment at one delay. Zero means the current month. The gold line adds the slopes so far.
+A distributed-lag model uses the current and earlier unemployment rates. Bar zero gives the current slope. Later bars correspond to earlier unemployment. The gold line adds the slopes through each delay.
 
 Travel behavior and economic conditions can adjust gradually. A current unemployment change may be associated with current accidents and with accidents in later months. A model containing only the current regressor assumes away those additional direct lag relationships.
 
 A distributed-lag model includes current and earlier values of an explanatory variable. We will use the monthly accident series to distinguish an immediate coefficient from a sum of lag coefficients. Later we allow earlier outcomes to help predict current outcomes, define stability conditions for long-run comparisons and examine misleading relationships between unrelated trending series.
 
-### 21. Define lags, differences and horizons
+### 22. Define lags, differences and horizons
 
 > **Previous**  A model with several lags lets the fitted response unfold over time.  
 > **Next**  How would we build April’s row from four months of unemployment data?  
@@ -313,9 +334,9 @@ A horizon counts how far ahead we look from the starting date. From April, horiz
 
 \(LX_t=X_{t-1}\) The one-month lag is the March level, 6%.
 
-\(\Delta X_t=X_t-X_{t-1}\) The first difference is the April level minus the March level, +1 percentage point.
+\(\Delta X_t=X_t-X_{t-1}\) The first difference is the April level minus the March level, +1 percentage point. A horizon counts steps forward. From April, horizon 0 is April and horizon 2 is June.
 
-### 22. Build one dated row by hand
+### 23. Build one dated row by hand
 
 > **Previous**  A lag looks back, a difference measures change and a horizon looks ahead.  
 > **Next**  What does each slope mean in a model with two unemployment lags?  
@@ -342,7 +363,7 @@ Second lag | — | — | 5 | 6
 
 The April row is \((7,8,6)\) and the difference is \(7-8=-1\) percentage point. Only March and April have both lags.
 
-### 23. Write a finite distributed-lag model
+### 24. Write a finite distributed-lag model
 
 > **Previous**  With two lags, only March and April have enough history in this sample.  
 > **Next**  How does the example policy rule combine three inflation readings?  
@@ -357,7 +378,7 @@ The lag coefficients describe additional dated associations. A causal response i
 
 \(Y_t=a+\beta_0X_t+\beta_1X_{t-1}+\beta_2X_{t-2}+\text{controls}+u_t\) For a one-month increase, \(\beta_0\) is the immediate fitted response and \(\beta_1\) is the next month’s response, holding the other inputs fixed.
 
-### 24. Read the terms of a policy-rate equation
+### 25. Read the terms of a policy-rate equation
 
 > **Previous**  Each slope refers to one month’s unemployment while other inputs stay fixed.  
 > **Next**  How does one month of higher input move through a two-lag model?  
@@ -372,7 +393,7 @@ What rate does the equation predict if inflation is 2 at all three dates?
 
 The fitted policy rate is \(0.02+2(0.07-0.01+0.04)=0.22\), or 0.22%. A change between two fitted rates is measured in percentage points.
 
-### 25. Trace a one-period regressor change
+### 26. Trace a one-period regressor change
 
 > **Previous**  The policy rule uses current inflation and its two most recent lags.  
 > **Next**  How would a change in January inflation alone affect the policy rate?  
@@ -389,7 +410,7 @@ Temporary-input responses: \(0.20,0.10,-0.05,0\)
 
 Cumulative response: \(0.20+0.10-0.05=0.25\)
 
-### 26. Move only the January inflation reading
+### 27. Move only the January inflation reading
 
 > **Previous**  A one-month rise can matter even after the input returns to normal.  
 > **Next**  What if the input stays higher instead of returning to its old level?  
@@ -414,12 +435,12 @@ Rate change | 0.07 | −0.01 | 0.04 | 0
 
 The differences are \(0.07,-0.01,0.04,0\). A single input change moves through each column once. It disappears after the last lag.
 
-### 27. A permanent change has another time path
+### 28. A permanent change has another time path
 
 > **Previous**  January’s inflation enters the rule once in each of three successive months.  
 > **Next**  How does the policy rate evolve if inflation stays one point higher?  
 
-Reuse the animation slopes \((0.20,0.10,-0.05)\). Raise the input by one unit every month from the starting date onward.
+Keep the input exactly one unit above its original path from now on. The gap stays at one. Use the same illustrative slopes \((0.20,0.10,-0.05)\).
 
 This time raise the input by one at the starting date and at every date after it. At the start, only the current input is higher, so the fitted change is 0.20. One period later the current input and the first lag are both higher, so add 0.20 and 0.10. Two periods later all three terms are active. Their sum is 0.25 and it stays there.
 
@@ -429,7 +450,7 @@ Permanent-input responses: \(0.20,0.30,0.25,0.25,\ldots\)
 
 Temporary cumulative response and permanent long-run level contrast are different quantities.
 
-### 28. Keep the increase in every month
+### 29. Keep the increase in every month
 
 > **Previous**  A lasting increase activates all three slopes after two months.  
 > **Next**  How might drivers respond to brief and lasting fuel price increases?  
@@ -454,12 +475,12 @@ Rate change | 0.07 | 0.06 | 0.10 | 0.10
 
 The February gap is \(0.07-0.01=0.06\). From March the gap is \(0.06+0.04=0.10\). Each input then stays one point above baseline.
 
-### 29. Why do the two paths diverge?
+### 30. Why do the two paths diverge?
 
 > **Previous**  The policy rate gap settles once all three inflation readings are higher.  
 > **Next**  How would you distinguish the first response from the total after a pulse?  
 
-Imagine a fuel price change in January. A response can continue after the original price change has ended.
+A pulse is a one-period change. Suppose fuel prices rise in January only. Could February trips still change after prices return to their original path?
 
 Imagine a fuel price increase that lasts just one month.
 
@@ -473,7 +494,7 @@ A later change in trips can reflect January’s price.
 
 A permanent increase also changes today’s price. Add the current and earlier contributions.
 
-### 30. Lag sum
+### 31. Lag sum
 
 > **Previous**  A lasting increase combines new responses with delayed changes in travel.  
 > **Next**  Why can one lag sum describe two different paths?  
@@ -486,7 +507,7 @@ Write the temporary and permanent paths separately. State whether the sum refers
 
 **Practice:** A finite distributed-lag model has coefficients 0.2, 0.1 and −0.05 on current x, lag 1 and lag 2. Compute the impact and the cumulative response to a one-period unit increase in x.
 
-### 31. Lag sum: explanation
+### 32. Lag sum: explanation
 
 > **Previous**  The exercise tracks one unit of extra input for a single period.  
 > **Next**  How can we estimate uncertainty if nearby months share shocks?  
@@ -497,12 +518,12 @@ Impact is 0.2. The three-period cumulative response is \(0.2+0.1-0.05=0.25\) out
 
 Impact is 0.2. The three-period cumulative response is \(0.2+0.1-0.05=0.25\) outcome units. In this finite-lag model, a permanent unit x increase has a long-run level effect of 0.25 as well. A model also containing earlier outcomes needs a different long-run calculation, developed in Meeting 11.
 
-### 32. Introduce the uncertainty option before reading the lag table
+### 33. Introduce the uncertainty option before reading the lag table
 
 > **Previous**  A total over time and a lasting level gap can both equal 0.25.  
 > **Next**  Which lags explain accidents, and which enter the uncertainty calculation?  
 
-Before estimating the unemployment slopes, decide how to measure uncertainty when nearby months share shocks. Newey–West keeps the same fitted coefficients.
+Autocorrelation means correlation across dates in the same series. Nearby accident errors may move together. Newey–West uses their relationship to estimate uncertainty while keeping the fitted coefficients.
 
 The lag regression is estimated from repeated months, so its errors may move together across time. We use Newey–West inference, a way to estimate coefficient uncertainty while allowing unequal error spread and limited time dependence under appropriate large-sample conditions. The broader name is heteroskedasticity-and-autocorrelation-consistent covariance estimation, abbreviated HAC. Autocorrelation means correlation between a series and its own values at other dates.
 
@@ -512,18 +533,18 @@ HAC means heteroskedasticity and autocorrelation consistent. Newey–West allows
 
 Four covariance lags cover four months here. The mean equation stays the same.
 
-### 33. Read the observed lag estimates
+### 34. Read the observed lag estimates
 
 > **Previous**  Newey–West adjusts uncertainty without adding lags to the fitted equation.  
 > **Next**  Why might we struggle to estimate the response for each month separately?  
 
-This unemployment model uses 106 dates and two input lags. The lag(4) option sets the covariance window. The activity changes windows in a separate law model on 108 dates.
+L(1/2).unem adds two unemployment lags, leaving 106 dates. The option lag(4) uses pairs up to four months apart for uncertainty. The separate law activity uses 108 dates.
 
 Look at the unemployment terms. We use this month and the previous two months to explain accidents. The first two dates lack that history, leaving one hundred and six observations. The estimated current unemployment coefficient is minus zero point zero two two, followed by lag coefficients of minus zero point zero zero three and zero point zero zero three. Each describes a log accident difference per percentage point of unemployment, holding the other inputs fixed.
 
 Now find lag four at the end. That option sets the window for calculating uncertainty. It adds no predictors. Changing this window alone keeps the fitted coefficients and dates fixed.
 
-[Try windows on a separate law model](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=33&v=8323aaf610ab). Switch from 106 months with unemployment lags to a static law equation on 108 months. Label the equation first.
+[Try windows on a separate law model](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=34&v=6279c9e33e56). Switch from 106 months with unemployment lags to a static law equation on 108 months. Label the equation first.
 
 ```text
 . newey logacc unem L(1/2).unem trend i.month, lag(4)
@@ -543,7 +564,7 @@ Now find lag four at the end. That option sets the window for calculating uncert
 ------------------------------------------------------------------------------
 ```
 
-### 34. Why can separate monthly estimates be noisy?
+### 35. Why can separate monthly estimates be noisy?
 
 > **Previous**  Two unemployment lags enter the fit and four lags enter the covariance.  
 > **Next**  How precisely can we estimate the sum of the unemployment slopes?  
@@ -558,7 +579,7 @@ Which comparison has little support in the data?
 
 It is difficult to vary one month while holding adjacent months fixed. The lag sum may be better estimated than individual slopes. Its uncertainty still has to be calculated.
 
-### 35. Estimate uncertainty for the lag sum
+### 36. Estimate uncertainty for the lag sum
 
 > **Previous**  Similar readings in nearby months make their roles hard to separate.  
 > **Next**  How does covariance affect the standard error of two slopes added together?  
@@ -568,6 +589,10 @@ The sum is \(-0.02178\) log points per percentage point of unemployment. Its sta
 The cumulative coefficient is a linear combination of current and lagged unemployment slopes. Its SE depends on the variances of all three estimates and their covariances. Adding their individual SEs would be incorrect.
 
 Lincom calculates the sum using the fitted covariance matrix. State the outcome scale and whether this is the cumulative response to a temporary change or the eventual level contrast for a permanent change in this particular model. Those two interpretations can share a number while describing different paths. Their meaning comes from the equation and the stated scenario.
+
+**Practice:** If unemployment stays one percentage point higher, what does this sum predict once both lags have adjusted?
+
+**Explanation:** In this model the fitted log accident count is lower by about 0.02178, roughly 2.15% fewer on the exponentiated scale. Other inputs follow the original path.
 
 ```text
 . lincom unem+L.unem+L2.unem
@@ -579,7 +604,7 @@ Lincom calculates the sum using the fitted covariance matrix. State the outcome 
 ------------------------------------------------------------------------------
 ```
 
-### 36. Build the variance of a lag sum
+### 37. Build the variance of a lag sum
 
 > **Previous**  The sum is about −0.0218 log points per percentage point of unemployment.  
 > **Next**  How does testing all slopes at once differ from testing their sum?  
@@ -594,7 +619,7 @@ Calculate its standard error. What if we ignored covariance?
 
 The variance is \(0.01+0.0144-0.016=0.0084\), giving about 0.092. Ignoring covariance gives about 0.156. Use the covariance estimate suited to the time series.
 
-### 37. Testing no dynamic response differs from testing a zero total response
+### 38. Testing no dynamic response differs from testing a zero total response
 
 > **Previous**  Negative covariance makes the sum more precise in this example.  
 > **Next**  How can a response disappear in total but matter at individual dates?  
@@ -607,11 +632,11 @@ Positive early and negative later coefficients can sum to zero even though there
 
 No response at any included lag: \(H_0:\beta_0=\cdots=\beta_q=0\).
 
-Zero long-run propensity: \(H_0:\sum_{j=0}^q\beta_j=0\).
+Zero long-run propensity means no eventual level difference after a sustained unit change. Here \(H_0\colon\sum_{j=0}^q\beta_j=0\).
 
 Different null restrictions answer different empirical questions.
 
-### 38. Can the sum vanish while timing matters?
+### 39. Can the sum vanish while timing matters?
 
 > **Previous**  The first test checks every date and the second checks the total.  
 > **Next**  When do we have enough history to compare models with different lags?  
@@ -626,7 +651,7 @@ Which restriction is true of this response pattern?
 
 The sum is zero. Both coefficients are nonzero. A permanent change has a first-month impact that disappears, while a temporary change produces two opposite responses.
 
-### 39. The sample changes when lags are added
+### 40. The sample changes when lags are added
 
 > **Previous**  An immediate rise of 0.4 and a later fall of 0.4 cancel in the sum.  
 > **Next**  How do we separate a change in dates from a change in lag length?  
@@ -645,7 +670,7 @@ March needs
 
 If records start in January, fit both models from March onward. Check for additional missing values before comparing their fit.
 
-### 40. Separate the lag choice from the sample choice
+### 41. Separate the lag choice from the sample choice
 
 > **Previous**  When records begin in January, March first provides two monthly lags.  
 > **Next**  How would you compare two and three unemployment lags on common dates?  
@@ -660,18 +685,18 @@ Which further comparison isolates adding the lag columns?
 
 Compare the two specifications on the same 106 months. Reporting all three fits separates the date-window change from the change in the fitted relation.
 
-### 41. Trace the actual monthly lag pattern
+### 42. Trace the actual monthly lag pattern
 
 > **Previous**  Using the same 106 months isolates the change from adding two lags.  
 > **Next**  How much does adding a third month change the estimated total?  
 
-Use the distributed lag section of lab_10.do. Open a fresh log, import traffic.csv, verify 108 rows and run tsset month_id.
+Open a fresh log, import traffic.csv and verify 108 rows. Run tsset month_id to tell Stata which column orders the months. Use the distributed lag section of lab_10.do.
 
 Run lab_10.do. Record the current, one-month-lagged and two-month-lagged unemployment coefficients. Calculate their sum and compare it with lincom. Explain the dated response to a one-month, one-percentage-point unemployment increase and the eventual level contrast after a permanent increase. For the extension, use the same trend and month indicators in both fits, keep the same 105 months with an available third lag, and use four-month Newey–West covariance. Compare the two-lag and three-lag sums and their lincom standard errors. Keep your commands, log, output and interpretation.
 
 **Practice:** Record the current and two lagged slopes over 106 months. Check their sum and standard error with lincom. Compare a one-month increase with a lasting increase. Refit with two and three lags over the same 105 months using the same trend, month indicators and four-month covariance window. What changes?
 
-### 42. Trace the actual monthly lag pattern: explanation
+### 43. Trace the actual monthly lag pattern: explanation
 
 > **Previous**  Both fits need the same 105 months when the longer model uses three lags.  
 > **Next**  What should we report if an early input also changes later inputs?  
@@ -696,12 +721,14 @@ Two input lags cost two dates. A third costs one more. Distinguish a temporary c
 
 **Practice:** A transit agency sets its bus timetable before the month begins. The timetable affects the number of late trips that month. A surprise road closure during the month also causes late trips. Late trips lead riders to file complaints, and the agency uses those complaints to set next month’s timetable. Draw and label a DAG with the two timetables, the closure, late trips and complaints. Suppose the closure contributes to the error in a regression of late trips on the current timetable. Trace the path from the closure to the next timetable. Which exogeneity assumption does this path call into question?
 
-### 43. Explain a dynamic result with a time path
+**Explanation:** Draw arrows from the current timetable and closure into late trips. Draw late trips to complaints and complaints to next month’s timetable. The closure can therefore predict a future input, putting strict exogeneity at risk.
+
+### 44. Explain a dynamic result with a time path
 
 > **Previous**  On the same 105 dates, the two estimates of the sum nearly coincide.  
 > **Next**  How would you trace the route from unexpected accidents to later policy?  
 
-The timetable example raises a broader question. If an early input changes, do the later inputs stay fixed or respond as well?
+A road closure leads to late trips. Complaints can change the next timetable. If an earlier input changes, do later inputs stay fixed or respond?
 
 A useful dynamic report states the data frequency, timing of the X change, immediate response, relevant later responses and uncertainty for any stated sum or long-run contrast. It says whether the scenario is temporary or permanent and which stability and exogeneity conditions support it.
 
@@ -709,9 +736,9 @@ For the accident application, describe dated unemployment associations rather th
 
 Trace the arrows from the earliest input to the outcome. There is a direct path and there are paths through later inputs. Holding the later inputs fixed blocks those indirect paths. An unexpected change in the first input is called an innovation. If it changes later inputs too, trace those changes as well. The direct coefficient alone then misses part of the response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=43&v=8323aaf610ab). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=44&v=6279c9e33e56). Try an available control and trace which routes open or close.
 
-### 44. DAG practice: dated policy feedback
+### 45. DAG practice: dated policy feedback
 
 > **Previous**  A response depends on which later inputs change and which stay fixed.  
 > **Next**  Why could a future policy response undermine strict exogeneity?  
@@ -720,11 +747,11 @@ Return to the accident timeline. Draw the route from this month’s surprise to 
 
 Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=44&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=45&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
-### 45. DAG practice: dated policy feedback: explanation
+### 46. DAG practice: dated policy feedback: explanation
 
 > **Previous**  The graph places the surprise and the policy response on different dates.  
 > **Week 10**  How do units, trends, and seasonal controls change that comparison?  
@@ -741,20 +768,20 @@ The route is \(u_t\rightarrow Y_t\rightarrow X_{t+1}\). It provides a reason tha
 
 Further examples, practice and technical derivations for study after class.
 
-### 46. DAG practice: partial lag effect or propagated input change?
+### 47. DAG practice: partial lag effect or propagated input change?
 
 > **In class**  Next month’s policy may reveal something about this month’s error.  
 > **Next**  How does an evolving input change differ from a single lag coefficient?  
 
-Would a change in the earlier input also change the later inputs?
+An innovation is the unexpected part of an input given earlier information. Could this surprise also change later inputs?
 
 An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=46&v=8323aaf610ab). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=47&v=6279c9e33e56). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
-### 47. DAG practice: partial lag effect or propagated input change?: explanation
+### 48. DAG practice: partial lag effect or propagated input change?: explanation
 
 > **Previous**  The graph separates the earliest input from the later inputs it can change.  
 > **Week 10**  How do units, trends, and seasonal controls change that comparison?  
@@ -769,7 +796,7 @@ Holding both later inputs fixed blocks the routes through those input nodes. The
 
 ## Worked example · How long does spending matter?
 
-**Class slide 25**  Replace the earlier lag coefficients with advertising effects. Follow one dollar over two months.
+**Class slide 26**  Replace the earlier lag coefficients with advertising effects. Follow one dollar over two months.
 
 An extra dollar of advertising predicts 3 dollars of sales this month and 2 dollars next month. There are no later effects.
 
@@ -777,6 +804,6 @@ What is the cumulative response to a one-month increase of one dollar?
 
 Follow one extra dollar of spending through time. Add the response this month to the delayed response next month, counting each change once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=14&v=8323aaf610ab&study=a8d9f2549e7f#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=15&v=6279c9e33e56&study=83c4faec88bf#example)
 
 **Next**  How would a change in January inflation alone affect the policy rate?

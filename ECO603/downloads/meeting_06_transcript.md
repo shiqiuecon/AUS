@@ -9,7 +9,7 @@ Decide whether collecting more data would solve the problem in an estimate.
 > **Week 5**  Our tests rely on an approximation that can improve with sample size.  
 > **Next**  How does a larger sample differ from more simulation runs?  
 
-In this simulation we know the true effect of schooling. Do larger samples bring the estimated slope closer to it?
+Imagine many studies of schooling and earnings. Each bar counts fitted slopes in a range. Compare how tightly they cluster and where the cluster sits as each study grows. We call this large-sample reasoning asymptotics.
 
 Asymptotics studies what happens to statistical procedures as sample size grows. Large administrative datasets often produce small SEs. That is useful when the comparison estimates the intended effect, but it can make a flawed comparison look very convincing. Today we will construct data where the true coefficient is known and observe what increases in sample size actually do.
 
@@ -35,7 +35,7 @@ The number of workers per draw determines the sample size. More repeated draws r
 > **Previous**  More runs show how the estimate varies at a given sample size.  
 > **Next**  How does being right on average differ from getting close in large samples?  
 
-In this simulation we set the effect of schooling \(X\) on earnings \(Y\). Can the regression recover it?
+Use a simulated schooling measure \(X\) and earnings measure \(Y\), both in illustrative units. A negative schooling value means below the reference level. Can we recover the effect we put in?
 
 Imagine we could set the rules for how schooling and earnings are generated. Ability affects both. Another influence changes schooling alone, and a third changes earnings alone. The letters A, V and U stand for those three influences. We draw them independently from a bell shaped distribution with mean zero and variance one. In this example, one extra unit of schooling raises earnings by one unit if we keep ability and the other influences fixed. We know the answer because we built the example. What will a regression that leaves ability out find?
 
@@ -111,11 +111,11 @@ Follow one simulated sequence. After ten draws, a single new observation can sti
 
 A probability limit is the value an estimator concentrates near as sample size grows. Consistency means that this limit equals its target. Averages inside an omitted-variable regression may stabilize perfectly while its coefficient converges to the wrong target. To see why, we must calculate the population relationship retained by the short model. The theorem reduces sampling fluctuation. It does not delete the omitted mechanism.
 
-Law of large numbers: sample averages approach population means under stated conditions.
+For independent draws from the same distribution with a finite expected absolute value, the law of large numbers says the sample average gets close to the population mean with high probability.
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=8323aaf610ab). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=6279c9e33e56). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 08. Can a biased rule converge to the target?
 
@@ -124,7 +124,7 @@ Consistent estimator: concentrates near its target as the sample grows.
 
 Return to the fair coin that pays 2 for heads and 0 for tails. The average payout is twice the share of heads. Add \(1/n\) to that average.
 
-At \(n=10\) the bias is 0.1. At \(n=1000\) it is 0.001.
+A single payout has variance 1. Averaging \(n\) independent payouts reduces it to \(1/n\). Adding a fixed bonus changes the mean by \(1/n\) and leaves variance unchanged.
 
 Explain what happens to both the average and the added amount.
 
@@ -147,7 +147,7 @@ The law of large numbers brings the average close to 1 with high probability. Th
 > **Previous**  The bonus creates bias at every sample size but vanishes in the limit.  
 > **Next**  How much of the variation in schooling comes from ability?  
 
-Let \(Y_i\) be a draw with mean \(\mu\) and positive finite variance \(\sigma^2\). Compare the first draw with a sample average plus a shrinking bonus.
+Draw \(Y_i\) independently from the same population with mean \(\mu\) and positive finite variance \(\sigma^2\). An arrow marked \(p\) means the chance of missing the limit by any fixed tolerance tends to zero.
 
 Suppose Y observations are independent draws with mean mu and a positive finite variance. Estimating mu using only the first observation is unbiased, because that observation has mean mu. But collecting more unused observations does not make this estimator concentrate near mu. Its distribution stays unchanged. It is not consistent when the population has positive variance.
 
@@ -162,7 +162,7 @@ Now use the sample mean plus one divided by n. Its repeated-sample mean is mu pl
 > **Previous**  An unbiased rule can fail to converge, and a biased rule can converge.  
 > **Next**  What puts a fitted slope above or below its true value?  
 
-Return to schooling. Covariance measures whether schooling and ability tend to move together around their means.
+With \(X=A+V\), ability and the other input are independent and each has variance 1. The variances add. Only ability contributes to the covariance with ability.
 
 Variance averages the square of one variable's deviation from its mean. Covariance instead averages the product of two variables' deviations from their means. It is positive when above-average values tend to occur together, negative when they tend to move oppositely, and zero when those products balance. Zero covariance alone is weaker than independence.
 
@@ -177,7 +177,7 @@ In our experiment, X is A plus V. A and V are independent, each has mean zero an
 > **Previous**  Ability accounts for half the variance of schooling in this example.  
 > **Next**  What does the average product in the numerator approach?  
 
-Take a random sample from \(Y_i=a+bX_i+u_i\) with an intercept. Assume finite second moments and positive input variance.
+Draw independent observations from the same model \(Y_i=a+bX_i+u_i\). Assume \(X\) varies and the averages of \(X^2\) and \(u^2\) in the population are finite. These are second moments.
 
 Insert the equation for \(Y_i\) into the simple slope. The centered inputs sum to zero.
 
@@ -260,7 +260,11 @@ Start with the orange bars for samples of one hundred. Now increase the sample s
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same center. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labor-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=8323aaf610ab). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=6279c9e33e56). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
+
+**Practice:** Switch from 100 to 1,000 observations and then include ability. Which change mainly reduces spread? Which moves the center?
+
+**Explanation:** Larger samples narrow each cluster. Accounting for ability brings its center from about 1.5 to the target of 1 in this design.
 
 ### 17. More data, wrong limit
 
@@ -319,7 +323,7 @@ Many days can reveal a precise positive association even with downward-sloping d
 > **Previous**  A shift in demand can raise both the price and the number of meals sold.  
 > **Next**  Which slope emerges when demand shifts more than supply?  
 
-Consider demand \(Q=12-P+d\) and supply \(Q=2+P+s\). The shocks \(d\) and \(s\) are independent with mean zero.
+Let \(P\) be the meal price and \(Q\) the number of meals. Demand \(Q=12-P+d\) shifts with diners’ interest \(d\). Supply \(Q=2+P+s\) shifts with capacity \(s\). Assume independent shifts with mean zero.
 
 At the market price the quantities demanded and supplied agree.
 
@@ -389,7 +393,7 @@ The covariance is \(b\operatorname{Var}(X)\). The variance is \(\operatorname{Va
 ### 24. Does the direction depend on the sign?
 
 > **Previous**  Independent reporting noise adds variation to measured schooling.  
-> **Next**  What shape emerges when we rescale fluctuations in the share of heads?  
+> **Next**  How can we compare deviations from the mean across sample sizes?  
 
 Let true schooling variance be 4 and reporting variance 1. The multiplier on the true slope is \(4/5\).
 
@@ -401,12 +405,29 @@ Describe both movements with the same phrase.
 
 The probability limits are 8 and \(-8\). Both shrink toward zero. This is attenuation. Other measurement mechanisms or additional regressors may change the conclusion.
 
-### 25. The central limit theorem describes scaled fluctuations
+### 25. Are 55 heads more surprising than 210?
 
 > **Previous**  In this simple model, either slope shrinks toward zero.  
+> **Next**  What shape emerges when we rescale fluctuations in the share of heads?  
+
+Toss a fair coin independently. Compare 55 heads in 100 tosses with 210 heads in 400. Start with shares, since the totals differ.
+
+A larger sample can make estimates less variable. How can we compare a surprise in a small sample with a surprise in a large one? Toss a fair coin. In the smaller study we see fifty five heads in a hundred tosses. In the larger study we see two hundred ten heads in four hundred tosses. That is five percentage points above half in the first study, and two and a half in the second. Across repeated studies the spread also falls by half. Which result is farther from half in standard deviation units?
+
+The shares are 0.55 and 0.525. Their distances from one half are 0.05 and 0.025.
+
+Across repetitions, the standard deviations of those shares are 0.05 and 0.025. Divide each distance by its own standard deviation.
+
+**Practice:** Which share is farther from one half in standard deviation units? What if the larger study had 220 heads?
+
+**Explanation:** Both are one standard deviation above one half. With 220 heads the larger study gives 0.55, two standard deviations above one half.
+
+### 26. The central limit theorem describes scaled fluctuations
+
+> **Previous**  The same distance in percentage points can mean a different number of standard deviations.  
 > **Next**  Why multiply a centered average by the square root of sample size?  
 
-If we quadruple the number of independent fair coin tosses from 100 to 400, the standard deviation of the share of heads halves, from 0.05 to 0.025. How can we compare the shapes?
+The central limit theorem says that for independent draws from one distribution with finite positive variance, the centered sample mean divided by its standard deviation approaches a standard normal distribution. How do we keep the spread visible?
 
 Take independent zero-or-one draws with a one-half chance of one. Their sample average has mean one half. Its standard deviation is 0.05 with a hundred draws and 0.025 with four hundred. The average stays centered at one half and its spread shrinks.
 
@@ -420,9 +441,9 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analog: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\) The arrow describes a limiting distribution. The normal curve has mean zero and variance \(\Omega\) under the stated conditions.
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=25&v=8323aaf610ab). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=26&v=6279c9e33e56). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
 
-### 26. Why multiply by the square root of sample size?
+### 27. Why multiply by the square root of sample size?
 
 > **Previous**  Rescaling keeps the spread visible as the share approaches one half.  
 > **Next**  Which average drives the fluctuations in a fitted slope?  
@@ -437,7 +458,7 @@ Compute the variance again. What has scaling achieved?
 
 The scaled error has variance \(n(\sigma^2/n)=\sigma^2\). We can study a stable shape even as the unscaled errors concentrate around zero.
 
-### 27. Which average matters for a slope?
+### 28. Which average matters for a slope?
 
 > **Previous**  That scaling keeps the variance stable for independent, identical draws.  
 > **Next**  How does more input variation affect precision when noise is constant?  
@@ -450,9 +471,9 @@ Why can we use the product in a large-sample argument even though the sample slo
 
 **Solution**
 
-The difference between the two numerators is \((\mu_X-\bar X)\bar u\). Both factors shrink at the usual square-root rate. Their product becomes negligible even after multiplying by \(\sqrt n\).
+The change is \((\mu_X-\bar X)\bar u\). Each average error is typically of size \(1/\sqrt n\), so the product has size \(1/n\). Even after multiplying by \(\sqrt n\), it shrinks toward zero.
 
-### 28. How does input variation enter the limiting spread?
+### 29. How does input variation enter the limiting spread?
 
 > **Previous**  The key average pairs each centered input with its error.  
 > **Next**  How fast does a standard error fall under comparable sampling?  
@@ -467,12 +488,12 @@ Under constant conditional error variance \(\sigma^2\), simplify the result.
 
 Then \(\operatorname{Var}(g_i)=V\sigma^2\). The limiting normal distribution has variance \(\sigma^2/V\). The approximate variance of the unscaled slope is \(\sigma^2/(nV)\).
 
-### 29. Square-root sample-size gains require a comparable sampling model
+### 30. Square-root sample-size gains require a comparable sampling model
 
 > **Previous**  With constant error variance, wider input variation improves precision.  
 > **Next**  Does doubling the sample halve the standard error?  
 
-Why does the staffing slope become more precise at the square-root rate? Use the Week 2 slope for score \(Y\) on staffing \(X\) and separate variation in staffing from random errors.
+Use independent districts drawn from one population. Assume zero mean error at each staffing ratio, positive finite staffing variance and finite variances for the error and its product with centered staffing. How fast does uncertainty fall?
 
 Return to districts. Here X is the staffing ratio, and we fit a simple regression with an intercept. Look at the denominator of the slope formula. It is the sample average of squared staffing deviations. With independent observations from one population and finite variance, it approaches Q, the population variance of staffing. We need Q to be positive because the slope needs some staffing variation.
 
@@ -488,7 +509,7 @@ Positive denominator limit: \(Q=\operatorname{Var}(X)>0\).
 
 With \(S=\operatorname{Var}[(X-E X)u]\), approximate slope variance is \(S/(nQ^2)\).
 
-### 30. How much data would halve uncertainty?
+### 31. How much data would halve uncertainty?
 
 > **Previous**  The standard error falls as the square root of sample size grows.  
 > **Next**  What if the interval narrows around the wrong quantity?  
@@ -511,7 +532,7 @@ Standard error | 0.12 | 0.085 | 0.06
 
 At 800 it is about \(0.12/\sqrt2=0.085\). Halving it requires four times as many observations, or 1,600.
 
-### 31. Can a smaller standard error make a conclusion worse?
+### 32. Can a smaller standard error make a conclusion worse?
 
 > **Previous**  Under the same conditions, halving it takes about four times the data.  
 > **Next**  How do a test and an interval use the same standard error?  
@@ -526,7 +547,7 @@ Which interval contains 1? Which parameter is the calculation designed to cover?
 
 The intervals are about \([0.912,2.088]\) and \([1.441,1.559]\). Valid inference around the short regression slope can exclude the policy effect.
 
-### 32. Why estimate an interval around a random estimate?
+### 33. Why estimate an interval around a random estimate?
 
 > **Previous**  A narrower interval can be less likely to cover the causal effect.  
 > **Next**  How can we check two zero restrictions without letting opposite signs cancel?  
@@ -541,7 +562,7 @@ Construct the matching 95% confidence interval. Does it give the same decision?
 
 The statistic is \((0.24-0.05)/0.10=1.9\), below the cutoff of 1.96. The interval \([0.044,0.436]\) contains 0.05. Both methods fail to reject the claim at 5%.
 
-### 33. Why square the departures?
+### 34. Why square the departures?
 
 > **Previous**  A two-sided test and its matching interval agree on which values to reject.  
 > **Next**  What can a restricted regression tell us about omitted terms?  
@@ -554,18 +575,18 @@ Under the joint hypothesis, suppose the two estimates divided by their standard 
 
 The sum of their squares then has an approximate chi-squared distribution with two degrees of freedom, one per independent direction.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=33&v=8323aaf610ab).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=34&v=6279c9e33e56).
 
 **Practice:** The standardized estimates are 2 and −2. What is the sum of their squares?
 
 **Explanation:** \(2^2+(-2)^2=8\). In general a joint test must account for covariance. This calculation illustrates the reference distribution.
 
-### 34. A restricted-model LM test asks what the omitted columns still explain
+### 35. A restricted-model LM test asks what the omitted columns still explain
 
 > **Previous**  A joint check counts departures in both directions and must allow for correlation between estimates.  
 > **Next**  Can experience explain what a schooling-only wage model misses?  
 
-To test several exclusions together, start with the restricted model from Week 5. A Lagrange multiplier (LM) test uses its residuals.
+A Lagrange multiplier (LM) test asks whether omitted terms predict the restricted model’s residuals. Use independent observations, zero conditional mean and equal error variance under the null, sufficient variation and finite moments.
 
 Suppose we want to test whether q additional regressors all have zero coefficients. These are q independent restrictions on the larger model. L M stands for Lagrange multiplier.
 
@@ -575,11 +596,11 @@ Multiply the supporting regression's R squared by the sample size. Under the nul
 
 \(H_0:\gamma_1=\cdots=\gamma_q=0\) for \(q\) independent restrictions.
 
-Fit the restricted model, then regress its residuals on all unrestricted regressors.
+Use the R squared from regressing those residuals on all inputs in the larger model, including the intercept. This is the auxiliary fit.
 
 Under the null and classical conditions, \(LM=nR^2_{\mathrm{aux}}\xrightarrow{d}\chi_q^2\). The arrow means the distribution approaches the stated reference as the sample grows.
 
-### 35. What does the restricted fit leave behind?
+### 36. What does the restricted fit leave behind?
 
 > **Previous**  The test looks for patterns the excluded terms explain in the residuals.  
 > **Next**  Which coefficients count when we choose a reference distribution?  
@@ -594,14 +615,14 @@ Why can a regression of those residuals on schooling alone teach us nothing new?
 
 Least squares already made the residuals orthogonal to the constant and schooling. Include both proposed terms alongside the original columns to check what remains predictable.
 
-### 36. Why count restrictions instead of columns?
+### 37. Why count restrictions instead of columns?
 
 > **Previous**  The second regression uses the first regression’s residuals as its outcome.  
 > **Next**  How would you test two exclusions using a reported fit of 0.012?  
 
 The auxiliary regression contains a constant, schooling, experience and experience squared.
 
-Suppose the usual independent, homoskedastic null model holds, with sufficient variation and finite moments.
+Assume independent observations with zero conditional mean errors and equal conditional error variance, called homoskedasticity. Assume sufficient variation and finite moments.
 
 Count the free slopes in the larger model and the restrictions in the null.
 
@@ -609,7 +630,7 @@ Count the free slopes in the larger model and the restrictions in the null.
 
 There are three slopes but only two excluded terms. The conventional large-sample reference uses two degrees of freedom.
 
-### 37. Count the restrictions before choosing an LM reference
+### 38. Count the restrictions before choosing an LM reference
 
 > **Previous**  Each independent restriction adds one degree of freedom to the test.  
 > **Next**  How much confidence can we place in a decision near the cutoff?  
@@ -620,7 +641,7 @@ A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012 an
 
 **Practice:** A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012000 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question? Treat the supplied value as exact. Could rounding it to three decimals hide a different decision?
 
-### 38. Count the restrictions before choosing an LM reference: explanation
+### 39. Count the restrictions before choosing an LM reference: explanation
 
 > **Previous**  The decision uses the sample size, the auxiliary fit and two restrictions.  
 > **Next**  Can two fits printed as 0.012 produce different decisions?  
@@ -635,7 +656,7 @@ The LM statistic is \(500\times 0.012=6\). With \(q=2\) restrictions, the 5% cut
 
 A value printed as 0.012 can give an LM statistic from about 5.75 to 6.25. Use the unrounded value.
 
-### 39. Could two identical printouts imply opposite decisions?
+### 40. Could two identical printouts imply opposite decisions?
 
 > **Previous**  The rounded fit puts the test close enough to the cutoff to need more digits.  
 > **Next**  Which model do we fit first for each test?  
@@ -660,7 +681,7 @@ Auxiliary fit share | Full value | Statistic | Decision
 
 The statistics are 5.95 and 6.05. Only the second rejects. Save the full-precision statistic when writing a reproducible decision.
 
-### 40. Which test starts with which model?
+### 41. Which test starts with which model?
 
 > **Previous**  Rounding can hide differences that put the statistic on opposite sides.  
 > **Next**  How does precision change when we use all 420 districts instead of 105?  
@@ -675,12 +696,12 @@ When would you expect similar conclusions, and when would you check the assumpti
 
 For the same restrictions in a large sample, both tests have the same limiting null distribution under suitable assumptions. Small samples can give different decisions. Unequal variances require an appropriate version of each test.
 
-### 41. Compare sample size and precision in the district data
+### 42. Compare sample size and precision in the district data
 
 > **Previous**  The Wald test starts with the full fit, the multiplier test with the restricted fit.  
 > **Next**  Why does the district standard error fall by less than half?  
 
-Run subset_setup.do once for each draw. Keep the marked data in memory.
+Run subset_setup.do once per draw and keep the marked data in memory. The seed sets the starting point for a reproducible draw. The command scalar saves the staffing standard error _se[str] under the name se105.
 
 Run the subset setup once. It marks one hundred and five districts. Keep those data in memory and record the selected identifiers.
 
@@ -702,7 +723,7 @@ display se105 / _se[str]
 
 **Practice:** Record the selected IDs. Use the commands shown to compare the staffing standard errors and check how staffing varies in each sample. Change the seed in a copy of the setup. Start from the original CSV order and check that the IDs change while the full fit stays fixed.
 
-### 42. Compare sample size and precision in the district data: explanation
+### 43. Compare sample size and precision in the district data: explanation
 
 > **Previous**  We fit the same staffing equation to the smaller and larger samples.  
 > **Next**  How could you isolate the role of ability in a simulation?  
@@ -726,7 +747,7 @@ Ratio of standard errors
 
 The ratio need not equal two. Staffing variation and the residuals differ across the two samples.
 
-### 43. Design a simulation that could disprove your intuition
+### 44. Design a simulation that could disprove your intuition
 
 > **Previous**  The samples differ in more than size, so the precision gain can differ too.  
 > **Week 7**  Should a change in income predict a dollar change or a percent change?  
@@ -745,12 +766,12 @@ With the shared ability component the estimates cluster near 1.5. With \(X=V\) t
 
 Further examples, practice and technical derivations for study after class.
 
-### 44. The OLS large-sample argument separates a stable denominator from random scores
+### 45. The OLS large-sample argument separates a stable denominator from random scores
 
 > **In class**  Changing how schooling is generated lets us test the source of the bias.  
 > **Week 7**  Should a change in income predict a dollar change or a percent change?  
 
-Here a score is the column of products \(x_i u_i\). The scalar variance calculation now extends to several coefficients.
+Optional matrix argument. Stack the inputs for row \(i\) in column \(x_i\), including a one for the intercept. For independent, identically distributed rows assume finite second moments of \(x_i\) and the product \(x_i u_i\), zero mean product and invertible \(Q\). The product column is the score here.
 
 Let x i be the list of regressors for observation i, including the intercept, written as a column. In Q, each entry averages a product of two regressor entries. For example, the staffing and income entry is the average of staffing times income. Q is a second-moment matrix. Its entries use the original values. A covariance matrix would first subtract their means. Assume independent observations from one population, invertible Q, zero average regressor-error products and the finite moments needed for the two limit results.
 
@@ -774,6 +795,6 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=8323aaf610ab&study=a8d9f2549e7f#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=6279c9e33e56&study=83c4faec88bf#example)
 
 **Next**  What if more variation in schooling comes from sources unrelated to ability?

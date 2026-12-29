@@ -22,7 +22,7 @@ Compare model-based error transformations with HAC covariance under their stated
 ### 02. What should change when the residuals are predictable?
 
 > **Previous**  Predictable errors and unreliable standard errors call for different responses.  
-> **Next**  How much weight should a pair of months receive in the variance estimate?  
+> **Next**  How does a pair of residuals enter uncertainty about the policy slope?  
 
 Suppose two analysts fit the same equation on the same dates. One accounts for serial dependence in uncertainty.
 
@@ -38,12 +38,33 @@ Standard errors of 0.10 and 0.15 give different interval widths.
 
 If past information predicts the mean error, revisit the forecast itself.
 
-### 03. Use HAC to account for unequal spread and time dependence
+**Practice:** Use the normal approximation. Which estimate has a wider 95% interval and by what factor?
+
+**Explanation:** Both centers are 0.40. The second interval is \(0.15/0.10=1.5\) times as wide because both use the same multiplier.
+
+### 03. What goes into the cross-month calculation?
 
 > **Previous**  Accounting for dependence can change the interval while leaving the slope fixed.  
+> **Next**  How much weight should a pair of months receive in the variance estimate?  
+
+Suppose a policy indicator is 0.5 above its fitted value in each of two months. The accident residuals are 0.04 and −0.02 log points.
+
+How do we carry a pair of accident residuals into uncertainty about a policy slope? Start with one month. Suppose the law indicator is half a unit above what the other inputs predict. Multiply that half by the residual of four hundredths. We get two hundredths. In the next month, the same input gap goes with a negative residual. Now pair the two monthly contributions. Their product is negative. What if the second residual changed sign? Would that change the squares, the product, or both?
+
+Multiply the policy gap by the residual each month. The contributions are \(0.5(0.04)=0.02\) and \(0.5(-0.02)=-0.01\).
+
+Their product is \(-0.0002\). Choose a rule that counts only immediate neighbors, a one-month window. Give each neighbor pair half weight. We count it twice, once in each order.
+
+**Practice:** What happens to this pair’s contribution if we reverse the sign of the second residual?
+
+**Explanation:** The weighted contribution changes from −0.0002 to +0.0002 before the final scaling. The squares of the individual contributions stay the same.
+
+### 04. Use HAC to account for unequal spread and time dependence
+
+> **Previous**  The calculation pairs monthly products of an input gap and a residual. Their signs matter.  
 > **Next**  How do we calculate each month’s contribution to the slope estimate?  
 
-Which months carry overlapping information about our slope? HAC allows for unequal variance and serial dependence. Let \(r_t\) be the input left after controls. Use \(T\) months and gaps \(h\) up to \(L\).
+A HAC calculation allows unequal variance and correlation across time. For \(T\) months, multiply the input gap after controls \(r_t\) by the fitted residual \(\hat u_t\). Pair these products \(h\) months apart up to the maximum gap \(L\).
 
 Call the input left after removing other predictors r. Multiply it by the fitted residual. This is our sample version of the monthly contribution from Week Eleven. We use these products to estimate uncertainty under unequal variance and serial dependence.
 
@@ -61,7 +82,7 @@ Estimated contribution \(\widehat s_t=r_t\widehat u_t\)
 
 Fixed windows illustrate sensitivity. For general consistency typically \(L\to\infty\) and \(L/T\to0\) with suitable dependence and moments.
 
-### 04. Build the quantity that carries information across months
+### 05. Build the quantity that carries information across months
 
 > **Previous**  Newey–West gives less weight to pairs farther apart in time.  
 > **Next**  How does one lag affect the estimated variance in our four-row example?  
@@ -88,7 +109,7 @@ Product | −1 | 1 | −1 | 1
 
 The contributions are \((-1,1,-1,1)\). Squares sum to 4. Adjacent products sum to \(-3\). The sign of the products matters.
 
-### 05. Reconstruct a one-lag variance by hand
+### 06. Reconstruct a one-lag variance by hand
 
 > **Previous**  Multiply the input left after controls by that month’s fitted residual.  
 > **Next**  How long is a window of twelve lags in quarterly data?  
@@ -103,7 +124,7 @@ Compare with using squares alone. Ignore finite-sample corrections for this illu
 
 The one-lag variance is \([4+2(0.5)(-3)]/16=1/16\). Squares alone give \(4/16\). Allowing for dependence can reduce an estimated variance. Four dates illustrate arithmetic only.
 
-### 06. Interpret the lag in calendar time
+### 07. Interpret the lag in calendar time
 
 > **Previous**  Negative products for neighboring months reduce this variance estimate.  
 > **Next**  Can we predict the size of an error even if we cannot predict its sign?  
@@ -124,12 +145,12 @@ Bartlett weights taper cross-date products of regressor remainders and residuals
 
 **Explanation:** It reaches twelve quarters, or three years. It adjusts the covariance calculation. It adds no conditional-mean regressors.
 
-### 07. Predictable error variance is different from a predictable error mean
+### 08. Predictable error variance is different from a predictable error mean
 
 > **Previous**  Twelve quarterly lags let the calculation reach back three years.  
 > **Next**  What do yesterday’s errors of 3 and negative 3 imply for today’s risk?  
 
-Return to the monthly accident model. We found serial correlation in the residuals. Check the mean equation before testing whether the size of an error is predictable.
+Large errors may follow large errors even if their signs are hard to predict. The test here checks squared residuals. The earlier accident mean still needs attention.
 
 Large disturbances can cluster even when their signs are unpredictable. In the displayed model, the error averages to zero given the past. Its variance depends on the previous squared error. This is autoregressive conditional heteroskedasticity, or A R C H.
 
@@ -143,9 +164,9 @@ Autoregressive conditional heteroskedasticity with one lag, ARCH(1) \(\operatorn
 
 Conventional diagnostic: regress residual squares on a constant and their selected lags.
 
-Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
+Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\). The large p-value gives little evidence of this one-lag variance pattern. Earlier tests of the signed residuals asked a different question.
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=7&v=8323aaf610ab). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=8&v=6279c9e33e56). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -158,12 +179,12 @@ LM test for autoregressive conditional heteroskedasticity (ARCH)
          H0: no ARCH effects      vs.  H1: ARCH(p) disturbance
 ```
 
-### 08. How can volatility be forecast without the sign?
+### 09. How can volatility be forecast without the sign?
 
 > **Previous**  A model can allow yesterday’s squared error to predict today’s variance.  
 > **Next**  How can we test whether earlier squared residuals predict today’s?  
 
-Suppose \(u_t\) has conditional mean zero and conditional variance \(1+0.4u_{t-1}^2\).
+Volatility describes how widely errors vary. Suppose \(u_t\) has conditional mean zero and conditional variance \(1+0.4u_{t-1}^2\).
 
 Compare yesterday’s errors of 1, 3 and \(-3\).
 
@@ -173,7 +194,7 @@ What is today’s expected error and variance in each case?
 
 The expected error stays zero. The variances are 1.4, 4.6 and 4.6. Large past misses can signal larger uncertainty whichever way they went.
 
-### 09. Which regression tests for persistent volatility?
+### 10. Which regression tests for persistent volatility?
 
 > **Previous**  The two errors predict equal variances because they have the same square.  
 > **Next**  Which row gives the seat belt law estimate in the accident regression?  
@@ -188,7 +209,7 @@ Test both lag coefficients at zero under standard large-sample null conditions.
 
 The statistic is \(120(0.06)=7.2\), above 5.991 for two restrictions. Check the mean model before interpreting this as changing conditional variance.
 
-### 10. Run the conventional regression
+### 11. Run the conventional regression
 
 > **Previous**  The test checks the lag coefficients jointly and relies on a valid mean model.  
 > **Next**  What changes when we allow for unequal error variances?  
@@ -217,7 +238,7 @@ The t column compares a coefficient with zero in standard-error units. The p-val
 ------------------------------------------------------------------------------
 ```
 
-### 11. Run heteroskedasticity-robust inference
+### 12. Run heteroskedasticity-robust inference
 
 > **Previous**  The conventional fit gives a law coefficient of about 0.095 on the log scale.  
 > **Next**  How does the four-month calculation account for estimating 17 coefficients?  
@@ -247,12 +268,12 @@ In this dataset the robust SE is smaller, not larger. That fact alone does not s
 ------------------------------------------------------------------------------
 ```
 
-### 12. Run Newey–West on the same model
+### 13. Run Newey–West on the same model
 
 > **Previous**  The robust standard error falls, but it still omits cross-month covariance.  
 > **Next**  What stays the same across all three accident regressions?  
 
-For the law coefficient, \(108-17=91\) residual degrees of freedom. Stata reports \(0.01734746\sqrt{108/91}\approx0.01889849\).
+Count the intercept, trend, eleven month indicators, two laws, unemployment and the weekend measure. That leaves \(108-17=91\) degrees of freedom. The reported SE is \(0.01734746\sqrt{108/91}\approx0.01889849\).
 
 Run Newey West on the same one hundred and eight months. Four specifies the longest gap in the covariance calculation. The predictors stay fixed.
 
@@ -260,7 +281,7 @@ Read the seat belt law row. The coefficient is still about zero point zero nine 
 
 Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=12&v=8323aaf610ab). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=13&v=6279c9e33e56). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -279,12 +300,12 @@ Compare this with zero point zero one two four when we allowed only unequal vari
 ------------------------------------------------------------------------------
 ```
 
-### 13. What stays fixed in the three fits?
+### 14. What stays fixed in the three fits?
 
 > **Previous**  The adjustment uses the 91 residual degrees of freedom left from 108 months.  
 > **Next**  How precise is the law coefficient on the log scale?  
 
-Read the three intervals for the same seat belt law coefficient on the log scale. Which endpoints move when the covariance estimate changes?
+Each bar uses the same seat belt coefficient plus or minus 1.96 standard errors. The Stata tables use a t reference. Compare the three bar widths on the log scale.
 
 We are now ready to compare the three SE methods in the actual accident regression. The outcome, regressors and 108 observations are identical in all three fits. Conventional, heteroskedasticity-robust and Newey–West calculations therefore report the same OLS law coefficient. The different bars show different estimated uncertainty, rather than three different estimated policy relationships.
 
@@ -292,7 +313,7 @@ Each bar is an approximate 95% confidence interval calculated as the estimate pl
 
 Notice that the robust SE is smaller than the conventional SE, while the HAC4 SE is larger. HAC4 means Newey–West with a maximum of four lags. There is no rule that a robust SE must always increase. We should choose a method because its assumptions match the dependence in the application, not because it gives the widest interval or the preferred test result. With that distinction clear, we can ask which problems this adjustment still leaves unresolved.
 
-### 14. Calculate, then explain the comparison
+### 15. Calculate, then explain the comparison
 
 > **Previous**  The equation, months, and fitted law coefficient match across all three fits.  
 > **Next**  How do we express the log difference and its uncertainty in percent?  
@@ -309,12 +330,12 @@ Write the result as part of an empirical report. State that the data are monthly
 
 **Explanation:** t≈5.05. The large-sample interval is 0.09545264±1.96×0.01889849≈[0.05841, 0.13249], on the log-outcome coefficient scale. This is uncertainty about the fitted coefficient under the inference assumptions. It is not automatically an interval for a causal law effect.
 
-### 15. Convert the fitted log difference into percent
+### 16. Convert the fitted log difference into percent
 
 > **Previous**  The four-month calculation gives an approximate interval from 0.058 to 0.132.  
 > **Next**  Does a link between disturbances also link the input to the error?  
 
-The prime on \(g^\prime(b)\) denotes a derivative, the slope that converts a small log change into percentage units.
+The Stata command nlcom converts the estimated log difference to percent. The derivative \(g^\prime(b)\) measures how fast the percent difference changes with the log coefficient. It also converts the standard error approximately.
 
 Start with the belt-law coefficient, about 0.09545 on the log scale. Take its exponential, subtract one, then multiply by one hundred. The fitted contrast is about 10.02 percent between the exponentiated fits.
 
@@ -338,7 +359,7 @@ Multiply the local slope by the Newey–West standard error of about 0.01890. Th
 ------------------------------------------------------------------------------
 ```
 
-### 16. DAG practice: persistent disturbances and HAC
+### 17. DAG practice: persistent disturbances and HAC
 
 > **Previous**  The exponentiated fits differ by about 10%, with a standard error near 2.08 points.  
 > **Next**  Which arrows change when we adjust for dependence across dates?  
@@ -347,13 +368,13 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=16&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=17&v=6279c9e33e56). Trace the paths and explain why each one is open or blocked.
 
 [Practice Q13.9](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.9)
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-### 17. DAG practice: persistent disturbances and HAC: explanation
+### 18. DAG practice: persistent disturbances and HAC: explanation
 
 > **Previous**  The diagram lets us trace the disturbance path separately from the input path.  
 > **Next**  How should the accident study respond to persistent errors?  
@@ -366,18 +387,18 @@ HAC changes the estimated covariance of the coefficient under suitable exogeneit
 
 Persistence alone need not create endogeneity in this proposed model. It can create dependent outcomes and errors while the relevant input–disturbance mean conditions remain valid. Those are separate questions. HAC changes the estimated covariance of the coefficient under suitable exogeneity, dependence and sample conditions. It removes no causal arrows and keeps OLS coefficients fixed on an identical specification and sample. If the actual input selection process introduces a common-cause route to the disturbance, HAC does not close that new route.
 
-### 18. Which change addresses the problem we found?
+### 19. Which change addresses the problem we found?
 
 > **Previous**  A covariance adjustment leaves the causal paths in the diagram unchanged.  
 > **Next**  Which proposal must keep the original least squares slope?  
 
-Start with dependence in monthly accident data. Then ask how the same issue arises when we estimate inflation several quarters after a shock.
+In California we do not know the true policy response. Later we will generate quarterly inflation from a rule we know, so we can check whether a measured response comes close to the truth.
 
 The serial-correlation lesson left two tasks: check whether the conditional mean uses relevant past information, and estimate uncertainty for dependence that remains. In this second part, we compare actual dynamic and Prais–Winsten accident fits, then apply the same reasoning to future inflation responses.
 
 The quarterly inflation example is a controlled simulation with a known shock and known population response. Its Stata output is real software output from generated data, not an empirical estimate for a country. Knowing the truth lets us see how finite samples and horizon choices affect reported response paths without pretending that a regression identifies a real macroeconomic shock by itself.
 
-### 19. Which remedy changes the estimated coefficient?
+### 20. Which remedy changes the estimated coefficient?
 
 > **Previous**  We can reconsider the predictors, model the errors, or revise uncertainty.  
 > **Next**  How do we remove the part of the error carried over from last month?  
@@ -392,7 +413,7 @@ Which proposal must leave the original least squares coefficient unchanged?
 
 Changing only the covariance leaves the slope fixed. Adding a lag changes the comparison. Transforming rows changes the fitting criterion and may change the estimate.
 
-### 20. Transform a serial-error equation step by step
+### 21. Transform a serial-error equation step by step
 
 > **Previous**  Changing only the covariance estimate preserves the original fit.  
 > **Next**  What happens to the constant when we subtract 60% of the previous row?  
@@ -407,7 +428,9 @@ The left side becomes current Y minus rho times previous Y. The regressor become
 
 \(Y_t-\rho Y_{t-1}=a(1-\rho)+\beta(X_t-\rho X_{t-1})+\varepsilon_t\)
 
-### 21. Transform one row, including the constant
+The remaining error is \(u_t-\rho u_{t-1}=\varepsilon_t\). Apply the same subtraction to the constant and every input.
+
+### 22. Transform one row, including the constant
 
 > **Previous**  Subtract the same fraction of the previous row from every column.  
 > **Next**  Why subtract only part of the previous observation?  
@@ -434,7 +457,7 @@ Transformed | 7 | 2.6 | 0.4
 
 The row becomes \((13-0.6(10),5-0.6(4),1-0.6)=(7,2.6,0.4)\). A fresh column of ones would change the coefficient scale.
 
-### 22. Why does the transformed error lose its dependence?
+### 23. Why does the transformed error lose its dependence?
 
 > **Previous**  The transformed constant is 0.4, and the transformed input is 2.6.  
 > **Next**  How can we transform the rows if we do not know persistence?  
@@ -449,7 +472,7 @@ Which operation leaves just the innovation?
 
 The first gives \(e_t\). Full differencing gives \(e_t-0.4u_{t-1}\). Differencing and the proposed error transformation solve different problems.
 
-### 23. Make the transformation feasible
+### 24. Make the transformation feasible
 
 > **Previous**  Using the true persistence coefficient leaves just the new shock.  
 > **Next**  What if we subtract too little of the previous error?  
@@ -462,11 +485,11 @@ For stationary AR(1) errors with absolute rho below one, the first observation h
 
 For \(\rho=0.5\): \(12-0.5(10)=7\), \(3-0.5(2)=2\)
 
-First-observation weight: \(\sqrt{1-\rho^2}\)
+With stationary first-order errors and \(\lvert\rho\rvert<1\), multiply every first-row entry by \(\sqrt{1-\rho^2}\). There is no preceding row to subtract.
 
 Estimate rho, transform all columns, and fit the transformed equation.
 
-### 24. What can go wrong with estimated persistence?
+### 25. What can go wrong with estimated persistence?
 
 > **Previous**  Prais–Winsten estimates persistence and gives the first row a separate weight.  
 > **Next**  How much does the law estimate change under Prais–Winsten?  
@@ -481,7 +504,7 @@ What remains predictable? How should we check the fit?
 
 The transformed error is \(0.3u_{t-1}+e_t\). Inspect the transformed residuals for remaining dependence. Estimating a transformation cannot guarantee the assumed model.
 
-### 25. Prais–Winsten models an AR(1) error process
+### 26. Prais–Winsten models an AR(1) error process
 
 > **Previous**  Underestimating persistence can leave predictable variation in the residuals.  
 > **Next**  How can the first row enter without an earlier observation?  
@@ -491,6 +514,10 @@ Return to the monthly accident data. Compare this seat belt law coefficient with
 Prais–Winsten estimates an AR(1) carry-over in the errors and transforms the regression accordingly, including a special first-observation adjustment. In the original accident equation, its law coefficient is 0.101 with SE 0.020. It is not required to equal the OLS coefficient.
 
 The potential efficiency benefit depends on the error model and appropriate regressor assumptions. If that structure is not credible, the resulting precision claim may be misleading. Compare this with HAC, which addresses selected covariance contributions without imposing exactly this AR(1) transformation. A method is useful when its assumptions fit the problem, not because its name contains correction.
+
+**Practice:** Why can the new law estimate of about 0.101 differ from 0.095?
+
+**Explanation:** Prais–Winsten fits transformed rows. It can change the coefficient, while Newey–West changes the estimated uncertainty for the existing least squares fit.
 
 ```text
 . prais logacc trend i.month unem spdlaw beltlaw wkends
@@ -508,7 +535,7 @@ The potential efficiency benefit depends on the error model and appropriate regr
 -------------+----------------------------------------------------------------
 ```
 
-### 26. The first observation needs its own GLS transformation
+### 27. The first observation needs its own GLS transformation
 
 > **Previous**  The transformed fit gives a law coefficient of about 0.101.  
 > **Next**  Which part of the first date does Prais–Winsten retain?  
@@ -525,14 +552,14 @@ Stationary first row: \((Y_1^\star,X_1^\star,1^\star)=\sqrt{1-\rho^2}(Y_1,X_1,1)
 
 Estimated rho and a misspecified error process require care.
 
-### 27. How should the first date enter?
+### 28. How should the first date enter?
 
 > **Previous**  Under stationary errors, a common weight rescales every column in the first row.  
 > **Next**  How do we tell a new predictor from a new way of fitting the equation?  
 
 For a stationary error with persistence 0.6, multiply the first row by \(\sqrt{1-0.6^2}=0.8\).
 
-The original row has outcome 10, input 4 and constant 1.
+The first row has outcome 10, input 4 and constant 1. Cochrane–Orcutt begins with the first pair of dates and leaves out the separate first row.
 
 What does Prais–Winsten keep that Cochrane–Orcutt drops?
 
@@ -540,7 +567,7 @@ What does Prais–Winsten keep that Cochrane–Orcutt drops?
 
 Prais–Winsten uses the transformed first row \((8,3.2,0.8)\). Cochrane–Orcutt starts at the second date. In a short series this choice can visibly affect estimates.
 
-### 28. Model or inference?
+### 29. Model or inference?
 
 > **Previous**  With persistence 0.6, the first row gets a weight of 0.8.  
 > **Next**  Which of the three changes can move the fitted slope?  
@@ -555,7 +582,7 @@ Compare three operations: add a predictor, retain OLS but change covariance, or 
 
 **Practice:** Compare adding a lagged regressor, changing OLS SEs to HAC, and fitting Prais–Winsten. Which can change coefficients?
 
-### 29. Model or inference?: explanation
+### 30. Model or inference?: explanation
 
 > **Previous**  We can compare each proposal by asking which part of the calculation it changes.  
 > **Next**  How does a one-time cost shock affect inflation in the simulation?  
@@ -566,7 +593,7 @@ Adding regressors changes the conditional-mean model and generally the OLS coeff
 
 Adding regressors changes the conditional mean model and may change the sample. HAC keeps the OLS coefficients for the same sample and specification. Prais–Winsten transforms the equation using a model for the errors. Justify that model because both coefficients and standard errors can change.
 
-### 30. Specify the known quarterly data-generating rule
+### 31. Specify the known quarterly data-generating rule
 
 > **Previous**  Adding a predictor or transforming the rows can change the coefficient.  
 > **Next**  How much of the shock remains four quarters later?  
@@ -581,11 +608,11 @@ Continue to quarter four. Sixty percent carries forward each quarter, leaving a 
 
 \(\pi_t=0.6\pi_{t-1}+0.8s_t+\varepsilon_t\)
 
-Hold the other external draws fixed and let inflation respond over time.
+Raise \(s_t\) by one unit once. Hold other shock draws fixed and allow inflation to adjust. The initial change is 0.8. Each quarter retains 60% of the previous change.
 
 Known intervention response: \(0.8(0.6)^h\)
 
-### 31. Trace one innovation through four quarters
+### 32. Trace one innovation through four quarters
 
 > **Previous**  The initial response is 0.8, and each quarter carries forward 60% of it.  
 > **Next**  When the horizon changes, which date moves?  
@@ -608,7 +635,7 @@ Gap | 0.8 | 0.48 | 0.288 | 0.1728 | 0.10368
 
 The gaps are \(0.48\), \(0.288\), \(0.1728\), and \(0.10368\). The final gap is \(0.6^4=0.1296\) of the initial response. These are known values in the simulation.
 
-### 32. Keep the shock date fixed
+### 33. Keep the shock date fixed
 
 > **Previous**  The simulation rule gives a four-quarter response of about 0.104.  
 > **Next**  How can we estimate a separate response for each future quarter?  
@@ -621,18 +648,18 @@ A horizon \(h\) counts periods ahead. Anchor the shock in quarter 1 of this year
 
 Compare the outcomes in quarter 1 at \(h=0\) and quarter 3 at \(h=2\) with that same shock.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=32&v=8323aaf610ab).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=33&v=6279c9e33e56).
 
 **Practice:** For a shock in quarter 1, which outcome belongs at horizon four?
 
 **Explanation:** Move ahead four quarters. The outcome is in quarter 1 of the following year. The shock stays in the original quarter.
 
-### 33. A local projection asks about a specified future outcome
+### 34. A local projection asks about a specified future outcome
 
 > **Previous**  Changing the horizon changes the outcome date while the shock stays at the starting date.  
 > **Next**  What does the coefficient four quarters ahead measure?  
 
-A local projection fits one regression for each horizon. Move the outcome date forward and keep the shock date fixed.
+At each horizon \(h\) fit a separate equation. The intercept is \(a_h\). Use today’s cost shock \(s_t\) and last quarter’s inflation as inputs. The remaining prediction gap is \(u^{(h)}_{t+h}\).
 
 A local projection estimates a response by fitting a separate regression for each horizon. Let us build two of them. Fix a starting quarter t. At horizon zero, regress that quarter's inflation on its shock and on inflation from the previous quarter. At horizon four, change the outcome to inflation four quarters later. Keep the shock and previous inflation tied to the same starting quarter.
 
@@ -644,12 +671,12 @@ In this simulation the shock is independent of the other innovations, so we can 
 
 The horizon \(h\) counts quarters ahead. The slope \(b_h\) measures the response to a one-unit shock today.
 
-### 34. The horizon coefficient has outcome-per-shock units
+### 35. The horizon coefficient has outcome-per-shock units
 
 > **Previous**  Each local projection moves the outcome date and keeps the shock date fixed.  
 > **Next**  Which shock dates can we use if we observe only 80 quarters?  
 
-Do not confuse a future value with a cumulative sum.
+At horizon 4 the simulation response is about 0.104 units of inflation. It refers to one quarter a year later. Adding responses from all five quarters would answer a different question.
 
 At horizon four, the coefficient concerns inflation four quarters after the shock. It is not the sum of responses over the first four quarters. A cumulative response requires a separately defined sum, with uncertainty reflecting covariance among the estimated responses.
 
@@ -659,7 +686,7 @@ At horizon four, the coefficient concerns inflation four quarters after the shoc
 
 Write the economic sentence before calculating: a one-unit shock is associated with a fitted difference in the outcome at a specified future date, conditional on the included information.
 
-### 35. Which rows disappear as the horizon grows?
+### 36. Which rows disappear as the horizon grows?
 
 > **Previous**  The horizon-four slope refers to one quarter’s inflation a year after the shock.  
 > **Next**  How closely does the fitted response path follow the simulation rule?  
@@ -674,7 +701,7 @@ Can the horizon-zero regression use more rows? How could we compare like with li
 
 The last usable shock is in quarter 76. Horizon zero can use all 80. Restrict all horizons to the same 76 shock dates to separate horizon changes from sample changes.
 
-### 36. Inspect the estimated path without forcing it to match the truth
+### 37. Inspect the estimated path without forcing it to match the truth
 
 > **Previous**  Quarter 76 is the last shock date with an outcome four quarters later.  
 > **Next**  How can the estimated response be negative when the true one is positive?  
@@ -685,12 +712,12 @@ The plotted points and SEs come from the Stata regressions at horizons zero thro
 
 This is not a reason to select a different random seed after seeing an inconvenient result. The simulation helps us learn that sampling uncertainty remains even with a correctly identified constructed shock. At longer horizons, fewer usable observations and greater unexplained variation can make the path less precise. Report that uncertainty instead of drawing a smooth curve that hides the actual estimates.
 
-### 37. Read the horizon-four output honestly
+### 38. Read the horizon-four output honestly
 
 > **Previous**  Each plotted estimate comes from its own regression and can miss the known path.  
 > **Next**  Why might errors from neighboring projections move together?  
 
-A negative sample estimate can coexist with a positive true response.
+F4.inflation selects inflation four quarters ahead. The option lag(8) uses up to eight quarters for covariance. Compare the sample slope with the known response of +0.104.
 
 The estimated horizon-four coefficient in this generated sample is -0.178, with HAC SE 0.101. The known population response is 0.8 times 0.6 to the fourth power, about 0.104. This particular point estimate is quite different from that truth.
 
@@ -712,7 +739,7 @@ F4.inflation | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
 ------------------------------------------------------------------------------
 ```
 
-### 38. Future-outcome errors can overlap across dates
+### 39. Future-outcome errors can overlap across dates
 
 > **Previous**  Sampling variation can put the estimate on the opposite side of zero.  
 > **Next**  Which shock enters both two-quarter forecast errors?  
@@ -733,7 +760,7 @@ Illustration: \(w_t=v_{t+1}+v_{t+2}\)
 
 \(w_{t+1}=v_{t+2}+v_{t+3}\): shared \(v_{t+2}\)
 
-### 39. Where do overlapping errors come from?
+### 40. Where do overlapping errors come from?
 
 > **Previous**  Forecasts made one quarter apart can be affected by the same future shock.  
 > **Next**  What changes when we want an interval for the entire response path?  
@@ -748,7 +775,7 @@ Which innovation can enter both forecast errors even with independent shocks?
 
 Both forecasts can include the innovation at \(t+2\). Account for the resulting dependence when estimating uncertainty. Other dynamics can add further dependence.
 
-### 40. Pointwise intervals do not cover an entire response path at the same rate
+### 41. Pointwise intervals do not cover an entire response path at the same rate
 
 > **Previous**  Both forecasts include the shock two quarters after the first forecast date.  
 > **Next**  What changes if we hold expectations fixed after a shock?  
@@ -764,9 +791,9 @@ A pointwise interval covers the response at one specified horizon with the state
 Nine independent coverage events
 \(0.95^9\approx0.63\)
 
-Nearby horizons share observations. Use a simultaneous band for the path and the covariance of the estimates for a sum.
+Actual horizons share observations. A simultaneous band aims to cover all the true responses together at the stated rate. For a sum, use the covariances across estimates.
 
-### 41. Controlling a mechanism can change the response being studied
+### 42. Controlling a mechanism can change the response being studied
 
 > **Previous**  Pointwise intervals alone do not give the same coverage for the whole path.  
 > **Next**  How does the timing of a control affect what it can explain?  
@@ -781,14 +808,14 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=41&v=8323aaf610ab). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=42&v=6279c9e33e56). Try an available control and trace which routes open or close.
 
-### 42. Initial information and post-shock information have different roles
+### 43. Initial information and post-shock information have different roles
 
 > **Previous**  Expectations can carry part of the effect and also respond to other news.  
 > **Next**  Which paths run through expectations after the shock?  
 
-Timing determines what a control can do.
+Compare a survey completed before a cost surprise with one completed afterward. Which could already reflect that surprise? Place both dates on the timeline.
 
 A variable known before the shock can help account for the state of the economy that predicts both measured shocks and future outcomes. A variable changed by the shock can instead be part of its transmission. The same variable name can play different roles depending on when it is measured.
 
@@ -798,7 +825,7 @@ A variable known before the shock can help account for the state of the economy 
 
 Write a time line for the shock, controls and outcome.
 
-### 43. DAG practice: expectations after a shock
+### 44. DAG practice: expectations after a shock
 
 > **Previous**  Information known before the shock can help describe the initial economy.  
 > **Next**  Why might controlling for expectations open a path through other news?  
@@ -807,13 +834,13 @@ Expectations respond to the shock and influence later inflation. Trace this mech
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=43&v=8323aaf610ab). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=44&v=6279c9e33e56). Try an available control and trace which routes open or close.
 
 [Practice Q13.10](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.10)
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-### 44. DAG practice: expectations after a shock: explanation
+### 45. DAG practice: expectations after a shock: explanation
 
 > **Previous**  The diagram traces how both the shock and other news can shape expectations.  
 > **Next**  How does a shock estimated from real data differ from a simulated one?  
@@ -826,12 +853,12 @@ The adjusted shock coefficient therefore does not automatically identify a direc
 
 Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news. The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
 
-### 45. Distinguish an estimated shock from a known innovation
+### 46. Distinguish an estimated shock from a known innovation
 
 > **Previous**  Holding expectations fixed can block one mechanism and introduce selection.  
 > **Next**  How do we decide what to revise in a time-series model?  
 
-An outside instrument is a separate variable meant to isolate variation in the shock that is unrelated to other causes of the outcome.
+A real shock may have to be estimated first. That creates uncertainty in the input itself. An outside instrument aims to isolate changes in the shock unrelated to other causes of future inflation.
 
 In the simulation, the independent shock is observed exactly because we generated it. In applied macroeconomics, a shock may instead be inferred from a first regression, a statistical decomposition or a separate source of economic variation. An inferred shock contains estimation uncertainty and may mix the intended innovation with other economic news.
 
@@ -841,7 +868,7 @@ Known simulated shock: observed by construction.
 
 Estimated empirical shock: identification and first-step uncertainty need separate arguments.
 
-### 46. Choose among the three changes using the application
+### 47. Choose among the three changes using the application
 
 > **Previous**  A measured shock needs evidence that it isolates the intended variation.  
 > **Next**  How does a one-time inflation shock differ from a permanent law change?  
@@ -852,11 +879,11 @@ For omitted predictable dynamics, reconsider the conditional-mean equation and i
 
 None automatically solves policy endogeneity or shock mismeasurement. Explain what changes in the coefficient target, sample and error assumptions. This gives a reader a reason to trust the method choice beyond a list of software options and keeps a technically correct calculation connected to its practical purpose.
 
-For omitted predictable dynamics, reconsider the conditional-mean equation and its timing assumptions.
+Revise the prediction equation for missing dynamics. Use HAC for justified inference with dependent errors. Consider Prais–Winsten if a first-order error model is credible. Each choice still requires a defensible policy or shock comparison.
 
 None automatically solves policy endogeneity or shock mismeasurement.
 
-### 47. Compare a known response with a noisy estimate
+### 48. Compare a known response with a noisy estimate
 
 > **Previous**  The choice depends on what the model misses and what we want to estimate.  
 > **Next**  What do the quarterly interval and the monthly law estimate each tell us?  
@@ -873,7 +900,7 @@ Use lab_12.do. Compare the known response at four quarters with its estimated in
 
 **Practice:** Monthly accidents under a permanent law. Reopen traffic.csv, declare the monthly date and add lagged log accidents to the original controls. With a four-month covariance window, compare the immediate and stable long-run log contrasts.
 
-### 48. Compare a known response with a noisy estimate: explanation
+### 49. Compare a known response with a noisy estimate: explanation
 
 > **Previous**  The cost shock occurs once, while the law stays in force over time.  
 > **Next**  What new comparisons become possible when we follow several units over time?  
@@ -892,7 +919,7 @@ Monthly accidents, permanent law. Here the lag coefficient is \(0.332658\) and t
 
 Stable-model long-run log contrast \(0.097719\), approximate SE \(0.019357\).
 
-### 49. From time-series methods to repeated units and instruments
+### 50. From time-series methods to repeated units and instruments
 
 > **Previous**  The quarterly interval misses the truth, while the law contrast assumes stability.  
 > **Week 14**  What do tax changes within a state tell us about traffic deaths?  
@@ -909,12 +936,12 @@ Repeated observations can help account for stable differences between states. An
 
 Further examples, practice and technical derivations for study after class.
 
-### 50. HAC estimates covariance of regressor-error scores across dates
+### 51. HAC estimates covariance of regressor-error scores across dates
 
 > **In class**  Repeated observations let us separate stable unit differences from changes.  
 > **Next**  What happens if the accident study uses eight months instead of four?  
 
-Autocorrelation of errors and covariance of the coefficient estimates are connected by the regressors.
+Optional matrix form. Let \(x_t\) list the inputs including a constant and \(u_t\) be the error. Assume a stationary series, zero mean products, invertible \(Q\) and the averaging and normal limits from Week 11.
 
 For a time-series regression, define the regressor-error product vector s t as the regressor vector x t multiplied by the model error u t. The long-run covariance sums covariance of these vectors across all date separations, when that sum and the required limit approximation are well defined. With Q equal to the limiting regressor second moment, the coefficient covariance is approximately Q inverse times this long-run covariance times Q inverse, divided by T.
 
@@ -928,12 +955,12 @@ Approximate coefficient covariance: \(Q^{-1}SQ^{-1}/T\).
 
 Newey–West estimates a weighted, truncated version using fitted residuals.
 
-### 51. Choose an uncertainty statement for repeated months
+### 52. Choose an uncertainty statement for repeated months
 
 > **Previous**  The covariance formula uses products of regressors and errors at different dates.  
 > **Next**  How much does widening the window change the law coefficient’s standard error?  
 
-Predict which column of the regression table will change across the three fits.
+Run lab_11.do. Keep the equation and dates fixed for conventional, robust and Newey–West fits. Bandwidth here means the largest time gap used for covariance. Which column should change?
 
 Run lab_11.do. Confirm that conventional, robust and Newey–West fits retain the same law coefficient. Compare their SEs and approximate intervals. Explain why a smaller robust SE is possible, why four lags means four months here, and what none of these uncertainty options can establish about law adoption.
 
@@ -943,7 +970,7 @@ Change the Newey–West bandwidth from four to eight months without changing the
 
 **Practice:** Change the Newey–West bandwidth from four to eight months without changing the conditional-mean model or observations. Verify the identical coefficient and compare the SEs. Keep your commands, log, output and interpretation.
 
-### 52. Choose an uncertainty statement for repeated months: explanation
+### 53. Choose an uncertainty statement for repeated months: explanation
 
 > **Previous**  Keeping the same equation and dates isolates the change in the covariance window.  
 > **Next**  What problem does each of the three methods address?  
@@ -962,7 +989,7 @@ HAC SE, four versus eight months: \(0.018898\) versus \(0.021580\).
 
 The bandwidth changes estimated uncertainty, not the conditional-mean regressors.
 
-### 53. Exit check: connect the model, estimate and SE
+### 54. Exit check: connect the model, estimate and SE
 
 > **Previous**  The standard error rises from about 0.0189 to 0.0216 in this sample.  
 > **Next**  Which part of the accident regression does Newey–West preserve?  
@@ -985,7 +1012,7 @@ A policy effect still needs an assignment argument.
 
 **Explanation:** Adding a lag changes the mean equation and may change the sample and coefficients. Newey–West keeps OLS coefficients on the same equation and sample, while changing their estimated covariance. lag(4) here reaches four months. Prais–Winsten uses an AR(1) error model to transform the fit and may change coefficients and SEs. None of these changes, by itself, creates an exogenous policy comparison.
 
-### 54. Recall what HAC preserves
+### 55. Recall what HAC preserves
 
 > **Previous**  None of the three methods alone establishes why a law took effect.  
 > **Next**  Which outcome belongs in a projection four quarters ahead?  
@@ -1000,7 +1027,11 @@ Newey–West retains the OLS coefficient on the same equation and sample while c
 
 Before comparing the results, say which concern motivates each operation.
 
-### 55. A horizon
+**Practice:** A colleague gets a different slope after using Newey–West. What two things should you check first?
+
+**Explanation:** Compare the regression inputs and the dates actually used. On the same rows and equation, changing the covariance calculation preserves the least squares slope.
+
+### 56. A horizon
 
 > **Previous**  On the same data, Newey–West retains the least squares coefficients.  
 > **Next**  What would make that four-quarter comparison causal?  
@@ -1015,7 +1046,7 @@ Keep the shock date fixed and move the outcome date forward by h observation per
 
 **Practice:** In quarterly local projections \(Y_{t+h}=a_h+b_h\,shock_t+\text{controls}+u_{t+h}\), what does \(b_4\) describe?
 
-### 56. A horizon: explanation
+### 57. A horizon: explanation
 
 > **Previous**  The horizon counts quarters forward from the date of the shock.  
 > **Next**  How many years does the simulation’s eight-lag window span?  
@@ -1026,7 +1057,7 @@ It describes the outcome association or response four quarters, one year, after 
 
 It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls. The regression form alone does not provide it.
 
-### 57. A HAC lag has calendar meaning
+### 58. A HAC lag has calendar meaning
 
 > **Previous**  A causal response requires a credible shock measure and appropriate controls.  
 > **Next**  Does a smaller shock coefficient prove that expectations carry the effect?  
@@ -1041,7 +1072,7 @@ The simulation uses quarterly data and Newey–West lag eight, allowing contribu
 
 The appropriate window depends on the dependence structure and the asymptotic justification, and a finite-sample analysis should inspect plausible choices.
 
-### 58. Mediation is not proven
+### 59. Mediation is not proven
 
 > **Previous**  Eight quarterly lags allow for dependence up to two years apart.  
 > **Next**  What else could account for the change in the shock coefficient?  
@@ -1056,7 +1087,7 @@ Trace the mediated route and the route through other news. A coefficient differe
 
 **Practice:** A shock coefficient becomes smaller after adding current expectations. Does this prove that expectations mediate the causal effect?
 
-### 59. Mediation is not proven: explanation
+### 60. Mediation is not proven: explanation
 
 > **Previous**  The observed change in the coefficient calls for an explanation of the pathway.  
 > **Week 14**  What do tax changes within a state tell us about traffic deaths?  
@@ -1069,7 +1100,7 @@ No. It is consistent with a mediation story but may reflect confounding, post-tr
 
 ## Worked example · Does the policy conclusion survive?
 
-**Class slide 12**  Use a new monthly policy estimate to isolate the effect of changing the standard error.
+**Class slide 13**  Use a new monthly policy estimate to isolate the effect of changing the standard error.
 
 A monthly regression estimates a policy coefficient of 0.4. For the same regression the usual standard error is 0.15. A Newey–West standard error allowing for dependence is 0.25.
 
@@ -1077,6 +1108,6 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=8323aaf610ab&study=a8d9f2549e7f#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=7&v=6279c9e33e56&study=83c4faec88bf#example)
 
 **Next**  What stays the same across all three accident regressions?
