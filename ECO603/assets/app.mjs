@@ -1,3 +1,4 @@
+import {mountLine} from './earnings.mjs?v=bd6b528e7bb2';
 import {mountFoundation} from './foundations.mjs?v=88b4cd338b30';
 import {mountVisualSteps} from './visual-steps.mjs?v=5e3db9ccd7b2';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
@@ -251,7 +252,8 @@ function showVisual(){
  else if(!graphKinds.has(s.kind))visual.innerHTML='';
  else buildGraph(s,visual);
  foundationLab=null;
- if(s.foundation){
+ if(s.lineLab)foundationLab=mountLine(visual,s,stopReading,fitSlide);
+ else if(s.foundation){
   if(s.choices)foundationLab=mountFoundation($('#slide-exercise .exercise p').parentElement.insertBefore(document.createElement('div'),$('#slide-exercise details')),s,stopReading,fitSlide);
   else foundationLab=mountFoundation(visual,s,stopReading,fitSlide);
  }
@@ -353,6 +355,7 @@ function focusParagraph(i,scroll=true){
   const lines=[...document.querySelectorAll('#slide-body .concept-line')],words=new Set(buttons[paragraph].textContent.toLowerCase().match(/[a-z]{4,}/g)||[]);
   let target=$('#visual .graph-stage')||$('#visual .stata')||$('#lead:not([hidden])')||$('#slide-title'),best=voiceMode()?1:0;
   for(const line of lines){const score=(line.textContent.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>words.has(w)&&!['that','this','with','from','when','have','than','which','their'].includes(w)).length;if(score>best){target=line;best=score;}}
+  if(current().point_anchors?.length&&paragraph===0)target=$('#lead:not([hidden])')||$('#slide-title');
   target?.classList.add('point-current');
  }
  if(scroll&&following){const b=buttons[paragraph].getBoundingClientRect(),c=$('#script').getBoundingClientRect();if(b.top<c.top+8||b.bottom>c.bottom-8)$('#script').scrollTo({top:$('#script').scrollTop+b.top-c.top-10,behavior:'auto'});}
@@ -503,7 +506,13 @@ function fitSlide(){
  if(!mobile)document.querySelector('.workspace').style.setProperty('--room',available+'px');
  // Use horizontal room before shrinking text. Allow local scrolling on long tasks.
  const floor=current().kind==='output' ? .86 : dagExplorer ? .85 : current().board ? .74 : .79;
- const fit=mobile?1:Math.max(floor,Math.min(1,available/Math.max(1,slide.scrollHeight)));
+ let fit=mobile?1:Math.max(floor,Math.min(1,available/Math.max(1,slide.scrollHeight)));
+ // The graph grows as the text column narrows. Reserve the control bar
+ // before calculating the two-column size, including the open script view.
+ if(current().lineLab&&innerWidth>=1090){
+  const scriptOpen=!document.body.classList.contains('focus');
+  fit=Math.min(fit,Math.max(.745,available/(scriptOpen?508:544)));
+ }
  slide.style.width=(view.clientWidth-7)/fit+'px';
  slide.style.zoom=String(fit*z);
  view.classList.toggle('slide-zoomed',z>1);view.dataset.fitScale=String(fit);

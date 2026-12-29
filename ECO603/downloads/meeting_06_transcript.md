@@ -35,17 +35,21 @@ The number of workers per draw determines the sample size. More repeated draws r
 > **Previous**  More runs show how the estimate varies at a given sample size.  
 > **Next**  How does being right on average differ from getting close in large samples?  
 
-Let \(X\) stand for schooling and \(Y\) for earnings in a simulation. Ability \(A\) affects both. \(V\) and \(U\) add independent variation.
+In this simulation we set the effect of schooling \(X\) on earnings \(Y\). Can the regression recover it?
 
-Let ability and a second noise term be independent standard-normal variables. Define X as ability plus that noise. Define Y as one plus X plus ability plus an independent outcome error. A standard-normal variable has mean zero and variance one. The normal shape is a convenient teaching choice, not a claim about real ability.
+Imagine we could set the rules for how schooling and earnings are generated. Ability affects both. Another influence changes schooling alone, and a third changes earnings alone. The letters A, V and U stand for those three influences. We draw them independently from a bell shaped distribution with mean zero and variance one. In this example, one extra unit of schooling raises earnings by one unit if we keep ability and the other influences fixed. We know the answer because we built the example. What will a regression that leaves ability out find?
 
-Ability affects Y directly and is related to X. The constructed model therefore gives a clear omitted-variable problem. Because we choose the population, we can compare estimates with its known coefficients. In real research we do not have that advantage, which is why simulations support understanding rather than prove a real design valid.
+Ability \(A\) and a separate influence \(V\) determine schooling. \(X=A+V\).
 
-\(X=A+V\)
+Earnings also depend on ability and a new shock \(U\). We set \(Y=1+X+A+U\).
 
-\(Y=1+X+A+U\)
+We draw \(A,V,U\) independently from standard normal distributions, each with mean zero and variance one.
 
-\(A,V,U\) independent, with mean zero and variance one
+Raise schooling by one unit, keeping the other inputs fixed. Earnings rise by one. That is the target slope.
+
+**Practice:** Why might workers with more schooling earn more even beyond that one-unit change?
+
+**Explanation:** In this example higher ability raises both schooling and earnings. A simple slope can pick up both paths.
 
 ### 04. Unbiasedness and consistency ask different questions
 
@@ -111,7 +115,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=ec6251a7b087). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=8323aaf610ab). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 08. Can a biased rule converge to the target?
 
@@ -218,15 +222,15 @@ What is the limit of the fitted slope?
 > **Previous**  We can take the ratio when the input has positive, finite variance.  
 > **Next**  What if more variation in schooling comes from sources unrelated to ability?  
 
-The short slope tends to one and a half.
+We set the effect to 1. Why does the regression that leaves out ability approach 1.5 as the sample grows?
 
 The variance of X is two because it adds two independent variance-one components. Its covariance with ability is one. The auxiliary slope of ability on X is therefore one half. Since the direct ability coefficient in Y is one, omitted-variable bias contributes one half to the direct X coefficient of one.
 
 The resulting short slope has probability limit 1.5. This prediction follows from the model before we inspect any simulated histogram. The controlled regression targets one under its stated assumptions. The exercise demonstrates why a known data-generating rule is valuable: we can distinguish a method's target from the random deviations around it.
 
-\(\delta_1=\dfrac{\operatorname{Cov}(X,A)}{\operatorname{Var}(X)}=\dfrac12\)
+\(\delta_1=\dfrac{\operatorname{Cov}(X,A)}{\operatorname{Var}(X)}=\dfrac12\) The slope of ability on schooling is one half.
 
-\(\operatorname{plim}\widehat b_{\mathrm{short}}=1+\dfrac12=1.5\)
+\(\operatorname{plim}\widehat b_{\mathrm{short}}=1+\dfrac12=1.5\) The probability limit, written \(\operatorname{plim}\), is the value the estimate approaches in probability. The extra 0.5 comes from ability.
 
 ### 15. Which component changes the limit?
 
@@ -256,7 +260,7 @@ Start with the orange bars for samples of one hundred. Now increase the sample s
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same center. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labor-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=ec6251a7b087). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=8323aaf610ab). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
 
 ### 17. More data, wrong limit
 
@@ -402,7 +406,7 @@ The probability limits are 8 and \(-8\). Both shrink toward zero. This is attenu
 > **Previous**  In this simple model, either slope shrinks toward zero.  
 > **Next**  Why multiply a centered average by the square root of sample size?  
 
-The activity scales the centered share to a standard deviation (SD) of 0.5. The animation divides again by 0.5 to get SD 1. \(N(0,\Omega)\) has mean zero and variance \(\Omega\).
+If we quadruple the number of independent fair coin tosses from 100 to 400, the standard deviation of the share of heads halves, from 0.05 to 0.025. How can we compare the shapes?
 
 Take independent zero-or-one draws with a one-half chance of one. Their sample average has mean one half. Its standard deviation is 0.05 with a hundred draws and 0.025 with four hundred. The average stays centered at one half and its spread shrinks.
 
@@ -412,11 +416,11 @@ For the graph, subtract one half from each sample average. Divide that differenc
 
 The second formula shows the analogous result for a coefficient under suitable sampling and regression assumptions. Beta hat minus beta is its estimation error. The arrow marked d means probabilities of falling below fixed cutoffs approach those of the normal limit. Omega is the variance in that limiting distribution. We still need an argument that the estimator centers on the coefficient we want.
 
-Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=0.5/\sqrt n\)
+Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=0.5/\sqrt n\) Multiply the centered share by \(\sqrt n\) to get standard deviation 0.5, then divide by 0.5 to reach 1.
 
-Coefficient analog: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
+Coefficient analog: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\) The arrow describes a limiting distribution. The normal curve has mean zero and variance \(\Omega\) under the stated conditions.
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=25&v=ec6251a7b087). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=25&v=8323aaf610ab). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
 
 ### 26. Why multiply by the square root of sample size?
 
@@ -468,7 +472,7 @@ Then \(\operatorname{Var}(g_i)=V\sigma^2\). The limiting normal distribution has
 > **Previous**  With constant error variance, wider input variation improves precision.  
 > **Next**  Does doubling the sample halve the standard error?  
 
-Return to the simple regression of score on staffing. Substitute the population equation into the Week 2 slope formula.
+Why does the staffing slope become more precise at the square-root rate? Use the Week 2 slope for score \(Y\) on staffing \(X\) and separate variation in staffing from random errors.
 
 Return to districts. Here X is the staffing ratio, and we fit a simple regression with an intercept. Look at the denominator of the slope formula. It is the sample average of squared staffing deviations. With independent observations from one population and finite variance, it approaches Q, the population variance of staffing. We need Q to be positive because the slope needs some staffing variation.
 
@@ -550,7 +554,7 @@ Under the joint hypothesis, suppose the two estimates divided by their standard 
 
 The sum of their squares then has an approximate chi-squared distribution with two degrees of freedom, one per independent direction.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=33&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=33&v=8323aaf610ab).
 
 **Practice:** The standardized estimates are 2 and −2. What is the sum of their squares?
 
@@ -770,6 +774,6 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  What if more variation in schooling comes from sources unrelated to ability?

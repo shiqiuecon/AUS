@@ -318,7 +318,7 @@ Consistency \(Y=Y(D)\) gives \(E[Y(1)\mid D=1,C]=E[Y\mid D=1,C]\).
 
 Average the gaps  \(\mathrm{ATE}=E_C[E(Y\mid D=1,C)-E(Y\mid D=0,C)]\).
 
-[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=16&v=ec6251a7b087). Which districts count more in the average?
+[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=16&v=8323aaf610ab). Which districts count more in the average?
 
 ### 17. Which group gains more on average?
 
@@ -395,7 +395,7 @@ Each node stands for a variable, such as the number of teachers hired or minutes
 
 An arrow proposes a direct causal link in this model. Its length and direction tell us neither the size nor the sign of the effect.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=21&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=21&v=8323aaf610ab).
 
 **Practice:** Draw the first arrow. Would smaller classes prove it belongs there?
 
@@ -416,7 +416,7 @@ A parent points to a child. Attention is a parent of the score.
 
 An ancestor can reach a descendant by one or more forward steps. Hiring reaches the score through attention.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=22&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=22&v=8323aaf610ab).
 
 **Practice:** Select a node. Is hiring a parent of the score here?
 
@@ -437,7 +437,7 @@ A directed acyclic graph (DAG) has arrows and no directed cycles.
 
 Use separate nodes for hiring before the test and hiring after the test.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=23&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=23&v=8323aaf610ab).
 
 **Practice:** Try both return arrows. Which one respects the calendar?
 
@@ -456,7 +456,7 @@ Assume these are the only two ways the grant works.
 
 Start with the grant. Draw one arrow for each direct link.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=8323aaf610ab).
 
 **Practice:** Draw the graph, then explain why there is no separate grant-to-score arrow.
 
@@ -479,7 +479,7 @@ Acyclic means no directed loop. A path is open if it can transmit association. A
 
 Assume no hidden common causes beyond those drawn. A missing arrow rules out a direct link in this model.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 ### 26. Trace a path in either direction
 
@@ -494,7 +494,7 @@ A path links distinct nodes. You may trace a link in either direction when looki
 
 In a fork, two arrows leave a common cause. Walking backward along one arrow never reverses its causal meaning.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=26&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=26&v=8323aaf610ab).
 
 **Practice:** Trace the path from hiring through prior support to scores. Is it directed from hiring to scores?
 
@@ -513,7 +513,7 @@ All four low-support districts score 60. All four high-support districts score 8
 
 Conditioning here means comparing districts at the same support level. It changes the comparison and leaves the arrows intact.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=27&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=27&v=8323aaf610ab).
 
 **Practice:** Calculate each hiring group’s average. Repeat within each support level.
 
@@ -536,7 +536,7 @@ Staffing affects scores
 Prior support affects both
 \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 29. Draw the story before naming the path
 
@@ -568,7 +568,7 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 31. Keep the mechanism in the comparison
 
@@ -583,7 +583,7 @@ Hiring adds 2 minutes of attention per pupil. Each minute adds 3 points. Assume 
 
 The total effect allows attention to change. Fixing attention blocks this chain.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=8323aaf610ab).
 
 **Practice:** Predict the score gain, then hold attention fixed. Is this the same reason the gap fell in the fork?
 
@@ -604,7 +604,7 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=32&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=32&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 33. What does holding tutoring fixed remove?
 
@@ -659,7 +659,7 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 36. Can admission create an association?
 
@@ -701,7 +701,7 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=37&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=37&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 38. Select an award or select its record
 
@@ -716,7 +716,7 @@ Each pair of preparation and need values occurs once. Either trait qualifies the
 
 A collider has two incoming arrowheads on this path. Conditioning on the collider or its descendant opens this path.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=38&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=38&v=8323aaf610ab).
 
 **Practice:** Compute the share with need among applicants without and with strong preparation, first for all four, then for recorded applicants.
 
@@ -735,7 +735,7 @@ Interior nodes lie between the endpoints. At a collider, both path arrows point 
 
 At any other interior node, conditioning blocks the path. One block anywhere is enough.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=39&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=39&v=8323aaf610ab).
 
 **Practice:** Select admission. Then hold grades fixed. Finally, try holding only need fixed.
 
@@ -754,7 +754,7 @@ Trace every path between tutoring and scores. One open path permits an associati
 
 When all paths are blocked, the endpoints are d-separated. The model implies conditional independence. Within each control group, knowing tutoring tells us nothing more about the distribution of scores.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=40&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=40&v=8323aaf610ab).
 
 **Practice:** Add the grades-to-score arrow. Which control blocks both routes, even among admitted students?
 
@@ -775,7 +775,7 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=41&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=41&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 42. Why the observed groups might differ
 
@@ -811,7 +811,7 @@ Keep the attendance path open. We also need tutoring variation within groups.
 
 An estimator is a calculation rule. Unbiased means it gives the target on average across repeated samples.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=43&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=43&v=8323aaf610ab).
 
 **Practice:** Try grades, admission and attendance, alone and together. Why does a valid graph alone fail to guarantee an unbiased estimate?
 
@@ -830,7 +830,7 @@ Treat training as enrollment. Assume only the direct links stated above.
 
 Target the total effect of enrollment on later pay. Compare a complete dataset with a file containing only respondents.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=44&v=ec6251a7b087).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=44&v=8323aaf610ab).
 
 **Practice:** Draw all six links. Choose controls with full data. Try the same plan for respondents alone.
 
@@ -853,7 +853,7 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=45&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=45&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 46. Which path survives control for arrest?
 
@@ -887,7 +887,7 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=47&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=47&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 48. DAG practice: conviction and arrest
 
@@ -900,7 +900,7 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=48&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=48&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 [Practice Q01.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=1&q=01.3)
 
@@ -1009,7 +1009,7 @@ Use these checks to propose a local study. Specify which schools we would study,
 ### 55. Write the ministry’s first paragraph
 
 > **Previous**  Local staffing rules and student needs can affect how well results travel.  
-> **Week 2**  How can a line summarize the link between staffing and scores?  
+> **Week 2**  How can we summarize earnings for workers with the same schooling?  
 
 Use the district file you just checked. The ministry wants to know whether it should pay for more teachers.
 
@@ -1043,7 +1043,7 @@ Pick a prior factor, such as family resources, that could affect both staffing a
 ### 57. What would convince you next?
 
 > **Previous**  A test of the slope leaves possible common causes unresolved.  
-> **Week 2**  How can a line summarize the link between staffing and scores?  
+> **Week 2**  How can we summarize earnings for workers with the same schooling?  
 
 Choose new data or a new comparison to address a specific concern.
 
@@ -1067,6 +1067,6 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  If more attention explains the entire gain, what does fixing attention remove?

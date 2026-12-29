@@ -54,17 +54,17 @@ Dividing by a negative number reverses the sign. The threshold is \(b\le-2\). Te
 > **Previous**  A four-point gain requires a slope of −2 or below in this comparison.  
 > **Next**  How can a negative slope estimate produce a positive test statistic?  
 
-First test a simpler claim. The null \(H_0\) says the population slope is zero. The alternative \(H_1\) allows a departure in either direction.
+Would a slope this far from zero be unusual if the true staffing slope were zero? Allow a departure in either direction.
 
 A null hypothesis is a precise claim about the population. Here it says the staffing slope is zero. The alternative says it differs from zero, either above or below. To measure the distance from the null, subtract zero from the estimate and divide by its standard error. The result is the t statistic. With a slope near minus 1.101 and a standard error near 0.433, the statistic is about minus 2.54.
 
 Imagine repeating the study under the null and the assumptions that justify the test. For this two-sided test, the p-value is the reference probability of a statistic at least 2.54 units away from zero in either direction. We use it to judge how unusual the data would be under that claim. The calculation assumes the null in order to measure that probability.
 
-\(H_0:\beta_1=0\), \(H_1:\beta_1\ne0\)
+The null \(H_0\) says \(\beta_1=0\). The alternative \(H_1\) says \(\beta_1\ne0\).
 
-\(t=(\widehat\beta_1-\beta_{1,0})/SE(\widehat\beta_1)\)
+Measure the distance in standard errors. \(t=\dfrac{\widehat\beta_1-0}{SE(\widehat\beta_1)}\approx\dfrac{-1.101}{0.433}\approx-2.54\).
 
-p-value: a tail probability under the null and reference assumptions.
+The two-sided p-value is the probability, under the null and reference assumptions, of a statistic at least this far from zero in either direction.
 
 ### 05. Which result would count against the claim?
 
@@ -118,7 +118,7 @@ With a full set of independent columns, the residual variance estimate adds unce
 > **Previous**  Estimating the variance leads to a Student t reference in the normal model.  
 > **Next**  Can a statistic of 2 lead to different decisions under different references?  
 
-The proposed value \(b_j^0\) is the value under the null. The symbol \(\sim\) means “has the distribution”.
+If the null value \(b_j^0\) is right, how far might the estimate wander just by chance? The symbol \(\sim\) means “has the distribution.”
 
 Hold the observed regressors fixed. Assume the errors are independent and normally distributed with mean zero and a common variance. Assume the fit determines the coefficients uniquely. Under the null, subtract the proposed value from the estimate and divide by its conventional standard error. Because we estimate the error variance, we use a Student t distribution. Its degrees of freedom equal the number of observations minus the number of fitted coefficients, including the intercept.
 
@@ -126,7 +126,7 @@ A critical value is a cutoff for that reference distribution. For a two-sided fi
 
 Under the classical normal-error model and \(H_0:\beta_j=b_j^0\), \(T=(\widehat\beta_j-b_j^0)/SE_j\sim t_{n-p}\).
 
-Choose \(c\) from \(P(|t_{n-p}|>c)=0.05\).
+Choose \(c\) from \(P(|t_{n-p}|>c)=0.05\). This leaves 2.5% in each tail.
 
 Interval: \(\widehat\beta_j\pm cSE_j\).
 
@@ -277,7 +277,7 @@ The right tail supports the original alternative. Switching after seeing the sig
 > **Previous**  Switching tails after seeing the sign gives us another chance to reject.  
 > **Next**  How should we judge whether a statistically significant gain matters?  
 
-Test a slope of \(-1\) with the robust standard error. For one restriction, \(F=t^2\). Stata reports 1 restriction and 417 residual degrees of freedom.
+The estimate is near \(-1.1\). Is it distinguishable from \(-1\)? Use the robust standard error. For this single restriction \(F=t^2\) with 1 and 417 degrees of freedom.
 
 Suppose a one-point change in score per additional student per teacher is a useful policy benchmark. Now test a slope of minus one. The estimate is much closer to minus one than it is to zero.
 
@@ -337,7 +337,7 @@ Multiplication by \(-2\) reverses the sign of an estimation error and doubles it
 
 An interaction lets the slope differ by group. A contrast may then involve several coefficients.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=20&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=20&v=8323aaf610ab).
 
 **Practice:** If the slope’s standard error is 0.5 points per student per teacher, what is the standard error of the gain?
 
@@ -506,7 +506,7 @@ Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=29&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=29&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -711,7 +711,7 @@ With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=40&v=ec6251a7b087). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=40&v=8323aaf610ab). Which gains would cover the cost?
 
 [Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
 
@@ -766,7 +766,7 @@ Test a gain of one point
 
 Normal approximation  \(2.202592\pm1.96(0.865694)\). Compare at full precision before rounding.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=43&v=ec6251a7b087). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=43&v=8323aaf610ab). Which gains would cover the cost?
 
 ### 44. From finite-sample inference to large-sample reasoning
 
@@ -821,6 +821,6 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  Can an interval exclude zero and still include gains below a policy target?

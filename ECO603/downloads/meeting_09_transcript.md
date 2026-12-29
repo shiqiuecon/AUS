@@ -105,7 +105,7 @@ Trace the route from the current unexpected cause to current accidents and then 
 
 Policy at the next date can respond to an unexpected outcome now.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=7&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=7&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 ### 08. Draw police and crime in calendar order
 
@@ -135,7 +135,7 @@ Patrols are fixed at the start of month \(t\). Unexpected accidents occur later 
 
 The city responds with more patrols in month \(t+1\). Later controls can reveal something about the earlier error.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=9&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=9&v=8323aaf610ab).
 
 **Practice:** Which variable can reveal the current surprise because of the policy response?
 
@@ -146,7 +146,7 @@ The city responds with more patrols in month \(t+1\). Later controls can reveal 
 > **Previous**  Feedback can undermine assumptions about the whole regressor history even when decisions precede current surprises.  
 > **Next**  What information do strict and sequential exogeneity each use?  
 
-Current means the variables included for the same date.
+At month \(t\), compare months with the same observed law status, unemployment and calendar controls. Do the remaining accident shocks average zero within those comparisons?
 
 A regressor vector is simply the ordered list of regressors in one observation. At date t, it includes the law indicators, unemployment, weekend composition and calendar controls in our model. Contemporaneous means at the same date. The contemporaneous zero conditional-mean assumption says that the average current error is zero at each value of that current regressor list.
 
@@ -154,14 +154,14 @@ This is a statement about the error's mean, not full independence of every varia
 
 \(x_t\): the ordered list of regressors at date \(t\)
 
-Contemporaneous condition: \(E(u_t\mid x_t)=0\)
+Contemporaneous condition: \(E(u_t\mid x_t)=0\) The condition uses the inputs in this month’s equation.
 
 ### 11. Strict and sequential exogeneity condition on different information
 
 > **Previous**  The current condition uses the inputs in this month’s regression row.  
 > **Next**  What could a future police budget reveal about current crime?  
 
-Future regressors make strict exogeneity demanding.
+Suppose an unexpectedly bad month leads to a new law next month. Then tomorrow’s policy can tell us something about today’s error. Which assumption is at risk?
 
 Read the two lists after the conditioning bar. Lowercase x at a date is the list of included regressors then. Capital T is the last date. Strict exogeneity asks the average error at date t to be zero even when we know every regressor value through T, including future choices.
 
@@ -169,9 +169,9 @@ In the feedback example, unusually high accidents today may prompt a policy chan
 
 The shorter restriction still needs a reason. Did the policy decision use information about today's unobserved accident shock? Does the model include the relevant history? State which list you condition on and why a mean of zero is plausible for that list.
 
-Strict: \(E(u_t\mid x_1,\ldots,x_T)=0\)
+Strict: \(E(u_t\mid x_1,\ldots,x_T)=0\) Strict exogeneity also conditions on future inputs.
 
-Sequential: \(E(u_t\mid x_1,\ldots,x_t)=0\)
+Sequential: \(E(u_t\mid x_1,\ldots,x_t)=0\) Sequential exogeneity uses only past and current inputs.
 
 ### 12. Which conditioning set includes the police response?
 
@@ -305,15 +305,15 @@ A distributed-lag model includes current and earlier values of an explanatory va
 > **Previous**  A model with several lags lets the fitted response unfold over time.  
 > **Next**  How would we build April’s row from four months of unemployment data?  
 
-They are different operations on ordered observations.
+Unemployment rose from 6% in March to 7% in April. In April, which number describes where we were and which describes how far we moved?
 
 Suppose unemployment was six percent in March and seven percent in April. From April, a lag of one month gives March's value, six percent. The first difference is the April value minus the March value, one percentage point. A lag reads an earlier observation. A difference calculates a change.
 
 A horizon counts how far ahead we look from the starting date. From April, horizon one is May in monthly data. In quarterly data it would be one quarter ahead. Declare the date index in Stata so that the lag and difference operators follow calendar dates, including gaps in the observations.
 
-\(LX_t=X_{t-1}\)
+\(LX_t=X_{t-1}\) The one-month lag is the March level, 6%.
 
-\(\Delta X_t=X_t-X_{t-1}\)
+\(\Delta X_t=X_t-X_{t-1}\) The first difference is the April level minus the March level, +1 percentage point.
 
 ### 22. Build one dated row by hand
 
@@ -347,7 +347,7 @@ The April row is \((7,8,6)\) and the difference is \(7-8=-1\) percentage point. 
 > **Previous**  With two lags, only March and April have enough history in this sample.  
 > **Next**  How does the example policy rule combine three inflation readings?  
 
-Here \(a\) is the intercept. The subscript in \(\beta_0\) counts zero months of delay, so it is the current slope.
+If unemployment \(X\) rises from 7% to 8%, can log accidents \(Y\) change now and again later? The intercept is \(a\). Each slope subscript counts months of delay.
 
 Let Y be log accidents and X be the unemployment rate, recorded in percentage points. A change from seven to eight percent is one unit of X. A two-lag model includes current X, its previous-month value and its value two months earlier, together with the stated trend and seasonal controls.
 
@@ -355,7 +355,7 @@ Our notation changes here. The intercept is a. The subscripts on the slopes now 
 
 The lag coefficients describe additional dated associations. A causal response interpretation requires that the sequence of X variation and error conditions support it. A lagged regressor is not automatically exogenous because its date is earlier. Omitted persistent conditions can connect it with the current error.
 
-\(Y_t=a+\beta_0X_t+\beta_1X_{t-1}+\beta_2X_{t-2}+\text{controls}+u_t\)
+\(Y_t=a+\beta_0X_t+\beta_1X_{t-1}+\beta_2X_{t-2}+\text{controls}+u_t\) For a one-month increase, \(\beta_0\) is the immediate fitted response and \(\beta_1\) is the next month’s response, holding the other inputs fixed.
 
 ### 24. Read the terms of a policy-rate equation
 
@@ -523,7 +523,7 @@ Look at the unemployment terms. We use this month and the previous two months to
 
 Now find lag four at the end. That option sets the window for calculating uncertainty. It adds no predictors. Changing this window alone keeps the fitted coefficients and dates fixed.
 
-[Try windows on a separate law model](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=33&v=ec6251a7b087). Switch from 106 months with unemployment lags to a static law equation on 108 months. Label the equation first.
+[Try windows on a separate law model](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=33&v=8323aaf610ab). Switch from 106 months with unemployment lags to a static law equation on 108 months. Label the equation first.
 
 ```text
 . newey logacc unem L(1/2).unem trend i.month, lag(4)
@@ -709,7 +709,7 @@ For the accident application, describe dated unemployment associations rather th
 
 Trace the arrows from the earliest input to the outcome. There is a direct path and there are paths through later inputs. Holding the later inputs fixed blocks those indirect paths. An unexpected change in the first input is called an innovation. If it changes later inputs too, trace those changes as well. The direct coefficient alone then misses part of the response.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=43&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=43&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 44. DAG practice: dated policy feedback
 
@@ -720,7 +720,7 @@ Return to the accident timeline. Draw the route from this month’s surprise to 
 
 Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=44&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=44&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Current unexpected accident causes can affect current accidents and hence next month’s policy. Trace that dated route. Why can it challenge strict exogeneity without requiring a future policy to cause an earlier accident?
 
@@ -750,7 +750,7 @@ Would a change in the earlier input also change the later inputs?
 
 An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=46&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&mode=class&page=46&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 **Practice:** An earlier input influences the outcome directly and by changing later input values. Which routes remain if the later inputs are held fixed? Why can the response to a naturally propagated input innovation differ from the coefficient on that earlier input?
 
@@ -777,6 +777,6 @@ What is the cumulative response to a one-month increase of one dollar?
 
 Follow one extra dollar of spending through time. Add the response this month to the delayed response next month, counting each change once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=14&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=09&slide=14&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  How would a change in January inflation alone affect the policy rate?

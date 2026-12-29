@@ -175,11 +175,11 @@ Fit a model with separate slopes and test whether they sum to one. Under that re
 
 \(\log(C/P)=a+\beta\log(W/P)+u\).
 
-\(\log C=a+\beta\log W+(1-\beta)\log P+u\).
+\(\log C=a+\beta\log W+(1-\beta)\log P+u\). The income and price coefficients sum to one. If both rise 10%, nominal spending must rise 10% to keep real spending unchanged.
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=ec6251a7b087). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=8323aaf610ab). Predict the change in real spending first. Then vary the sum of the two slopes.
 
 ### 10. Where does the coefficient on prices come from?
 
@@ -239,7 +239,7 @@ This is one way to represent gradual changes in exposure, population or reportin
 
 \(\log A_t=a+gt+u_t\)
 
-Small-change interpretation: about \(100g\)% per month
+Small-change interpretation: about \(100g\)% per month For example, \(g=0.01\) means roughly 1% monthly growth in the exponentiated trend.
 
 ### 14. Does a straight line imply a constant growth rate?
 
@@ -548,7 +548,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=30&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=30&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 31. Before–after is not enough
 
@@ -587,7 +587,7 @@ Each normally rises by one dollar a month. A surprise adds five dollars today.
 
 Tomorrow price A returns to its old trend. Price B remains five dollars above its old trend.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=33&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=33&v=8323aaf610ab).
 
 **Practice:** After subtracting the old trend, what are tomorrow’s deviations for A and B?
 
@@ -757,6 +757,6 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  What if monthly pay rises just as fast as the cost of the basket?

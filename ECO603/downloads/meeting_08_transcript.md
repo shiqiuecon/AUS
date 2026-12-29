@@ -24,7 +24,7 @@ Measurement error and sample selection can change what the estimated slope measu
 > **Previous**  We need to distinguish errors in the mean from differences in spread.  
 > **Next**  Can the arrows in a causal graph tell us how large the errors are?  
 
-It concerns the error variance at different regressor values.
+Suppose small and large districts both have average errors of zero. If the small districts have much larger misses, the error variance differs across groups. This is heteroskedasticity.
 
 Heteroskedasticity means that the conditional error variance differs across observations. For example, districts with similar observed staffing can still have different degrees of score variation depending on their size or background. The constant-variance alternative is homoskedasticity.
 
@@ -34,7 +34,7 @@ Unequal variance does not by itself invalidate the OLS coefficient under exogene
 
 \(E(u_i\mid X_i)=0\) concerns the mean
 
-\(\operatorname{Var}(u_i\mid X_i)\) concerns spread
+\(\operatorname{Var}(u_i\mid X_i)\) concerns spread A constant conditional variance is called homoskedasticity.
 
 ### 03. A DAG does not encode the size of the noise
 
@@ -53,7 +53,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 ### 04. Can two groups have one regression line?
 
@@ -249,7 +249,7 @@ The residuals are \(-1,1\) in group A and \(-4,4\) in group B. Both means are ze
 
 Squared residuals measure the size of a miss without letting opposite signs cancel.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=15&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=15&v=8323aaf610ab).
 
 **Practice:** What are the group means of the squared residuals?
 
@@ -587,7 +587,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=31&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=31&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 32. Robust does what?
 
@@ -618,7 +618,7 @@ On the same sample the OLS coefficient does not change. The estimated covariance
 > **Previous**  Robust standard errors allow unequal variances but leave slope bias in place.  
 > **Next**  Why does the same reporting error appear on both sides of the equation?  
 
-Start from \(Y=a+\beta X+u\). Classical measurement error here means adding independent, mean-zero noise to \(X\).
+The true input \(X\) predicts \(Y=a+\beta X+u\) with \(E[u\mid X]=0\). We see \(W\), which adds mean-zero noise \(M\) independent of both \(X\) and \(u\). What happens to the slope?
 
 Let X be the true input and W the measured input. The measurement adds a noise term M, so W equals X plus M. Suppose the outcome error u has mean zero at each true X, and M has mean zero and is independent of both X and u.
 
@@ -630,7 +630,7 @@ Start with a slope of two. The true input is equally likely to be minus one or p
 
 \(W=X+M,\quad Y=a+\beta W+(u-\beta M)\)
 
-\(\operatorname{plim}\widehat b_W=\beta\dfrac{\operatorname{Var}(X)}{\operatorname{Var}(X)+\operatorname{Var}(M)}\)
+\(\operatorname{plim}\widehat b_W=\beta\dfrac{\operatorname{Var}(X)}{\operatorname{Var}(X)+\operatorname{Var}(M)}\) If input and noise have equal positive variance, the slope approaches half the true slope.
 
 ### 35. Why does a reporting error enter twice?
 
@@ -726,7 +726,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. Keep track of what determines who responds. Would our argument still work if the outcome itself affected the decision to reply?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=40&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=40&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 [Practice Q08.8](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=8&q=08.8)
 
@@ -760,7 +760,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Think back to selection based only on the input. Here the outcome matters too. Which records are missing, and what could explain their absence? That distinction matters when you use the sample to draw conclusions about all eligible units.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=42&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=42&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 43. What if only large savers reply?
 
@@ -817,7 +817,7 @@ Draw the arrows into sample inclusion. Which people are missing when we analyze 
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=45&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=45&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -1128,6 +1128,6 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  Which observations contribute most to the variance of a simple slope?

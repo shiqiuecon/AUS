@@ -9,13 +9,15 @@ Show which variation identifies the fitted slope and why its precision can chang
 > **Week 3**  An adjusted slope uses the part of staffing that the controls cannot predict.  
 > **Next**  How can two districts change rank after we account for income?  
 
+Two districts have the same income and language composition. What variation can still help us estimate the staffing slope?
+
 Two districts with the same measured income and language composition can still have different staffing. Which part of the staffing data drives the adjusted slope? We will isolate that part by subtracting what the controls predict.
 
 Once we know how each district contributes to the slope, we can ask two questions about repeated samples. Does the estimate center on the population coefficient? How widely does it vary? The same slope calculation lets us answer both questions under explicit assumptions.
 
-Recover the adjusted slope from two sets of residuals.
+For each district, subtract what income and language share predict from both its score and its staffing ratio.
 
-Use the slope’s observation weights to explain bias and precision.
+Use the two gaps to estimate the staffing slope. Then ask how much that slope might change in a new sample.
 
 ### 02. Can two very different districts be informative?
 
@@ -45,20 +47,20 @@ The hat over the linear prediction in the displayed notation means an estimated 
 
 Regress the score on the controls and save the residual \(rY_i=Y_i-\widehat Y_{i,\mathrm{controls}}\).
 
-rY remains in score points.
+rY remains in score points. A positive gap means the district scores above the prediction from its controls.
 
 ### 04. Then remove the same controls from staffing
 
 > **Previous**  The score residual measures points above or below the predicted score.  
 > **Next**  How do we find staffing gaps when the only control is a group indicator?  
 
-Residualizing means keeping actual minus fitted. Again \(Z\) is language share and \(W\) is income.
+Residualizing means subtracting the fitted value. Now predict staffing \(X\) with the same districts, language share \(Z\), income \(W\) and an intercept. How crowded is the district relative to that prediction?
 
 Regress X on the same intercept, Z and W and save rX. It tells us whether a district has more or fewer students per teacher than those controls predict. The controls, observations and linear fitting rule must match those used to residualize Y.
 
 Removing controls only from Y is not the same calculation. The raw X still contains its relationships with Z and W. The adjusted slope uses the part of X left after those relationships are accounted for. This step explains why 'controlling for income' does more than subtract one fitted number from the outcome.
 
-\(rX_i=X_i-\widehat E_{\mathrm{linear}}(X_i\mid Z_i,W_i)\)
+\(rX_i=X_i-\widehat E_{\mathrm{linear}}(X_i\mid Z_i,W_i)\) A positive \(rX_i\) means more students per teacher than the controls predict.
 
 ### 05. Remove a group average by hand
 
@@ -132,7 +134,7 @@ Score gaps are \((5,-5,2,-2)\). Higher staffing ratios go with lower scores with
 > **Previous**  Within both groups, higher staffing ratios go with lower scores.  
 > **Next**  Which group contributes more to the slope for our four districts?  
 
-Fit through the origin \((0,0)\). The controls included an intercept, so both remainders average zero. Staffing must still vary.
+Do unexpectedly crowded districts also have unexpectedly low scores? Both sets of gaps average zero because both fits included an intercept. Fit through the origin if staffing gaps vary.
 
 Fit the score remainder r Y on the staffing remainder r X through the origin. The Frisch–Waugh–Lovell theorem, or F W L, says that this slope equals the staffing slope from the full model on the same districts.
 
@@ -140,7 +142,7 @@ To see why, multiply the full fitted equation by r X and sum over districts. The
 
 The identity tells us which district differences determine the estimate. Whether those differences are suitable for a causal comparison depends on the control argument from the previous week.
 
-\(\widehat\beta_1=\dfrac{\sum_i rX_i rY_i}{\sum_i rX_i^2}\)
+\(\widehat\beta_1=\dfrac{\sum_i rX_i rY_i}{\sum_i rX_i^2}\) The Frisch–Waugh–Lovell theorem gives the same staffing slope as the full regression on these districts.
 
 ### 09. Recover the partial slope from four districts
 
@@ -187,7 +189,7 @@ The staffing remainders are orthogonal to the constant and income. The numerator
 > **Previous**  The staffing gaps have a zero product sum with the fitted part of scores.  
 > **Next**  How closely does the slope from the two sets of residuals match?  
 
-Compare coefficients on the same observations and controls.
+When we hold income and language share fixed, one additional student per teacher goes with about 0.069 fewer fitted score points. Does the two-step calculation agree?
 
 With staffing, language share and income in the same model, the staffing slope is about minus 0.069 score points per student per teacher. The coefficient-only display lets us compare this with the result from the two residual variables. Check that the control list and the sample are identical before comparing the numbers.
 
@@ -310,7 +312,7 @@ Jar A has one score per district.
 
 Jar B has one fitted slope per fresh sample of the same size, drawn and analyzed the same way.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=18&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=18&v=8323aaf610ab).
 
 **Practice:** Which slips describe sampling uncertainty about the staffing slope?
 
@@ -391,7 +393,7 @@ Keep the observed regressor values fixed for this calculation. Let r X be the st
 
 Conditional on all regressor values, these weights are fixed. If every error has conditional mean zero given those values, the weighted sum has conditional mean zero. This gives conditional unbiasedness. For an independent sample, the assumption that each observation's error has mean zero given its own regressors gives this zero mean for the full set of regressors. A unique slope needs variation in r X. Precision is a separate question about how much the weighted sum varies.
 
-Let \(\mathcal X\) denote all observed regressor values. Put \(w_i=rX_i/\sum_j rX_j^2\).
+Let \(\mathcal X\) denote all observed regressor values. Put \(w_i=rX_i/\sum_j rX_j^2\). Districts far from their predicted staffing receive larger weights in absolute value.
 
 \(\widehat\beta_1-\beta_1=\sum_i w_i u_i\).
 
@@ -676,7 +678,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualization is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=40&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=40&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 41. DAG practice: partialing out and hidden needs
 
@@ -687,7 +689,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualizing staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=41&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=41&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualizing staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -759,7 +761,7 @@ Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robus
 
 Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=45&v=ec6251a7b087). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=45&v=8323aaf610ab). Change one part of the calculation at a time.
 
 ### 46. Make the computation reproducible
 
@@ -898,6 +900,6 @@ Where does this district sit after removing the linear association with income?
 
 First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  How could we apply the two subtractions to wages and schooling?

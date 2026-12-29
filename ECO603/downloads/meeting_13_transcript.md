@@ -43,7 +43,7 @@ If past information predicts the mean error, revisit the forecast itself.
 > **Previous**  Accounting for dependence can change the interval while leaving the slope fixed.  
 > **Next**  How do we calculate each month’s contribution to the slope estimate?  
 
-HAC allows unequal variance and serial dependence. Let \(r_t\) be the input left after controls. Use \(T\) months and gaps \(h\) through \(L\).
+Which months carry overlapping information about our slope? HAC allows for unequal variance and serial dependence. Let \(r_t\) be the input left after controls. Use \(T\) months and gaps \(h\) up to \(L\).
 
 Call the input left after removing other predictors r. Multiply it by the fitted residual. This is our sample version of the monthly contribution from Week Eleven. We use these products to estimate uncertainty under unequal variance and serial dependence.
 
@@ -55,7 +55,7 @@ Four months is an illustration. Compare windows of one, four and eight months on
 
 Estimated contribution \(\widehat s_t=r_t\widehat u_t\)
 
-\(w_h=1-h/(L+1)\) for \(h=1,\ldots,L\). For \(L=4\): \(0.8,0.6,0.4,0.2\).
+\(w_h=1-h/(L+1)\) for \(h=1,\ldots,L\). For \(L=4\): \(0.8,0.6,0.4,0.2\). Nearby months receive more weight.
 
 \(\widehat{\operatorname{Var}}(\widehat\beta)=\dfrac{\sum_t\widehat s_t^2+2\sum_{h=1}^L w_h\sum_{t=h+1}^T\widehat s_t\widehat s_{t-h}}{(\sum_t r_t^2)^2}\) Before the degrees-of-freedom adjustment.
 
@@ -145,7 +145,7 @@ Conventional diagnostic: regress residual squares on a constant and their select
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=7&v=ec6251a7b087). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=7&v=8323aaf610ab). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -260,7 +260,7 @@ Read the seat belt law row. The coefficient is still about zero point zero nine 
 
 Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=12&v=ec6251a7b087). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=12&v=8323aaf610ab). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -347,7 +347,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=16&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=16&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 [Practice Q13.9](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.9)
 
@@ -621,7 +621,7 @@ A horizon \(h\) counts periods ahead. Anchor the shock in quarter 1 of this year
 
 Compare the outcomes in quarter 1 at \(h=0\) and quarter 3 at \(h=2\) with that same shock.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=32&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=32&v=8323aaf610ab).
 
 **Practice:** For a shock in quarter 1, which outcome belongs at horizon four?
 
@@ -781,7 +781,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=41&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=41&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 42. Initial information and post-shock information have different roles
 
@@ -807,7 +807,7 @@ Expectations respond to the shock and influence later inflation. Trace this mech
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=43&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=43&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 [Practice Q13.10](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.10)
 
@@ -1077,6 +1077,6 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  What stays the same across all three accident regressions?

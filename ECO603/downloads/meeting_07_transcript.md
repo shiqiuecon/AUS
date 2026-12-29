@@ -35,7 +35,7 @@ Outcome: medium soda price, in dollars
 > **Previous**  The 401 usable records have positive prices and positive incomes.  
 > **Next**  How can a difference in logs tell us a price ratio?  
 
-A one-unit income change produces the same fitted dollar difference.
+Price \(P\) is in dollars. One unit of income \(X\) is 10,000 dollars. With slope 0.009, that income difference goes with 0.9 cents more in fitted price.
 
 In the level model, price equals an intercept plus beta times income measured in ten-thousand-dollar units. The coefficient is 0.009. A ten-thousand-dollar income difference therefore corresponds to about nine-tenths of one cent in fitted price.
 
@@ -79,15 +79,15 @@ The useful property is that subtracting logs gives the log of a ratio. If price 
 > **Previous**  Taking the exponential of a log difference gives the original ratio.  
 > **Next**  How close is a log change of 0.08 to an 8% increase?  
 
-Keep the regressor units visible.
+Only price \(P\) is logged. An income increase of 10,000 dollars is one unit of \(X\). How do we turn the fitted log difference back into a percentage?
 
 First calculate the change on the scale we fitted. Only price is logged. If income changes by delta X units, the fitted log price changes by b times delta X. Check the units before substituting. When income is recorded in ten-thousand-dollar units, a ten-thousand-dollar increase is one unit.
 
 Exponentiate that log difference to get the ratio of the two exponentiated fits. Subtract one, then multiply by one hundred to get the exact percentage contrast. For a small log change, one hundred times b times delta X is a useful approximation. If X is a zero-or-one indicator, the change from zero to one also goes through the exact formula. When you convert a fitted log price back to dollars, which average price do you get?
 
-\(\widehat{\log P}=a+bX\)
+\(\widehat{\log P}=a+bX\) The fitted log price changes by \(b\Delta X\).
 
-\(100\{\exp(b\Delta X)-1\}\)
+\(100\{\exp(b\Delta X)-1\}\) This is the exact percent change in the two exponentiated fits.
 
 ### 06. Exact log change
 
@@ -135,7 +135,7 @@ State which prediction quantity is being compared.
 > **Previous**  Prices of $1 and $9 have a geometric mean of $3 and an arithmetic mean of $5.  
 > **Next**  How do we interpret a slope when both variables are in logs?  
 
-A percent change in X becomes a small change in log X.
+Log income \(X\) but keep the outcome in its original units. If income rises by 10%, multiply \(b\) by \(\log(1.10)\) to get the fitted change in those units.
 
 Now keep the outcome in levels and log the regressor. A proportional increase from X to 1.1X changes the fitted outcome by b log(1.1). For a small one-percent increase in X, the fitted level change is approximately b divided by one hundred.
 
@@ -150,7 +150,7 @@ The outcome units remain dollars, points or whatever its original definition spe
 > **Previous**  A fixed percentage rise in income now gives a fixed dollar difference.  
 > **Next**  How would you use an elasticity for a 10% price increase?  
 
-It relates proportional changes in both variables.
+An elasticity measures a percent response per 1% increase. If the price elasticity of demand is \(-0.7\), a 1% price increase goes with about 0.7% less fitted quantity. How close is this rule for a 10% increase?
 
 Now take logs on both sides. The slope is the elasticity. It tells us the approximate percentage change in the fitted outcome for a one percent increase in the input. Suppose the price elasticity of demand is minus zero point seven. If price rises by one percent, fitted quantity falls by about seven tenths of one percent. The minus sign tells us the direction.
 
@@ -158,7 +158,7 @@ For a finite change, divide the new input by the old input, then raise the ratio
 
 \(\widehat{\log Y}=a+b\log X\)
 
-The finite percentage difference between the exponentiated fits is \(100\{(X_1/X_0)^b-1\}\).
+The finite percentage difference between the exponentiated fits is \(100\{(X_1/X_0)^b-1\}\). With \(X_1/X_0=1.10\) and \(b=-0.7\), the exact change is about \(-6.45\%\).
 
 ### 11. Elasticity
 
@@ -226,7 +226,7 @@ We can fit the model with OLS because the unknown coefficients multiply known co
 
 \(\widehat Y=500+8X-0.2X^2\)
 
-Local slope: \(d\widehat Y/dX=8-0.4X\)
+Local slope: \(d\widehat Y/dX=8-0.4X\) At 10 hours the local slope is 4 points per hour.
 
 General slope: \(b_1+2b_2X\)
 
@@ -300,7 +300,7 @@ A turning point is where the fitted local slope reaches zero. Solve b one plus t
 
 In our example, X star is twenty. If the data only went up to fifteen, the fitted maximum would be outside the observed range. That is an extrapolation, a prediction beyond the observed inputs. If the squared coefficient is close to zero, a small change in its estimate can also move X star a long way. Check the data range, uncertainty and whether the fitted curve supports the decision before recommending a policy target.
 
-\(X^*=-\dfrac{b_1}{2b_2}\) when \(b_2\ne0\)
+\(X^*=-\dfrac{b_1}{2b_2}\) when \(b_2\ne0\) Here the slope reaches zero at 20 hours. Check whether that lies in the data.
 
 ### 19. Inspect the actual curvature rather than assume it
 
@@ -433,7 +433,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 ### 25. Translate retail coefficients into a useful contrast
 
@@ -465,7 +465,7 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=ec6251a7b087). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=8323aaf610ab). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 27. Compare predictions for the same realistic change
 
@@ -556,13 +556,13 @@ Predictions are 20, 23 and 27. The large-minus-medium gap is 4. With medium as b
 > **Previous**  Changing the base store changes the coefficients but preserves fitted prices.  
 > **Next**  What does each group’s line look like at a fixed income?  
 
-Return to districts. Let the product of staffing and the group indicator change the staffing slope while keeping the income slope common.
+Let \(X\) be students per teacher, \(D\) indicate the higher English learner group and \(W\) be income. Can the staffing slope differ across the two groups?
 
 Let X be the staffing ratio, D the zero-or-one higher-language-share group indicator, and W district income. Y remains the test score. Multiplying X by D gives an interaction regressor: it is zero for group zero and equals X for group one. This permits the fitted staffing slope to differ by group.
 
 In the equation, beta zero is the group-zero intercept, beta one its staffing slope, beta two the group-one intercept shift and beta three the group-one slope shift. Gamma is the income slope, assumed common to both groups in this specification, and u is the remaining error. Define these roles before reading coefficients. The next step is simply to substitute D equal to zero and one, so that the two fitted lines can be seen directly.
 
-\(Y_i=\beta_0+\beta_1X_i+\beta_2D_i+\beta_3X_iD_i+\gamma W_i+u_i\)
+\(Y_i=\beta_0+\beta_1X_i+\beta_2D_i+\beta_3X_iD_i+\gamma W_i+u_i\) The interaction \(XD\) is zero for group 0 and equals staffing for group 1. Only group 1 gets the extra slope \(\beta_3\).
 
 \(X\) is staffing, \(D\) the group and \(W\) income. The product \(XD\) interacts staffing with group membership.
 
@@ -763,7 +763,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 45. Turn an interaction into two policy contrasts
 
@@ -819,7 +819,7 @@ Define prediction before making an intervention claim.
 > **Previous**  Denial takes the value one and the payment share is a fraction.  
 > **Next**  How do percentage points differ from a relative percent change?  
 
-This gives the linear model a useful starting interpretation.
+If 20 of 100 comparable mortgages are denied, the average of the denial indicator is 0.20. Why does a mean now tell us about a probability?
 
 An indicator takes value one when an event occurs and zero otherwise. Here Y equals one for a denied mortgage application. If 20 of 100 comparable applications are denied, their average Y is 0.20, which is the observed denial frequency. In the population, the average zero-or-one outcome at a fixed X equals the event probability at that X.
 
@@ -989,7 +989,7 @@ A slope of \(2\) per thousand dollars is \(0.002\) per dollar. Either predicts 2
 
 A penalty adds a cost based on coefficient size to the fitting objective. Units now matter even if predictions agree.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=57&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=57&v=8323aaf610ab).
 
 **Practice:** With the same penalty multiplier, which slope pays a larger squared penalty?
 
@@ -1226,7 +1226,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=70&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=70&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -1328,7 +1328,7 @@ Is the proposed control measured before participation or produced by it?
 
 A program affects earnings in two ways. It has a direct effect and also builds skills that affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two paths change when you hold skills fixed? Would adding a group interaction solve either problem?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=78&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=78&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 **Practice:** Training affects skills and earnings. Skills also affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two changes can occur when we hold skills fixed? Would a group interaction resolve them?
 
@@ -1355,6 +1355,6 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  How does one extra hour change predicted output in a production model?

@@ -24,7 +24,7 @@ Then ask whether the conditional mean has used the relevant past information.
 > **Previous**  Persistence tells us how long a shock affects later outcomes.  
 > **Next**  What mean can the process sustain from one date to the next?  
 
-An autoregression uses past outcomes. Here \(a\) is the intercept, \(\rho\) is the share carried forward, and \(\varepsilon_t\) is a new shock with mean zero given the past.
+An unexpected unit increase today leaves 0.6 units tomorrow if the series carries 60% forward. An autoregression uses earlier outcomes. Here \(a\) is the intercept, \(\rho\) the carryover and \(\varepsilon_t\) a new shock with mean zero given the past.
 
 An autoregressive model predicts a series using its own earlier values. Order one means that the immediately preceding outcome enters. In the equation, a is an intercept, rho is the coefficient carrying yesterday's level into today, and epsilon is a new innovation: an unexpected disturbance with mean zero given the earlier history.
 
@@ -87,7 +87,7 @@ Take each month’s deviation from its mean. Multiply the deviations at two date
 
 The average product in the population is their covariance. For the same series at different dates, this is autocovariance. The lag is the gap between dates.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=5&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=5&v=8323aaf610ab).
 
 **Practice:** Sales are 2 above the mean and then 3 below it. What does this pair contribute to the lag-one average?
 
@@ -238,11 +238,11 @@ Compare two responses to one extra unit of shock. After one period, the stable p
 
 Subtract the previous level from the current one. The first difference equals the new shock in this model. Differencing removes the accumulated level here and changes what we study from a level to a change.
 
-Random walk: \(Y_t=Y_{t-1}+\varepsilon_t\)
+Random walk: \(Y_t=Y_{t-1}+\varepsilon_t\) The coefficient of one on the previous level is the unit root. A shock stays in the level.
 
 If \(Y_0=0\), \(\operatorname{Var}(Y_t)=t\sigma^2\)
 
-\(\Delta Y_t=\varepsilon_t\)
+\(\Delta Y_t=\varepsilon_t\) Differencing leaves only the new shock.
 
 ### 15. Does a gap between two economies disappear?
 
@@ -458,7 +458,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=26&v=ec6251a7b087). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=26&v=8323aaf610ab). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 27. Is a constant distribution enough for averaging?
 
@@ -496,7 +496,7 @@ Assume the law of large numbers holds for these sample moments.
 
 The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=28&v=ec6251a7b087). When will more months help you learn the slope?
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=28&v=8323aaf610ab). When will more months help you learn the slope?
 
 **Practice:** For two months with variance 1 each and covariance 0.5, what is the variance of their average? Count both orders of the pair.
 
@@ -540,7 +540,7 @@ Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=30&v=ec6251a7b087). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=30&v=8323aaf610ab). Raise persistence and then increase the number of months.
 
 ### 31. Count both directions in the covariance sum
 
@@ -767,6 +767,6 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  What mean can the process sustain from one date to the next?

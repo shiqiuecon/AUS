@@ -47,7 +47,7 @@ For the logistic function, an index of zero gives probability one half, an index
 
 Index: \(z=a+bX\)
 
-Logistic examples: \(z=-2,0,2\Rightarrow p\approx0.119,0.500,0.881\)
+Logistic examples: \(z=-2,0,2\Rightarrow p\approx0.119,0.500,0.881\) Equal steps in the index need not give equal changes in probability. The curve is steepest near its middle.
 
 ### 04. What is an index doing inside a probability model?
 
@@ -85,7 +85,7 @@ An event occurs when the index \(z\) reaches or exceeds a random threshold \(T\)
 
 The cumulative distribution function \(F(z)=P(T\leq z)\) gives the fraction of thresholds at or below \(z\).
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=5&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=5&v=8323aaf610ab).
 
 **Practice:** If 30% of thresholds are at or below the index, what is the model probability of the event?
 
@@ -96,7 +96,7 @@ The cumulative distribution function \(F(z)=P(T\leq z)\) gives the fraction of t
 > **Previous**  A probability model can turn an unrestricted index into the fraction of thresholds it crosses.  
 > **Next**  How far apart are the two probabilities at an index of negative one?  
 
-Increasing S-shaped functions convert the index into a probability.
+At index \(z=0\), both curves predict a denial probability of one half. What happens as the index moves away from zero?
 
 A cumulative distribution function gives the probability that a reference variable is at or below a given value. Logit uses the logistic function, written capital Lambda. Plug the index z into the displayed formula to get a probability. Probit uses capital Phi. Find z on a standard normal curve and take the area to its left.
 
@@ -432,7 +432,7 @@ Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
 
-[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=25&v=ec6251a7b087). Start at a payment ratio of 0.30. Compare changes within each model.
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=25&v=8323aaf610ab). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
@@ -675,7 +675,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=38&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=38&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 39. DAG practice: selected applicants and prediction
 
@@ -686,7 +686,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=39&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=39&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 [Practice Q15.5](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.5)
 
@@ -872,6 +872,6 @@ Would you report a ten percent increase?
 
 A new example now counts approvals. With a hundred similar applicants, moving from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=14&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=14&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  How should we compare a predictor that switches from zero to one?

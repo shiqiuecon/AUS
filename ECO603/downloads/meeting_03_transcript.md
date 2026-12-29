@@ -9,26 +9,42 @@ Explain why an estimate changes when the controls change.
 > **Week 2**  The simple slope compares districts that can differ in income and language.  
 > **Next**  When can the model distinguish a staffing slope from the other slopes?  
 
-Preview the adjusted comparison. Each dot shows a district’s staffing and score gaps relative to what income and language share predict.
+If staffing changes, how do we keep the rest of a district’s profile fixed?
 
-The simple regression compared district scores using staffing alone. Now we introduce multiple regression: include more than one explanatory variable in the same fitted equation. Adding language composition and income lets us describe staffing differences while holding those measured characteristics fixed in the model.
+Last week a line used staffing alone. Imagine two districts with the same income and the same share of English learners. One has twenty students per teacher and the other has twenty one. Multiple regression lets us ask what score difference our model predicts for that comparison. Keep income and language share fixed in the prediction. Change only staffing. The score difference is the adjusted staffing slope. We can calculate that difference even if no two districts match exactly. If the data contain few comparable districts, we rely heavily on the model.
 
-We will first define the longer equation, explain its fitting rule and derive why adding a regressor can change a slope. We then check those ideas in the actual district data. In the next lesson, partialing out will make the adjusted comparison visible by removing the fitted contributions of the controls. A coefficient calculation and its causal policy interpretation will continue to require separate arguments.
+Compare 20 with 21 students per teacher. Use the same income and percentage of English learners in both predictions.
+
+Multiple regression uses several predictors. The adjusted slope compares fitted scores when only staffing rises by one.
+
+Now let income change too. What does the new difference include?
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=1&v=8323aaf610ab).
+
+**Practice:** Would a difference in fitted scores prove that hiring changed scores?
+
+**Explanation:** No. Measured controls may leave other common causes unaccounted for. A comparison far from observed districts also relies on the model’s shape.
 
 ### 02. The full model sets the target coefficient
 
 > **Previous**  Multiple regression lets us hold measured district characteristics fixed.  
 > **Next**  What changes if income rises along with the staffing ratio?  
 
-If one column is twice another, only their combined contribution can be learned. This is perfect multicollinearity.
+Predict score \(Y\) with students per teacher \(X\), English learner percentage \(Z\) and income \(W\). What cancels when only staffing changes?
 
-Let Y be district score, X students per teacher, Z English-learner share and W income. In the population equation, beta one describes the model's mean score difference for a one-unit staffing difference at fixed Z and W when the mean error is zero at each combination of inputs. The sample estimates that unknown coefficient.
+Give each variable a place in the equation. Y is the score. X is students per teacher. Z is the share of English learners and W is income. Suppose the error averages zero at every combination of those three inputs. Now raise X from twenty to twenty one. The intercept, the language term and the income term are the same in both predictions. When we subtract, only beta one remains. To learn that slope separately, staffing must vary in a way the other columns cannot reproduce exactly.
 
-A separate coefficient also needs separate variation. If a regressor is exactly a linear combination of the others, the same fitted values can be produced by different coefficient choices. This is perfect multicollinearity. Use the same districts for all variables and state the population mean assumption before interpreting the estimate. A causal hiring effect additionally needs the intervention and assignment argument.
+For district \(i\), \(Y_i=\beta_0+\beta_1X_i+\beta_2Z_i+\beta_3W_i+u_i\).
 
-\(Y_i=\beta_0+\beta_1X_i+\beta_2Z_i+\beta_3W_i+u_i\)
+Assume \(E[u\mid X,Z,W]=0\). The line gives the average score for each combination of inputs.
 
-\(E(u_i\mid X_i,Z_i,W_i)=0\) for the stated mean model
+At fixed \(Z,W\), subtract the mean at 20 from the mean at 21. Only \(\beta_1(21-20)=\beta_1\) remains, in points.
+
+If staffing were an exact linear combination of the other columns, its separate slope could not be learned. This is perfect multicollinearity.
+
+**Practice:** What would happen if staffing entered twice, once in its original units and once doubled?
+
+**Explanation:** The two columns always move together. We can estimate their combined contribution but cannot separate the two slopes.
 
 ### 03. What does a fixed comparison hold constant?
 
@@ -77,15 +93,15 @@ There are no low-income districts at 16 in the data. A prediction at 16 for this
 > **Previous**  A ratio seen only in wealthy districts requires extrapolation for poorer ones.  
 > **Next**  Can adding income make the best fit worse on the same districts?  
 
-Its residual identities follow from the fitted model.
+Can we lower the sum of squared residuals by shifting the entire fit or changing just one slope? At the least-squares fit neither move helps.
 
 OLS chooses coefficients to minimize the sum of squared residuals. At the chosen coefficients, a small change in the intercept cannot lower that loss. The corresponding condition makes the residuals add to zero. A small change in an included slope likewise gives a zero sum of that regressor multiplied by the fitted residuals.
 
 These conditions are called the normal equations, the equations characterizing the least-squares solution. Their name imposes no particular distributional shape on the errors. They hold because of how the coefficients are chosen. They cannot test whether an included regressor was related to an unobserved population error before the fit. Keep that distinction in mind when we use the zero sum of products to study what each regressor adds.
 
-\(\sum_i e_i=0\)
+The intercept balances the signed gaps. \(\sum_i e_i=0\).
 
-\(\sum_i X_i e_i=0\) for each included regressor.
+For each included predictor, multiply each gap by its predictor value and add. For staffing, \(\sum_i X_i e_i=0\). This follows from fitting the model.
 
 ### 06. What does the extra coefficient buy us?
 
@@ -152,7 +168,7 @@ We will use the same 420 districts throughout the main comparison. Keeping the o
 > **Previous**  Using the same districts isolates the change in the fitted comparison.  
 > **Next**  How might income differences enter the slope on staffing alone?  
 
-For this derivation, set income aside. The long model uses \(X\) and \(Z\). The short model uses \(X\) alone.
+What changes if we leave language out? Keep staffing \(X\) in both models. Only the long model also includes English learner percentage \(Z\). Set income aside for now.
 
 Keep X for staffing and let Z be English-learner share. The longer population equation has an intercept beta zero, a staffing slope beta one and a language-share slope beta two. Its error u contains outcome determinants left outside that specified relationship. Before asking what omitting Z does, state what makes the longer model's coefficient the target.
 
@@ -160,7 +176,7 @@ Suppose the average u is zero at every combination of X and Z. This zero conditi
 
 \(Y_i=\beta_0+\beta_1X_i+\beta_2Z_i+u_i\)
 
-Exogeneity for this mean model: \(E(u_i\mid X_i,Z_i)=0\)
+Assume \(E[u\mid X,Z]=0\). Then \(\beta_1\) compares average scores at the same language share. The short model compares districts that may also differ in language share.
 
 ### 11. Separate the predictable part of income
 
@@ -190,7 +206,7 @@ One more student per teacher predicts a 2 percentage point increase in the share
 
 At fixed staffing, a 1 percentage point increase in that share predicts a 0.5 point drop in the score.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=12&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=12&v=8323aaf610ab).
 
 **Practice:** Which supporting regression produces the slope we need?
 
@@ -201,7 +217,7 @@ At fixed staffing, a 1 percentage point increase in that share predicts a 0.5 po
 > **Previous**  Multiplying the two slopes gives the part of the short slope associated with omitting the share.  
 > **Next**  How much of the predicted score decline comes from lower income?  
 
-Return to language share \(Z\) and staffing \(X\). Omitted-variable bias here is the population slope without \(Z\) minus the target slope with \(Z\).
+If districts with more students per teacher also have more English learners, how much of the language difference enters the staffing slope? Let \(X\) be staffing and \(Z\) language share.
 
 How far would the short slope miss our target, even with the entire population? We call that gap omitted variable bias. Let X be the staffing ratio and Z the English-learner share. In the longer equation, beta one is the staffing slope and beta two the language-share slope. Write a supporting population equation for language share using staffing. This is the auxiliary regression. Call its intercept delta zero, its slope delta one and its remainder v. For this derivation, let that equation describe the mean of Z at each X.
 
@@ -211,11 +227,11 @@ The short slope includes the longer staffing slope and the extra product. Delta 
 
 Try a target slope of two. With no linear link between the two predictors, the short slope stays at two. Now let the omitted predictor rise one for one with the included predictor. If its coefficient is minus one, the short slope falls to one. Reverse that coefficient to plus one. The short slope rises to three.
 
-\(\begin{aligned}E(Z\mid X)&=\delta_0+\delta_1X\\[2pt]v&=Z-E(Z\mid X)\end{aligned}\)
+\(\begin{aligned}E(Z\mid X)&=\delta_0+\delta_1X\\[2pt]v&=Z-E(Z\mid X)\end{aligned}\) The slope \(\delta_1\) measures how language share moves with staffing. The remainder \(v\) is the part left over.
 
 Substitute: \(Y=(\beta_0+\beta_2\delta_0)+(\beta_1+\beta_2\delta_1)X+(\beta_2v+u)\).
 
-Population short slope minus population long slope: \(\beta_2\delta_1\).
+Omitted-variable bias is the population short slope minus the long slope. Here it is \(\beta_2\delta_1\), the score difference per unit of language share times the change in share per unit of staffing.
 
 ### 14. Where does the extra decline come from?
 
@@ -337,7 +353,7 @@ y1   -1.101296   -0.649777  686.032250
 > **Previous**  Adding language share moves the staffing slope from about −2.28 to −1.10.  
 > **Next**  Why regress language share on staffing in that calculation?  
 
-An exact sample identity can be checked independently.
+Can we explain the entire change in the estimated staffing slope? Multiply the language coefficient by the change in language share per extra student per teacher.
 
 Read the two numbers used in the product. The longer score regression gives a language-share coefficient of minus 0.650. The supporting regression gives 1.814 as the slope of language share on staffing. Their product is about minus 1.179 score points per student per teacher.
 
@@ -443,7 +459,7 @@ The graph fixes language share at its sample average.
 > **Previous**  The adjusted line compares districts at the sample mean language share.  
 > **Next**  How do we use the adjusted slope for a two-student reduction?  
 
-Read both coefficients with their units and the stated comparison.
+Keep the percentage of English learners fixed. How many points apart are the predictions at 22 and 20 students per teacher?
 
 The longer fit includes English-learner share, called el in Stata. This variable is measured in percentage points. The staffing coefficient is now minus 1.101296, so the fitted two-student contrast is about 2.20 score points at a fixed language share. The language coefficient describes the fitted score difference for a one-percentage-point language-share difference at fixed staffing.
 
@@ -502,7 +518,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=29&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=29&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 30. A confounder and a mediator do different jobs
 
@@ -521,7 +537,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=30&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=30&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 31. Why a collider can be a bad control
 
@@ -538,7 +554,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=31&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=31&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 32. Confounder or mediator?
 
@@ -863,7 +879,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=52&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=52&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -890,6 +906,6 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=10&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=10&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  What does the schooling slope include when ability is left out?

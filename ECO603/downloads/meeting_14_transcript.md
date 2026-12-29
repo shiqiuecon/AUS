@@ -67,13 +67,13 @@ This is why a within-unit comparison can remove a stable additive omitted compon
 > **Previous**  The same state baseline enters both dates and cancels in the change.  
 > **Next**  Can two semesters tell us how an athletic season affects grades?  
 
-Subtract the earlier equation from the later equation.
+A state’s tax and fatality rate both change. Subtract the earlier equation from the later one for that state. What else can still explain its change in fatalities?
 
 With two periods, subtract a state's earlier outcome from its later outcome and do the same for its regressor. The stable alpha i cancels because the same value appears in both equations. The common change in year effects remains as an intercept.
 
 Time-invariant regressors also disappear from a differenced equation. This is useful when the concern is a stable unobserved state characteristic, but it means their separate level coefficients cannot be learned from this within-state change comparison. Time-varying omitted factors remain in the differenced error and can still threaten identification.
 
-\(\Delta Y_i=\beta\Delta X_i+\Delta\lambda+\Delta u_i\)
+\(\Delta Y_i=\beta\Delta X_i+\Delta\lambda+\Delta u_i\) The stable state effect cancels. The common time change \(\Delta\lambda\) and the change in the state’s own shock \(\Delta u_i\) remain.
 
 ### 06. A two-period athlete example uses the same algebra
 
@@ -218,7 +218,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=13&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=13&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 14. What year effects absorb
 
@@ -419,7 +419,7 @@ Return to home prices near an incinerator. A difference in differences (DiD) com
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=26&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=26&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 [Practice Q14.11](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.11)
 
@@ -504,7 +504,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=31&v=ec6251a7b087). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=31&v=8323aaf610ab). Try an available control and trace which routes open or close.
 
 ### 32. Build the missing path before subtracting
 
@@ -645,7 +645,7 @@ Without expansion under parallel trends \(0.40+0.03=0.43\).
 
 Observed eligible rate \(0.48\). Extra change \(0.48-0.43=0.05\).
 
-[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=38&v=ec6251a7b087). Choose the group and period. Watch which terms remain.
+[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=38&v=8323aaf610ab). Choose the group and period. Watch which terms remain.
 
 ### 39. Recover all four means from one equation
 
@@ -913,7 +913,7 @@ A randomly assigned invitation is a candidate instrument, a source of variation 
 
 Exclusion means the invitation affects pay only through training. Random assignment alone cannot establish this.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=51&v=ec6251a7b087).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=51&v=8323aaf610ab).
 
 **Practice:** Which feature threatens exclusion even if invitations are randomly assigned?
 
@@ -987,7 +987,7 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=55&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=55&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 ### 56. Exogeneity and exclusion justify the comparison
 
@@ -1008,7 +1008,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=56&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=56&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 ### 57. Draw the exclusion claim for a cigarette tax
 
@@ -1030,7 +1030,7 @@ Tax → campaign → sales bypasses price if the campaign changes purchases dire
 > **Previous**  A campaign that directly affects sales creates a route around price.  
 > **Next**  How much does the outcome change per unit of treatment in this example?  
 
-The tax \(Z\) is excluded from the demand equation. In the reduced form \(c\) is the intercept and \(\eta\) the part left unexplained.
+How much does log quantity \(Y\) move per unit of log price \(X\) induced by the tax \(Z\)? Assume the tax changes price, affects demand only through price and is uncorrelated with the demand error.
 
 Start with the first stage. It describes how the input X, here log price, changes with the tax Z. Its slope is pi one. The reduced form relates the outcome Y, log quantity, directly to Z.
 
@@ -1038,11 +1038,11 @@ Suppose price has a constant structural slope beta and the tax affects quantity 
 
 Divide the reduced-form slope by the first-stage slope to recover beta when the first stage is nonzero. In the sample, estimate both slopes using the same controls and observations. One excluded instrument for one endogenous regressor is called just identified. The tax units cancel in the ratio. We obtain log quantity per unit of log price, an elasticity.
 
-First stage: \(X=\pi_0+\pi_1Z+v\)
+First stage: \(X=\pi_0+\pi_1Z+v\) This measures how price responds to the tax.
 
-Reduced form: \(Y=c+\rho Z+\eta,\quad\rho=\beta\pi_1\)
+Reduced form: \(Y=c+\rho Z+\eta,\quad\rho=\beta\pi_1\) This measures how quantity responds. Here \(c\) is the intercept and \(\eta\) is the remaining error.
 
-\(\widehat\beta_{IV}=\widehat\rho/\widehat\pi_1\)
+\(\widehat\beta_{IV}=\widehat\rho/\widehat\pi_1\) Dividing cancels the tax units. Use the same sample and controls in both fits.
 
 ### 59. Wald ratio
 
@@ -1393,7 +1393,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=76&v=ec6251a7b087). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=76&v=8323aaf610ab). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -1451,7 +1451,7 @@ Test the tax coefficient after adjusting the outcome to \(\log Q+\log P\) and co
 
 Anderson–Rubin \(p=0.6914\). Exogeneity and exclusion still need justification.
 
-[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=78&v=ec6251a7b087). Which elasticities predict falling spending?
+[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=78&v=8323aaf610ab). Which elasticities predict falling spending?
 
 ```text
 . estat weakrobust, betanull(-1)
@@ -1503,7 +1503,7 @@ First turn off the direct tax channel. Trace the route through price. Then turn 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=80&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=80&v=8323aaf610ab). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
@@ -1720,6 +1720,6 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=ec6251a7b087&study=17ed69d9b213#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=8323aaf610ab&study=a8d9f2549e7f#example)
 
 **Next**  What if eligible mothers would have gained two extra points anyway?
