@@ -2,7 +2,7 @@
 
 Explain why an estimate changes when the controls change.
 
-## Core lesson
+## Full class
 
 ### 01. What does holding other things fixed mean?
 
@@ -24,7 +24,43 @@ A separate coefficient also needs separate variation. If a regressor is exactly 
 
 \(E(u_i\mid X_i,Z_i,W_i)=0\) for the stated mean model
 
-### 03. OLS solves a sample optimisation
+### 03. What does a fixed comparison hold constant?
+
+Use an illustrative score equation \(700-0.5X+2Z\). Here \(X\) is pupils per teacher and \(Z\) is income in thousands.
+
+Move from \((X,Z)=(18,20)\) to \((20,20)\).
+
+Now move instead to \((20,23)\). Why does the sign change?
+
+Comparison | Initial | Staffing only | Both change
+--- | --- | --- | ---
+Ratio | 18 | 20 | 20
+Income | 20 | 20 | 23
+Fitted score | ? | ? | ?
+
+**Solution**
+
+Comparison | Initial | Staffing only | Both change
+--- | --- | --- | ---
+Ratio | 18 | 20 | 20
+Income | 20 | 20 | 23
+Fitted score | 731 | 730 | 736
+
+The first fitted change is \(-1\). In the second, income adds six points and the net change is \(+5\). Only the first isolates the staffing term.
+
+### 04. Can the file support that comparison?
+
+The only poor districts have ratios 22 to 26. The only rich districts have ratios 14 to 18.
+
+A board asks about reducing the ratio from 24 to 16 for a poor district.
+
+Which part of the proposed comparison comes from the fitted equation alone?
+
+**Solution**
+
+The poor districts provide no observations at 16. Predicting there extends a fitted pattern beyond its observed range. Look for districts with closer staffing levels before relying on it.
+
+### 05. OLS solves a sample optimisation
 
 Its residual identities follow from the fitted model.
 
@@ -36,7 +72,19 @@ These conditions are called the normal equations, the equations characterizing t
 
 \(\sum_i X_i e_i=0\) for each included regressor.
 
-### 04. Sample orthogonality is mechanical
+### 06. What does the extra coefficient buy us?
+
+Start with any fitted line using staffing alone. Add income while keeping all observations.
+
+The old fit remains possible if the income coefficient equals zero.
+
+Could the smallest residual sum of squares increase?
+
+**Solution**
+
+No. Least squares can keep the old line or find a better in-sample fit. A lower loss alone does not show that income belongs in a causal model.
+
+### 07. Sample orthogonality is mechanical
 
 Could an omitted cause of staffing and learning survive both checks?
 
@@ -52,7 +100,19 @@ Sample orthogonality
 
 The second condition means that the paired products sum to zero. It holds even when a missing factor affects staffing and scores.
 
-### 05. What is hidden in the staffing comparison?
+### 08. How do three residual conditions arise?
+
+Fit \(\widehat Y_i=a+bX_i+cZ_i\) and call the residual \(e_i\).
+
+Changing \(c\) by \(h\) changes squared loss by \(h^2\sum Z_i^2-2h\sum Z_ie_i\).
+
+If the second sum were positive, which small move would reduce loss?
+
+**Solution**
+
+A small positive move would reduce loss. At a minimum \(\sum Z_ie_i=0\). The same argument for the constant and staffing gives \(\sum e_i=\sum X_ie_i=0\).
+
+### 09. What is hidden in the staffing comparison?
 
 Use a second variable to understand a changed slope.
 
@@ -60,7 +120,7 @@ The previous lesson found a negative association between students per teacher an
 
 We will use the same 420 districts throughout the main comparison. Keeping the observations fixed lets us study a change in the model without also changing the sample. Our goal is to explain the coefficient movement with an equation, a diagram and actual data, then decide what additional assumptions a causal interpretation would require.
 
-### 06. Write the longer relationship first
+### 10. Write the longer relationship first
 
 For this derivation, set income aside. The long model uses \(X\) and \(Z\). The short model uses \(X\) alone.
 
@@ -72,7 +132,19 @@ Suppose the average u is zero at every combination of X and Z. This zero conditi
 
 Exogeneity for this mean model: \(E(u_i\mid X_i,Z_i)=0\)
 
-### 07. Two relationships determine omitted-variable bias
+### 11. Separate the predictable part of income
+
+Suppose income \(Z\) is fitted on staffing \(X\) as \(Z=30-0.4X+r\). The remainder \(r\) has zero sample covariance with \(X\).
+
+The score model is \(Y=700-0.5X+2Z+e\). Assume the fitted residual \(e\) is also orthogonal to \(X\).
+
+Substitute for income and collect all terms multiplying staffing.
+
+**Solution**
+
+The short equation is \(Y=760-1.3X+(2r+e)\). The residual in parentheses has no linear sample relation with staffing, so the short slope is \(-1.3\).
+
+### 12. Two relationships determine omitted-variable bias
 
 Here omitted-variable bias means the population slope with the variable left out minus the target slope.
 
@@ -90,7 +162,23 @@ Substitute: \(Y=(\beta_0+\beta_2\delta_0)+(\beta_1+\beta_2\delta_1)X+(\beta_2v+u
 
 Population short slope minus population long slope: \(\beta_2\delta_1\).
 
-### 08. Predict the direction before seeing the estimate
+### 13. Where does the extra decline come from?
+
+In this example, each income unit predicts two score points. Income falls by 0.4 units per extra pupil per teacher.
+
+Compare districts at the same income.
+
+Suppose ten more students per teacher go with five fewer points in that comparison.
+
+If larger classes also occur in poorer districts, and income predicts higher scores, the unadjusted drop will look even larger.
+
+At fixed income the slope is \(-0.5\).
+
+A rise of 10 in the ratio predicts \(10(-0.5)=-5\) points at fixed income.
+
+The income difference adds \(2(-4)=-8\). The unadjusted change is \(-13\) points.
+
+### 14. Predict the direction before seeing the estimate
 
 The sign depends on both parts of the product.
 
@@ -102,7 +190,19 @@ In an earnings example, ability may raise wages and be positively related to sch
 
 **Practice:** Write the sign of each link and predict the slope change before fitting the two equations.
 
-### 09. Predict omitted-variable bias
+### 15. When does leaving income out leave the slope unchanged?
+
+Keep the score coefficient on income equal to 2. Imagine income has the same fitted mean at every staffing level.
+
+Predict the short slope from the product rule.
+
+Now let income vary with staffing but give income a zero coefficient in the long regression.
+
+**Solution**
+
+Either change makes the product zero. A variable can predict the outcome well yet leave this slope unchanged when it has no linear relation with the included regressor.
+
+### 16. Predict omitted-variable bias
 
 Use schooling as \(X\) and ability as the omitted variable. Here \(\gamma\) is the wage slope on ability and \(\delta\) is the ability slope on schooling.
 
@@ -112,7 +212,7 @@ First decide which students tend to have more schooling. Then ask whether their 
 
 **Practice:** In a wage model, the causal return to schooling is \(\beta\). Ability raises wages by \(\gamma>0\), and the auxiliary regression of ability on schooling has slope \(\delta>0\). Under the scalar model, what is the omitted-variable bias?
 
-### 10. Predict omitted-variable bias: explanation
+### 17. Predict omitted-variable bias: explanation
 
 The schooling slope also picks up part of the wage advantage associated with ability.
 
@@ -126,7 +226,19 @@ Short schooling slope
 
 This comparison assumes the stated linear model and an exogenous remaining error.
 
-### 11. Check the actual coefficient movement
+### 18. Check the two requirements for omitted-variable bias
+
+A left-out factor must matter in both relationships.
+
+If Z does not affect Y in the longer model, its omitted-effect coefficient is zero and the product vanishes. If Z is unrelated to X in the relevant auxiliary relationship, its auxiliary slope is zero and the product also vanishes. A variable's absence alone does not prove bias.
+
+Explain these two cases using an economic example. Then explain why a variable related to X but measured after treatment may create a different problem when included. This combines the algebraic condition with the control-selection reasoning. The goal is to choose and defend a comparison, rather than treat every added regressor as an improvement.
+
+If Z does not affect Y in the longer model, its omitted-effect coefficient is zero and the product vanishes.
+
+Explain these two cases using an economic example.
+
+### 19. Check the actual coefficient movement
 
 On the same districts run regress score str, then regress score str el. Which staffing comparison changed?
 
@@ -144,7 +256,7 @@ e(b)[1,3]
 y1   -1.101296   -0.649777  686.032250
 ```
 
-### 12. Verify the omitted-variable calculation
+### 20. Verify the omitted-variable calculation
 
 An exact sample identity can be checked independently.
 
@@ -164,7 +276,19 @@ e(b)[1,2]
 y1    1.813719  -19.854055
 ```
 
-### 13. Derive the omitted-variable contribution from population moments
+### 21. Which regression supplies the second factor?
+
+You have the two staffing coefficients and the long-model coefficient on language share.
+
+Fit language share on staffing. A slope here has units of percentage points per pupil per teacher.
+
+Why would reversing this auxiliary regression spoil the check?
+
+**Solution**
+
+The product must end in score points per pupil per teacher. Reversing the regression changes the units. In general the two simple slopes are not reciprocals.
+
+### 22. Derive the omitted-variable contribution from population moments
 
 Let \(X\) denote staffing and \(Z\) language share. Assume finite second moments and positive staffing variance. A curved conditional mean still has a best linear approximation.
 
@@ -180,7 +304,19 @@ Earlier the conditional average itself was a straight line. Here we only need a 
 
 \(\alpha_1=\beta_1+\beta_2\operatorname{Cov}(X,Z)/\operatorname{Var}(X)\), \(\operatorname{Var}(X)>0\).
 
-### 14. Explain why the estimated slope changed
+### 23. Can the coefficient move if both models are wrong?
+
+Imagine an omitted neighbourhood factor that predicts both staffing and scores after language share is included.
+
+The observed short-minus-long difference still equals the sample product.
+
+What extra claim would let us call the long slope a causal effect?
+
+**Solution**
+
+The comparison would need a defensible adjustment set and a model that correctly compares staffing at fixed controls. The sample identity cannot rule out the neighbourhood route.
+
+### 24. Explain why the estimated slope changed
 
 Adding Z changes the fitted comparison from about +4.56 to +2.20 score points.
 
@@ -192,7 +328,23 @@ The shorter line mixes staffing differences with differences in language composi
 
 **Explanation:** The simple model gives about +4.56 points. The adjusted model gives about +2.20 points while holding English-learner share fixed. The first comparison also reflects observed differences in language composition across districts. The second accounts for those differences within its stated model.
 
-### 15. Read the adjusted regression
+### 25. Holding an observed factor fixed
+
+Multiple regression compares ratios and scores at a fixed value of another variable.
+
+Return to the fitted equation with staffing X and English-learner share Z. The coefficient b two describes the score difference for a one-percentage-point change in language share at fixed staffing. The staffing coefficient b one instead compares staffing values at the same language share.
+
+Select Next step to compare the simple and adjusted lines. The adjusted line fixes language share at its sample average. Both use the same 420 districts. The flatter adjusted slope shows how adding a measured background characteristic changes the fitted comparison.
+
+This is the meaning of adjustment in the equation. We compare similar measured language composition. The next examples ask whether a proposed control is a prior common cause, a later mechanism or a shared consequence. That distinction determines whether adjustment helps answer the chosen causal question.
+
+\(\widehat Y_i=b_0+b_1X_i+b_2Z_i\)
+
+\(b_1\): staffing slope at fixed \(Z\)
+
+The graph fixes language share at its sample average.
+
+### 26. Read the adjusted regression
 
 Read both coefficients with their units and the stated comparison.
 
@@ -214,7 +366,7 @@ e(b)[1,3]
 y1   -1.101296   -0.649777  686.032250
 ```
 
-### 16. Attempt the adjusted policy contrast
+### 27. Attempt the adjusted policy contrast
 
 Keep the arithmetic and the interpretation together.
 
@@ -233,7 +385,7 @@ Explain why this number differs from the short-model contrast. The short fit als
   2.202592
 ```
 
-### 17. Choose controls for the research question
+### 28. Choose controls for the research question
 
 State what each variable is meant to address.
 
@@ -247,9 +399,59 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=28&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 18. Why adjustment alone cannot guarantee identification
+### 29. A confounder and a mediator do different jobs
+
+The timing of a control changes its meaning.
+
+Prior education can influence who enters training. It can also affect earnings later on. In this example, education is a confounder because it is a common cause of training and earnings. Now consider skills acquired during training. If training builds those skills and they raise earnings, skills are a mediator. They carry part of the effect of training to earnings.
+
+If the target is training's total effect, holding newly acquired skills fixed removes part of the effect we wanted to measure. The resulting comparison concerns a different question. An observed variable is therefore not automatically a good control because it predicts earnings well. Ask when it was measured, why it is related to treatment and whether it is itself changed by treatment. The causal mechanism comes before the choice of regressors.
+
+In this graph, X is training, Y is earnings and M is acquired skills. Training has a direct earnings route and a route through skills. Toggle conditioning on skills. The mediated route closes, while the direct route remains. This illustrates why the total-effect question and a skills-held-fixed question differ. Identifying a direct effect additionally requires adequate control of mediator–outcome confounding. Merely including the mediator does not provide that guarantee.
+
+Confounder: a prior common influence
+
+Mediator: part of the effect pathway
+
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=29&v=04f661a89d85). Try an available control and trace which routes open or close.
+
+### 30. Why a collider can be a bad control
+
+Follow the path from preparation to need. Both arrows point into selection, making it a collider on this path.
+
+Recall our scholarship rule. Either strong preparation or financial need qualifies an applicant. A recipient without strong preparation must therefore have financial need. Conditioning on selection can create an association between the two causes even if they were unrelated in the wider population.
+
+In a regression study, controlling for a similar shared consequence can open an unwanted route between the explanatory variable and the outcome. This is why a longer control list is not automatically more credible. Draw the proposed relationships and explain the selection rule. The word collider names a specific structure, not a general label for any variable you dislike.
+
+The graph makes scholarship selection the common consequence of preparation and financial need. Without selection, the proposed path between those two roots is blocked. Conditioning on scholarship selection opens it. A collider is defined relative to the particular path being traced. It is the meeting point of two arrowheads on that path.
+
+\(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
+
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=30&v=04f661a89d85). Try an available control and trace which routes open or close.
+
+### 31. Confounder or mediator?
+
+Decide whether you want the full effect of training, including what workers learn.
+
+Training changes skills, and skills change earnings. The target is training's total effect. Should post-training skill automatically be included as a control?
+
+Locate the variable in time. Ask whether it precedes the policy and helps determine it, or is produced by the policy and carries its consequences.
+
+**Practice:** Training changes skills, and skills change earnings. The target is training's total effect. Should post-training skill automatically be included as a control?
+
+### 32. Confounder or mediator?: explanation
+
+Holding skills fixed removes a route through which training can raise earnings.
+
+No. Skill is a mediator on a causal path from training to earnings. A direct-effect interpretation needs additional assumptions, not merely an added control.
+
+Skill lies on the pathway from training to earnings. Holding it fixed removes a mechanism in the total-effect question.
+
+A direct-effect interpretation requires assumptions about assignment and about common causes of skill and earnings.
+
+### 33. Why adjustment alone cannot guarantee identification
 
 A richer model can still leave an important factor out.
 
@@ -261,7 +463,7 @@ Identification: do the data and assumptions determine the target?
 
 Estimation: use the sample to calculate it.
 
-### 19. Add income and inspect what changes
+### 34. Add income and inspect what changes
 
 Functional form means how the variables enter the equation. A straight line imposes a constant slope.
 
@@ -279,7 +481,19 @@ e(b)[1,4]
 y1   -0.068776   -0.488267    1.494517  640.315497
 ```
 
-### 20. Keep the estimation sample fixed
+### 35. What question does the coefficient on income answer?
+
+Suppose income affects staffing, and staffing in turn affects scores.
+
+Regress scores on both staffing and income.
+
+If income increases, which part of its effect is excluded by fixing staffing?
+
+**Solution**
+
+The pathway through staffing is excluded. Even if the staffing slope has a causal interpretation, the income slope need not measure the total effect of income.
+
+### 36. Keep the estimation sample fixed
 
 Otherwise a coefficient change can have two explanations.
 
@@ -291,7 +505,49 @@ Compare identical observations
 
 Then investigate why observations are missing
 
-### 21. Explain an observed omitted-variable contribution
+### 37. Separate two changes in one table
+
+Suppose the short slope is \(-2.0\) for 420 districts and \(-1.7\) for 336 districts with income recorded.
+
+Adding income for those 336 gives \(-0.9\).
+
+Decompose the movement from \(-2.0\) to \(-0.9\).
+
+Model | Districts | Slope | Change
+--- | --- | --- | ---
+Short | 420 | −2.0 | —
+Short | 336 | −1.7 | ?
+With income | 336 | −0.9 | ?
+
+**Solution**
+
+Model | Districts | Slope | Change
+--- | --- | --- | ---
+Short | 420 | −2.0 | —
+Short | 336 | −1.7 | +0.3
+With income | 336 | −0.9 | +0.8
+
+Changing rows accounts for \(+0.3\). Adding income on the same rows accounts for \(+0.8\). Only the second difference is a comparison of specifications at fixed sample.
+
+### 38. Keep the sample fixed
+
+Check who remains in the sample when income enters the regression.
+
+A coefficient changes after adding income, but income is missing for 20% of observations. Why can you not attribute the entire change to controlling for income?
+
+Separate the two changes: adding a regressor changes the comparison, while excluding incomplete records changes which observations contribute.
+
+**Practice:** A coefficient changes after adding income, but income is missing for 20% of observations. Why can you not attribute the entire change to controlling for income?
+
+### 39. Keep the sample fixed: explanation
+
+Complete cases have all required measurements. Selection bias can arise if the remaining districts differ systematically.
+
+The comparison changes both the regressors and the estimation sample. Refit the short and long models on the same complete-case sample to isolate the specification change. Then consider whether missingness itself creates selection bias.
+
+The comparison changes both the regressors and the estimation sample. Refit the short and long models on the same complete-case sample to isolate the specification change. Then consider whether missingness itself creates selection bias.
+
+### 40. Explain an observed omitted-variable contribution
 
 For the second check, regress income on staffing and language share. Use its staffing slope in the product.
 
@@ -301,7 +557,7 @@ Repeat the omitted-variable decomposition for income, retaining language share i
 
 **Practice:** Repeat the omitted-variable decomposition for income, retaining language share in every supporting equation. Verify the staffing-coefficient movement on one common sample. Keep your commands, log, output and interpretation.
 
-### 22. Explain an observed omitted-variable contribution: explanation
+### 41. Explain an observed omitted-variable contribution: explanation
 
 Multiply the two supporting slopes and check the result against the observed change in the staffing slope.
 
@@ -317,7 +573,65 @@ Income contribution, retaining language share: \(-1.032520\).
 
 Check compatible models and the same 420 districts.
 
-### 23. From a control set to the information OLS uses
+### 42. Fit and causal validity are different properties
+
+Explaining more variation need not improve the comparison.
+
+R-squared measures the fraction of sample outcome variation accounted for by the fitted model. Adding a regressor cannot reduce ordinary R-squared on an unchanged sample, because OLS can always assign it a zero coefficient. This is a property of the optimisation, not a guarantee that the extra variable belongs in the causal model.
+
+A mediator or selection variable can improve prediction while changing or damaging the intended causal comparison. Conversely, a design with modest R-squared may identify a useful effect if its variation is credible. Evaluate fit, precision and identification as separate questions. Each is useful, but none replaces the others.
+
+\(R^2=1-\dfrac{\sum_i e_i^2}{\sum_i(Y_i-\overline Y)^2}\)
+
+### 43. A useful control plan fits in a short table
+
+Make the assumptions inspectable.
+
+Start your control plan with one sentence about the policy and outcome. In the table, give each proposed variable a row. Say when it is measured and which path it could affect. A prior common cause can be a useful adjustment. A later mechanism can carry part of the total effect. A shared consequence can open a path when we condition on it.
+
+Add a row for an important cause that you cannot measure. Say what it could do to the comparison and how you might learn more about it. This table gives a reader the reasoning behind your specification before they see the coefficient estimates.
+
+For each proposed control, write a sentence about timing and a sentence about purpose.
+
+This exercise reveals disagreements about the economic model before they become disagreements about software.
+
+### 44. Use the design to decide what data to collect next
+
+A valid instrument shifts the policy, is independent of hidden causes and affects the outcome only through that policy.
+
+If earlier learning difficulties drive teacher recruitment, prior outcome measurements may be useful. If unobserved stable district features are the main concern, repeated observations could help compare changes within a district. If policy assignment remains related to changing unobserved needs, a more credible source of assignment may be required.
+
+These suggestions follow from different explanations of the error term. Do not collect a long list of convenient variables and hope one solves the problem. Start with the mechanism that threatens the comparison, then explain how the new data would help. Later panel-data and instrumental-variable lessons will develop two of these strategies in detail.
+
+If earlier learning difficulties drive teacher recruitment, prior outcome measurements may be useful.
+
+These suggestions follow from different explanations of the error term.
+
+### 45. Write the result as an empirical argument
+
+A coefficient is one part of the explanation.
+
+A useful report starts with the staffing question and identifies a district as the observation. It then compares the short and adjusted slopes, keeping their units explicit. Explain the omitted-variable calculation and the reason each control was included. End with a specific remaining threat and a suitable next step.
+
+Avoid saying that the model 'controls for everything'. Instead state exactly what was measured. Readers can then assess the remaining assumptions. This style of reporting is useful for a policy memo, a thesis application or a replication exercise because it connects the statistical result to the decision the analysis was intended to inform.
+
+A useful report starts with the staffing question and identifies a district as the observation.
+
+Avoid saying that the model 'controls for everything'.
+
+### 46. What evidence would change your control choice?
+
+Take the proposal to control for the share of pupils learning English.
+
+Write one story in which the share predates staffing and another in which hiring attracts new families.
+
+Name a measurement date that helps distinguish the stories.
+
+**Solution**
+
+Use the share recorded before the staffing decision for the first story. A later share could already reflect the policy. Document the timing and draw both paths before deciding.
+
+### 47. From a control set to the information OLS uses
 
 The longer regression changes the comparison by holding the included controls fixed. The omitted-variable calculation explains why a short slope can differ from a longer slope even on the same sample. Neither calculation establishes that all important causes have been observed.
 
@@ -331,9 +645,9 @@ From a control set to the information OLS uses
 
 ## Appendix
 
-Further examples, practice and technical derivations for study after the core lesson.
+Further examples, practice and technical derivations for study after class.
 
-### 24. Why can adding a regressor change a slope?
+### 48. Why can adding a regressor change a slope?
 
 A raw comparison can mix several observed differences.
 
@@ -345,7 +659,7 @@ A short and a longer regression describe different conditional comparisons.
 
 Derive the difference before interpreting observed coefficient movement.
 
-### 25. Recall the difference between an error and a residual
+### 49. Recall the difference between an error and a residual
 
 A property of a fitted line is not a test of the design.
 
@@ -357,91 +671,7 @@ For example, districts might recruit teachers because their students need extra 
 
 \(\sum_i e_i=0\) with an OLS intercept
 
-### 26. Holding an observed factor fixed
-
-Multiple regression compares ratios and scores at a fixed value of another variable.
-
-Return to the fitted equation with staffing X and English-learner share Z. The coefficient b two describes the score difference for a one-percentage-point change in language share at fixed staffing. The staffing coefficient b one instead compares staffing values at the same language share.
-
-Select Next step to compare the simple and adjusted lines. The adjusted line fixes language share at its sample average. Both use the same 420 districts. The flatter adjusted slope shows how adding a measured background characteristic changes the fitted comparison.
-
-This is the meaning of adjustment in the equation. We compare similar measured language composition. The next examples ask whether a proposed control is a prior common cause, a later mechanism or a shared consequence. That distinction determines whether adjustment helps answer the chosen causal question.
-
-\(\widehat Y_i=b_0+b_1X_i+b_2Z_i\)
-
-\(b_1\): staffing slope at fixed \(Z\)
-
-The graph fixes language share at its sample average.
-
-### 27. A confounder and a mediator do different jobs
-
-The timing of a control changes its meaning.
-
-Prior education can influence who enters training. It can also affect earnings later on. In this example, education is a confounder because it is a common cause of training and earnings. Now consider skills acquired during training. If training builds those skills and they raise earnings, skills are a mediator. They carry part of the effect of training to earnings.
-
-If the target is training's total effect, holding newly acquired skills fixed removes part of the effect we wanted to measure. The resulting comparison concerns a different question. An observed variable is therefore not automatically a good control because it predicts earnings well. Ask when it was measured, why it is related to treatment and whether it is itself changed by treatment. The causal mechanism comes before the choice of regressors.
-
-In this graph, X is training, Y is earnings and M is acquired skills. Training has a direct earnings route and a route through skills. Toggle conditioning on skills. The mediated route closes, while the direct route remains. This illustrates why the total-effect question and a skills-held-fixed question differ. Identifying a direct effect additionally requires adequate control of mediator–outcome confounding. Merely including the mediator does not provide that guarantee.
-
-Confounder: a prior common influence
-
-Mediator: part of the effect pathway
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=985e255fbd7d). Try an available control and trace which routes open or close.
-
-### 28. Why a collider can be a bad control
-
-Follow the path from preparation to need. Both arrows point into selection, making it a collider on this path.
-
-Recall our scholarship rule. Either strong preparation or financial need qualifies an applicant. A recipient without strong preparation must therefore have financial need. Conditioning on selection can create an association between the two causes even if they were unrelated in the wider population.
-
-In a regression study, controlling for a similar shared consequence can open an unwanted route between the explanatory variable and the outcome. This is why a longer control list is not automatically more credible. Draw the proposed relationships and explain the selection rule. The word collider names a specific structure, not a general label for any variable you dislike.
-
-The graph makes scholarship selection the common consequence of preparation and financial need. Without selection, the proposed path between those two roots is blocked. Conditioning on scholarship selection opens it. A collider is defined relative to the particular path being traced. It is the meeting point of two arrowheads on that path.
-
-\(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=985e255fbd7d). Try an available control and trace which routes open or close.
-
-### 29. Confounder or mediator?
-
-Decide whether you want the full effect of training, including what workers learn.
-
-Training changes skills, and skills change earnings. The target is training's total effect. Should post-training skill automatically be included as a control?
-
-Locate the variable in time. Ask whether it precedes the policy and helps determine it, or is produced by the policy and carries its consequences.
-
-**Practice:** Training changes skills, and skills change earnings. The target is training's total effect. Should post-training skill automatically be included as a control?
-
-### 30. Confounder or mediator?: explanation
-
-Holding skills fixed removes a route through which training can raise earnings.
-
-No. Skill is a mediator on a causal path from training to earnings. A direct-effect interpretation needs additional assumptions, not merely an added control.
-
-Skill lies on the pathway from training to earnings. Holding it fixed removes a mechanism in the total-effect question.
-
-A direct-effect interpretation requires assumptions about assignment and about common causes of skill and earnings.
-
-### 31. Keep the sample fixed
-
-Check who remains in the sample when income enters the regression.
-
-A coefficient changes after adding income, but income is missing for 20% of observations. Why can you not attribute the entire change to controlling for income?
-
-Separate the two changes: adding a regressor changes the comparison, while excluding incomplete records changes which observations contribute.
-
-**Practice:** A coefficient changes after adding income, but income is missing for 20% of observations. Why can you not attribute the entire change to controlling for income?
-
-### 32. Keep the sample fixed: explanation
-
-Complete cases have all required measurements. Selection bias can arise if the remaining districts differ systematically.
-
-The comparison changes both the regressors and the estimation sample. Refit the short and long models on the same complete-case sample to isolate the specification change. Then consider whether missingness itself creates selection bias.
-
-The comparison changes both the regressors and the estimation sample. Refit the short and long models on the same complete-case sample to isolate the specification change. Then consider whether missingness itself creates selection bias.
-
-### 33. Interpret a control coefficient cautiously
+### 50. Interpret a control coefficient cautiously
 
 The variable may be useful without having a causal interpretation.
 
@@ -453,75 +683,17 @@ The coefficient on English-learner share is an adjusted district association.
 
 The staffing study may include this variable to address a possible source of confounding, without trying to identify the causal effect of language composition itself.
 
-### 34. Fit and causal validity are different properties
-
-Explaining more variation need not improve the comparison.
-
-R-squared measures the fraction of sample outcome variation accounted for by the fitted model. Adding a regressor cannot reduce ordinary R-squared on an unchanged sample, because OLS can always assign it a zero coefficient. This is a property of the optimisation, not a guarantee that the extra variable belongs in the causal model.
-
-A mediator or selection variable can improve prediction while changing or damaging the intended causal comparison. Conversely, a design with modest R-squared may identify a useful effect if its variation is credible. Evaluate fit, precision and identification as separate questions. Each is useful, but none replaces the others.
-
-\(R^2=1-\dfrac{\sum_i e_i^2}{\sum_i(Y_i-\overline Y)^2}\)
-
-### 35. A useful control plan fits in a short table
-
-Make the assumptions inspectable.
-
-Start your control plan with one sentence about the policy and outcome. In the table, give each proposed variable a row. Say when it is measured and which path it could affect. A prior common cause can be a useful adjustment. A later mechanism can carry part of the total effect. A shared consequence can open a path when we condition on it.
-
-Add a row for an important cause that you cannot measure. Say what it could do to the comparison and how you might learn more about it. This table gives a reader the reasoning behind your specification before they see the coefficient estimates.
-
-For each proposed control, write a sentence about timing and a sentence about purpose.
-
-This exercise reveals disagreements about the economic model before they become disagreements about software.
-
-### 36. Use the design to decide what data to collect next
-
-A valid instrument shifts the policy, is independent of hidden causes and affects the outcome only through that policy.
-
-If earlier learning difficulties drive teacher recruitment, prior outcome measurements may be useful. If unobserved stable district features are the main concern, repeated observations could help compare changes within a district. If policy assignment remains related to changing unobserved needs, a more credible source of assignment may be required.
-
-These suggestions follow from different explanations of the error term. Do not collect a long list of convenient variables and hope one solves the problem. Start with the mechanism that threatens the comparison, then explain how the new data would help. Later panel-data and instrumental-variable lessons will develop two of these strategies in detail.
-
-If earlier learning difficulties drive teacher recruitment, prior outcome measurements may be useful.
-
-These suggestions follow from different explanations of the error term.
-
-### 37. Write the result as an empirical argument
-
-A coefficient is one part of the explanation.
-
-A useful report starts with the staffing question and identifies a district as the observation. It then compares the short and adjusted slopes, keeping their units explicit. Explain the omitted-variable calculation and the reason each control was included. End with a specific remaining threat and a suitable next step.
-
-Avoid saying that the model 'controls for everything'. Instead state exactly what was measured. Readers can then assess the remaining assumptions. This style of reporting is useful for a policy memo, a thesis application or a replication exercise because it connects the statistical result to the decision the analysis was intended to inform.
-
-A useful report starts with the staffing question and identifies a district as the observation.
-
-Avoid saying that the model 'controls for everything'.
-
-### 38. Check the two requirements for omitted-variable bias
-
-A left-out factor must matter in both relationships.
-
-If Z does not affect Y in the longer model, its omitted-effect coefficient is zero and the product vanishes. If Z is unrelated to X in the relevant auxiliary relationship, its auxiliary slope is zero and the product also vanishes. A variable's absence alone does not prove bias.
-
-Explain these two cases using an economic example. Then explain why a variable related to X but measured after treatment may create a different problem when included. This combines the algebraic condition with the control-selection reasoning. The goal is to choose and defend a comparison, rather than treat every added regressor as an improvement.
-
-If Z does not affect Y in the longer model, its omitted-effect coefficient is zero and the product vanishes.
-
-Explain these two cases using an economic example.
-
-### 39. DAG practice: preserve the intended effect
+### 51. DAG practice: preserve the intended effect
 
 Follow the direct route from training to earnings and the route through skills separately.
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=51&v=04f661a89d85). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-### 40. DAG practice: preserve the intended effect: explanation
+### 52. DAG practice: preserve the intended effect: explanation
 
 Controlling for skills blocks one way training can affect earnings.
 
@@ -539,4 +711,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=985e255fbd7d&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=04f661a89d85&study=d4982f7d7137#example)

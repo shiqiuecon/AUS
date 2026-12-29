@@ -2,7 +2,7 @@
 
 Distinguish residual dependence from a missing part of the mean equation.
 
-## Core lesson
+## Full class
 
 ### 01. Why can the same estimate have different uncertainty?
 
@@ -16,7 +16,19 @@ A standard error estimates how much the coefficient would move across comparable
 
 **Explanation:** A lasting change in road conditions, enforcement or reporting could affect several months. Such a shared influence can make the unexplained parts of their accident totals related.
 
-### 02. Define the monthly accident model
+### 02. When do repeated months add little information?
+
+An accident study records 24 months. Road repairs affect traffic for several consecutive months.
+
+Compare 24 independent disruptions with four long disruptions, each affecting six months.
+
+What might go wrong if the analysis treats every monthly disturbance as independent?
+
+**Solution**
+
+Several errors may reflect one disruption. The number of rows can overstate the amount of independent information. The consequence for a slope also depends on when the regressor changed.
+
+### 03. Define the monthly accident model
 
 State the outcome, law indicators, calendar controls and error term.
 
@@ -30,7 +42,33 @@ The trend term uses the monthly index t. The calendar indicators are written D s
 
 \(D_{mt}\) indicates the month and \(u_t\) is the error.
 
-### 03. Follow the residual path
+### 04. Separate the outcome pattern from the error pattern
+
+Serial correlation concerns errors across dates, after specifying the model.
+
+The raw accident graph shows the outcome before we account for its predictors. A pattern that repeats at the same part of each year is seasonality. A gradual movement across the years is a trend. The month indicators and time trend in our equation are intended to describe such patterns, so a pattern in the raw outcome is not automatically a problem in the remaining error.
+
+We call the model's average outcome at given regressor values its conditional mean. 'Conditional' means that we specify the values of the explanatory variables when making the comparison. If the conditional-mean model is appropriate, its error averages to zero at those values. Serial correlation means that errors at different dates are correlated: for example, a positive error in one month tends to be followed by a positive error. Autocorrelation is another name for correlation across time within a series.
+
+This distinction tells us what to examine next. First allow the model to account for trend, seasonality and the observed controls. Then inspect the residuals, the observed outcomes minus their fitted values. A seasonal accident series may have little residual dependence after this adjustment. Equally, a fairly stable accident series can leave related residuals. We need the residual graph to see what the fitted model has left unexplained.
+
+**Practice:** Does a seasonal accident plot prove that the errors in a seasonally adjusted regression are serially correlated?
+
+**Explanation:** No. Outcome seasonality can be explained by the included month effects. Residual dependence must be assessed after fitting the specified mean model.
+
+### 05. What should be on a residual plot?
+
+A monthly model includes a trend, policy indicators, unemployment and calendar controls.
+
+Place months on the horizontal axis. Use observed log accidents minus the fitted log value on the vertical axis.
+
+What would three positive points in a row tell you?
+
+**Solution**
+
+The equation underpredicted the logged outcome in those months. A run is a reason to inspect timing, possible events and dependence. A short run can also occur by chance.
+
+### 06. Follow the residual path
 
 Look for consecutive residuals with the same sign. The appendix pairs each one with the previous month.
 
@@ -40,7 +78,65 @@ Residuals help us study the errors, but they are not the errors themselves. We c
 
 Why would a run matter for uncertainty? Suppose one unrecorded disruption affects four consecutive months. Those observations partly repeat information about the same disruption. They need not provide as much new information as four independent disruptions. The effect on a coefficient's SE depends on which months help estimate that coefficient and how their errors are related. To see the relation more directly, we will compare each residual with the preceding month's residual.
 
-### 04. See how an error can carry into the next month
+### 07. Compute the adjacent products
+
+Take residuals \((-2,-1,1,2)\) in chronological order.
+
+Multiply each residual after the first by its predecessor.
+
+Sum the products. What would sorting the observations by outcome destroy?
+
+Month | 1 | 2 | 3 | 4
+--- | --- | --- | --- | ---
+Residual | −2 | −1 | 1 | 2
+Adjacent product | — | ? | ? | ?
+
+**Solution**
+
+Month | 1 | 2 | 3 | 4
+--- | --- | --- | --- | ---
+Residual | −2 | −1 | 1 | 2
+Adjacent product | — | 2 | −1 | 2
+
+The products are \(2,-1,2\) and their sum is 3. Reordering changes the neighbours and therefore the diagnostic even if the residual sum of squares stays fixed.
+
+### 08. Compare one month with the previous month
+
+Put the previous month's residual on the horizontal axis.
+
+A lag is a value from an earlier date. A lag-one residual is the previous month's residual, written eₜ₋₁. In this lag plot, the horizontal axis shows eₜ₋₁ and the vertical axis shows the current residual eₜ. Each dot therefore represents two neighboring months, rather than an outcome and a policy variable.
+
+Consider a dot in the upper-right part of the graph. Both residuals are positive: a month with more accidents than predicted followed another such month. In the lower-left part, both are negative. A tendency for dots to occupy those two regions suggests positive lag-one association. Positive means the values tend to have the same direction relative to their averages, not that both values must always be above zero.
+
+There are 107 pairs because the first of our 108 residuals has no observed predecessor. The graph does not estimate the law's effect. It studies the pattern left after the accident regression. We can make that pattern easier to understand with a constructed process in which we choose how strongly one error carries into the next.
+
+**Practice:** Why are there 107 residual pairs? What does a point in the upper-right region mean?
+
+**Explanation:** The first residual has no observed predecessor. An upper-right point is a month with a positive residual preceded by another month with a positive residual.
+
+### 09. Compare the same four values in another order
+
+Use the same numbers in the order \((-2,2,-1,1)\).
+
+Calculate the three adjacent products again. The sum of squared errors is still 10.
+
+Which sequence looks more likely to alternate signs?
+
+Month | 1 | 2 | 3 | 4
+--- | --- | --- | --- | ---
+Residual | −2 | 2 | −1 | 1
+Adjacent product | — | ? | ? | ?
+
+**Solution**
+
+Month | 1 | 2 | 3 | 4
+--- | --- | --- | --- | ---
+Residual | −2 | 2 | −1 | 1
+Adjacent product | — | −4 | −2 | −1
+
+The products are \(-4,-2,-1\), summing to \(-7\). The second sequence alternates throughout. A fit statistic based on squares alone misses this pattern.
+
+### 10. See how an error can carry into the next month
 
 Week 11 used the previous outcome \(Y_{t-1}\). Here it is the previous error \(u_{t-1}\) that carries forward.
 
@@ -56,7 +152,31 @@ Move the control while keeping the same innovation draws. The graph is a simulat
 
 \(\rho\) measures persistence. The new error \(\varepsilon_t\) is unpredictable from the past.
 
-### 05. Separate the comparison, model and uncertainty
+### 11. How long would a one-month disruption last?
+
+The error follows \(u_t=0.7u_{t-1}+e_t\) and the new shocks have mean zero given the past.
+
+This month’s error is 10. No other disturbances enter the forecast.
+
+Predict the error one, two and three months ahead.
+
+**Solution**
+
+The forecasts are 7, 4.9 and 3.43. These are forecasts conditional on the current error. New surprises make actual future errors different.
+
+### 12. What if the carry-over coefficient is negative?
+
+Keep the initial error of 10 but use persistence \(-0.7\).
+
+Trace the expected error for the same three months.
+
+What pattern should we seek on the time plot?
+
+**Solution**
+
+The values are \(-7,4.9,-3.43\). They alternate in sign as their size falls. A search only for runs of the same sign can miss negative dependence.
+
+### 13. Separate the comparison, model and uncertainty
 
 Related errors do not, by themselves, tell us whether the coefficient is valid.
 
@@ -72,9 +192,21 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=985e255fbd7d). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=13&v=04f661a89d85). Trace the paths and explain why each one is open or blocked.
 
-### 06. Why dependence changes uncertainty
+### 14. Which part of the analysis is threatened?
+
+Suppose the entire regressor path gives no information about the conditional mean of any error. Errors remain correlated across months.
+
+At fixed regressors the estimation error is a weighted sum of these errors.
+
+Does correlation alone make its conditional mean nonzero?
+
+**Solution**
+
+No. Zero conditional means keep the slope conditionally unbiased when the columns identify it. Serial covariance enters its variance. Consistency requires separate conditions on long-run averages.
+
+### 15. Why dependence changes uncertainty
 
 Each of the two errors has variance one. How precise is their average when they move together?
 
@@ -96,7 +228,35 @@ Zero covariance
 Covariance of 0.5
 \(\operatorname{Var}(\bar u)=\dfrac{1+1+2(0.5)}{4}=0.75\)
 
-### 07. Serial covariance enters the variance through cross-date terms
+### 16. How much does a second month help?
+
+Take two monthly errors, \(u_1\) and \(u_2\), each with variance 1. Their covariance is 0.5.
+
+Imagine averaging two monthly errors with the same variance.
+
+When the errors tend to have the same sign, their sum varies more than independence would suggest.
+
+Dividing by two reduces the spread, but the usual calculation still misses the covariance.
+
+The average is \((u_1+u_2)/2\).
+
+The sum has variance \(1+1+2(0.5)=3\).
+
+The average has variance \(3/4\), compared with \(1/2\) under independence.
+
+### 17. Why does the covariance appear twice?
+
+Write the square of the sum of three mean-zero errors.
+
+There are three squares and twice each of \(u_1u_2\), \(u_1u_3\) and \(u_2u_3\).
+
+Each variance is 1. Adjacent covariance is 0.4 and the other covariance is zero. Find the variance of the average.
+
+**Solution**
+
+The sum has variance \(3+2(0.4+0+0.4)=4.6\). Dividing the sum by three gives variance \(4.6/9\), above \(1/3\).
+
+### 18. Serial covariance enters the variance through cross-date terms
 
 Use the centred values \(a_t\) inside the brackets. The factor \(1/S^2\) outside accounts for both weights’ denominators.
 
@@ -112,7 +272,31 @@ Let \(a_t=X_t-\overline X\), \(S=\sum_t a_t^2\).
 
 Both regressor weights and cross-date error covariance affect precision.
 
-### 08. Check whether past information is still missing
+### 19. Can positive dependence reduce uncertainty?
+
+Now estimate a change using \(u_2-u_1\). Each variance is 1 and the covariance is 0.5.
+
+The two weights are opposite in sign. Expand the square of the difference.
+
+Compare the variance with the value under independence.
+
+**Solution**
+
+The variance is \(1+1-2(0.5)=1\), below the independence value of 2. A common shock cancels in a difference but reinforces an average.
+
+### 20. Why does the policy path matter?
+
+Centred policy values in four months are \((-1,-1,1,1)\). Another design gives \((-1,1,-1,1)\).
+
+Suppose only adjacent errors are correlated and each adjacent covariance is positive and equal. Compare the sums of adjacent input products.
+
+Which design has a positive cross-date contribution to slope variance?
+
+**Solution**
+
+The sums are \(1-1+1=1\) and \(-1-1-1=-3\). The first gives a positive contribution. Equal input sums of squares do not imply equal precision.
+
+### 21. Check whether past information is still missing
 
 Dynamic completeness concerns whether the model uses the relevant past information.
 
@@ -128,7 +312,31 @@ Adding a lag changes the fitted equation and may change the sample
 
 HAC addresses uncertainty from dependence that remains
 
-### 09. Choose the response that matches the problem
+### 22. When is yesterday’s outcome a valid input?
+
+Let \(Y_t=a+bY_{t-1}+e_t\). Assume \(E[e_t\mid Y_{t-1},Y_{t-2},\ldots]=0\).
+
+Multiply by \(Y_{t-1}\) and average, assuming finite moments.
+
+Which orthogonality condition follows? Does it imply strict exogeneity?
+
+**Solution**
+
+We obtain \(E[Y_{t-1}e_t]=0\). Today’s error still enters today’s outcome, which is a future regressor. Strict exogeneity generally fails.
+
+### 23. When does yesterday’s outcome carry the current error?
+
+Suppose instead \(u_t=\rho u_{t-1}+e_t\) with an innovation independent of past outcomes. The fitted equation uses \(Y_{t-1}\).
+
+The previous outcome contains \(u_{t-1}\).
+
+Express the covariance between \(Y_{t-1}\) and \(u_t\) using the earlier error.
+
+**Solution**
+
+It equals \(\rho\operatorname{Cov}(Y_{t-1},u_{t-1})\), generally nonzero. Correcting the standard errors cannot restore the missing orthogonality.
+
+### 24. Choose the response that matches the problem
 
 Adding lags, Newey–West and Prais–Winsten change different parts of the analysis.
 
@@ -142,7 +350,19 @@ Valid mean model with suitable remaining dependence → justify covariance estim
 
 A structured error transformation is developed in the next meeting.
 
-### 10. Durbin–Watson is a residual-difference statistic
+### 25. What would a richer mean equation look like?
+
+Suppose the actual equation is \(Y_t=a+bX_t+u_t\) with \(u_t=\rho u_{t-1}+e_t\).
+
+Substitute \(u_{t-1}=Y_{t-1}-a-bX_{t-1}\).
+
+Collect the constant, current input and two lagged variables.
+
+**Solution**
+
+\(Y_t=a(1-\rho)+bX_t+\rho Y_{t-1}-\rho bX_{t-1}+e_t\). Adding only the lagged outcome misses the lagged input implied by this model.
+
+### 26. Durbin–Watson is a residual-difference statistic
 
 \(\widehat\rho_1\) measures how adjacent residuals move together. A value near zero puts the Durbin–Watson approximation near two.
 
@@ -156,7 +376,53 @@ Values below two suggest positive adjacent residual association and values above
 
 Define the model and testing assumptions before turning a descriptive statistic into a decision.
 
-### 11. A Breusch–Godfrey test keeps the original regressors in its auxiliary model
+### 27. Calculate Durbin–Watson for a smooth sequence
+
+For \((-2,-1,1,2)\) the successive changes are 1, 2 and 1.
+
+Add their squares and divide by the residual sum of squares.
+
+Repeat for \((-2,2,-1,1)\). Which sequence gives the larger statistic?
+
+Sequence | Squared changes | Denominator | Statistic
+--- | --- | --- | ---
+Smooth | ? | 10 | ?
+Alternating | ? | 10 | ?
+
+**Solution**
+
+Sequence | Squared changes | Denominator | Statistic
+--- | --- | --- | ---
+Smooth | 6 | 10 | 0.6
+Alternating | 29 | 10 | 2.9
+
+The first gives \(6/10=0.6\). The second gives \((16+9+4)/10=2.9\). Large changes between neighbours increase the statistic.
+
+### 28. Why is the shortcut only approximate?
+
+Let \(S\) be the residual sum of squares and \(C\) the sum of adjacent residual products.
+
+Expand the squared differences. The first and last squared residuals appear only once.
+
+Write the exact expression using the two endpoints.
+
+**Solution**
+
+\(DW=2-2C/S-(\widehat u_1^2+\widehat u_T^2)/S\). The endpoints matter in short series. A value near two is a descriptive clue and misses dependence at longer lags.
+
+### 29. How can a monthly pattern escape a one-lag check?
+
+Suppose \(u_t=e_t+0.6e_{t-12}\) where the monthly innovations are independent and identically distributed with finite positive variance.
+
+Compare the shock dates shared at lags one and twelve.
+
+Which diagnostic would you add to the report?
+
+**Solution**
+
+Adjacent errors share no innovation. Errors twelve months apart share one. Examine the residual correlation at lag twelve and a justified set of monthly lags.
+
+### 30. A Breusch–Godfrey test keeps the original regressors in its auxiliary model
 
 As in Week 6, the Lagrange multiplier (LM) test uses an auxiliary fit. \(v_t\) is its unexplained remainder.
 
@@ -172,7 +438,43 @@ Under \(H_0\colon \rho_1=\cdots=\rho_q=0\), the conventional LM test uses a larg
 
 \(X_t^\prime\gamma\) combines the original inputs with auxiliary coefficients. The usual reference needs a valid mean model, constant error variance and regular large-sample conditions.
 
-### 12. Read the serial-correlation diagnostic
+### 31. Construct the diagnostic regression
+
+Start from a static equation with constant, unemployment and a policy indicator. Test residual dependence up to two months.
+
+Save the residuals in date order. Form one-month and two-month lags.
+
+List every input to the auxiliary regression. Which coefficients are tested?
+
+**Solution**
+
+Regress the current residual on a constant, unemployment, the policy indicator and both residual lags. Test the two lag coefficients jointly. Retaining the original inputs matters.
+
+### 32. Calculate a two-lag test
+
+Under the usual null conditions, suppose the auxiliary fit uses 100 observations and \(R^2=0.072\).
+
+Compute the statistic using the number of observations actually used. Compare with 5.991 for two restrictions.
+
+Can you identify which lag is responsible?
+
+**Solution**
+
+The statistic is 7.2. The joint test rejects at five percent. It does not tell us that both lags are individually important or which economic mechanism was missed.
+
+### 33. Why can software and a hand calculation differ?
+
+One auxiliary fit drops the first two dates because earlier residuals are unavailable. A second fills unavailable initial residual lags with zero.
+
+Compare the number of rows and the columns used before comparing statistics.
+
+Could changing just the multiplier reconcile the calculations?
+
+**Solution**
+
+The auxiliary regression itself changes, so its fit measure may change too. Match the initial observations, original regressors and lag order to reproduce software output.
+
+### 34. Read the serial-correlation diagnostic
 
 Breusch–Godfrey tests a stated no-serial-correlation null.
 
@@ -204,7 +506,19 @@ Breusch–Godfrey LM test for autocorrelation
                         H0: no serial correlation
 ```
 
-### 13. Reproduce and interpret dated residual diagnostics
+### 35. What would you investigate after a rejection?
+
+The accident regression contains calendar indicators but still shows residual dependence.
+
+List one omitted mean mechanism and one disturbance process that could each produce the result.
+
+Design a check that separates their predictions as far as the available data allow.
+
+**Solution**
+
+Compare a plausible lagged traffic response on common dates and recheck residuals. A persistent unmeasured disruption could also matter. The test alone cannot choose a structural explanation.
+
+### 36. Reproduce and interpret dated residual diagnostics
 
 Record the residual pattern and the formal test results separately.
 
@@ -214,13 +528,13 @@ Now consider three jobs. Forecast this month's accidents using information throu
 
 Finally test the eleven month indicators together. Keep all one hundred and eight months and use a four month covariance window. Does the earlier seasonal conclusion survive?
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=13&v=985e255fbd7d). Give the target and available information first. Which action follows?
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=36&v=04f661a89d85). Give the target and available information first. Which action follows?
 
 [Practice Q12.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=12&q=12.1)
 
 **Practice:** Report the monthly residual tests. Decide separately how to improve a one-step forecast, estimate a valid static slope with dependent errors and evaluate a law responding to hidden risk. Retest all eleven month indicators on 108 months with a four-month window.
 
-### 14. Reproduce and interpret dated residual diagnostics: explanation
+### 37. Reproduce and interpret dated residual diagnostics: explanation
 
 Seasonal test on 108 months. F(11, 91) falls from 10.29 to 7.58 with a four-month covariance window. Both reject at 5%.
 
@@ -238,55 +552,21 @@ BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
 Name the goal first. Forecast from available history, report a static slope or identify a change caused by policy.
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=985e255fbd7d). First identify the source of the problem.
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=37&v=04f661a89d85). First identify the source of the problem.
 
-### 15. Choose an action that addresses the actual problem
+### 38. How would a residual check change for a forecast?
 
-Connect the observed concern to the model, comparison or uncertainty calculation.
+A team must forecast one month ahead. A second team describes a conditional policy association using the same months.
 
-We have seen several reasons why a regression result might need attention. Choose the next action by naming which problem is present. If the mean equation is appropriate but its errors remain related across nearby dates, a justified HAC calculation can address uncertainty. If relevant past information still predicts the outcome, reconsider whether the mean equation needs that information.
+Both find that recent residuals predict later residuals.
 
-If a regressor is related to the current error, changing the SE method cannot remove that relation. For example, officials might adopt a law because they anticipate an unrecorded rise in accident risk. This is a problem with the policy comparison, even if the residual dependence is also handled carefully. The study needs a reason why its policy variation can separate the law's effect from that changing risk.
+What should each team reconsider before reporting results?
 
-Try making a recommendation in three steps. Name the problem, choose a response and state the assumption behind it. For example, suppose the mean model is valid but nearby errors are correlated. We could change how we estimate uncertainty if dependence weakens sufficiently with distance. That would still leave us needing evidence about why the law changed. Now write your own recommendation for the accident study.
+**Solution**
 
-**Practice:** A policy indicator responds to unobserved accident risk. Is the first remedy a longer HAC window?
+The forecast team should test whether available past information improves future predictions. The policy team must check its identifying assumptions and use inference that addresses remaining dependence.
 
-**Explanation:** No. The named problem is policy endogeneity. A longer HAC window changes uncertainty estimates but does not create an exogenous policy comparison. Address the design or identify a defensible source of policy variation.
-
-## Appendix
-
-Further examples, practice and technical derivations for study after the core lesson.
-
-### 16. Separate the outcome pattern from the error pattern
-
-Serial correlation concerns errors across dates, after specifying the model.
-
-The raw accident graph shows the outcome before we account for its predictors. A pattern that repeats at the same part of each year is seasonality. A gradual movement across the years is a trend. The month indicators and time trend in our equation are intended to describe such patterns, so a pattern in the raw outcome is not automatically a problem in the remaining error.
-
-We call the model's average outcome at given regressor values its conditional mean. 'Conditional' means that we specify the values of the explanatory variables when making the comparison. If the conditional-mean model is appropriate, its error averages to zero at those values. Serial correlation means that errors at different dates are correlated: for example, a positive error in one month tends to be followed by a positive error. Autocorrelation is another name for correlation across time within a series.
-
-This distinction tells us what to examine next. First allow the model to account for trend, seasonality and the observed controls. Then inspect the residuals, the observed outcomes minus their fitted values. A seasonal accident series may have little residual dependence after this adjustment. Equally, a fairly stable accident series can leave related residuals. We need the residual graph to see what the fitted model has left unexplained.
-
-**Practice:** Does a seasonal accident plot prove that the errors in a seasonally adjusted regression are serially correlated?
-
-**Explanation:** No. Outcome seasonality can be explained by the included month effects. Residual dependence must be assessed after fitting the specified mean model.
-
-### 17. Compare one month with the previous month
-
-Put the previous month's residual on the horizontal axis.
-
-A lag is a value from an earlier date. A lag-one residual is the previous month's residual, written eₜ₋₁. In this lag plot, the horizontal axis shows eₜ₋₁ and the vertical axis shows the current residual eₜ. Each dot therefore represents two neighboring months, rather than an outcome and a policy variable.
-
-Consider a dot in the upper-right part of the graph. Both residuals are positive: a month with more accidents than predicted followed another such month. In the lower-left part, both are negative. A tendency for dots to occupy those two regions suggests positive lag-one association. Positive means the values tend to have the same direction relative to their averages, not that both values must always be above zero.
-
-There are 107 pairs because the first of our 108 residuals has no observed predecessor. The graph does not estimate the law's effect. It studies the pattern left after the accident regression. We can make that pattern easier to understand with a constructed process in which we choose how strongly one error carries into the next.
-
-**Practice:** Why are there 107 residual pairs? What does a point in the upper-right region mean?
-
-**Explanation:** The first residual has no observed predecessor. An upper-right point is a month with a positive residual preceded by another month with a positive residual.
-
-### 18. What an SE adjustment cannot repair
+### 39. What an SE adjustment cannot repair
 
 If rising risk prompted the law, changing the standard error cannot explain why officials acted.
 
@@ -304,7 +584,37 @@ Check the mean model and the policy comparison first. Then choose a standard err
 
 **Explanation:** It changes the estimated covariance around the fitted coefficients. It leaves the regressor–error correlation and potential coefficient inconsistency in place.
 
-### 19. Apply the reasoning to quarterly inflation
+### 40. Choose an action that addresses the actual problem
+
+Connect the observed concern to the model, comparison or uncertainty calculation.
+
+We have seen several reasons why a regression result might need attention. Choose the next action by naming which problem is present. If the mean equation is appropriate but its errors remain related across nearby dates, a justified HAC calculation can address uncertainty. If relevant past information still predicts the outcome, reconsider whether the mean equation needs that information.
+
+If a regressor is related to the current error, changing the SE method cannot remove that relation. For example, officials might adopt a law because they anticipate an unrecorded rise in accident risk. This is a problem with the policy comparison, even if the residual dependence is also handled carefully. The study needs a reason why its policy variation can separate the law's effect from that changing risk.
+
+Try making a recommendation in three steps. Name the problem, choose a response and state the assumption behind it. For example, suppose the mean model is valid but nearby errors are correlated. We could change how we estimate uncertainty if dependence weakens sufficiently with distance. That would still leave us needing evidence about why the law changed. Now write your own recommendation for the accident study.
+
+**Practice:** A policy indicator responds to unobserved accident risk. Is the first remedy a longer HAC window?
+
+**Explanation:** No. The named problem is policy endogeneity. A longer HAC window changes uncertainty estimates but does not create an exogenous policy comparison. Address the design or identify a defensible source of policy variation.
+
+### 41. Write a decision rule for future analyses
+
+An analyst proposes adding lags until every residual test has a large p-value.
+
+Name a lag choice justified by the calendar. Specify an evaluation period before trying alternatives.
+
+What evidence would justify retaining a new term?
+
+**Solution**
+
+A term should capture a defensible mechanism or improve a predeclared forecast comparison, with residual checks as supporting evidence. Repeated test searches obscure the meaning of the final p-value.
+
+## Appendix
+
+Further examples, practice and technical derivations for study after class.
+
+### 42. Apply the reasoning to quarterly inflation
 
 Define the economic shock and time horizon before interpreting a future response.
 
@@ -330,4 +640,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=985e255fbd7d&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=04f661a89d85&study=d4982f7d7137#example)

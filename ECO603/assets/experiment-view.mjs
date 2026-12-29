@@ -1,4 +1,4 @@
-import {escapeHTML} from './common.mjs?v=fa386f321f8c';
+import {escapeHTML} from './common.mjs?v=079e8a7eaa71';
 import {timeSlopeExperiment,OLSExperiment,coinExperiment,dependenceExperiment,instrumentExperiment} from './experiments.mjs?v=727d19ef72d7';
 import {playVisualChanges,visualLayer,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 

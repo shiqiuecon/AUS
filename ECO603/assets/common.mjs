@@ -28,3 +28,26 @@ export function setupMap(){
 }
 setupMap();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>typeset());else typeset();
+
+// Recorded slide numbers remain the stable keys for voice, diagrams and labs.
+export function classLesson(original){
+ const layout=original.classroom;
+ const slides=layout.pages.map((item,i)=>{
+  if(typeof item!=='number')return item;
+  const s={...original.slides[item-1],study:item};
+  if(i<layout.core)delete s.appendix;
+  if(s.jump)s.jump=layout.pages.indexOf(s.jump)+1;
+  return s;
+ });
+ return {...original,slides,delivery:{...original.delivery,core:layout.core,blocks:layout.blocks}};
+}
+
+export function classTable(rows,print=false){
+ const e=escapeHTML;
+ return '<div class="grid-scroll"><table class="worked-grid">'+rows.map((row,i)=>'<tr>'+row.map((v,j)=>{
+  if(!i||!j)return '<th scope="'+(!i?'col':'row')+'">'+e(v)+'</th>';
+  if(!v.startsWith('?'))return '<td>'+e(v)+'</td>';
+  const value=e(v.slice(1)),label=e(row[0]+' · '+rows[0][j]);
+  return '<td>'+(print?'<b>'+value+'</b>':'<button class="cell-check" type="button" data-label="'+label+'" aria-label="'+label+'" aria-pressed="false" data-value="'+value+'">?</button>')+'</td>';
+ }).join('')+'</tr>').join('')+'</table></div>';
+}

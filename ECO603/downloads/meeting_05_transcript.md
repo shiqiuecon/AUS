@@ -2,7 +2,7 @@
 
 Report a meaningful effect size with an interval and a justified test.
 
-## Core lesson
+## Full class
 
 ### 01. Is the staffing relationship large enough to matter?
 
@@ -28,7 +28,19 @@ The adjusted staffing slope is -1.101 points per additional student per teacher.
 
 Before calculating a test, state the exact target.
 
-### 03. State a null before calculating a p-value
+### 03. Translate the policy threshold into slope units
+
+A ministry needs a gain of at least four points from a reduction of two pupils per teacher. Call the staffing slope \(b\).
+
+Write the fitted gain as \(-2b\).
+
+Solve \(-2b\ge4\). What happens to the inequality sign?
+
+**Solution**
+
+Dividing by a negative number reverses the sign. The threshold is \(b\le-2\). Testing zero answers a different question.
+
+### 04. State a null before calculating a p-value
 
 \(H_0\) is the claim we test. \(H_1\) is the alternative. Here the proposed slope \(\beta_{1,0}\) is zero.
 
@@ -42,7 +54,19 @@ Imagine repeating the study under the null and the assumptions that justify the 
 
 p-value: a tail probability under the null and reference assumptions.
 
-### 04. Normal-error exact inference and robust approximations differ
+### 05. Which result would count against the claim?
+
+Suppose the null value for a slope is \(-2\), the estimate is \(-1.4\) and its standard error is 0.3.
+
+Compute the distance in original units first.
+
+Express that distance in standard errors. Which direction is the departure?
+
+**Solution**
+
+The estimate is 0.6 above the null, giving \(t=0.6/0.3=2\). A positive statistic is possible even when the fitted slope is negative.
+
+### 06. Normal-error exact inference and robust approximations differ
 
 A joint test checks several claims together. Its F statistic compares the size of the departures with their uncertainty.
 
@@ -56,7 +80,19 @@ Exact conventional t/F: normal, independent, equal-variance errors under the lin
 
 Robust inference allows unequal variance in large samples. Dependence needs separate treatment.
 
-### 05. State the reference distribution before choosing a critical value
+### 07. Which assumption supplies the reference curve?
+
+For the classical model condition on the regressors. Assume independent normal errors with mean zero and a common variance.
+
+If the true error variance were known, standardising the normal slope would use a normal reference.
+
+What changes when we estimate that variance from the same sample?
+
+**Solution**
+
+With a full set of independent columns, the residual variance estimate adds uncertainty. The exact statistic follows a Student t distribution with observations minus fitted coefficients as degrees of freedom.
+
+### 08. State the reference distribution before choosing a critical value
 
 The proposed value \(b_j^0\) is the value under the null. The symbol \(\sim\) means “has the distribution”.
 
@@ -70,7 +106,41 @@ Choose \(c\) from \(P(|t_{n-p}|>c)=0.05\).
 
 Interval: \(\widehat\beta_j\pm cSE_j\).
 
-### 06. Build a confidence interval step by step
+### 09. Why does the reference distribution matter?
+
+Take a two-sided test at five percent with a test statistic of 2.
+
+The critical value is about 2.228 with 10 degrees of freedom and 1.960 for the standard normal reference.
+
+Compare the decisions. Which reference may we choose after seeing the result?
+
+Reference | Critical value | Statistic | Decision
+--- | --- | --- | ---
+Student t with 10 degrees of freedom | 2.228 | 2 | ?
+Normal | 1.960 | 2 | ?
+
+**Solution**
+
+Reference | Critical value | Statistic | Decision
+--- | --- | --- | ---
+Student t with 10 degrees of freedom | 2.228 | 2 | Do not reject
+Normal | 1.960 | 2 | Reject
+
+The t test with 10 degrees of freedom does not reject. The normal test rejects. Choose the reference from the assumptions and sampling design before looking at the outcome.
+
+### 10. Where does the second tail enter?
+
+Under a symmetric continuous null distribution, suppose the area above the observed positive statistic is 0.035.
+
+The matching area below its negative is also 0.035.
+
+Calculate the two-sided p-value. What probability does it describe?
+
+**Solution**
+
+It is \(0.035+0.035=0.07\). Under the null and the assumed model, seven percent of repeated statistics would be at least this far from zero in either direction.
+
+### 11. Build a confidence interval step by step
 
 Combine the estimate with a stated reference rule.
 
@@ -80,7 +150,56 @@ Think of drawing another comparable sample. Its estimate and its standard error 
 
 Approximate 95% interval with a justified normal reference: \(\widehat\beta\pm1.96\operatorname{SE}(\widehat\beta)\).
 
-### 07. One-sided alternatives must express a prior scientific question
+### 12. A precise gain can still miss a policy target
+
+Suppose the minimum worthwhile gain is two points. Use a two-sided 95 percent interval.
+
+Suppose our estimate is a gain of three points and the interval runs from one to five.
+
+Zero lies outside, so we can reject no gain at the corresponding level.
+
+But a gain of only one point is still compatible with the data, which matters if the policy needs two.
+
+The estimate is 3 and the interval is \([1,5]\).
+
+The interval excludes zero.
+
+It includes gains below 2. The lower endpoint matters for this decision.
+
+### 13. Confidence interval
+
+Mark zero on a number line. How far is the estimate from zero in standard errors?
+
+An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form a 95% interval.
+
+First calculate the estimate plus and minus 1.96 standard errors. For a zero null and a two-sided five-percent normal-reference test, check whether zero lies inside that same interval.
+
+[Practice Q05.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.1)
+
+**Practice:** An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form a 95% interval and test whether the population coefficient is zero.
+
+Now use 420 common districts. Removing language share and income from the four-coefficient model raises SSR from 44,540.73 to 144,315.48. Calculate the joint F statistic. Why are two separate tests different?
+
+### 14. Confidence interval: explanation
+
+Compare zero with the two endpoints. How large could the effect be?
+
+\(0.30\pm1.96\times0.12\) gives [0.0648,0.5352]. The t ratio is 2.5, so reject zero at approximately 5% under the relevant large-sample assumptions. This says nothing by itself about the economic importance or causal validity of the estimate.
+
+Distance from zero
+\(0.30/0.12=2.5\)
+
+Approximate 95% interval
+\([0.30-1.96(0.12),\ 0.30+1.96(0.12)]\)
+
+Endpoints
+\([0.0648,\ 0.5352]\)
+
+Under the large-sample assumptions, reject zero at 5%. The decision still depends on what these units mean.
+
+For the separate school test, \(F(2,416)\approx465.94\). Test the two restrictions together.
+
+### 15. One-sided alternatives must express a prior scientific question
 
 The direction of the alternative changes the tail probability.
 
@@ -99,7 +218,19 @@ Upper-tail p-value
 
 Choose the direction before inspecting the estimate.
 
-### 08. Test a substantively meaningful value
+### 16. What would a wrong-direction result mean?
+
+Before looking at data, the team specifies an alternative of a positive gain. The estimate turns out to be strongly negative.
+
+Which tail contains evidence for the stated alternative?
+
+Would switching tails now preserve the intended error probability?
+
+**Solution**
+
+The right tail supports the original alternative. Switching after seeing the sign gives two chances to reject. Report the unexpected sign and distinguish any new analysis.
+
+### 17. Test a substantively meaningful value
 
 For one restriction, \(F=t^2\). The numbers 1 and 417 count restrictions and residual degrees of freedom.
 
@@ -116,7 +247,31 @@ Read the restriction at the top of the Stata output. The test uses the distance 
             Prob > F =    0.8151
 ```
 
-### 09. Compute uncertainty for the policy contrast
+### 18. A rejection is not an effect-size statement
+
+Statistical significance and practical value answer different questions.
+
+A statistically significant result passes a chosen testing threshold. A practically important result is large enough, in its application, to matter for a decision. A tiny effect can be estimated very precisely in a large sample. A meaningful effect can remain uncertain in a noisy sample.
+
+For a staffing decision, translate the slope into a feasible ratio change and compare the implied learning difference with costs and relevant alternatives. A point estimate is the single numerical coefficient reported from the sample. Report its interval as well. The policy reader should be able to see both the range of values consistent with the model and the scale of the decision being considered.
+
+A statistically significant result passes a chosen testing threshold.
+
+For a staffing decision, translate the slope into a feasible ratio change and compare the implied learning difference with costs and relevant alternatives.
+
+### 19. A confidence interval can contain an important effect
+
+Failing to reject is not proof of no effect.
+
+If an interval includes zero and also includes effects large enough to matter, the evidence may be too imprecise for the decision. It is inaccurate to report that the study established no relationship. It is also inaccurate to select a large value from the interval and present it as the estimated effect.
+
+Report the point estimate and interval, explain which practical values remain compatible with the model and discuss what data would improve precision. This distinguishes an uninformative result from evidence that any meaningful effect is small. Both conclusions can be useful, but they require different evidence.
+
+If an interval includes zero and also includes effects large enough to matter, the evidence may be too imprecise for the decision.
+
+Report the point estimate and interval, explain which practical values remain compatible with the model and discuss what data would improve precision.
+
+### 20. Compute uncertainty for the policy contrast
 
 Stata uses a t reference for these 420 districts. The later 1.96 calculation uses the normal approximation.
 
@@ -136,7 +291,29 @@ The lincom output supplies the contrast, SE and interval together. State that th
 ------------------------------------------------------------------------------
 ```
 
-### 10. A linear contrast uses cross-coefficient covariance
+### 21. Do the interval endpoints need to switch places?
+
+Suppose a slope interval runs from \(-2.4\) to \(-0.8\) score points per pupil per teacher.
+
+The proposed ratio change is \(-2\). Multiply each endpoint by this change.
+
+Write the interval for the fitted gain in increasing order.
+
+Slope endpoint | Lower | Upper
+--- | --- | ---
+Points per pupil | −2.4 | −0.8
+Gain after multiplying by −2 | ? | ?
+
+**Solution**
+
+Slope endpoint | Lower | Upper
+--- | --- | ---
+Points per pupil | −2.4 | −0.8
+Gain after multiplying by −2 | 4.8 | 1.6
+
+The two products are 4.8 and 1.6. The interval is \([1.6,4.8]\). Multiplying the slope by a fixed number scales its standard error by the absolute value.
+
+### 22. A linear contrast uses cross-coefficient covariance
 
 Staffing and language share only. Robust contrast −1.046 points (SE 0.883). The technical example adds income and uses conventional uncertainty, giving −2.304 (SE 0.590).
 
@@ -156,7 +333,31 @@ Contrast \(\widehat\theta=ab_1+cb_2\). Here \(a=-2\) and \(c=5\).
 
 Test \(\theta=\theta_0\) with \((\widehat\theta-\theta_0)/SE(\widehat\theta)\) and the justified reference.
 
-### 11. Write an uncertainty statement for a policy reader
+### 23. Why adding standard errors fails
+
+Two estimated slopes have standard errors 0.3 and 0.4. Their estimated covariance is \(-0.06\).
+
+A policy raises both regressors by one unit. Its fitted change is the sum of the slopes.
+
+Compute the variance of the sum before taking a square root.
+
+**Solution**
+
+The variance is \(0.09+0.16+2(-0.06)=0.13\). The standard error is about 0.361. Adding the two standard errors would give 0.7.
+
+### 24. Use the same estimates for a different policy
+
+Now increase the first regressor by one unit and reduce the second by one.
+
+The fitted contrast is the first slope minus the second.
+
+Does negative covariance still reduce uncertainty?
+
+**Solution**
+
+The variance becomes \(0.09+0.16-2(-0.06)=0.37\). The standard error is about 0.608. The sign of the policy weights changed.
+
+### 25. Write an uncertainty statement for a policy reader
 
 At fixed language share, a two-student reduction predicts 2.20 more points. The robust 95% interval runs from 0.50 to 3.90 points.
 
@@ -170,17 +371,45 @@ A concise result sentence names the adjusted comparison, gives a feasible policy
 
 For example, describe a fitted two-student ratio difference at fixed language composition and give its robust interval in score points.
 
-### 12. DAG practice: uncertainty is not adjustment
+### 26. Economic versus statistical size
+
+Decide what one thousandth of an outcome unit would mean to someone affected by this policy.
+
+A precisely estimated policy effect is 0.001 outcome units. Is a small p-value enough to recommend the policy?
+
+Use the outcome units and the decision threshold. A small p-value and a worthwhile policy benefit are different claims.
+
+**Practice:** A precisely estimated policy effect is 0.001 outcome units. Is a small p-value enough to recommend the policy?
+
+Suppose one outcome unit is worth 10,000 dirhams per participant, cost is 8 dirhams and the 95% effect interval is [0.0005, 0.0015]. Assume causal identification and fixed values. Translate both endpoints into net benefits.
+
+### 27. Economic versus statistical size: explanation
+
+A policy recommendation needs a credible effect and a benefit worth its cost.
+
+What would a gain of one thousandth of a unit be worth? Check the units. At ten thousand dirhams per unit, the estimated benefit is ten dirhams per participant. Subtract eight for cost. That leaves two.
+
+Now value the two ends of the interval. Five to fifteen dirhams of benefits become a loss of three to a gain of seven after costs. A loss is still plausible. First make sure the estimate has a causal interpretation before using it to recommend a policy.
+
+How much is a gain of 0.001 units worth to the people affected?
+
+Use the confidence interval to consider a range of benefits. Compare them with the cost.
+
+With the stated valuation, net benefits range from −3 to 7 dirhams per participant.
+
+Explain why the estimate could measure a causal effect before recommending the policy.
+
+### 28. DAG practice: uncertainty is not adjustment
 
 Which part of the comparison would change if we held prior education fixed?
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=12&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=28&v=04f661a89d85). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-### 13. DAG practice: uncertainty is not adjustment: explanation
+### 29. DAG practice: uncertainty is not adjustment: explanation
 
 A narrower interval cannot close a path through prior education.
 
@@ -190,7 +419,31 @@ On an unchanged model and sample, the OLS coefficient remains the same while the
 
 The route through unmeasured motivation remains open after conditioning on education. The common-cause arrows are properties of the proposed causal story, not of the covariance formula. Switching the SE option does not block them. On an unchanged model and sample, the OLS coefficient remains the same while the estimated covariance, intervals and tests can change. Robust inference addresses uncertainty under appropriate conditions. A credible causal comparison needs an additional argument about motivation or a design that addresses its role.
 
-### 14. A joint hypothesis asks whether several restrictions hold together
+### 30. How often would a search produce a small p-value?
+
+Consider ten independent tests of true null hypotheses, each with a five percent rejection probability.
+
+The chance of no rejection is \(0.95^{10}\).
+
+Find the chance of at least one rejection. What would change for related specifications?
+
+**Solution**
+
+It is \(1-0.95^{10}\approx0.401\). Specifications on the same observations are usually dependent. The exact number requires their joint behaviour.
+
+### 31. Avoid repeated specification searches for a preferred p-value
+
+The search changes what an isolated test can mean.
+
+Suppose you try several control sets and report only the one that gives a p-value below five percent. Even if every test is calculated correctly on its own, the reported result was selected from several chances to find an unusually large statistic.
+
+Start with the question and a reason for the main specification. If you explore other reasonable models, report what you changed and how the estimates and intervals moved. When you need a formal claim after many tests, use a testing plan that accounts for that search. This lets the reader distinguish a planned comparison from a result discovered while exploring.
+
+If an analyst tries many outcomes, control sets and sample restrictions and reports only the most significant result, the reported p-value does not describe the whole search.
+
+Keep a clear account of the main question and intended specification.
+
+### 32. A joint hypothesis asks whether several restrictions hold together
 
 One coefficient test cannot replace the combined question.
 
@@ -216,7 +469,19 @@ Use the reference distribution justified by the covariance assumptions.
             Prob > F =    0.0000
 ```
 
-### 15. Classical fit-loss F tests require matched models
+### 33. How many restrictions are there?
+
+Compare \(H_0:b_1=b_2\) with \(H_0:b_1=b_2=0\).
+
+Write each as equations whose right side is zero.
+
+Which null allows two equally large positive effects?
+
+**Solution**
+
+Equality alone imposes \(b_1-b_2=0\), one restriction. Setting both to zero imposes two independent restrictions. Equality alone allows both to be positive.
+
+### 34. Classical fit-loss F tests require matched models
 
 Fit both models on 420 districts. Dropping language share and income imposes \(q=2\) restrictions. The unrestricted model fits \(p_U=4\) coefficients.
 
@@ -232,7 +497,55 @@ Divide the two quantities. We recover the reported F statistic of about four hun
 
 Exact classical F reference with independent, conditionally normal errors of zero mean and common variance. For unequal variances use a robust joint test.
 
-### 16. School staffing: reproduce and explain
+### 35. Build the numerator of the joint test
+
+Using the same 105 rows, a restricted fit has residual sum of squares 240. The larger model has 200 and five fitted coefficients.
+
+Two independent restrictions were imposed.
+
+What is the loss of fit per restriction? Why can it never be negative here?
+
+Model | Residual sum of squares | Rows
+--- | --- | ---
+Restricted | 240 | 105
+Unrestricted | 200 | 105
+Fit loss | ? | —
+
+**Solution**
+
+Model | Residual sum of squares | Rows
+--- | --- | ---
+Restricted | 240 | 105
+Unrestricted | 200 | 105
+Fit loss | 40 | —
+
+The loss is \((240-200)/2=20\). The larger model can reproduce every fit of the restricted one when the rows and outcome agree.
+
+### 36. Scale the fit loss against noise
+
+The unrestricted fit has 100 residual degrees of freedom and residual sum of squares 200.
+
+Use the classical model with normal, independent errors and a common conditional variance.
+
+Divide the earlier loss of 20 by the residual variance estimate. Compare with the five percent critical value of about 3.09.
+
+**Solution**
+
+The denominator is \(200/100=2\), so \(F=10\). Reject the two restrictions jointly. This result does not identify which individual restriction fails.
+
+### 37. Can we use the same comparison when rows change?
+
+An added regressor is missing for 12 observations. The larger fit reports a smaller residual sum of squares.
+
+Explain why dropping rows might improve that number even if the new variable adds no information.
+
+Which regression must be run again before making the comparison?
+
+**Solution**
+
+Fit the restricted regression again on the unrestricted estimation sample. For unequal error variances use a suitable robust joint test on the matched data.
+
+### 38. School staffing: reproduce and explain
 
 Track the staffing estimate and its uncertainty separately as income enters the regression.
 
@@ -242,7 +555,7 @@ Add district income to the model with language share. Use the fitted slope to ca
 
 **Practice:** Add district income to the model already controlling for language share. Recalculate the fitted gain for a two-student reduction, with its robust SE. Keep your commands, log, output and interpretation.
 
-### 17. School staffing: reproduce and explain: explanation
+### 39. School staffing: reproduce and explain: explanation
 
 Use the change in the coefficient and the change in its standard error to answer different questions.
 
@@ -256,132 +569,13 @@ With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=17&v=985e255fbd7d). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=39&v=04f661a89d85). Which gains would cover the cost?
 
 [Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
 
 **Practice:** Use the language-only adjustment and the 1.96 rule. Suppose hiring costs one point. If the fitted gain were causal, could we exclude a net loss? Give a decision before using the slider.
 
-### 18. From finite-sample inference to large-sample reasoning
-
-A test begins with a stated population restriction and an uncertainty estimate that matches the sampling model. A confidence interval expresses the precision of the coefficient, while its units and a decision-sized contrast express economic magnitude.
-
-Exact classical reference distributions required strong error assumptions. Next we study what larger samples can justify when those assumptions are relaxed, and why a larger dataset does not repair a systematically misleading comparison.
-
-From finite-sample inference to large-sample reasoning
-
-## Appendix
-
-Further examples, practice and technical derivations for study after the core lesson.
-
-### 19. Confidence interval
-
-Mark zero on a number line. How far is the estimate from zero in standard errors?
-
-An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form a 95% interval.
-
-First calculate the estimate plus and minus 1.96 standard errors. For a zero null and a two-sided five-percent normal-reference test, check whether zero lies inside that same interval.
-
-[Practice Q05.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.1)
-
-**Practice:** An estimate is 0.30 with robust SE 0.12. Use the large-sample 1.96 rule to form a 95% interval and test whether the population coefficient is zero.
-
-Now use 420 common districts. Removing language share and income from the four-coefficient model raises SSR from 44,540.73 to 144,315.48. Calculate the joint F statistic. Why are two separate tests different?
-
-### 20. Confidence interval: explanation
-
-Compare zero with the two endpoints. How large could the effect be?
-
-\(0.30\pm1.96\times0.12\) gives [0.0648,0.5352]. The t ratio is 2.5, so reject zero at approximately 5% under the relevant large-sample assumptions. This says nothing by itself about the economic importance or causal validity of the estimate.
-
-Distance from zero
-\(0.30/0.12=2.5\)
-
-Approximate 95% interval
-\([0.30-1.96(0.12),\ 0.30+1.96(0.12)]\)
-
-Endpoints
-\([0.0648,\ 0.5352]\)
-
-Under the large-sample assumptions, reject zero at 5%. The decision still depends on what these units mean.
-
-For the separate school test, \(F(2,416)\approx465.94\). Test the two restrictions together.
-
-### 21. A rejection is not an effect-size statement
-
-Statistical significance and practical value answer different questions.
-
-A statistically significant result passes a chosen testing threshold. A practically important result is large enough, in its application, to matter for a decision. A tiny effect can be estimated very precisely in a large sample. A meaningful effect can remain uncertain in a noisy sample.
-
-For a staffing decision, translate the slope into a feasible ratio change and compare the implied learning difference with costs and relevant alternatives. A point estimate is the single numerical coefficient reported from the sample. Report its interval as well. The policy reader should be able to see both the range of values consistent with the model and the scale of the decision being considered.
-
-A statistically significant result passes a chosen testing threshold.
-
-For a staffing decision, translate the slope into a feasible ratio change and compare the implied learning difference with costs and relevant alternatives.
-
-### 22. A confidence interval can contain an important effect
-
-Failing to reject is not proof of no effect.
-
-If an interval includes zero and also includes effects large enough to matter, the evidence may be too imprecise for the decision. It is inaccurate to report that the study established no relationship. It is also inaccurate to select a large value from the interval and present it as the estimated effect.
-
-Report the point estimate and interval, explain which practical values remain compatible with the model and discuss what data would improve precision. This distinguishes an uninformative result from evidence that any meaningful effect is small. Both conclusions can be useful, but they require different evidence.
-
-If an interval includes zero and also includes effects large enough to matter, the evidence may be too imprecise for the decision.
-
-Report the point estimate and interval, explain which practical values remain compatible with the model and discuss what data would improve precision.
-
-### 23. Economic versus statistical size
-
-Decide what one thousandth of an outcome unit would mean to someone affected by this policy.
-
-A precisely estimated policy effect is 0.001 outcome units. Is a small p-value enough to recommend the policy?
-
-Use the outcome units and the decision threshold. A small p-value and a worthwhile policy benefit are different claims.
-
-**Practice:** A precisely estimated policy effect is 0.001 outcome units. Is a small p-value enough to recommend the policy?
-
-Suppose one outcome unit is worth 10,000 dirhams per participant, cost is 8 dirhams and the 95% effect interval is [0.0005, 0.0015]. Assume causal identification and fixed values. Translate both endpoints into net benefits.
-
-### 24. Economic versus statistical size: explanation
-
-A policy recommendation needs a credible effect and a benefit worth its cost.
-
-What would a gain of one thousandth of a unit be worth? Check the units. At ten thousand dirhams per unit, the estimated benefit is ten dirhams per participant. Subtract eight for cost. That leaves two.
-
-Now value the two ends of the interval. Five to fifteen dirhams of benefits become a loss of three to a gain of seven after costs. A loss is still plausible. First make sure the estimate has a causal interpretation before using it to recommend a policy.
-
-How much is a gain of 0.001 units worth to the people affected?
-
-Use the confidence interval to consider a range of benefits. Compare them with the cost.
-
-With the stated valuation, net benefits range from −3 to 7 dirhams per participant.
-
-Explain why the estimate could measure a causal effect before recommending the policy.
-
-### 25. More observations help only under the relevant conditions
-
-The information gain depends on what the observations add.
-
-With independent, suitably informative observations and stable variance, sampling uncertainty often decreases at a square-root rate as sample size grows. Roughly quadrupling the sample can halve an SE in that setting. This is an approximation, not a promise for any enlarged database.
-
-Repeating highly dependent information may add less precision. Increasing observations while leaving a regressor endogenous can make an estimate concentrate around the wrong value. The next large-sample lesson will separate these ideas explicitly. For today, tie any proposed sample expansion to the sampling structure and the comparison it improves.
-
-Illustrative rate: \(\operatorname{SE}\propto n^{-1/2}\)
-
-### 26. Avoid repeated specification searches for a preferred p-value
-
-The search changes what an isolated test can mean.
-
-Suppose you try several control sets and report only the one that gives a p-value below five percent. Even if every test is calculated correctly on its own, the reported result was selected from several chances to find an unusually large statistic.
-
-Start with the question and a reason for the main specification. If you explore other reasonable models, report what you changed and how the estimates and intervals moved. When you need a formal claim after many tests, use a testing plan that accounts for that search. This lets the reader distinguish a planned comparison from a result discovered while exploring.
-
-If an analyst tries many outcomes, control sets and sample restrictions and reports only the most significant result, the reported p-value does not describe the whole search.
-
-Keep a clear account of the main question and intended specification.
-
-### 27. Check the reference distribution and scale
+### 40. Check the reference distribution and scale
 
 An interval is meaningful only for a defined quantity.
 
@@ -393,19 +587,7 @@ Before interpreting an interval, identify whether it concerns a coefficient, a f
 
 Also check whether the displayed interval uses a normal approximation or a t reference and whether the covariance option matches the observations.
 
-### 28. Use the evidence to identify the next useful step
-
-Precision, fit and design can require different improvements.
-
-An imprecise but credible comparison may benefit from more informative observations. A precise but confounded comparison may require better measurement or a different design. A poor functional form may require a model that represents nonlinear relationships more adequately.
-
-These are different diagnoses. Explain why a proposed next step addresses the concern you have actually observed. This habit helps an empirical report remain useful even when the first regression does not settle the policy question. A statistically significant coefficient is not the only possible contribution of an applied analysis.
-
-An imprecise but credible comparison may benefit from more informative observations.
-
-These are different diagnoses.
-
-### 29. Report magnitude and uncertainty together
+### 41. Report magnitude and uncertainty together
 
 Compare the fitted gain with the ministry’s threshold for a useful improvement.
 
@@ -415,7 +597,7 @@ Use the fitted two-student gain to assess a null gain of one score point, rather
 
 **Practice:** Use the fitted two-student gain to assess a null gain of one score point, rather than zero. Calculate the corresponding test ratio and explain its economic meaning. Keep your commands, log, output and interpretation. Treat one point as the cost threshold. Can you exclude a net loss?
 
-### 30. Report magnitude and uncertainty together: explanation
+### 42. Report magnitude and uncertainty together: explanation
 
 Suppose a one-point gain just covers the cost of extra teachers.
 
@@ -431,7 +613,41 @@ Test a gain of one point
 
 Normal approximation  \(2.202592\pm1.96(0.865694)\). Compare at full precision before rounding.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=30&v=985e255fbd7d). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=42&v=04f661a89d85). Which gains would cover the cost?
+
+### 43. From finite-sample inference to large-sample reasoning
+
+A test begins with a stated population restriction and an uncertainty estimate that matches the sampling model. A confidence interval expresses the precision of the coefficient, while its units and a decision-sized contrast express economic magnitude.
+
+Exact classical reference distributions required strong error assumptions. Next we study what larger samples can justify when those assumptions are relaxed, and why a larger dataset does not repair a systematically misleading comparison.
+
+From finite-sample inference to large-sample reasoning
+
+## Appendix
+
+Further examples, practice and technical derivations for study after class.
+
+### 44. More observations help only under the relevant conditions
+
+The information gain depends on what the observations add.
+
+With independent, suitably informative observations and stable variance, sampling uncertainty often decreases at a square-root rate as sample size grows. Roughly quadrupling the sample can halve an SE in that setting. This is an approximation, not a promise for any enlarged database.
+
+Repeating highly dependent information may add less precision. Increasing observations while leaving a regressor endogenous can make an estimate concentrate around the wrong value. The next large-sample lesson will separate these ideas explicitly. For today, tie any proposed sample expansion to the sampling structure and the comparison it improves.
+
+Illustrative rate: \(\operatorname{SE}\propto n^{-1/2}\)
+
+### 45. Use the evidence to identify the next useful step
+
+Precision, fit and design can require different improvements.
+
+An imprecise but credible comparison may benefit from more informative observations. A precise but confounded comparison may require better measurement or a different design. A poor functional form may require a model that represents nonlinear relationships more adequately.
+
+These are different diagnoses. Explain why a proposed next step addresses the concern you have actually observed. This habit helps an empirical report remain useful even when the first regression does not settle the policy question. A statistically significant coefficient is not the only possible contribution of an applied analysis.
+
+An imprecise but credible comparison may benefit from more informative observations.
+
+These are different diagnoses.
 
 ## Worked example · Is the effect necessarily large?
 
@@ -441,4 +657,4 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=985e255fbd7d&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=6&v=04f661a89d85&study=d4982f7d7137#example)

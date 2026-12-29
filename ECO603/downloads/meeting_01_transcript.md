@@ -2,7 +2,7 @@
 
 Turn an economic question into a comparison that the data might support.
 
-## Core lesson
+## Full class
 
 ### 01. Do smaller classes improve learning?
 
@@ -34,7 +34,19 @@ Prediction: how well can we forecast a new outcome?
 
 Causation: what changes when the policy changes?
 
-### 03. Define the observation before the equation
+### 03. What would count as a policy decision?
+
+A ministry can fund one more teacher in each of 20 districts.
+
+One team ranks districts by next year’s predicted score.
+
+Another ranks them by the gain expected from hiring. Could the lists differ?
+
+**Solution**
+
+A high score can reflect family resources. A large gain depends on what hiring changes. Specify which ranking the ministry needs before collecting data.
+
+### 04. Define the observation before the equation
 
 Each observation represents one district. Define the variables and their units.
 
@@ -56,7 +68,31 @@ The population is the full set of units we want to understand. The sample is the
 
 **Explanation:** The first is a panel if district identities are tracked. The second may be repeated cross sections. The calendar alone does not create within-unit observations.
 
-### 04. Different data structures support different comparisons
+### 05. Who receives the most weight?
+
+One district has 100 pupils and a score of 60. The other has 900 and a score of 80.
+
+Give each district one vote. The mean is \((60+80)/2=70\).
+
+Now give each pupil one vote. Keep the same district means.
+
+District | First | Second
+--- | --- | ---
+Pupils | 100 | 900
+Mean score | 60 | 80
+Share of pupils | ? | ?
+
+**Solution**
+
+District | First | Second
+--- | --- | ---
+Pupils | 100 | 900
+Mean score | 60 | 80
+Share of pupils | 10% | 90%
+
+The pupil mean is \((100\times60+900\times80)/1000=78\). The target population determines the weights.
+
+### 06. Different data structures support different comparisons
 
 Identify the unit and whether the same units return over time.
 
@@ -70,7 +106,19 @@ Pooled cross sections combine samples from different dates. A panel follows the 
 
 Data structure and sampling design are separate questions.
 
-### 05. Random sampling is a claim about how observations are drawn
+### 07. Can we follow the same pupils?
+
+A school surveys 80 pupils in September and another 80 in May.
+
+The school identifier repeats. The pupil identifiers are missing.
+
+What can we learn if both samples represent the school at their dates?
+
+**Solution**
+
+We can compare school means over time. Individual changes require linked pupils. A change in composition could also move the mean.
+
+### 08. Random sampling is a claim about how observations are drawn
 
 Independence and a common distribution need a substantive argument.
 
@@ -86,7 +134,19 @@ iid: independent and identically distributed.
 
 A shared shock, such as a surprise funding cut affecting many districts, can make their scores move together.
 
-### 06. Start with a rule for how the outcome is produced
+### 09. Who is missing from the sampling list?
+
+Schools draw names at random from pupils present on test day.
+
+A pupil with frequent absences is less likely to enter the list.
+
+Would drawing twice as many names solve the problem?
+
+**Solution**
+
+It improves precision for those present. For all enrolled pupils, start from the enrolment list and follow up absentees.
+
+### 10. Start with a rule for how the outcome is produced
 
 \(C\) is a score for resources available before hiring. Higher values mean more prior support.
 
@@ -100,7 +160,19 @@ Learning: \(Y=700-2X+5C+U\)
 
 \(C=2,V=2,U=3\Rightarrow X=22,Y=669\)
 
-### 07. Define the intervention before its counterfactual
+### 11. How many ways can the ratio fall?
+
+A district has 440 pupils and 20 teachers.
+
+Plan A hires two teachers. Plan B moves 40 pupils elsewhere.
+
+Both produce a ratio of 20. Would the same pupils face the same change?
+
+**Solution**
+
+Plan B changes the pupil group and possibly another district’s classes. Define the policy as hiring while keeping enrolment fixed.
+
+### 12. Define the intervention before its counterfactual
 
 Change the staffing rule while keeping the learning mechanism fixed.
 
@@ -116,7 +188,7 @@ Alternative score: \(700-2(20)+5(2)+3=673\)
 
 Same-district difference: \(673-669=4\) points
 
-### 08. The comparison we want is partly missing
+### 13. The comparison we want is partly missing
 
 A policy effect compares potential outcomes under two staffing choices.
 
@@ -132,7 +204,45 @@ Causal contrast: \(Y_i(20)-Y_i(22)\)
 
 A spillover occurs if hiring in one district also changes another district’s score.
 
-### 09. Average effects require a population and an identification argument
+### 14. Which two numbers could we actually record?
+
+Imagine two districts, North and South. Numbers are scores with the same pupils next year.
+
+North would score 60 without hiring and 65 with hiring. South would score 80 and 85.
+
+Only North hires. Cover the outcomes that cannot be observed.
+
+Observed score | No hiring | Hiring
+--- | --- | ---
+North | ? | ?
+South | ? | ?
+
+**Solution**
+
+Observed score | No hiring | Hiring
+--- | --- | ---
+North | Missing | 65
+South | 80 | Missing
+
+We see 65 in North and 80 in South. The two missing scores are known here only because we constructed the example.
+
+### 15. Why does the comparison point the wrong way?
+
+Return to North and South. Keep the two policies separate in each district.
+
+Suppose two districts would score sixty and eighty without hiring.
+
+Hiring adds five points in either district, but only the lower scoring district hires.
+
+We observe sixty five against eighty, so the comparison reverses the sign of the effect.
+
+Without hiring, North trails South by \(60-80=-20\) points.
+
+The effect in either district is \(65-60=85-80=5\).
+
+The observed gap is \(65-80=-15\). It combines \(-20\) and \(+5\).
+
+### 16. Average effects require a population and an identification argument
 
 \(Y(1)\) is the score at 20 students per teacher and \(Y(0)\) at 22. Read \(E\) as a population average, \(\mid\) as “given” and \(C\) as prior conditions.
 
@@ -160,9 +270,45 @@ Consistency \(Y=Y(D)\) gives \(E[Y(1)\mid D=1,C]=E[Y\mid D=1,C]\).
 
 Average the gaps  \(\mathrm{ATE}=E_C[E(Y\mid D=1,C)-E(Y\mid D=0,C)]\).
 
-[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=9&v=985e255fbd7d). Which districts count more in the average?
+[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=16&v=04f661a89d85). Which districts count more in the average?
 
-### 10. Read the data before fitting a line
+### 17. Which group gains more on average?
+
+Suppose rural districts gain 6 points and urban districts gain 2. Each type is half the population.
+
+Average over all districts. \(0.5(6)+0.5(2)=4\).
+
+Only one quarter of hiring districts are rural. Use those shares instead.
+
+**Solution**
+
+The mean gain among hiring districts is \(0.25(6)+0.75(2)=3\). The gains within each type stayed fixed.
+
+### 18. What if every rural district hires?
+
+Half the districts are rural. Every rural district hires and half the urban districts hire.
+
+List the four possible combinations of location and hiring.
+
+Which mean is missing and which comparison remains available?
+
+**Solution**
+
+There is no observed rural mean without hiring. The urban contrast is available. A claim about all districts needs more evidence or an assumption about the missing mean.
+
+### 19. Can we reconstruct a fair comparison?
+
+Assume both choices occur within each location, and hiring is as good as random within location. Assume consistent policies and no spillovers.
+
+Among rural districts the two means are 74 and 68. Among urban districts they are 83 and 81. Hiring comes first.
+
+Give each location half the weight. What has to be true for a causal reading?
+
+**Solution**
+
+The weighted difference is \((6+2)/2=4\). If a funding shock drives both hiring and scores within location, location alone does not justify the comparison.
+
+### 20. Read the data before fitting a line
 
 Start with axes, units, range and unusual observations.
 
@@ -176,7 +322,7 @@ The range of the data also limits what we can learn. The observed ratios run fro
 
 **Explanation:** No. A line can summarise the average pattern even when individual districts lie above and below it. Those differences tell us that staffing alone does not fully explain scores.
 
-### 11. Use a DAG to make the causal story visible
+### 21. Use a DAG to make the causal story visible
 
 A path is a route along connected arrows. An open path can carry an association. A blocked one cannot.
 
@@ -190,9 +336,9 @@ Directed: arrows have a direction. Acyclic: no directed loop.
 
 Missing arrows and independent background inputs are assumptions.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=11&v=985e255fbd7d). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=21&v=04f661a89d85). Trace the paths and explain why each one is open or blocked.
 
-### 12. Trace a path one connection at a time
+### 22. Trace a path one connection at a time
 
 Follow the connections first. Then check which way each arrow points.
 
@@ -206,9 +352,21 @@ Staffing affects scores
 Prior support affects both
 \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=12&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=22&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 13. A common cause creates a backdoor comparison
+### 23. Draw the story before naming the path
+
+Past achievement affects hiring and next year’s scores. Hiring changes tutoring time, which affects scores.
+
+Use four nodes. Put past achievement first and the new score last.
+
+Draw only the direct arrows just described. Which route begins by walking backwards?
+
+**Solution**
+
+Past achievement points to both hiring and scores. Hiring points to tutoring, which points to scores. The route through past achievement starts with an incoming arrow.
+
+### 24. A common cause creates a backdoor comparison
 
 Check the two routes separately. Holding prior support fixed closes the backdoor path and leaves the staffing arrow open.
 
@@ -220,9 +378,9 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 14. An intermediate mechanism is a mediator
+### 25. An intermediate mechanism is a mediator
 
 A variable caused by staffing can carry part of its effect.
 
@@ -234,9 +392,21 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=14&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 15. Selection can create a relationship
+### 26. What does holding tutoring fixed remove?
+
+Suppose hiring gives each pupil two extra hours of tutoring. Each hour adds three points. Assume no other route from hiring to scores.
+
+Calculate the gain when tutoring responds naturally.
+
+Now imagine a rule that freezes tutoring at its old level.
+
+**Solution**
+
+The total gain is \(2\times3=6\). Under the freeze the gain is zero in this model. Including tutoring as a control changes the question and may require additional assumptions.
+
+### 27. Selection can create a relationship
 
 A four-case scholarship example makes the mechanism visible.
 
@@ -256,7 +426,7 @@ Without strong preparation
 With strong preparation
 \(\Pr(N=1\mid P=1,S=1)=\tfrac12\)
 
-### 16. A shared consequence behaves differently
+### 28. A shared consequence behaves differently
 
 Conditioning can open a route that was blocked.
 
@@ -268,9 +438,31 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=16&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 17. Selecting a consequence can also open the route
+### 29. Can admission create an association?
+
+A programme admits a pupil if either high need or strong motivation is present. Each trait is independently present in half the population.
+
+In a group of 100, suppose the four combinations occur 25 times each. Cross out the 25 with neither trait.
+
+Among admitted pupils, compare motivation for those with and without high need.
+
+Among admitted pupils | Motivated | Less motivated
+--- | --- | ---
+High need | 25 | 25
+Lower need | 25 | ?
+
+**Solution**
+
+Among admitted pupils | Motivated | Less motivated
+--- | --- | ---
+High need | 25 | 25
+Lower need | 25 | 0
+
+With high need, 25 of 50 are motivated. Without high need, all 25 are. Admission is the common consequence we selected on.
+
+### 30. Selecting a consequence can also open the route
 
 At a non-collider the two path arrows do not both point in. Holding that node fixed blocks the path.
 
@@ -282,9 +474,23 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=17&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 18. Why the observed groups might differ
+### 31. An intervention graph changes a different object
+
+The policy removes incoming staffing arrows rather than selecting a subgroup.
+
+Return to staffing. In the observed-data graph, prior support helps determine staffing. In the intervention graph shown here, the policy sets staffing to a specified value, so support no longer determines it. That incoming arrow has been removed. Support continues to affect learning, and staffing can still affect learning through its retained mechanism.
+
+This operation corresponds to replacing the staffing equation in our numerical model. It differs from conditioning on support, which compares observed districts with the same support, and from conditioning on staffing, which selects districts with a particular observed ratio. The graph and the numerical model now tell the same story. Before using a counterfactual later in the course, we will specify the intervention, the mechanisms allowed to respond and the assumptions used to estimate its missing outcome.
+
+Intervention: replace the assignment mechanism.
+
+Conditioning: compare within an observed subgroup.
+
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=04f661a89d85). Try an available control and trace which routes open or close.
+
+### 32. Why the observed groups might differ
 
 Could a difference that predates hiring influence both staffing and scores?
 
@@ -300,7 +506,7 @@ Here \(Z\) is a possible confounder because it may cause both \(X\) and \(Y\).
 
 \(X\leftarrow Z\rightarrow Y\): an alternative explanation
 
-### 19. Law and order: identify the conviction comparison
+### 33. Law and order: identify the conviction comparison
 
 A useful adjustment closes every drawn backdoor route.
 
@@ -314,9 +520,21 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=33&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 20. Changing the target can change the required controls
+### 34. Which path survives control for arrest?
+
+In the law enforcement graph, focus on conviction and criminal time.
+
+Enforcement affects conviction. Background affects enforcement and criminal time.
+
+Trace the route that avoids arrest. Would controlling for arrest alone close it?
+
+**Solution**
+
+Conviction ← enforcement ← background → criminal time stays open. Enforcement lies on that route. An arrest control misses it.
+
+### 35. Changing the target can change the required controls
 
 The arrest comparison still has an unobserved route.
 
@@ -330,9 +548,31 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=20&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 21. Before estimating, state what the data can answer
+### 36. DAG practice: conviction and arrest
+
+Hold enforcement fixed. Trace the arrows into arrest probability, then repeat for conviction.
+
+In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
+
+Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
+
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=36&v=04f661a89d85). Try an available control and trace which routes open or close.
+
+**Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
+
+### 37. DAG practice: conviction and arrest: explanation
+
+The two targets have different incoming arrows. Check which route survives the enforcement adjustment.
+
+For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route.
+
+For conviction, every drawn backdoor starts through enforcement, so conditioning on enforcement blocks those routes in this stated graph. The result is specific to the chosen explanatory variable and assumed arrows. If the real conviction process had another unmeasured parent affecting the outcome, that control set could also be insufficient.
+
+For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route. For conviction, every drawn backdoor starts through enforcement, so conditioning on enforcement blocks those routes in this stated graph. The result is specific to the chosen explanatory variable and assumed arrows. If the real conviction process had another unmeasured parent affecting the outcome, that control set could also be insufficient.
+
+### 38. Before estimating, state what the data can answer
 
 Put the elements of the school study together before choosing a regression. Name the population, the teacher-hiring intervention and the score outcome. Then choose one prior district difference that could affect both staffing and learning.
 
@@ -344,7 +584,19 @@ Before estimating, state what the data can answer
 
 **Explanation:** Our target is the specified population of school districts represented by a justified sampling design. The intervention hires comparable teachers to reduce students per teacher from 22 to 20 at fixed enrollment, with the test-score outcome defined for the same period. Prior family resources could affect both staffing choices and learning. Random allocation of a funded hiring offer, with implementation and spillovers checked, could help identify the effect of that offer.
 
-### 22. Audit the school observations before estimating
+### 39. What could make the evidence stronger?
+
+A hiring grant goes to 10 of 20 eligible districts by lottery. Two winners decline to hire.
+
+Keep districts in their original lottery groups. What policy are we comparing?
+
+Would dropping the two winners who declined preserve the lottery comparison?
+
+**Solution**
+
+The randomized comparison estimates the effect of the offer under consistent offers and no interference. Acceptance may depend on staffing problems. Dropping decliners breaks the original comparison.
+
+### 40. Audit the school observations before estimating
 
 Open a new do-file in the extracted folder. Choose an unused log name.
 
@@ -366,7 +618,7 @@ log close
 
 **Practice:** Use schools.csv in Stata. Verify the number of districts, inspect score, str, el and income, and count districts with recorded el above 20. Save your commands and output. Explain which sampling and causal claims cannot be verified merely by these counts.
 
-### 23. Audit the school observations before estimating: explanation
+### 41. Audit the school observations before estimating: explanation
 
 Check the unit of observation and the units of each variable before comparing districts.
 
@@ -378,25 +630,7 @@ There are 420 district observations. The variables are district test score, stud
 
 **Practice:** In the arrest story, explain which path changes when arrest replaces conviction as the exposure. Return to staffing and name one prior cause of both staffing and scores.
 
-## Appendix
-
-Further examples, practice and technical derivations for study after the core lesson.
-
-### 24. An intervention graph changes a different object
-
-The policy removes incoming staffing arrows rather than selecting a subgroup.
-
-Return to staffing. In the observed-data graph, prior support helps determine staffing. In the intervention graph shown here, the policy sets staffing to a specified value, so support no longer determines it. That incoming arrow has been removed. Support continues to affect learning, and staffing can still affect learning through its retained mechanism.
-
-This operation corresponds to replacing the staffing equation in our numerical model. It differs from conditioning on support, which compares observed districts with the same support, and from conditioning on staffing, which selects districts with a particular observed ratio. The graph and the numerical model now tell the same story. Before using a counterfactual later in the course, we will specify the intervention, the mechanisms allowed to respond and the assumptions used to estimate its missing outcome.
-
-Intervention: replace the assignment mechanism.
-
-Conditioning: compare within an observed subgroup.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=24&v=985e255fbd7d). Try an available control and trace which routes open or close.
-
-### 25. Would the result apply in a new setting?
+### 42. Would the result apply in a new setting?
 
 Check credibility in the original setting and relevance to the new one.
 
@@ -410,7 +644,23 @@ Use these checks to propose a local study. Specify which schools we would study,
 
 **Explanation:** For example, study school-level learning gains after a funded reduction in the staffing ratio. Compare funded schools with schools whose lack of funding gives a credible estimate of what would otherwise have happened. If struggling schools are selected for funding, the comparison must address their different expected progress.
 
-### 26. Diagnose the claim
+### 43. Write the ministry’s first paragraph
+
+Use the district file you just checked. The ministry wants to know whether it should pay for more teachers.
+
+Write one sentence identifying the unit and outcome, then one describing a feasible hiring comparison.
+
+End with a specific piece of missing evidence and explain why it matters.
+
+**Solution**
+
+The file describes district averages. Compare otherwise similar districts with different staffing ratios. A grant lottery or records of the funding rule would help separate hiring from the reasons districts hire.
+
+## Appendix
+
+Further examples, practice and technical derivations for study after class.
+
+### 44. Diagnose the claim
 
 A test of the slope and a credible policy comparison answer different questions.
 
@@ -422,7 +672,7 @@ Pick a prior factor, such as family resources, that could affect both staffing a
 
 **Explanation:** Districts with lower student–teacher ratios have higher fitted scores in these data. A causal staffing effect would require a defensible comparison addressing factors such as family resources and staffing responses to student needs.
 
-### 27. What would convince you next?
+### 45. What would convince you next?
 
 Choose new data or a new comparison to address a specific concern.
 
@@ -436,28 +686,6 @@ Choose an improvement by asking which concern it addresses. Better measurement c
 
 **Explanation:** More districts can improve precision if the sampling conditions are suitable. Chance allocation can support a causal comparison by making the offer unrelated to other factors before the policy. We must still check whether the offer was implemented and whether the groups were affected by other differences.
 
-### 28. DAG practice: conviction and arrest
-
-Hold enforcement fixed. Trace the arrows into arrest probability, then repeat for conviction.
-
-In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
-
-Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
-
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=28&v=985e255fbd7d). Try an available control and trace which routes open or close.
-
-**Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
-
-### 29. DAG practice: conviction and arrest: explanation
-
-The two targets have different incoming arrows. Check which route survives the enforcement adjustment.
-
-For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route.
-
-For conviction, every drawn backdoor starts through enforcement, so conditioning on enforcement blocks those routes in this stated graph. The result is specific to the chosen explanatory variable and assumed arrows. If the real conviction process had another unmeasured parent affecting the outcome, that control set could also be insufficient.
-
-For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route. For conviction, every drawn backdoor starts through enforcement, so conditioning on enforcement blocks those routes in this stated graph. The result is specific to the chosen explanatory variable and assumed arrows. If the real conviction process had another unmeasured parent affecting the outcome, that control set could also be insufficient.
-
 ## Worked example · Who received extra teachers?
 
 Districts with low starting scores hire more teachers. Starting scores also predict later scores. Let S denote starting scores, H hiring and Y later scores.
@@ -466,4 +694,4 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=985e255fbd7d&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=04f661a89d85&study=d4982f7d7137#example)

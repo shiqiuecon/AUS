@@ -2,7 +2,7 @@
 
 Choose units, trends and calendar controls for a dated policy comparison.
 
-## Core lesson
+## Full class
 
 ### 01. What do the units and calendar controls change?
 
@@ -28,7 +28,51 @@ The base-period price level \(P_0\) sets the scale of the index \(I_t=100\,P_t/P
 
 Index points and percentage changes answer different questions.
 
-### 03. Convert nominal money to a common purchasing-power scale
+### 03. Construct the index before using it
+
+A fixed basket costs 250 in the base year, 275 a year later and 330 in the third year.
+
+Divide each cost by 250 and multiply by 100.
+
+Compare the last two years in index points and percent.
+
+Year | 1 | 2 | 3
+--- | --- | --- | ---
+Basket cost | 250 | 275 | 330
+Index | 100 | ? | ?
+
+**Solution**
+
+Year | 1 | 2 | 3
+--- | --- | --- | ---
+Basket cost | 250 | 275 | 330
+Index | 100 | 110 | 132
+
+The index is 100, 110 and 132. The last rise is 22 index points or \(22/110=20\) percent.
+
+### 04. What happens if the base year changes?
+
+Make the second year the new base. Start with the original series 100, 110 and 132.
+
+Divide each index by 110 and multiply by 100.
+
+Which quantities depend on the base?
+
+Year | 1 | 2 | 3
+--- | --- | --- | ---
+First base | 100 | 110 | 132
+Second base | ? | 100 | ?
+
+**Solution**
+
+Year | 1 | 2 | 3
+--- | --- | --- | ---
+First base | 100 | 110 | 132
+Second base | 90.91 | 100 | 120
+
+The new series is approximately 90.91, 100 and 120. The last change is now 20 index points. The percentage increase is still 20 percent.
+
+### 05. Convert nominal money to a common purchasing-power scale
 
 Deflation separates a monetary level from the price scale used to express it.
 
@@ -50,7 +94,47 @@ Choose an index suited to the economic quantity and state the base year.
 
 **Explanation:** The first answer is 110 divided by 1.25, or 88. In the second case purchasing power stays fixed. Real spending is unchanged, so nominal spending rises 10%.
 
-### 04. A nominal-real restriction is a testable statement about coefficients
+### 06. Did the raise buy more goods?
+
+Use a price index with base 100. Salary is measured in currency units per month.
+
+A price index rises from one hundred to one hundred and twenty.
+
+A salary that rises from five thousand to six thousand buys the same basket as before.
+
+Divide the new salary by one point two to express it in the purchasing power of the first year.
+
+The basket now costs \(120/100=1.20\) times as much.
+
+Salary rises by the same factor, \(6000/5000=1.20\).
+
+In base-year purchasing power, \(6000/1.20=5000\).
+
+### 07. Can nominal growth exceed real growth?
+
+Nominal income rises by 10 percent and prices rise by 8 percent.
+
+The income multiplier is 1.10. Each unit of the basket now costs 1.08 times as much.
+
+Calculate real income growth exactly and compare it with subtracting rates.
+
+**Solution**
+
+Real income grows by \(100(1.10/1.08-1)\approx1.85\) percent. Two percentage points is a useful first approximation when changes are small.
+
+### 08. Recover growth from a log difference
+
+An index moves from 110 to 132. Let \(\Delta\log I_t=\log I_t-\log I_{t-1}\).
+
+Combine the two logarithms and compute the difference.
+
+Why is multiplying the log difference by 100 only approximate here?
+
+**Solution**
+
+The log change is \(\log(1.2)\approx0.1823\). Multiplying by 100 gives 18.23. Exact percentage growth is \(100[\exp(0.1823)-1]\approx20\).
+
+### 09. A nominal-real restriction is a testable statement about coefficients
 
 If nominal income \(W\) and prices \(P\) rise 10% together, what must nominal spending \(C\) do to preserve real spending? Here \(P=I/100\).
 
@@ -66,9 +150,45 @@ Fit a model with separate slopes and test whether they sum to one. Under that re
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=985e255fbd7d). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=04f661a89d85). Predict the change in real spending first. Then vary the sum of the two slopes.
 
-### 05. A trend is a gradual time pattern
+### 10. Where does the coefficient on prices come from?
+
+Take the real spending equation with income elasticity \(b\). All values are positive.
+
+Expand \(\log(C/P)=a+b\log(W/P)+u\) into separate log terms.
+
+Move the price term from the left to the right. Which two coefficients must add to one?
+
+**Solution**
+
+We obtain \(\log C=a+b\log W+(1-b)\log P+u\). Equal percentage increases in nominal income and prices leave predicted real spending unchanged.
+
+### 11. How would we test for money illusion?
+
+A nominal fit gives income and price slopes of 0.72 and 0.36. The standard error of their sum is 0.05, allowing for time dependence.
+
+Compare the sum with one. Use a two-sided large-sample normal reference.
+
+What could we conclude at five percent?
+
+**Solution**
+
+The statistic is \((1.08-1)/0.05=1.6\). We cannot reject the restriction. That result alone cannot prove that households ignore all changes in nominal units.
+
+### 12. What does rebasing do to a log regression?
+
+A price index is rescaled from \(P_t\) to \(P_t^*=cP_t\) for a positive constant \(c\).
+
+Start from a fitted equation \(a+b\log P_t\).
+
+Rewrite it using the new index without changing any prediction.
+
+**Solution**
+
+The new line is \((a-b\log c)+b\log P_t^*\). With an unrestricted intercept the slope is unchanged. A change of base should not create a new behavioural effect.
+
+### 13. A trend is a gradual time pattern
 
 \(A_t\) counts accidents in month \(t\). The trend coefficient \(g\) is the fitted log change per month.
 
@@ -80,7 +200,55 @@ This is one way to represent gradual changes in exposure, population or reportin
 
 Small-change interpretation: about \(100g\)% per month
 
-### 06. Seasonality repeats at the same part of the year
+### 14. Does a straight line imply a constant growth rate?
+
+A fitted count is \(\widehat Y_t=100+5t\), with time in years.
+
+Compare growth from year 0 to 1 and from year 10 to 11.
+
+How could we specify constant proportional growth instead?
+
+**Solution**
+
+The increases are both five units. Growth is 5 percent and about 3.33 percent. A straight trend in log levels gives a constant ratio of successive exponentiated fitted values.
+
+### 15. How quickly would a log trend compound?
+
+Take \(\widehat{\log Y_t}=a+0.02t\) with time in years.
+
+Move ahead one year and then ten years. Subtract the fitted log levels first.
+
+Convert both differences back to percentage changes.
+
+**Solution**
+
+One year gives \(100(e^{0.02}-1)\approx2.02\) percent. Ten years give \(100(e^{0.20}-1)\approx22.14\) percent. Growth compounds over the horizon.
+
+### 16. Can a calendar explain apparent comovement?
+
+In a constructed economy, income is \(100+2t+v_t\) and house prices are \(50+3t+w_t\). The two deviations have no systematic relation.
+
+Describe the scatter using the levels, then remove each deterministic trend.
+
+Which variation would a regression with a time trend use?
+
+**Solution**
+
+The levels can move together simply because time advances. A regression including a trend uses deviations from the fitted trends in both series. Unrelated deviations supply no systematic slope.
+
+### 17. Why remove the trend from both series?
+
+The outcome rises by three per year. The input rises by two. Both fluctuate around these paths.
+
+Fit each on an intercept and time over identical dates. Save the two residual series.
+
+Which regression reproduces the input coefficient from the model with a trend?
+
+**Solution**
+
+Regress the outcome residuals on the input residuals. This is the partialling-out argument from Week 4. Removing only the outcome trend generally leaves the wrong denominator.
+
+### 18. Seasonality repeats at the same part of the year
 
 Use a reference month to avoid redundant indicators.
 
@@ -94,7 +262,37 @@ January is the reference category
 
 Eleven recurring month indicators, not 108 unique date indicators
 
-### 07. Write the policy model with its calendar controls
+### 19. Frequency and season
+
+Count observations and distinct months of the year separately.
+
+Suppose we observe one total each month, from January nineteen eighty one through December nineteen eighty nine. How many observations do we have? With an intercept, why do we include only eleven month indicators?
+
+Translate each lag into calendar time using the observation frequency. A month effect repeats annually. A linear trend does not repeat.
+
+**Practice:** An accident dataset runs monthly from January 1981 through December 1989. How many observations are there, and why use eleven month indicators with an intercept?
+
+### 20. Frequency and season: explanation
+
+With an intercept, one month provides the reference for the other eleven.
+
+There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
+
+There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
+
+### 21. How many monthly indicators do we need?
+
+With an intercept and January as the base, suppose the February coefficient is 4 and the March coefficient is \(-2\).
+
+Compare February with March at fixed values of the other regressors.
+
+What goes wrong if we also add a January indicator?
+
+**Solution**
+
+February is six units higher than March. The twelve indicators sum to the constant, so their separate coefficients and the intercept cannot all be determined.
+
+### 22. Write the policy model with its calendar controls
 
 \(B_t\) and \(S_t\) mark the belt and speed laws. \(W_t\) is the file’s weekend measure, recorded as 12 to 15 per month.
 
@@ -114,7 +312,41 @@ Uppercase \(U_t\) denotes unemployment. Lowercase \(u_t\) denotes the regression
 
 **Practice:** Before reading the law estimates, choose a trend for accidents without the law. What pre-law evidence would make you change it?
 
-### 08. Inspect the calendar-only regression
+### 23. Did a law shift one month or every later month?
+
+A law begins in month 25. Code a pulse as one only in month 25 and a step as one from month 25 onward.
+
+Write both columns for months 24, 25, 26 and 27.
+
+Which term would model a temporary publicity campaign? Which models a continuing shift?
+
+Month | 24 | 25 | 26 | 27
+--- | --- | --- | --- | ---
+Pulse | ? | ? | ? | ?
+Step | ? | ? | ? | ?
+
+**Solution**
+
+Month | 24 | 25 | 26 | 27
+--- | --- | --- | --- | ---
+Pulse | 0 | 1 | 0 | 0
+Step | 0 | 1 | 1 | 1
+
+The pulse is \((0,1,0,0)\) and the step is \((0,1,1,1)\). Including both allows an extra launch-month change above the continuing level shift.
+
+### 24. Did the law also change the slope?
+
+A model uses time \(t\), a step \(D_t\) starting at 25 and \((t-25)D_t\).
+
+Suppose the coefficients on the last two terms are \(-4\) and \(-0.5\).
+
+Compare with continuation of the old trend at month 25 and month 31.
+
+**Solution**
+
+At launch the gap is \(-4\). Six months later it is \(-4-0.5(6)=-7\). Centring time at launch makes the step coefficient the initial gap.
+
+### 25. Inspect the calendar-only regression
 
 Understand the baseline before adding policy variables.
 
@@ -134,7 +366,7 @@ This baseline helps us see what the policy model is adding. It does not establis
 ------------------------------------------------------------------------------
 ```
 
-### 09. A seasonal joint test asks about the whole pattern
+### 26. A seasonal joint test asks about the whole pattern
 
 The test concerns the eleven month indicators together. The regression also includes the recorded weekend measure.
 
@@ -163,7 +395,19 @@ This test allows unequal error spread under its sampling assumptions. It has not
             Prob > F =    0.0000
 ```
 
-### 10. Read the adjusted accident regression
+### 27. Does one quiet month establish no seasonality?
+
+Use an intercept and eleven monthly indicators. Only the February coefficient is being discussed.
+
+Write the complete null of no seasonal differences in the conditional mean.
+
+Which result should the report cite?
+
+**Solution**
+
+Use a joint test of all eleven month coefficients, with an uncertainty calculation suitable for the series. One comparison with January cannot settle the full calendar pattern.
+
+### 28. Read the adjusted accident regression
 
 Connect the coefficient with the actual outcome and controls.
 
@@ -188,7 +432,19 @@ The result raises useful applied questions. Could travel, risk behaviour, enforc
 ------------------------------------------------------------------------------
 ```
 
-### 11. A date indicator can mix several simultaneous changes
+### 29. What does a negative log coefficient mean?
+
+In a constructed log-count regression, a law indicator has coefficient \(-0.08\). Compare two fitted log counts with the calendar terms fixed.
+
+Compute the ratio after exponentiating.
+
+What is the exact percentage difference? What else is needed for a claim about expected counts?
+
+**Solution**
+
+The ratio is \(e^{-0.08}\approx0.9231\), a decline of about 7.69 percent. A mean-count interpretation also requires a suitable adjustment for the log-error distribution.
+
+### 30. A date indicator can mix several simultaneous changes
 
 Suppose both enforcement and reporting changed in July. What would accidents have looked like without the law?
 
@@ -200,9 +456,27 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=985e255fbd7d). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=30&v=04f661a89d85). Try an available control and trace which routes open or close.
 
-### 12. A linear trend does not remove every nonstationary process
+### 31. Before–after is not enough
+
+Name another change that could have reduced accidents around the date of the law.
+
+Accidents fall after a road-safety law. Why is this not yet evidence of its causal effect?
+
+Describe the accident path that would have occurred under the specified no-law policy. Ask whether another change at adoption could explain the observed difference.
+
+**Practice:** Accidents fall after a road-safety law. Why is this not yet evidence of its causal effect?
+
+### 32. Before–after is not enough: explanation
+
+The missing comparison is what accidents would have been in those same months without the law.
+
+Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
+
+Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
+
+### 33. A linear trend does not remove every nonstationary process
 
 In a simple random walk, each new shock changes the level permanently. A fixed trend cannot absorb those surprises.
 
@@ -214,7 +488,19 @@ A fixed calendar drift and accumulated unexpected changes are different mechanis
 
 Inspect whether deviations fade before relying on a trend regression.
 
-### 13. Interpret the traffic-law coefficient with its timing
+### 34. Would a flexible trend settle the causal question?
+
+A plotted series bends before a policy starts. Compare a straight time trend with a model that also contains \(t^2\).
+
+At year \(t\), one year changes the square by \(2t+1\).
+
+Explain what the extra term can capture and what it cannot establish.
+
+**Solution**
+
+It permits the background slope to vary. A different extrapolation after adoption can change the fitted policy gap. Neither trend proves how the series would have evolved without the law.
+
+### 35. Interpret the traffic-law coefficient with its timing
 
 Remove only the linear trend. Keep the same months and the same seasonal controls.
 
@@ -224,7 +510,7 @@ Refit the traffic model without its linear trend, retaining the same month contr
 
 **Practice:** Refit the traffic model without its linear trend, retaining the same month controls, other regressors and 108 months. Compare the law slopes and explain the changed time-path assumption. Keep your commands, log, output and interpretation.
 
-### 14. Interpret the traffic-law coefficient with its timing: explanation
+### 36. Interpret the traffic-law coefficient with its timing: explanation
 
 Return to Week 7. For the law indicator the fitted percentage contrast is \(100[\exp(0.095453)-1]\approx10.02\%\).
 
@@ -240,7 +526,55 @@ Same 108 months and remaining regressors.
 
 The models impose different time-path assumptions.
 
-### 15. From calendar controls to persistence
+### 37. Reconstruct the timing before defending the estimate
+
+Print the month just before and after each change in the law indicators in the traffic data.
+
+Check the outcome units, month indicators and first date coded as exposed.
+
+If enforcement began halfway through the first month, what sensitivity check would you propose?
+
+**Solution**
+
+Compare the original rule with coding exposure from the first full month. State which dates switch status and keep the other controls and sample fixed.
+
+### 38. When could calendar controls absorb the entire policy?
+
+Suppose the file covers only one January through December. A policy begins in July.
+
+Fit an intercept and eleven month indicators first.
+
+Can a July-onward step have a separate coefficient? What changes with several years?
+
+**Solution**
+
+The step equals the sum of July through December indicators in that year. Repeated calendar months before and after a one-time adoption can separate the two patterns.
+
+### 39. Which time comparison remains after adjustment?
+
+Use the fitted law and trend regressions from the traffic file. Work on the common 108 months.
+
+Regress the law indicator on the trend, calendar terms and other included controls. Inspect the remaining variation.
+
+What would very small residual variation imply for the estimated law coefficient?
+
+**Solution**
+
+There is little independent timing variation left. The estimate may be sensitive to the chosen trend or a few dates. Examine both the slope and its uncertainty across credible specifications.
+
+### 40. Write the evidence in three sentences
+
+The transport office wants the effect of the law on collisions.
+
+Report the fitted comparison in its correct units. State the calendar pattern assumed in constructing it.
+
+Name a simultaneous change you would investigate and one source of evidence.
+
+**Solution**
+
+A change in enforcement or travel volume at adoption could move collisions too. Seek separate traffic counts or implementation records. Explain why the fitted timing contrast alone cannot isolate the law.
+
+### 41. From calendar controls to persistence
 
 Ask whether the pattern stays stable, how long shocks last and whether the past still helps predict the error.
 
@@ -252,45 +586,9 @@ From calendar controls to persistence
 
 ## Appendix
 
-Further examples, practice and technical derivations for study after the core lesson.
+Further examples, practice and technical derivations for study after class.
 
-### 16. Frequency and season
-
-Count observations and distinct months of the year separately.
-
-Suppose we observe one total each month, from January nineteen eighty one through December nineteen eighty nine. How many observations do we have? With an intercept, why do we include only eleven month indicators?
-
-Translate each lag into calendar time using the observation frequency. A month effect repeats annually. A linear trend does not repeat.
-
-**Practice:** An accident dataset runs monthly from January 1981 through December 1989. How many observations are there, and why use eleven month indicators with an intercept?
-
-### 17. Frequency and season: explanation
-
-With an intercept, one month provides the reference for the other eleven.
-
-There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
-
-There are \(9\times12=108\) observations. Eleven indicators compare months with an omitted reference month. Including all twelve plus an intercept creates exact collinearity. Their purpose is seasonal adjustment, not causal identification by itself.
-
-### 18. Before–after is not enough
-
-Name another change that could have reduced accidents around the date of the law.
-
-Accidents fall after a road-safety law. Why is this not yet evidence of its causal effect?
-
-Describe the accident path that would have occurred under the specified no-law policy. Ask whether another change at adoption could explain the observed difference.
-
-**Practice:** Accidents fall after a road-safety law. Why is this not yet evidence of its causal effect?
-
-### 19. Before–after is not enough: explanation
-
-The missing comparison is what accidents would have been in those same months without the law.
-
-Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
-
-Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
-
-### 20. Record the time-series specification in words
+### 42. Record the time-series specification in words
 
 Dates and frequency are part of reproducibility.
 
@@ -310,4 +608,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=985e255fbd7d&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=04f661a89d85&study=d4982f7d7137#example)

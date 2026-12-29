@@ -1,15 +1,21 @@
-import {mountVisualSteps} from './visual-steps.mjs?v=f31f6247d790';
+import {mountVisualSteps} from './visual-steps.mjs?v=fa046843d465';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
-import {data,escapeHTML as e,typeset,url} from './common.mjs?v=fa386f321f8c';
-import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=b02d91cd91ad';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=e3d432ac42cc';
-import {openExperiment} from './experiment-view.mjs?v=d9cd7b20ea01';
-import {bindPlotControls,plotAction} from './plot-controls.mjs?v=f22f0181daf9';
+import {data,escapeHTML as e,typeset,url,classLesson,classTable} from './common.mjs?v=079e8a7eaa71';
+import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=fd01a267726d';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=7fc852ed0d52';
+import {openExperiment} from './experiment-view.mjs?v=7d6ae8d20545';
+import {bindPlotControls,plotAction} from './plot-controls.mjs?v=f81d4bdd25e1';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
-const {params,key,previous}=courseLocation(data,location.search),lesson=data.lessons[key];
+const {params,key,previous}=courseLocation(data,location.search),sourceLesson=data.lessons[key];
+const fullClass=params.get('mode')==='class'||(!params.has('slide')&&!params.has('mode')&&!previous);
+const lesson=fullClass?classLesson(sourceLesson):sourceLesson;
+const pageFor=n=>fullClass?sourceLesson.classroom.pages.indexOf(n)+1:n;
+const studyFor=()=>fullClass?(current().study||0):index+1;
+const destination=()=>fullClass?(studyFor()||current().anchor):sourceLesson.classroom.pages.indexOf(index+1)+1;
+const viewQuery=()=>fullClass?'mode=class&page='+(index+1):'mode=study&slide='+(index+1);
 const $=s=>document.querySelector(s);
-let index=Math.max(0,Math.min(lesson.slides.length-1,(Math.trunc(Number(previous?.slide??params.get('slide')))||1)-1));
+let index=Math.max(0,Math.min(lesson.slides.length-1,(Math.trunc(Number(fullClass?params.get('page'):(previous?.slide??params.get('slide'))))||1)-1));
 let step=0,value=0,initialGraphValue=0,frame=0,animating=false,progress=1,paragraph=0,reading=false,speed=1,timer=0,following=true,highlights=true,ended=false;
 let dagExplorer=null,paintPlotControl=null;
 let graphCue=null,graphReveal=null;
@@ -18,7 +24,7 @@ const coreCount=lesson.delivery.core;
 const inAppendix=()=>index>=coreCount;
 const routeStart=()=>inAppendix()?coreCount:0;
 const routeEnd=()=>inAppendix()?lesson.slides.length-1:coreCount-1;
-const routeName=()=>inAppendix()?'Appendix':'Core lesson';
+const routeName=()=>inAppendix()?'Appendix':fullClass?'Class slides':'Narrated lesson';
 const practiceStatus=()=>index===routeEnd()?'Work through the practice to finish this section.':'Work through the practice, then select Next.';
 const audio=lesson.narration?new Audio():null;
 let audioFrame=0,audioRequest=0,desiredTime=0,deferredSeek=false,seenEvents=-1,finishing=false;
@@ -163,7 +169,7 @@ async function startAudio(){
  const position=audioPosition();
  stopAnimation();
  try{
-  if(!audio.hasAttribute('src'))audio.src=storedTrack||window.ECO603_AUDIO();
+  if(!audio.hasAttribute('src'))audio.src=current().recording||storedTrack||window.ECO603_AUDIO();
   if(position<c.offset-.05||position>=c.offset+c.duration-.05)seekAudio(0);
   else if(deferredSeek||!audio.readyState)seekAudio(position-c.offset);
   else updateAudio(Math.max(0,position-c.offset),false);
@@ -184,7 +190,7 @@ if(audio){
 
 const stepLimit=()=>current().steps??({schools:1,dag:2,counterfactual:2,adjustment:1,residual:1,serial:1,traffic:1}[current().kind]||0);
 function stopAnimation(){cancelAnimationFrame(frame);animating=false;const p=$('#animate');if(p)p.textContent='Animate reveal';}
-function stopReading(){classroom.paused();audioRequest++;clearTimeout(timer);cancelAnimationFrame(audioFrame);if(audio&&!audio.paused)audio.pause();reading=false;$('#play').textContent=ended?'Play again':voiceMode()?'Play':'Read along';$('#play').setAttribute('aria-pressed','false');}
+function stopReading(){classroom.paused();audioRequest++;clearTimeout(timer);cancelAnimationFrame(audioFrame);if(audio&&!audio.paused)audio.pause();reading=false;$('#play').textContent=current().board?($('#slide-exercise details')?.open?'Hide work':'Show work'):ended?'Play again':voiceMode()?'Play':'Read along';$('#play').setAttribute('aria-pressed','false');}
 function clearGraphReveal(){graphReveal?.stop();graphReveal=null;}
 function invalidateGraphCue(){seenEvents=-1;graphCue=null;clearGraphReveal();}
 function updateGraph(transition){
@@ -213,7 +219,7 @@ function renderStata(box,s){
   if(line.includes('|')&&/\s+\[95% conf\. interval\]/.test(line))shown=line.split('[95%')[0].trimEnd();
   const fit=line.match(/^(.*?\|\s+[-.\d]+\s+[-.\d]+\s+[-.\d]+\s+[-.\d]+)\s+[-.\d]+\s+[-.\d]+\s*$/);
   if(fit)shown=fit[1];
-  if(key==='14'&&index===47&&/Note:|default because|identified\./.test(line))return '';
+  if(key==='14'&&studyFor()===48&&/Note:|default because|identified\./.test(line))return '';
   if(/^\s*\|\s*$/.test(line))return '';
   return '<span class="stata-row" data-original="'+e(line.trim())+'">'+e(shown)+'</span>';
  }).join('');
@@ -223,7 +229,7 @@ function renderStata(box,s){
   '13_03':'ARCH(1) · p = 0.554',
   '14_48':'Test −1    ·    estimate −1.143    ·    p = 0.6914',
   '15_09':'Probit +6.08 points    ·    Logit +6.36 points'
- }[key+'_'+String(index+1).padStart(2,'0')];
+ }[key+'_'+String(studyFor()).padStart(2,'0')];
  box.innerHTML='<div class="output-head"><b>'+(headline||'Stata · selected lines')+'</b><button type="button">Expand output</button></div><pre class="stata key-output" tabindex="0" aria-label="Selected Stata results">'+table+'</pre>'+(s.output_note?'<p class="graph-caption">'+e(s.output_note)+'</p>':'');
  const opener=box.querySelector('button');
  opener.onclick=()=>{
@@ -236,7 +242,7 @@ function renderStata(box,s){
  };
 }
 function showVisual(){
- const s=current(),visual=$('#visual'),activity=data.activities?.[key]?.[index+1];
+ const s=current(),visual=$('#visual'),activity=data.activities?.[key]?.[studyFor()];
  dagExplorer?.dispose();dagExplorer=null;paintPlotControl=null;
  if(s.kind==='output')renderStata(visual,s);
  else if(!graphKinds.has(s.kind))visual.innerHTML='';
@@ -358,11 +364,26 @@ function scheduleReading(){
   }else{ended=true;stopReading();$('#reading-status').textContent=`End of ${routeName().toLowerCase()}`;}
  },Math.max(3000,count/150*60000/speed));
 }
-function readAlong(){if(reading){stopReading();return;}if(ended){ended=false;goTo(routeStart(),false);}if(voiceMode()){startAudio();return;}reading=true;$('#play').textContent='Pause';$('#play').setAttribute('aria-pressed','true');focusParagraph(paragraph);scheduleReading();}
+function readAlong(){
+ if(current().board){
+  const solution=$('#slide-exercise details');
+  if(solution)solution.open=!solution.open;
+  return;
+ }
+ if(reading){stopReading();return;}if(ended){ended=false;goTo(routeStart(),false);}if(voiceMode()){startAudio();return;}reading=true;$('#play').textContent='Pause';$('#play').setAttribute('aria-pressed','true');focusParagraph(paragraph);scheduleReading();}
 function render(){
- classroom.refresh(index+1);
+ classroom.refresh(studyFor());
  stopAnimation();invalidateGraphCue();step=0;progress=1;paragraph=0;
  const s=current();
+ // Only change sources on a transition between a class clip and a full lecture.
+ if(audio&&audio.hasAttribute('src')&&audio.getAttribute('src').startsWith('data:audio/mpeg')!==!!s.recording){
+  audio.removeAttribute('src');audio.load();
+ }
+ document.body.classList.toggle('board-page',!!s.board);
+ $('#play').textContent=s.board?'Show work':voiceMode()?'Play':'Read along';
+ $('#play').title=s.board?'Show or hide the solution':'Play this explanation';
+ $('#switch-view').textContent=fullClass?'Narrated lesson':'Full class';
+ $('#switch-view').title='Open '+(fullClass?'the review at slide ':'class slide ')+destination();
  $('#meeting-label').textContent=`${key}. ${lesson.title}`;
  $('#slide-title').textContent=s.title;$('#lead').textContent=s.lead;
  $('#lead').hidden=!s.lead||s.lead===s.title;
@@ -372,14 +393,44 @@ function render(){
  $('#script').querySelectorAll('.script-paragraph').forEach((b,j)=>b.onclick=()=>{focusParagraph(j);if(voiceMode()){classroom.scrub();seekAudio(current().narration.cues[j].time);startAudio();}else if(reading)scheduleReading();});
  $('#slide-body').innerHTML=s.body.length?`<div class="concept-lines">${s.body.map((b,j)=>`<div class="concept-line" data-part="${j+1}">${e(b)}</div>`).join('')}</div>`:'';
  $('#slide-exercise').innerHTML=s.exercise?`<div class="exercise"><h3>Try it before revealing</h3><p>${e(s.exercise)}</p>${s.answer?`<details><summary>Reveal explanation</summary><p>${e(s.answer)}</p></details>`:''}</div>`:'';
+ if(s.grid){
+  const body=$('#slide-body');
+  body.insertAdjacentHTML('beforeend',classTable(s.grid));
+  for(const button of body.querySelectorAll('.cell-check'))button.onclick=()=>{
+   const was=button.getAttribute('aria-pressed')==='true';
+   button.setAttribute('aria-pressed',String(!was));
+   button.textContent=was?'?':button.dataset.value;
+   button.setAttribute('aria-label',button.dataset.label+(was?'':', '+button.dataset.value));
+   fitSlide();
+  };
+ }
  const exercise=$('#slide-exercise .exercise');
  const shortcut=document.querySelector('#go-decision');
  if(shortcut)shortcut.remove();
  if(exercise){
+  if(s.board){
+   exercise.querySelector('h3').textContent=s.guided?'Next step':'Your turn';
+   const solution=exercise.querySelector('details');
+   solution.querySelector('summary').textContent='Show solution';
+   solution.ontoggle=()=>{
+    if(s!==current())return;
+    for(const b of document.querySelectorAll('.cell-check')){
+     b.setAttribute('aria-pressed',String(solution.open));
+     b.textContent=solution.open?b.dataset.value:'?';
+     b.setAttribute('aria-label',b.dataset.label+(solution.open?', '+b.dataset.value:''));
+    }
+    solution.querySelector('summary').textContent=solution.open?'Hide solution':'Show solution';
+    $('#play').textContent=solution.open?'Hide work':'Show work';
+    $('#play').setAttribute('aria-pressed',String(solution.open));
+    $('#reading-status').textContent=solution.open?'Solution shown':s.grid?'Select ? to reveal a value':'Select Show work to check your answer';
+    fitSlide();
+    if(solution.open)solution.scrollIntoView({block:'nearest'});
+   };
+  }
   const jump=document.createElement('button');
   jump.type='button';jump.id='go-decision';jump.textContent='Try it';
   jump.onclick=()=>{stopReading();exercise.scrollIntoView({block:'nearest'});exercise.tabIndex=-1;exercise.focus({preventScroll:true})};
-  $('.lesson-route').append(jump);
+  if(!s.board)$('.lesson-route').append(jump);
  }
  if(exercise&&s.practiceCode){
   const a=document.createElement('a');a.className='go-practice';
@@ -397,23 +448,27 @@ function render(){
   exercise.append(form);
  }
  const position=index-routeStart()+1,count=routeEnd()-routeStart()+1;
- $('#route-label').textContent=s.appendix||routeName();
- $('#appendix-toggle').textContent=inAppendix()?'Back to core':'Open appendix';
+ $('#route-label').textContent=s.appendix||(s.board?(s.guided?'Worked example':'Class exercise'):s.example?'Worked calculation':routeName());
+ $('#appendix-toggle').textContent=inAppendix()?(fullClass?'Back to class':'Back to lesson'):'Open appendix';
  $('#position').textContent=`${position} / ${count}`;
  $('#previous').disabled=index===routeStart();$('#next').disabled=index===routeEnd();$('#step').disabled=index===routeEnd()&&stepLimit()===0&&!s.answer;
  $('#slide-picker').value=String(index);
  $('#slide-seek').min=routeStart()+1;$('#slide-seek').max=routeEnd()+1;$('#slide-seek').value=index+1;
  $('#slide-seek').setAttribute('aria-valuetext',`${routeName()}, slide ${position} of ${count}, ${s.title}`);
  $('#script-slide-title').textContent=`${index+1}. ${s.title}`;
- for(const sel of ['#full-script','#script-link'])$(sel).href=url(`transcript_${key}.html?v=${data.revision}#slide-${index+1}`);
+ for(const sel of ['#full-script','#script-link'])$(sel).href=url(`transcript_${key}.html?v=${data.revision}#${fullClass?'class':'slide'}-${index+1}`);
  $('#slides-pdf').href=url(`downloads/meeting_${key}_slides.pdf?v=${data.revision}`);
  $('#download-offline').href=url(`downloads/meeting_${key}_offline.zip?v=${data.revision}`);$('#download-offline').download=`ECO603_${key}_Offline.zip`;
  $('#topic-practice').href=url(`practice.html?week=${Number(key)}&v=${data.revision}`);$('#do-file').href=url(`downloads/meeting_${key}.do?v=${data.revision}`);
  for(const [top,option] of [['#lesson-pdf','#slides-pdf'],['#lesson-offline','#download-offline'],['#lesson-practice','#topic-practice']])$(top).href=$(option).href;
- try{history.replaceState(null,'',`?meeting=${key}&slide=${index+1}&v=${data.revision}`);}catch{}
+ try{history.replaceState(null,'',`?meeting=${key}&${viewQuery()}&v=${data.revision}`);}catch{}
  document.title=`${key} · ${index+1}. ${s.title} · ECO 603`;
  showVisual();typeset(document.querySelector('.workspace'));focusParagraph(0,false);
- $('#voice-enabled').disabled=!audio;seekControl.disabled=!voiceMode();
+ if(s.board){
+  $('#reading-status').textContent=s.grid?'Select ? to reveal a value':'Select Show work to check your answer';
+  $('#play').setAttribute('aria-pressed','false');
+ }
+ $('#voice-enabled').disabled=!audio||!!s.board;seekControl.disabled=!voiceMode();
  $('.audio-progress').hidden=!voiceMode();
  $('#audio-download').hidden=!audio;
  // Reset visual cues without requesting audio while browsing paused slides.
@@ -426,7 +481,7 @@ function fitSlide(){
  const available=Math.max(285,innerHeight-Math.max(0,view.getBoundingClientRect().top)-$('.lesson-player').offsetHeight-21);
  if(!mobile)document.querySelector('.workspace').style.setProperty('--room',available+'px');
  // Use horizontal room before shrinking text. Allow local scrolling on long tasks.
- const floor=current().kind==='output' ? .86 : dagExplorer ? .85 : .79;
+ const floor=current().kind==='output' ? .86 : dagExplorer ? .85 : current().board ? .74 : .79;
  const fit=mobile?1:Math.max(floor,Math.min(1,available/Math.max(1,slide.scrollHeight)));
  slide.style.width=(view.clientWidth-7)/fit+'px';
  slide.style.zoom=String(fit*z);
@@ -451,13 +506,18 @@ function nextStep(){
  moveWithinRoute(1);
 }
 function showScript(visible){document.body.classList.toggle('focus',!visible);$('#toggle-script').textContent=visible?'Hide script':'Show script';$('#toggle-script').setAttribute('aria-expanded',String(visible));$('#transcript-toggle').setAttribute('aria-expanded',String(visible));requestAnimationFrame(fitSlide);}
+$('#switch-view').onclick=()=>{
+  stopReading();
+  const alternate=fullClass?'mode=study&slide=':'mode=class&page=';
+  location.search='?meeting='+key+'&'+alternate+destination()+'&v='+data.revision;
+ };
 $('#previous').onclick=()=>moveWithinRoute(-1);$('#next').onclick=()=>moveWithinRoute(1);$('#step').onclick=nextStep;
 $('#play').onclick=readAlong;$('#restart').onclick=()=>goTo(routeStart());
 $('#appendix-toggle').onclick=()=>goTo(inAppendix()?0:coreCount);
 const plan=$('#class-plan-dialog');
 $('#class-outcome').textContent=lesson.delivery.outcome;
-$('#class-blocks').innerHTML=lesson.delivery.blocks.map(block=>
- `<li><button type="button" data-block-slide="${block.slide}"><strong>${e(block.time)}</strong> ${e(block.task)}</button></li>`
+$('#class-blocks').innerHTML=(fullClass?sourceLesson.classroom.plan:lesson.delivery.blocks).map(block=>
+ `<li><button type="button" data-block-slide="${block.slide}"><strong>${e(block.time)}${block.end?' · Slides '+block.slide+'–'+block.end:''}</strong> ${e(block.task)}</button></li>`
 ).join('');
 plan.querySelectorAll('[data-block-slide]').forEach(button=>button.onclick=()=>{
  plan.close();goTo(Number(button.dataset.blockSlide)-1);
@@ -469,10 +529,10 @@ $('#speed').onchange=()=>{speed=Number($('#speed').value);if(audio)audio.playbac
 $('#audio-seek').oninput=()=>{classroom.scrub();seekAudio(Number($('#audio-seek').value),!reading);};
 $('#voice-enabled').onchange=()=>{stopReading();classroom.dismiss();clearGraphReveal();$('.audio-progress').hidden=!voiceMode();$('#audio-seek').disabled=!voiceMode();if(voiceMode())seekAudio(current().narration.cues[paragraph].time,true);stopReading();};
 const slideOptions=lesson.slides.map((s,i)=>`<option value="${i}">${i+1}. ${e(s.title)}</option>`);
-$('#slide-picker').innerHTML=`<optgroup label="Core lesson">${slideOptions.slice(0,coreCount).join('')}</optgroup><optgroup label="Appendix">${slideOptions.slice(coreCount).join('')}</optgroup>`;
+$('#slide-picker').innerHTML=`<optgroup label="${fullClass?'Class slides':'Narrated lesson'}">${slideOptions.slice(0,coreCount).join('')}</optgroup><optgroup label="Appendix">${slideOptions.slice(coreCount).join('')}</optgroup>`;
 $('#slide-picker').onchange=()=>goTo(Number($('#slide-picker').value));
 $('#slide-seek').oninput=()=>goTo(Number($('#slide-seek').value)-1);
-$('#lesson-picker').innerHTML=data.course.map(c=>`<option value="${String(c.week).padStart(2,'0')}">${String(c.week).padStart(2,'0')}. ${e(c.title)}</option>`).join('');$('#lesson-picker').value=key;$('#lesson-picker').onchange=()=>{location.href=url(`lesson.html?meeting=${$('#lesson-picker').value}&v=${data.revision}`);};
+$('#lesson-picker').innerHTML=data.course.map(c=>`<option value="${String(c.week).padStart(2,'0')}">${String(c.week).padStart(2,'0')}. ${e(c.title)}</option>`).join('');$('#lesson-picker').value=key;$('#lesson-picker').onchange=()=>{location.href=url(`lesson.html?meeting=${$('#lesson-picker').value}&mode=${fullClass?'class':'study'}&v=${data.revision}`);};
 $('#toggle-script').onclick=()=>showScript(document.body.classList.contains('focus'));$('#transcript-toggle').onclick=$('#toggle-script').onclick;$('#close-script').onclick=()=>showScript(false);
 $('#follow-script').onchange=()=>{following=$('#follow-script').checked;focusParagraph(paragraph);};
 $('#point-highlights').onchange=()=>{
@@ -493,16 +553,17 @@ viewport.addEventListener('pointermove',ev=>{if(!drag)return;viewport.scrollLeft
 const release=()=>{drag=null;viewport.classList.remove('panning');};viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);
 document.addEventListener('keydown',ev=>{if(document.querySelector('dialog[open]')||ev.target.closest('input,textarea,select,button,summary,a,[role="button"]'))return;if(ev.code==='Space'){ev.preventDefault();readAlong();}if(ev.key==='ArrowRight'||ev.key==='PageDown'){ev.preventDefault();moveWithinRoute(1);}if(ev.key==='ArrowLeft'||ev.key==='PageUp'){ev.preventDefault();moveWithinRoute(-1);}if(ev.key==='Home'){ev.preventDefault();goTo(routeStart());}if(ev.key==='End'){ev.preventDefault();goTo(routeEnd());}if(ev.key==='ArrowDown'){ev.preventDefault();nextStep();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopReading();stopAnimation();}});
-window.ECODeck=Object.freeze({getState:()=>({index,step,paragraph,playing:reading,speed,slides:lesson.slides.length,mode:voiceMode()?'audio':'reading',audioTime:audio?Math.max(0,audioPosition()-(current().narration?.offset||0)):0,audioDuration:current().narration?.duration||0,audioStatus:audio?{ready:audio.readyState,seeking:audio.seeking,paused:audio.paused,seekable:[...Array(audio.seekable.length)].map((_,i)=>[audio.seekable.start(i),audio.seekable.end(i)])}:null,dagState:current().kind==='causal'?value:null}),goTo:(i)=>goTo(i),play:readAlong,pause:stopReading,focusParagraph,metadata:()=>lesson.slides.map(s=>({title:s.title,script:s.script,kind:s.kind}))});
+window.ECODeck=Object.freeze({pageFor,getState:()=>({index,fullClass,study:studyFor(),step,paragraph,playing:reading,speed,slides:lesson.slides.length,mode:current().board?'exercise':voiceMode()?'audio':'reading',audioTime:audio?Math.max(0,audioPosition()-(current().narration?.offset||0)):0,audioDuration:current().narration?.duration||0,audioStatus:audio?{ready:audio.readyState,seeking:audio.seeking,paused:audio.paused,seekable:[...Array(audio.seekable.length)].map((_,i)=>[audio.seekable.start(i),audio.seekable.end(i)])}:null,dagState:current().kind==='causal'?value:null}),goTo:(i)=>goTo(i),play:readAlong,pause:stopReading,focusParagraph,metadata:()=>lesson.slides.map(s=>({title:s.title,script:s.script,kind:s.kind}))});
 // Save the requested view before render() normalizes old slide bookmarks.
 const requestedAnimation=location.hash==='#animate';
 const classroom=mountVisualSteps({
- key,data,typeset,goTo,fitSlide,
+ key,data,typeset,pageFor,goTo:(i,focus)=>goTo(pageFor(i+1)-1,focus),fitSlide,
  pause(){stopReading();stopAnimation();clearGraphReveal();},
  listen(t){ended=false;seekAudio(t,true);startAudio();},
  seek(t){seekAudio(t,true);},
  time:()=>Math.max(0,audioPosition()-(current().narration?.offset||0)),
  resync(){if(voiceMode())updateAudio(Math.max(0,audioPosition()-current().narration.offset),false);}
 });
+if(fullClass)showScript(false);
 render();
 if(requestedAnimation)classroom.open();

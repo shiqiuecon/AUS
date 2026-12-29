@@ -1,6 +1,6 @@
 /* Classroom demonstrations. The frame number is the entire state of a
    demonstration. Redrawing a frame never changes the slide or its audio clock. */
-export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,seek,time,resync}){
+export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,listen,seek,time,resync}){
  const scenes=new Map();
  const add=(id,title,question,frames,draw,source='Illustration')=>{
   if(id.slice(0,2)===key)scenes.set(+id.slice(3),{title,question,frames,draw,source});
@@ -692,7 +692,7 @@ export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,se
   get('listen').hidden=!n||!timing()||!document.querySelector('#voice-enabled').checked;
   get('listen').textContent='Listen';
   get('menu').hidden=!n;choices.hidden=!!n;get('body').hidden=!n;
-  get('location').textContent='Lecture '+Number(key)+(n?'  /  Slide '+n+'  ·  '+active().source:'  /  Animations');
+  get('location').textContent='Lecture '+Number(key)+(n?'  /  Slide '+pageFor(n)+'  ·  '+active().source:'  /  Animations');
   get('title').textContent=n?active().question:'Choose a slide to animate';
   if(!dialog.open)dialog.showModal();
   if(n){frame(0,true);stage.focus({preventScroll:true})}
@@ -701,7 +701,7 @@ export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,se
  }
  for(const [n,scene] of scenes){
   const b=document.createElement('button');b.type='button';b.dataset.slide=n;
-  b.innerHTML='<span>Slide '+n+'</span><strong>'+esc(scene.title)+'</strong><span>'+scene.frames.length+' steps →</span>';
+  b.innerHTML='<span>Slide '+pageFor(n)+'</span><strong>'+esc(scene.title)+'</strong><span>'+scene.frames.length+' steps →</span>';
   b.onclick=()=>show(n);choices.append(b);
  }
  const open=()=>show(scenes.has(slide)?slide:null);
