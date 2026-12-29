@@ -1,4 +1,4 @@
-import {data,url} from './common.mjs?v=079e8a7eaa71';
+import {data,url} from './common.mjs?v=880417748f58';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
 
 // Preserve bookmarks to the former index player, including a selected slide.

@@ -1,9 +1,11 @@
-import {data} from './common.mjs?v=079e8a7eaa71';
+import {data} from './common.mjs?v=880417748f58';
 
 const plotActions = {
+ knownInflation:'Select a quarter to follow the known response.',
+ straightDenial:'Select a ratio and check the fitted value against zero and one.',
  fit:'Drag the handle to rotate the line. Watch the sum of squared errors change.',
  residual:'Select a district dot to see its residual.',
- test:'Select or drag the hypothesised slope on the horizontal axis.',
+ test:'Select or drag the hypothesized slope on the horizontal axis.',
  lp:'Select a quarter on the graph to compare the estimate with the known response.',
  binary:'Select a payment-to-income ratio on the plot to compare the fitted probabilities.',
  hac:'Select the last lag to include in the window.',

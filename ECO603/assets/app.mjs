@@ -1,10 +1,10 @@
-import {mountVisualSteps} from './visual-steps.mjs?v=fa046843d465';
+import {mountVisualSteps} from './visual-steps.mjs?v=57b1217a088e';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
-import {data,escapeHTML as e,typeset,url,classLesson,classTable} from './common.mjs?v=079e8a7eaa71';
-import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=fd01a267726d';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=7fc852ed0d52';
-import {openExperiment} from './experiment-view.mjs?v=7d6ae8d20545';
-import {bindPlotControls,plotAction} from './plot-controls.mjs?v=f81d4bdd25e1';
+import {data,escapeHTML as e,typeset,url,classLesson,classTable,pageThread} from './common.mjs?v=880417748f58';
+import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=4ce00fc5b90e';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=fcd9f4787296';
+import {openExperiment} from './experiment-view.mjs?v=62c4ab6e397e';
+import {bindPlotControls,plotAction} from './plot-controls.mjs?v=4959f6bb995f';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
 const {params,key,previous}=courseLocation(data,location.search),sourceLesson=data.lessons[key];
@@ -273,7 +273,7 @@ function buildGraph(s,visual){
  const config={fit:['Candidate slope',-5,1,.01,data.stats.school_simple.slope],residual:['Choose district',1,420,1,40],arsim:['Error persistence',-.9,.95,.05,.65],hac:['Maximum covariance lag',0,12,1,4]}[s.kind]||chartControls[s.graph?.scenario]||(s.graph?.scenario==='arsim'?['Error persistence',-.9,.95,.05,.65]:null);
  if(config){value=config[4];controls+=`<label for="graph-input">${config[0]}</label><input id="graph-input" type="range" min="${config[1]}" max="${config[2]}" step="${config[3]}" value="${value}"><output id="control-value" for="graph-input"></output>`;}
  initialGraphValue=value;
- if(['schools','serial','traffic'].includes(s.kind)||['ovb','fwl','retail','ivfirst','traffic'].includes(s.graph?.scenario))controls+='<button id="animate" type="button">Animate reveal</button>';
+ if(['schools','serial','traffic'].includes(s.kind)||['ovb','fwl','retail','logPrice','ivfirst','traffic'].includes(s.graph?.scenario))controls+='<button id="animate" type="button">Animate reveal</button>';
  controls+='<button id="reset-graph" type="button">Reset graph</button>';
  const spec=s.kind==='causal'?data.dags[s.graph.id]:null;
  const caption=s.kind==='chart'?(scenarioCaptions[scenario]||captions[scenario]):captions[s.kind];
@@ -371,7 +371,19 @@ function readAlong(){
   return;
  }
  if(reading){stopReading();return;}if(ended){ended=false;goTo(routeStart(),false);}if(voiceMode()){startAudio();return;}reading=true;$('#play').textContent='Pause';$('#play').setAttribute('aria-pressed','true');focusParagraph(paragraph);scheduleReading();}
+function drawThread(){
+ const target=$('#page-thread');
+ target.innerHTML=pageThread(lesson.connections[index].map(([label,text,week,n])=>{
+  if(!week)return {label,text};
+  if(week===key)return {label,text,to:n-1};
+  const route=fullClass?'mode=class&page=':'mode=study&slide=';
+  const href=week==='practice'?'practice.html?week='+n:'lesson.html?meeting='+week+'&'+route+n;
+  return {label,text,href:url(href+'&v='+data.revision)};
+ }));
+ target.querySelectorAll('button').forEach(btn=>btn.onclick=()=>goTo(+btn.dataset.thread));
+}
 function render(){
+ drawThread();
  classroom.refresh(studyFor());
  stopAnimation();invalidateGraphCue();step=0;progress=1;paragraph=0;
  const s=current();
@@ -474,6 +486,7 @@ function render(){
  // Reset visual cues without requesting audio while browsing paused slides.
  if(voiceMode())seekAudio(0,true);
  $('#slide-viewport').scrollTo(0,0);fitSlide();document.fonts.ready.then(fitSlide);
+ if(innerWidth<=720&&$('#page-thread').getBoundingClientRect().top<0)$('#page-thread').scrollIntoView({block:'start'});
 }
 function fitSlide(){
  const view=$('#slide-viewport'),slide=view.querySelector('.slide'),z=Number($('#zoom').value),mobile=innerWidth<=720;

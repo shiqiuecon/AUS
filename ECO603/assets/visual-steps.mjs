@@ -389,7 +389,7 @@ export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,l
    line(x(0),y(5),x(35),y(40),ink,3,'6 6')+path(seq(36,i=>[x(i),y(i+5+(k===1&&i%12===6?18:0))]),sea,5,'series')+
    (k?all([6,18,30],i=>dot(x(i),y(i+5+(k===1?18:0)),warm,'jul'+i,10)):'');
  });
- add('10_11','Split a July change','Can a July break tell us the effect of a traffic law?',[
+ add('10_11','Split a July change','In a hypothetical July, how much of the change can we attribute to a new law?',[
   'Suppose recorded accidents rise from 100 to 110 when the law and the reporting system both change.',
   'One possible story is that accidents stay at 100 on the old reporting basis. New reporting adds ten recorded cases.',
   'Another story has 95 accidents on the old basis and 15 extra reports. The same total fits both stories. A date indicator alone cannot distinguish them.'
@@ -494,9 +494,9 @@ export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,l
   'Suppose eligible employment would instead have risen by six points. The implied effect falls to two points. The four observations and the measured difference in changes stay fixed.'
  ],k=>{
   const y=v=>265-(v-35)*6.6,m=k===3?46:43;
-  return keyline('Eligible group','Comparison group')+
+  return keyline('Eligible group','Comparison group',ink,sea)+
    all([40,50,60],v=>line(99,y(v),708,y(v))+txt(83,y(v)+7,v+'%',muted,20,'end'))+
-   all([[40,48,sea],[60,63,warm]],([a,b,c],i)=>line(172,y(a),k?616:172,y(k?b:a),c,5,'','g'+i)+dot(172,y(a),c)+txt(172,y(a)-16,a+'%',c)+
+   all([[40,48,ink],[60,63,sea]],([a,b,c],i)=>line(172,y(a),k?616:172,y(k?b:a),c,5,'','g'+i)+dot(172,y(a),c)+txt(172,y(a)-16,a+'%',c)+
     (k?dot(616,y(b),c)+txt(638,y(b)+6,b+'%',c,22,'start',700):''))+
    (k>1?line(172,y(40),616,y(m),ink,4,'8 6','missing')+dot(616,y(m),ink,'assumed',6)+
     txt(626,266,m+'% assumed',ink,21)+line(599,y(48),599,y(m),ink,3,'','diff')+label(728,162,(48-m)+' points'):'')+
@@ -509,7 +509,7 @@ export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,l
   'Give both groups the eligible mix. The difference becomes +1.5 points. A causal interpretation still requires credible untreated trends within locations.'
  ],k=>{
   const [a,b]=[[3,2],[9,6],[4.5,5],[4.5,3]][k];
-  return rows([['Eligible',a],['Comparison',b,warm]],10,['Location A','Location B','Different location weights','Common location weights'][k]+' · changes in percentage points')+
+  return rows([['Eligible',a,ink],['Comparison',b,sea]],10,['Location A','Location B','Different location weights','Common location weights'][k]+' · changes in percentage points')+
    label(430,321,'Difference   '+(a>b?'+':'')+fmt(a-b)+(a-b===1?' point':' points'));
  });
  add('14_45','Switch on the offer','Whose attendance changes when a training place is offered?',[

@@ -6,6 +6,9 @@ Fit a line and report what a realistic change in its predictor would imply.
 
 ### 01. Make the first regression model explicit
 
+> **Week 1**  Districts differ in more than staffing. We first need to describe the pattern.  
+> **Next**  Which part of a worker’s earnings falls outside the model’s line?  
+
 Define the regression equation, its coefficients and the error term.
 
 We now turn from a causal model to a statistical description of district scores. A regressor is a variable used to explain or predict an outcome. Our first regressor is the student–teacher ratio X. The outcome Y is the district score. In the population equation, beta zero is an intercept, the height of the line at X equal to zero, and beta one is a slope. These unknown numbers are the model coefficients. The error u collects the outcome variation outside that specified line.
@@ -26,6 +29,9 @@ Residual
 
 ### 02. What goes into the error term?
 
+> **Previous**  A residual is the observed score minus the score that the sample line predicts.  
+> **Next**  How does a population error differ from a sample residual?  
+
 Annual earnings are in thousands of dollars. Let \(X\) be years of school and \(Y\) earnings.
 
 Suppose \(Y=8+2X+u\). A worker with 12 years earns 35.
@@ -37,6 +43,9 @@ Calculate the model’s linear part and the remaining amount.
 The linear part is \(8+2(12)=32\). The gap is \(u=3\), or 3,000 dollars. The equation alone cannot tell us whether experience, ability or chance explains it.
 
 ### 03. A population conditional mean is different from a fitted sample line
+
+> **Previous**  The earnings gap alone cannot tell us which factors caused it.  
+> **Next**  How do we compare average earnings at two schooling levels?  
 
 Same sample line, shorter symbols. \(b_j=\widehat\beta_j\) for \(j=0,1\) and \(\widehat u_i=e_i\).
 
@@ -61,20 +70,23 @@ Residual
 
 ### 04. Calculate a mean at each schooling level
 
-In a small population, two workers have 12 years of school and earn 28 and 36. Two have 14 years and earn 30 and 42.
+> **Previous**  We can calculate residuals once we have fitted the line to our sample.  
+> **Next**  Can two groups have the same average error but different spreads?  
+
+Return to earnings in thousands of dollars. Two workers have 12 years of school and earn 28 and 36. Two other workers have 14 years and earn 30 and 42.
 
 The first mean is \((28+36)/2=32\). Calculate the second.
 
 How large is the difference per additional year between these two means?
 
-Years | Worker A | Worker B | Mean earnings
+Years | Earnings 1 | Earnings 2 | Mean earnings
 --- | --- | --- | ---
 12 | 28 | 36 | 32
 14 | 30 | 42 | ?
 
 **Solution**
 
-Years | Worker A | Worker B | Mean earnings
+Years | Earnings 1 | Earnings 2 | Mean earnings
 --- | --- | --- | ---
 12 | 28 | 36 | 32
 14 | 30 | 42 | 36
@@ -83,11 +95,14 @@ The second mean is 36. The change is \((36-32)/(14-12)=2\) thousand dollars per 
 
 ### 05. Does every worker lie on that line?
 
+> **Previous**  Dividing the earnings gap by the schooling gap gives a change per year.  
+> **Next**  Can one straight line pass through all three earnings averages?  
+
 The line through the two group means is \(8+2X\).
 
 At 12 years the individual gaps are \(-4\) and \(4\).
 
-Calculate both gaps at 14 years. Compare the centres and the spreads.
+Calculate both gaps at 14 years. Compare the centers and the spreads.
 
 **Solution**
 
@@ -95,7 +110,10 @@ The gaps are \(-6\) and \(6\). Both groups average zero around the line, even th
 
 ### 06. What makes a straight line restrictive?
 
-Suppose workers with 16 years of schooling earn 43 on average.
+> **Previous**  Larger individual gaps can still average to zero within a group.  
+> **Next**  What should we check in the district data before fitting a line?  
+
+Now add a third schooling group. Workers with 16 years of schooling earn 43 on average.
 
 The line fitted through the first two group means predicts \(8+2(16)=40\).
 
@@ -106,6 +124,9 @@ Compare the changes per year from 12 to 14 and from 14 to 16.
 The first change is 2 per year and the second is 3.5. One straight line cannot equal all three population means. A linear approximation can still summarize them.
 
 ### 07. Inspect variables before running the model
+
+> **Previous**  A straight line requires the same change in mean earnings per year.  
+> **Next**  Could we estimate a slope if all districts had the same staffing ratio?  
 
 Check the data, then use a saved do-file to reproduce the estimates.
 
@@ -119,17 +140,23 @@ Enter the outcome first and the regressors after it.
 
 ### 08. How much information is in a single value of X?
 
+> **Previous**  Counts, units and ranges tell us what values enter the regression.  
+> **Next**  How do we use the staffing slope to predict a change in scores?  
+
 Imagine recording only districts with exactly 20 pupils per teacher.
 
 One line is \(700-2X\). Another is \(720-3X\).
 
-Evaluate both at 20. Which line do the data favour?
+Evaluate both at 20. Which line do the data favor?
 
 **Solution**
 
 Both predict 660 throughout this sample. There is no variation in staffing to separate an intercept from a slope.
 
 ### 09. A slope is a change with units
+
+> **Previous**  With only one observed ratio, many slopes can give the same prediction.  
+> **Next**  How can we make the intercept meaningful for a school board?  
 
 A reduction in the student–teacher ratio is a negative change.
 
@@ -153,7 +180,10 @@ Moving left on a downward-sloping line raises the fitted score. A hiring effect 
 
 ### 10. When is the intercept useful?
 
-A fitted score is \(710-2.5X\) for observed ratios between 16 and 24.
+> **Previous**  Multiply the slope by the new ratio minus the old one.  
+> **Next**  Why does a lower staffing ratio raise the score on this line?  
+
+For a new example, use the fitted line \(710-2.5X\) for ratios between 16 and 24 students per teacher.
 
 Evaluate the prediction at \(X=20\) and rewrite the line using \(X-20\).
 
@@ -165,7 +195,10 @@ The same line is \(660-2.5(X-20)\). Its intercept is the prediction at 20. The o
 
 ### 11. Which change has a positive sign?
 
-Reduce the ratio from 22 pupils per teacher to 20. Use the fitted slope of \(-2.5\).
+> **Previous**  Measuring the ratio relative to 20 makes the intercept the fit at 20.  
+> **Next**  How does tilting the line change the fit across districts?  
+
+Keep the example slope of \(-2.5\). Reduce the ratio from 22 students per teacher to 20.
 
 Write the change as final value minus initial value.
 
@@ -177,7 +210,10 @@ The change is \(-2\). The fitted gain is \((-2.5)(-2)=5\) points. Predictions ri
 
 ### 12. Choose a line by its errors
 
-Ordinary least squares (OLS) minimises a loss, the sum of squared residuals labelled SSR in the graph.
+> **Previous**  A negative slope times a negative change gives a positive fitted gain.  
+> **Next**  Why square the gaps when comparing two lines?  
+
+Ordinary least squares (OLS) minimizes a loss, the sum of squared residuals labeled SSR in the graph.
 
 Tilt the line. Which slope fits the districts best? The graph reports S S R, the sum of squared residuals. For each district, subtract the fitted score from the observed score. Square the difference and add the squares across all districts.
 
@@ -185,7 +221,10 @@ A residual of four contributes sixteen. Minus two contributes four. Both misses 
 
 ### 13. Why square the vertical gaps?
 
-Two candidate lines give gaps of \((3,-3)\) and \((1,-1)\) at two observations.
+> **Previous**  Least squares chooses the line with the smallest sum of squared residuals.  
+> **Next**  How can we read a district’s residual from the graph?  
+
+Two candidate lines give residuals of \((3,-3)\) and \((1,-1)\) at the same two observations.
 
 Adding the signed gaps gives zero in either case.
 
@@ -197,6 +236,9 @@ The sums are 18 and 2. Tripling a gap multiplies its squared contribution by nin
 
 ### 14. Follow one residual
 
+> **Previous**  Squaring prevents positive and negative gaps from canceling.  
+> **Next**  How far should we shift a line up or down for a given slope?  
+
 For one district, compare the observed score with the score on the line.
 
 Choose one district with the graph control. Its dot is the observed score. To find its fitted score, move vertically to the line while keeping the same ratio on the horizontal axis. The distance from the fitted score to the observed score is the residual introduced in our equation.
@@ -206,6 +248,9 @@ Predict its sign before revealing the segment. A dot above the line has a positi
 Now choose another district and repeat the steps. The same rule applies to every dot, and OLS adds all the squared contributions. This connects the graph to the formula \(e_i\)=\(Y_i\)−\(\widehat Y_i\). It also shows why a residual is a prediction difference for one observation, rather than the effect of changing staffing. We can now ask how all the observations combine to determine the slope.
 
 ### 15. How can we improve a candidate intercept?
+
+> **Previous**  A dot above the line has a positive residual and one below has a negative one.  
+> **Next**  Which observations pull a fitted slope down?  
 
 Call the current vertical gaps \(e_i\) and their average \(\bar e\). Move every prediction up by \(a\).
 
@@ -219,6 +264,9 @@ The change is \(na^2-2na\bar e=n(a-\bar e)^2-n\bar e^2\). The best move is \(a=\
 
 ### 16. Calculate the OLS slope from the data
 
+> **Previous**  Shifting the line by the average residual makes the residuals sum to zero.  
+> **Next**  What remains to minimize once we choose the intercept?  
+
 Read \(\sum_i\) as “add over all districts”. A bar denotes a sample average.
 
 Start with the numerator. Subtract the average ratio from each district's ratio and the average score from its score. A bar denotes a sample average. Multiply the two deviations to get a cross-product, then add those products. A ratio above average paired with a score below average contributes a negative product.
@@ -227,7 +275,7 @@ The denominator adds the squared ratio deviations. Divide the numerator by this 
 
 Now get the intercept. Subtract the slope times the average ratio from the average score. This puts the line through the two sample averages. Finally check the available variation. Without variation in the ratio the denominator is zero, and the data cannot determine a separate slope.
 
-The same formula applies to a binary regressor, a variable coded zero or one. In a simple regression with an intercept and both groups present, the fitted slope equals the observed average outcome in group one minus the observed average in group zero. The study design determines whether that gap measures a causal effect. The next slide derives these calculations from the loss we minimise.
+The same formula applies to a binary regressor, a variable coded zero or one. In a simple regression with an intercept and both groups present, the fitted slope equals the observed average outcome in group one minus the observed average in group zero. The study design determines whether that gap measures a causal effect. Why do these formulas work? Start with the sum of squared residuals and see how each choice changes it.
 
 \(b_1=\dfrac{\sum_i(X_i-\overline X)(Y_i-\overline Y)}{\sum_i(X_i-\overline X)^2}\)
 
@@ -238,6 +286,9 @@ Without regressor variation, the slope cannot be separately estimated.
 For binary \(X\in\{0,1\}\), with an intercept and both groups present, \(b_1=\overline Y_{X=1}-\overline Y_{X=0}\).
 
 ### 17. What is left after choosing the intercept?
+
+> **Previous**  Districts above one mean and below the other contribute negative products.  
+> **Next**  Which two checks must the best line satisfy?  
 
 For a candidate slope \(b\), choose the intercept \(\bar Y-b\bar X\).
 
@@ -251,13 +302,16 @@ The gap is \(y_i-bx_i\). The loss is \(\sum_i y_i^2-2b\sum_i x_i y_i+b^2\sum_i x
 
 ### 18. The normal equations explain the slope formula
 
+> **Previous**  Subtracting the means lets us write the loss in terms of the slope alone.  
+> **Next**  How can we show that just one slope minimizes the loss?  
+
 The normal equations give two checks on the best line. Each derivative measures how loss changes as one coefficient moves.
 
 Let S be the sum of squared residuals. A derivative measures how this loss changes as one coefficient moves slightly, holding the other fixed. At the minimum each derivative is zero.
 
 Differentiating with respect to the intercept gives a zero sum of residuals. Differentiating with respect to the slope gives a zero sum of X times the residual. The first condition implies the line passes through the sample means.
 
-Substitute that intercept into each residual. We get centred Y minus the slope times centred X. Because the residuals sum to zero, we can subtract the mean of X from every X in the second condition.
+Substitute that intercept into each residual. We get centered Y minus the slope times centered X. Because the residuals sum to zero, we can subtract the mean of X from every X in the second condition.
 
 Move the slope term to the other side and divide by the sum of squared deviations of X. We need variation in X for this division. These two checks describe how we fitted the line. They cannot establish a causal effect.
 
@@ -280,7 +334,10 @@ Slope
 
 ### 19. Where is the bottom of the squared loss?
 
-Write \(A=\sum_i x_i^2>0\) and \(B=\sum_i x_i y_i\) for the centred values.
+> **Previous**  The residuals and their products with the input each sum to zero.  
+> **Next**  How do we fit a line to three pairs of numbers by hand?  
+
+Write \(A=\sum_i x_i^2>0\) and \(B=\sum_i x_i y_i\) for the centered values.
 
 The part depending on the slope is \(Ab^2-2Bb\).
 
@@ -292,11 +349,14 @@ We get \(A(b-B/A)^2-B^2/A\). The squared part is smallest at \(b=B/A\). Positive
 
 ### 20. Fit a line through three observations
 
-Use the pairs \((1,2)\), \((2,3)\) and \((3,5)\). The means are \(2\) and \(10/3\).
+> **Previous**  When the inputs vary, completing the square gives a unique best slope.  
+> **Next**  Can the best line miss every observed point?  
 
-Centred inputs are \((-1,0,1)\). Centred outcomes are \((-4/3,-1/3,5/3)\).
+Try a small example before returning to district data. Use the pairs \((1,2)\), \((2,3)\) and \((3,5)\). Their means are \(2\) and \(10/3\).
 
-Add the gap products. Then square and sum the centred inputs.
+Centered inputs are \((-1,0,1)\). Centered outcomes are \((-4/3,-1/3,5/3)\).
+
+Add the gap products. Then square and sum the centered inputs.
 
 Input | 1 | 2 | 3
 --- | --- | --- | ---
@@ -316,6 +376,9 @@ The products sum to \(4/3+0+5/3=3\). Squared input gaps sum to 2. The slope is \
 
 ### 21. Can a line miss all three points and still fit best?
 
+> **Previous**  For these three pairs the slope is 1.5 and the intercept is one third.  
+> **Next**  Would tilting this line reduce its squared loss?  
+
 Use the three pairs and the fitted rule \(\widehat Y=1/3+1.5X\).
 
 Take the three observations from our smaller example.
@@ -332,6 +395,9 @@ Across all rows, \(1/6-1/3+1/6=0\).
 
 ### 22. Could a small tilt improve this line?
 
+> **Previous**  The middle miss offsets the two outer misses in the residual sum.  
+> **Next**  How do we fit a line to three districts and check the residuals?  
+
 Check the other condition using gaps \((1/6,-1/3,1/6)\).
 
 Multiply each gap by its original input, then add.
@@ -343,6 +409,9 @@ What happens to squared loss if we add \(hX\) to the predictions?
 \(1/6-2/3+3/6=0\). The cross term vanishes, so loss rises by \(h^2(1^2+2^2+3^2)=14h^2\) for any nonzero tilt with the intercept fixed.
 
 ### 23. A small calculation you can finish
+
+> **Previous**  With the intercept fixed, any tilt increases the loss for these three points.  
+> **Next**  How can the two outer districts simplify the slope calculation?  
 
 Use three constructed districts to see the formula work.
 
@@ -356,11 +425,14 @@ Plug each ratio into your line and subtract the fitted score from the observed s
 
 **Practice:** Find the slope, intercept, fitted scores and residuals for X=(18,20,22) and Y=(680,670,650).
 
-**Explanation:** \(\bar X=20\), \(\bar Y=666\tfrac23\). The centred cross-products sum to \(-60\), the squared deviations of X to \(8\). Hence \(b_1=-60/8=-7.5\). \(b_0=816\tfrac23\). Fitted scores are 681⅔, 666⅔ and 651⅔. Residuals are −1⅔, +3⅓ and −1⅔. They sum to zero.
+**Explanation:** \(\bar X=20\), \(\bar Y=666\tfrac23\). The centered cross-products sum to \(-60\), the squared deviations of X to \(8\). Hence \(b_1=-60/8=-7.5\). \(b_0=816\tfrac23\). Fitted scores are 681⅔, 666⅔ and 651⅔. Residuals are −1⅔, +3⅓ and −1⅔. They sum to zero.
 
 ### 24. Repeat the calculation in score points
 
-The ratios are \((18,20,22)\) and scores are \((680,670,650)\).
+> **Previous**  The three staffing ratios and scores give a downward slope.  
+> **Next**  Can errors show a pattern even when their covariance with the input is zero?  
+
+Check the same three districts without rounding. Ratios are \((18,20,22)\) and scores are \((680,670,650)\).
 
 The input gaps are \((-2,0,2)\). The score mean is \(2000/3\).
 
@@ -382,6 +454,9 @@ The numerator is \(2(650-680)=-60\). The denominator is 8. The slope is \(-7.5\)
 
 ### 25. Zero conditional mean is stronger than zero covariance
 
+> **Previous**  The middle ratio equals the mean, so its product contributes zero.  
+> **Next**  What would we predict for the error at the middle input?  
+
 An average restriction need not hold at every regressor value.
 
 Variance measures spread. It is the average squared distance from a variable's mean. Covariance measures average co-movement. Subtract the two variables' means, multiply their deviations, and take the population average. Correlation divides this covariance by the two standard deviations when both are positive and finite. Its scale runs from minus one to one.
@@ -397,6 +472,9 @@ The converse need not hold. In the example, X is minus one, zero or one, each eq
 Counterexample: \(P(X=-1)=P(X=0)=P(X=1)=1/3\), \(u=X^2-2/3\).
 
 ### 26. Does a zero covariance settle the question?
+
+> **Previous**  Positive and negative products can cancel even when the errors follow a curve.  
+> **Next**  How much of the variation in district scores does the line explain?  
 
 Let \(X\) be equally likely to be \(-1,0,1\). Set \(u=X^2-2/3\).
 
@@ -420,7 +498,10 @@ The errors are \((1/3,-2/3,1/3)\) and the products average zero. Since \(E[X]=0\
 
 ### 27. With an intercept, fitted and residual variation add up
 
-Use the same residual sum of squares (SSR) as on the graph.
+> **Previous**  The error at zero is negative even though the overall covariance is zero.  
+> **Next**  Why do the cross terms vanish when we add the squared gaps?  
+
+Return to the three districts with ratios of 18, 20 and 22. Compare the gaps from their mean score with the gaps from the fitted line.
 
 Let S S T denote total variation around the mean. S S R is the sum of squared residuals, the loss you just changed on the graph. E S S is the explained sum of squares, measuring how much the fitted scores vary around the mean.
 
@@ -448,6 +529,9 @@ Share explained
 
 ### 28. Which term disappears when we square the gaps?
 
+> **Previous**  With an intercept, explained and residual variation add to total variation.  
+> **Next**  How much variation does the fit explain for outcomes of 2, 3 and 5?  
+
 Write \(Y_i-\bar Y=(\widehat Y_i-\bar Y)+\widehat u_i\).
 
 Squaring gives a cross term. Sum it and substitute \(\widehat Y_i=a+bX_i\).
@@ -460,7 +544,10 @@ The cross term is \(2(a-\bar Y)\sum_i\widehat u_i+2b\sum_i X_i\widehat u_i=0\). 
 
 ### 29. Rebuild the three-point fit measure
 
-Return to outcomes \((2,3,5)\) and gaps \((1/6,-1/3,1/6)\).
+> **Previous**  Both residual conditions are needed to make the cross terms add to zero.  
+> **Next**  What changes when we force the line through the origin?  
+
+Now switch back to inputs \((1,2,3)\), outcomes \((2,3,5)\) and residuals \((1/6,-1/3,1/6)\).
 
 Total variation is \((16+1+25)/9=14/3\).
 
@@ -472,6 +559,9 @@ Residual variation is \((1+4+1)/36=1/6\). Explained variation is \(9/2\). Thus \
 
 ### 30. What if we force the line through zero?
 
+> **Previous**  For these three points, the residual share is one part in 28.  
+> **Next**  How does changing units affect the slope and predictions?  
+
 Use the same three pairs. Set the intercept to zero before fitting.
 
 Minimizing \(\sum_i(Y_i-bX_i)^2\) now gives \(b=\sum_i X_iY_i/\sum_i X_i^2\).
@@ -480,15 +570,18 @@ Compute the slope. Do the residuals still add to zero?
 
 **Solution**
 
-The slope is \(23/14\). The sum of residuals is \(10-6(23/14)=1/7\). The familiar centred decomposition is no longer guaranteed.
+The slope is \(23/14\). The sum of residuals is \(10-6(23/14)=1/7\). The familiar centered decomposition is no longer guaranteed.
 
 ### 31. Rescaling a variable changes coefficients and preserves fitted values
+
+> **Previous**  Without an intercept, the residuals can have a nonzero sum.  
+> **Next**  How can different slopes describe the same change in study time?  
 
 Units belong to the coefficient, not to the fit.
 
 Suppose staffing X is recorded in students per teacher, and define X star as c times X for a nonzero constant c. Replacing X with X star in the same regression divides its coefficient by c. Multiplying that coefficient by X star recovers the same contribution to every fitted score. For example, doubling the recorded staffing numbers halves their fitted slope.
 
-If the outcome is multiplied by a positive scale factor a, its intercept, slopes, fitted values and residuals all scale by a. These are changes of measurement, not new economic evidence. Removing the intercept is different: it forces the fitted line through zero when X is zero. That imposes a restriction, and the centred fit decomposition need not hold. We will revisit uncertainty under rescaling after developing sampling uncertainty.
+If the outcome is multiplied by a positive scale factor a, its intercept, slopes, fitted values and residuals all scale by a. These are changes of measurement, not new economic evidence. Removing the intercept is different: it forces the fitted line through zero when X is zero. That imposes a restriction, and the centered fit decomposition need not hold. We will revisit uncertainty under rescaling after developing sampling uncertainty.
 
 \(X^\star=cX\Rightarrow b_1^\star=b_1/c\), \(c\ne0\).
 
@@ -497,6 +590,9 @@ If the outcome is multiplied by a positive scale factor a, its intercept, slopes
 Rescaling preserves fitted values in the original units. Removing the intercept changes the model.
 
 ### 32. Does a larger coefficient mean a larger effect?
+
+> **Previous**  Changing units preserves predictions once we convert them back.  
+> **Next**  Where does Stata report the slope for all 420 districts?  
 
 A fitted test score rises by 2 points per study hour. Let \(M\) denote minutes and \(H\) hours.
 
@@ -509,6 +605,9 @@ Now measure time in blocks of ten hours. Compare a two-hour increase.
 The slopes are \(2/60\) per minute and 20 per block. Both give a gain of four points for two hours. Units determine the number on the slope.
 
 ### 33. Read a genuine Stata result
+
+> **Previous**  Hours and minutes give different slopes but the same two-hour gain.  
+> **Next**  How can we check the average fitted score in Stata?  
 
 Read the fitted coefficients and their units in the actual Stata display.
 
@@ -532,9 +631,14 @@ y1   -2.279808  698.932953
 
 ### 34. What should the fitted line predict at the mean?
 
-In Stata, save the fitted scores after the district regression with an intercept.
+> **Previous**  The staffing coefficient gives score points per additional student per teacher.  
+> **Next**  How can Stata turn the staffing slope into a two-student comparison?  
 
-Use the estimation sample for both averages. Compare mean fitted score with mean observed score.
+After the district regression in Stata, run these commands to save fitted scores and compare the two averages on the estimation sample.
+
+predict double fitted if e(sample), xb
+
+summarize score fitted if e(sample)
 
 Which residual condition predicts the result before you run the command?
 
@@ -543,6 +647,9 @@ Which residual condition predicts the result before you run the command?
 Mean observed minus mean fitted is the mean residual, which is zero up to rounding. Using different samples would break this check.
 
 ### 35. Calculate the policy-sized fitted difference
+
+> **Previous**  With an intercept, average fitted and observed scores match in the same sample.  
+> **Next**  What does hiring two teachers change in a district with 440 students?  
 
 Stata’s display command multiplies the stored slope by the change in the ratio.
 
@@ -563,17 +670,23 @@ Compare the fitted difference with the four-point causal effect in our construct
 
 ### 36. Can this line price a particular hiring plan?
 
+> **Previous**  The fitted gain of 4.56 points describes a comparison across districts.  
+> **Next**  How do we turn a change in log price into a percentage change?  
+
 A district with 440 pupils adds two teachers to its current staff of 20.
 
-Compute the ratio before and after hiring. Then use the district coefficient on the previous slide.
+Compute the ratio before and after hiring. Use the estimated slope of \(-2.279808\) score points per additional student per teacher.
 
 Separate the fitted change from the policy effect a mayor might promise.
 
 **Solution**
 
-The ratio falls from 22 to 20. Multiply the fitted slope by \(-2\). The result compares fitted means. Unmeasured differences between districts can still affect that comparison.
+The ratio falls from 22 to 20. The fitted score rises by \((-2)(-2.279808)=4.559616\) points. Unmeasured district differences could still explain part of the relationship.
 
 ### 37. Logs provide a second measurement scale for a simple regression
+
+> **Previous**  Adding two teachers to a staff of 20 lowers the ratio from 22 to 20.  
+> **Next**  What does a log increase of 0.10 mean for a rent of 1,000?  
 
 The natural logarithm reverses exponentiation with base \(e\approx2.718\).
 
@@ -595,9 +708,12 @@ Week 7 asks when this also describes the arithmetic mean.
 
 [Practice Q02.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=2&q=02.2)
 
-**Practice:** Predict the effect of measuring staffing in tens. Use the Stata check in the first two appendix slides or work the linked question once.
+**Practice:** Return to the staffing example for a units check. What happens to the slope if we divide the ratio by ten? Use the appendix or practice 02.2 to check your prediction.
 
 ### 38. How large is a log change in currency?
+
+> **Previous**  Exponentiating a log difference gives a price ratio.  
+> **Next**  What change would exactly reverse a rent increase?  
 
 A rent of 1,000 rises by \(0.10\) in natural log units.
 
@@ -611,6 +727,9 @@ The new rent is about 1,105.17. The shortcut gives 1,100. The gap grows as the l
 
 ### 39. Can the same percentage undo the increase?
 
+> **Previous**  A log increase of 0.10 raises rent by slightly more than 10 percent.  
+> **Next**  Should we model earnings in dollars or in logs?  
+
 A rent rises by 20 percent and then falls by 20 percent.
 
 Compare the factors \(1.2\) and \(0.8\). The second change uses a different base.
@@ -623,6 +742,9 @@ The final rent is \(0.96\) times the original. The required log change is \(-\lo
 
 ### 40. Which regression would answer the client’s question?
 
+> **Previous**  Opposite log changes cancel even though opposite percentages generally do not.  
+> **Week 3**  What if we compare districts with the same income and language mix?  
+
 One client wants a change in currency per extra year of school. Another wants a proportional change in earnings.
 
 Sketch one model in levels and one with log earnings. Assume earnings are positive.
@@ -631,13 +753,16 @@ If a log slope is \(0.08\), what exactly changes by about 8 percent?
 
 **Solution**
 
-The fitted log difference is 0.08. Exponentiating gives an 8.33 percent rise in the exponentiated fitted value. A claim about mean earnings in levels needs an additional argument about the errors.
+With earnings \(Y\) and years of school \(X\), use \(\widehat Y=a+bX\) for dollars and \(\widehat{\log Y}=c+dX\) for proportional changes. If \(d=0.08\), the exponentiated fit rises by \(100[\exp(0.08)-1]\approx8.33\%\) per year. A claim about mean earnings in dollars needs an additional assumption about the errors.
 
 ## Appendix
 
 Further examples, practice and technical derivations for study after class.
 
 ### 41. Check the normal equations and fit decomposition
+
+> **In class**  A log slope describes a proportional change after we exponentiate the fit.  
+> **Next**  What can the residual checks tell us about the district regression?  
 
 After fitting the line, check the residuals and the share of variation explained. What can those checks establish?
 
@@ -651,15 +776,20 @@ Before refitting with staffing in tens of students per teacher, predict what cha
 
 ### 42. Check the normal equations and fit decomposition: explanation
 
-The residual checks verify the calculation. The assignment of teachers is a separate empirical question.
+> **Previous**  We can check the fit by comparing squared gaps on the same districts.  
+> **Week 3**  What if we compare districts with the same income and language mix?  
+
+Dividing the staffing ratio by 10 makes the slope −22.79808 points per ten additional students per teacher. Fitted scores and R squared stay the same.
 
 After fitting score on staffing with an intercept, check the sum of fitted residuals and the sum of staffing times the residual. Both are close to zero at machine precision. They follow from the way the line was fitted.
 
 Next use each district to compute a squared deviation of score from its average and a squared residual from the line. Add each set separately. Divide the sum of squared residuals by the total sum of squares. Subtract that fraction from one to get R squared, about 0.0512. Use the same districts for both sums. These calculations verify the fit. Whether staffing is related to the unobserved population error calls for a separate argument about the districts.
 
-OLS with an intercept makes the two sample cross-products zero up to numerical precision. Here SST is about 152109.594, SSR about 144315.484, and reconstructed R squared is about 0.0512401, matching Stata. The overleaf_technical.do reference demonstrates the calculation. These are consequences of minimisation, not evidence that the unknown population error has zero conditional mean.
+With an intercept, the residuals and the products of staffing with those residuals each sum to zero up to rounding. The total sum of squares is about 152,109.59. The residual sum of squares is about 144,315.48, giving R squared of 0.05124. These checks verify the fit. An assumption about teacher assignment requires separate evidence.
 
 ## Worked example · How many score points?
+
+**Class slide 35**  Keep the units from the staffing regression. Use a rounded slope to work out a new policy change.
 
 In this new example, a fitted line predicts a district’s score from its students per teacher. Its slope is −2 score points per additional student per teacher.
 
@@ -667,4 +797,6 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=04f661a89d85&study=d4982f7d7137#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=e65c653e684f&study=5ef49f62f7f2#example)
+
+**Next**  What does hiring two teachers change in a district with 440 students?

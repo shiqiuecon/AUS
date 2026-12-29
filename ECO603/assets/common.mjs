@@ -39,7 +39,7 @@ export function classLesson(original){
   if(s.jump)s.jump=layout.pages.indexOf(s.jump)+1;
   return s;
  });
- return {...original,slides,delivery:{...original.delivery,core:layout.core,blocks:layout.blocks}};
+ return {...original,slides,connections:layout.connections,delivery:{...original.delivery,core:layout.core,blocks:layout.blocks}};
 }
 
 export function classTable(rows,print=false){
@@ -50,4 +50,15 @@ export function classTable(rows,print=false){
   const value=e(v.slice(1)),label=e(row[0]+' · '+rows[0][j]);
   return '<td>'+(print?'<b>'+value+'</b>':'<button class="cell-check" type="button" data-label="'+label+'" aria-label="'+label+'" aria-pressed="false" data-value="'+value+'">?</button>')+'</td>';
  }).join('')+'</tr>').join('')+'</table></div>';
+}
+
+/* The preceding conclusion and the next question are navigation, never part
+   of an audio paragraph or an equation highlight. Keep them keyboard usable. */
+export function pageThread(items) {
+ return items.map(({label,text,href,to})=>{
+  const content='<b>'+escapeHTML(label)+'</b><span>'+escapeHTML(text)+'</span>';
+  if(to!=null)return '<button type="button" data-thread="'+Number(to)+'">'+content+'</button>';
+  if(href)return '<a href="'+escapeHTML(href)+'">'+content+'</a>';
+  return '<div>'+content+'</div>';
+ }).join('');
 }

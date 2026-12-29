@@ -1,10 +1,13 @@
-# 04. Multiple regression: OLS properties and partialling out
+# 04. Multiple regression: OLS properties and partialing out
 
 Show which variation identifies the fitted slope and why its precision can change.
 
 ## Full class
 
 ### 01. What makes an OLS comparison informative and precise?
+
+> **Week 3**  An adjusted slope uses the part of staffing that the controls cannot predict.  
+> **Next**  How can two districts change rank after we account for income?  
 
 Two districts with the same measured income and language composition can still have different staffing. Which part of the staffing data drives the adjusted slope? We will isolate that part by subtracting what the controls predict.
 
@@ -15,6 +18,9 @@ Recover the adjusted slope from two sets of residuals.
 Use the slope’s observation weights to explain bias and precision.
 
 ### 02. Can two very different districts be informative?
+
+> **Previous**  The adjusted slope uses staffing gaps left after accounting for controls.  
+> **Next**  What do we keep after predicting scores from the controls?  
 
 Income predicts a score of 620 in one district and 710 in another. Their scores are 625 and 705.
 
@@ -28,6 +34,9 @@ The first is five points above its prediction. The second is five below. Subtrac
 
 ### 03. First remove controls from the outcome
 
+> **Previous**  A lower score can be farther above its predicted value than a higher score.  
+> **Next**  Why subtract a prediction from staffing as well as from scores?  
+
 Save the score differences the controls do not predict.
 
 To isolate the score variation beyond the controls, first fit score using language share, income and an intercept, leaving staffing out. For each district, subtract this fitted score from its observed score. Call the resulting score remainder rY. It is measured in score points and can be positive or negative.
@@ -40,9 +49,12 @@ rY remains in score points.
 
 ### 04. Then remove the same controls from staffing
 
-Residualising means keeping actual minus fitted. Again \(Z\) is language share and \(W\) is income.
+> **Previous**  The score residual measures points above or below the predicted score.  
+> **Next**  How do we find staffing gaps when the only control is a group indicator?  
 
-Regress X on the same intercept, Z and W and save rX. It tells us whether a district has more or fewer students per teacher than those controls predict. The controls, observations and linear fitting rule must match those used to residualise Y.
+Residualizing means keeping actual minus fitted. Again \(Z\) is language share and \(W\) is income.
+
+Regress X on the same intercept, Z and W and save rX. It tells us whether a district has more or fewer students per teacher than those controls predict. The controls, observations and linear fitting rule must match those used to residualize Y.
 
 Removing controls only from Y is not the same calculation. The raw X still contains its relationships with Z and W. The adjusted slope uses the part of X left after those relationships are accounted for. This step explains why 'controlling for income' does more than subtract one fitted number from the outcome.
 
@@ -50,9 +62,12 @@ Removing controls only from Y is not the same calculation. The raw X still conta
 
 ### 05. Remove a group average by hand
 
-Staffing ratios are 18 and 22 in group A, 14 and 16 in group B. Regress staffing on an intercept and a group indicator.
+> **Previous**  Both predictions must use the same districts and the same controls.  
+> **Next**  Where does the first real district land on the residual plot?  
 
-Fitted group means are 20 and 15.
+For a four-district example, replace the controls with a group indicator. It equals 0 in group A and 1 in group B. Use an intercept as well.
+
+The ratios are 18 and 22 in A, 14 and 16 in B. The fitted group means are 20 and 15.
 
 Record the four staffing gaps. What does their within-group sum tell us?
 
@@ -72,7 +87,10 @@ The gaps are \((-2,2,-1,1)\). They add to zero within each group. Group membersh
 
 ### 06. Follow one district through both subtractions
 
-The residual plot uses actual score points and staffing units.
+> **Previous**  Staffing gaps from each group mean add to zero within that group.  
+> **Next**  How do score gaps line up with staffing gaps in the four-district example?  
+
+Now find the first real district on the plot. Both predictions use income, language share and an intercept.
 
 Follow the first district. Its score is 690.80. A regression using language share, income and an intercept predicts 672.92. Observed minus predicted gives a score remainder of about 17.88 points.
 
@@ -86,7 +104,10 @@ Actual first district: \(rY\approx690.80-672.92=17.88\) score points.
 
 ### 07. Make the same subtraction for scores
 
-In the same order the four scores are 660, 650, 690 and 686.
+> **Previous**  The first district scores above its prediction with fewer students per teacher.  
+> **Next**  How do the two sets of residuals recover the full model’s staffing slope?  
+
+Return to the four districts in groups A and B. Scores are 660 and 650 in group A and 690 and 686 in group B.
 
 Subtract each group’s own mean of 655 or 688.
 
@@ -108,6 +129,9 @@ Score gaps are \((5,-5,2,-2)\). Higher staffing ratios go with lower scores with
 
 ### 08. Regress the two remainders on each other
 
+> **Previous**  Within both groups, higher staffing ratios go with lower scores.  
+> **Next**  Which group contributes more to the slope for our four districts?  
+
 Fit through the origin \((0,0)\). The controls included an intercept, so both remainders average zero. Staffing must still vary.
 
 Fit the score remainder r Y on the staffing remainder r X through the origin. The Frisch–Waugh–Lovell theorem, or F W L, says that this slope equals the staffing slope from the full model on the same districts.
@@ -120,11 +144,14 @@ The identity tells us which district differences determine the estimate. Whether
 
 ### 09. Recover the partial slope from four districts
 
-Use the two sets of gaps in the same district order.
+> **Previous**  Regressing score gaps on staffing gaps gives the adjusted staffing slope.  
+> **Next**  Why can we use the original scores once we have adjusted staffing?  
+
+Use the four pairs of gaps in order A1, A2, B1, B2. Compare the common slope with the slope in each group.
 
 The numerator is \((-2)5+2(-5)+(-1)2+1(-2)=-24\).
 
-Calculate the denominator. Compare the result with the two separate slopes.
+Compute the sum of squared staffing gaps. Which group contributes more to that sum?
 
 District | A1 | A2 | B1 | B2
 --- | --- | --- | --- | ---
@@ -142,9 +169,12 @@ The denominator is 10 and the common slope is \(-2.4\). Group slopes are \(-2.5\
 
 ### 10. Why can we leave the outcome in levels?
 
-Let \(r_i\) denote the staffing remainder after fitting a constant and income \(Z_i\).
+> **Previous**  Group A supplies eight of the ten units of squared staffing variation.  
+> **Next**  Which slope in the full Stata regression are we trying to reproduce?  
 
-The part removed from scores is \(a+bZ_i\). Its product sum with \(r_i\) is \(a\sum r_i+b\sum r_iZ_i\).
+Regress staffing on an intercept and income \(W_i\). Call the resulting staffing residual \(r_i\).
+
+The part removed from scores is \(a+bW_i\). Its product sum with \(r_i\) is \(a\sum_i r_i+b\sum_i r_i W_i\).
 
 Which least squares conditions make both terms disappear?
 
@@ -153,6 +183,9 @@ Which least squares conditions make both terms disappear?
 The staffing remainders are orthogonal to the constant and income. The numerator is unchanged if we use raw scores. Subtracting only from scores would leave the wrong denominator.
 
 ### 11. Read the full regression first
+
+> **Previous**  The staffing gaps have a zero product sum with the fitted part of scores.  
+> **Next**  How closely does the slope from the two sets of residuals match?  
 
 Compare coefficients on the same observations and controls.
 
@@ -176,6 +209,9 @@ y1   -0.068776   -0.488267    1.494517  640.315497
 
 ### 12. Verify the FWL identity in Stata
 
+> **Previous**  The full model gives a staffing slope near −0.069 after both controls.  
+> **Next**  What does a zero on either axis of the district plot mean?  
+
 The slopes agree to numerical precision.
 
 The residual-on-residual coefficient matches the staffing coefficient in the full regression. This is the Frisch–Waugh–Lovell result, abbreviated FWL. It is an exact least-squares identity when both subtractions use the same observations and control columns as the full fit. The residual regression needs no extra intercept because both remainders already have zero means.
@@ -198,23 +234,32 @@ y1  -0.068776
 
 ### 13. Read the residual axes in real units
 
+> **Previous**  Matching controls and observations gives the same staffing slope in both fits.  
+> **Next**  How could we apply the two subtractions to wages and schooling?  
+
 They are deviations, not new measurements.
 
 The horizontal axis measures students per teacher above or below the level predicted by the controls. The vertical axis measures score points above or below its predicted baseline. A point at zero on one axis does not mean the district has zero students or a zero test score.
 
-The fitted line summarises how these adjusted deviations move together. Its slope retains units of score points per additional student per teacher. Use the graph to explain which variation the full coefficient uses, then ask whether that variation is plausibly unrelated to omitted learning determinants. The residual plot makes the question visible but does not answer it automatically.
+The fitted line summarizes how these adjusted deviations move together. Its slope retains units of score points per additional student per teacher. Use the graph to explain which variation the full coefficient uses, then ask whether that variation is plausibly unrelated to omitted learning determinants. The residual plot makes the question visible but does not answer it automatically.
 
-### 14. Partialling out
+### 14. Partialing out
+
+> **Previous**  A zero gap means the district matches what its controls predict.  
+> **Next**  Which two sets of worker residuals give the adjusted schooling slope?  
 
 What would be left of wages and schooling after removing their linear relationships with experience?
 
 Suppose we use schooling and experience to explain wages. How would you use FWL to estimate the schooling coefficient?
 
-Name both variables that are residualised and list the identical controls used in both subtractions.
+Name both variables that are residualized and list the identical controls used in both subtractions.
 
 **Practice:** Suppose we use schooling and experience to explain wages. How would you use FWL to estimate the schooling coefficient?
 
-### 15. Partialling out: explanation
+### 15. Partialing out: explanation
+
+> **Previous**  Experience is the control in the wage comparison.  
+> **Next**  What can a zero sum of district residuals tell us about hiring decisions?  
 
 Use the same workers and the same experience controls for both subtractions.
 
@@ -223,6 +268,9 @@ Regress wages on an intercept and experience and save the residuals. Regress sch
 Regress wages on an intercept and experience and save the residuals. Regress schooling on the same intercept and experience and save those residuals. Regress wage residuals on schooling residuals without another intercept. Its slope equals the schooling coefficient in the full regression on the same observations. Both subtractions must remove exactly the same control columns.
 
 ### 16. Residual versus error
+
+> **Previous**  Use the same workers and experience controls to adjust wages and schooling.  
+> **Next**  How could unmeasured student needs still affect the comparison?  
 
 Imagine a district hires teachers because its pupils need more help. Would the residuals still sum to zero?
 
@@ -233,6 +281,9 @@ Use what is observed after fitting to distinguish a residual from the unobserved
 **Practice:** OLS with an intercept gives residuals summing to zero. Does that verify \(E(u\mid X)=0\) in the population?
 
 ### 17. Residual versus error: explanation
+
+> **Previous**  The residual sum comes from the fitting rule.  
+> **Next**  How does the spread of scores differ from the spread of estimated slopes?  
 
 A check on fitted residuals cannot tell us why districts hired teachers.
 
@@ -248,6 +299,9 @@ If staffing responds to unobserved learning needs, the first equality can hold w
 
 ### 18. An outcome distribution is not a sampling distribution
 
+> **Previous**  Districts may hire teachers in response to needs missing from the model.  
+> **Next**  How do we measure the spread of three equally likely slope estimates?  
+
 The random object changes.
 
 A distribution describes the possible values of a random quantity and how often they occur. The distribution of district scores concerns variation among districts. An estimator is a rule that calculates a coefficient from sample data. An estimate is the numerical value it gives in one sample. Its sampling distribution describes the slopes that rule would produce across repeated comparable samples.
@@ -260,17 +314,23 @@ These are different objects.
 
 ### 19. What varies in a repeated sample?
 
+> **Previous**  A sampling distribution describes estimates from repeated samples.  
+> **Next**  How do we express spread in the original units?  
+
 Suppose three studies of the same relation return slopes of \(-3,-2,-1\).
 
 Imagine for this example that these are the only possible estimates and each is equally likely.
 
-Find their mean and their variance. Which quantity has units of score points per pupil per teacher?
+Find the mean, variance and standard deviation. Which measure of spread uses the original slope units?
 
 **Solution**
 
-The mean is \(-2\). The variance is \((1+0+1)/3=2/3\) in squared units. The standard deviation \(\sqrt{2/3}\) returns to the slope’s units.
+The mean is \(-2\). The variance is \((1+0+1)/3=2/3\) in squared units. The standard deviation \(\sqrt{2/3}\) has the same units as the slope and its mean.
 
 ### 20. Describe spread before estimating uncertainty
+
+> **Previous**  Their variance averages squared distances from the mean slope.  
+> **Next**  How can one sample help us estimate the spread of fitted slopes?  
 
 With \(k\) slopes and one intercept, \(p=k+1\). For 420 districts and 3 slopes, \(420-4=416\) residual degrees of freedom remain.
 
@@ -286,7 +346,10 @@ Residual degrees of freedom: \(n-p\), with \(p=k+1\) including the intercept.
 
 ### 21. A standard error estimates the estimator’s spread
 
-A standardised error measures a miss in units of its spread. The standard normal is a bell-shaped distribution with mean 0 and variance 1.
+> **Previous**  Taking the square root of the variance restores the original units.  
+> **Next**  When do the fitted slopes average to the population slope?  
+
+A standardized error measures a miss in units of its spread. The standard normal is a bell-shaped distribution with mean 0 and variance 1.
 
 Imagine sampling comparable districts again and refitting the staffing slope. The estimate would change across samples. A standard error estimates the spread of those slope estimates. It has the same units as the slope, score points per student per teacher. In the regression with language share, the reported robust standard error is about 0.433.
 
@@ -299,6 +362,9 @@ SE: estimated repeated-sample standard deviation of the coefficient.
 Normal reference: about 95% between \(-1.96\) and \(1.96\).
 
 ### 22. Unbiasedness concerns repeated samples
+
+> **Previous**  A standard error estimates how much the slope varies across samples.  
+> **Next**  How does each district’s error enter the slope estimate?  
 
 At fixed regressors, repeat the sampling of outcomes. Unbiased means the estimates average to the target coefficient.
 
@@ -314,6 +380,9 @@ If \(E(u_i\mid\mathcal X)=0\) for each \(i\), then \(E(\widehat\beta_1\mid\mathc
 
 ### 23. Where can estimation error enter?
 
+> **Previous**  Zero mean errors at fixed regressors make the slope conditionally unbiased.  
+> **Next**  How does a change in one district’s score move the fitted slope?  
+
 Let \(r_i\) be staffing gaps after removing the controls. Write \(S=\sum_i r_i^2>0\).
 
 Substitute the population score equation into \(\widehat\beta_1=\sum_i r_iY_i/S\).
@@ -325,6 +394,9 @@ The controls drop out and \(\sum_i r_iX_i=S\). What remains?
 The estimation error is \(\widehat\beta_1-\beta_1=\sum_i(r_i/S)u_i\). At fixed regressors the weights are fixed. Zero conditional means of the errors then give conditional unbiasedness.
 
 ### 24. What weight falls on a district?
+
+> **Previous**  The slope error is a weighted sum of the districts’ population errors.  
+> **Next**  When does more variation in adjusted staffing improve precision?  
 
 For the four gaps \((-2,2,-1,1)\), the sum of squares is 10.
 
@@ -338,7 +410,10 @@ The first change raises the slope by \(0.2(5)=1\). The common change cancels bec
 
 ### 25. Precision depends on usable regressor variation
 
-Little variation after adjustment means a weak comparison.
+> **Previous**  A common increase in all scores cancels because the slope weights sum to zero.  
+> **Next**  How does the sum of squared staffing gaps enter the slope variance?  
+
+Let \(\sigma^2\) be the common error variance. How does the sum of squared staffing gaps affect the precision of the fitted slope?
 
 Start with the weighted error sum for the staffing slope. Suppose that, given the regressors, errors from different districts are uncorrelated and each has variance sigma squared. The variance of the weighted sum is sigma squared times the sum of squared weights. Substituting the weights gives sigma squared divided by the sum of squared staffing remainders. Equal conditional error variance is called homoskedasticity.
 
@@ -356,6 +431,9 @@ Conventional \(SE(\widehat\beta_1)=\sqrt{s^2/\sum_i rX_i^2}\).
 
 ### 26. Derive the precision formula
 
+> **Previous**  With equal error variances and no correlation, wider gaps improve precision.  
+> **Next**  How much does precision improve if we double every staffing gap?  
+
 Hold all regressors fixed. Assume errors have common variance \(\sigma^2\) and zero covariance across districts.
 
 The error in the slope is a weighted sum with weights \(r_i/S\).
@@ -367,6 +445,9 @@ Add the squared weights times the error variance. Which factor cancels?
 The variance is \(\sigma^2\sum_i r_i^2/S^2=\sigma^2/S\). With unequal variances the terms no longer share one common factor.
 
 ### 27. Why does the spread after adjustment matter?
+
+> **Previous**  With these assumptions, we divide error variance by the sum of squared gaps.  
+> **Next**  What happens when one predictor almost perfectly tracks another?  
 
 Keep the conditional error variance at 40 and assume errors are uncorrelated across districts.
 
@@ -384,6 +465,9 @@ If they sum to 40, the variance is 1. The standard deviation falls from 2 to 1.
 
 ### 28. Multicollinearity reduces separate information
 
+> **Previous**  In this model doubling all gaps halves the standard deviation of the slope.  
+> **Next**  Which coefficients can we recover if staffing is an exact function of income?  
+
 High correlation is different from exact dependence.
 
 Multicollinearity describes strong linear relationships among regressors. With exact dependence, separate coefficients cannot be estimated. With strong but imperfect relationships, OLS can still be unbiased under exogeneity, but some coefficients may be imprecise because little independent variation remains.
@@ -398,9 +482,12 @@ For example, including income measured in dollars and the same income divided by
 
 ### 29. What fails when the remaining gaps are zero?
 
-Suppose every district satisfies \(X=30-0.4Z\) exactly.
+> **Previous**  Closely related predictors leave little variation for separating their slopes.  
+> **Next**  What if two controls move together but still have some separate variation?  
 
-Substitute this identity into the fitted equation \(a+bX+cZ\).
+Suppose the staffing ratio \(X\) is exactly determined by income \(W\) in every district. We have \(X=30-0.4W\).
+
+Substitute this identity into the fitted equation \(a+bX+cW\).
 
 Which combinations of coefficients can still be learned?
 
@@ -409,6 +496,9 @@ Which combinations of coefficients can still be learned?
 Only \(a+30b\) and \(c-0.4b\) appear. Multiple triples give the same predictions. The separate staffing slope cannot be recovered from these rows.
 
 ### 30. Collinearity
+
+> **Previous**  Exact dependence lets different coefficient choices give the same predictions.  
+> **Next**  Does a strong link between controls necessarily bias their slopes?  
 
 If two controls move almost together, which part of their variation distinguishes their slopes?
 
@@ -420,6 +510,9 @@ Ask whether X still changes after the other regressors have been accounted for. 
 
 ### 31. Collinearity: explanation
 
+> **Previous**  Each control still has some variation left after accounting for the others.  
+> **Next**  Under what conditions does least squares have the smallest variance?  
+
 Almost identical controls leave little information about their separate coefficients.
 
 No. Under exogeneity, it need not bias OLS. It can reduce precision because there is little independent regressor variation. Exact collinearity is different: a separate coefficient is not identified in that specification.
@@ -427,6 +520,9 @@ No. Under exogeneity, it need not bias OLS. It can reduce precision because ther
 No. Under exogeneity, it need not bias OLS. It can reduce precision because there is little independent regressor variation. Exact collinearity is different: a separate coefficient is not identified in that specification.
 
 ### 32. Efficiency needs additional error assumptions
+
+> **Previous**  Strong overlap can reduce precision even if the slope remains unbiased.  
+> **Next**  How does weighting two unbiased measurements change their precision?  
 
 Small variance is a comparison among estimators.
 
@@ -442,6 +538,9 @@ BLUE means best linear unbiased estimator.
 
 ### 33. What does a claim of efficiency compare?
 
+> **Previous**  The efficiency result compares linear unbiased estimators.  
+> **Next**  How can we measure the overlap between staffing and the other regressors?  
+
 In estimating a common mean, two independent measurements each have variance 4 and the same expected value.
 
 Compare equal weights with weights 0.8 and 0.2. Both pairs sum to one.
@@ -453,6 +552,9 @@ Compute both variances. Why was it important to check the means first?
 Both estimates are unbiased. Their variances are 2 and 2.72. A constant would have zero variance but generally miss the target. The comparison class matters.
 
 ### 34. Use VIF as a description, not a decision rule
+
+> **Previous**  Equal weights reduce variance for these equally noisy independent measurements.  
+> **Next**  How does a variance multiplier translate into a standard error multiplier?  
 
 It measures linear overlap among included regressors.
 
@@ -482,7 +584,10 @@ No universal VIF cutoff certifies a causal model.
 
 ### 35. Translate variance inflation into standard errors
 
-An auxiliary regression of staffing on the other controls has \(R^2=0.84\).
+> **Previous**  Better predictions of staffing by controls raise its variance inflation factor.  
+> **Next**  How can we reconstruct the staffing precision calculation in Stata?  
+
+For a hypothetical example with much more overlap than the district file, suppose the controls predict staffing with \(R^2=0.84\).
 
 Hold the total staffing variation and error variance fixed. The remaining fraction is \(1-0.84=0.16\).
 
@@ -494,6 +599,9 @@ The variance multiplier is \(1/0.16=6.25\). The standard error multiplier is 2.5
 
 ### 36. Reconstruct precision and the degrees of freedom
 
+> **Previous**  The standard error multiplier is the square root of the variance multiplier.  
+> **Next**  How do the full model and the residual fit compare across 420 districts?  
+
 Count the coefficients, including the intercept, before estimating the error variance.
 
 Run score on str, el and income using schools.csv. Reconstruct s squared as SSR/(n-p), identify p, and explain the staffing VIF. Then compare the full staffing coefficient with the residual-on-residual coefficient. State which equality is algebraic and which variance claims require additional assumptions.
@@ -502,11 +610,14 @@ Run score on str, el and income using schools.csv. Reconstruct s squared as SSR/
 
 ### 37. Reconstruct precision and the degrees of freedom: explanation
 
+> **Previous**  The calculation counts every fitted coefficient, including the intercept.  
+> **Next**  Why do we divide by fewer than 24 in the smaller example?  
+
 Subtract one degree of freedom for each independently fitted coefficient.
 
 Count three slopes and the intercept. That gives four fitted coefficients, so 420 districts leave 416 residual degrees of freedom. Divide the full model's residual sum of squares by 416 to obtain about 107.0691 for the estimated error variance.
 
-The staffing variance inflation factor is about 1.07. It describes how much the other regressors predict the staffing column. The full and partialled staffing slopes both equal about minus 0.068776 because they use matching observations and controls.
+The staffing variance inflation factor is about 1.07. It describes how much the other regressors predict the staffing column. The full and partialed staffing slopes both equal about minus 0.068776 because they use matching observations and controls.
 
 The coefficient equality is an algebraic result. The conventional variance calculation also assumes equal conditional error variance and uncorrelated errors across districts. Record the model, sample and variance assumptions with your numerical checks.
 
@@ -520,6 +631,9 @@ Same staffing slope in both fits: \(-0.068776\).
 
 ### 38. Why do we count fitted parameters?
 
+> **Previous**  Four coefficients leave 416 residual degrees of freedom in the full model.  
+> **Next**  Can subtracting a staffing rule remove every reason districts hire teachers?  
+
 Fit an intercept and three independent slopes to 24 observations. The residual sum of squares is 80.
 
 How many independent residual directions remain after the four fitting conditions?
@@ -532,37 +646,49 @@ There are 20 residual degrees of freedom. The usual estimate is \(80/20=4\), abo
 
 ### 39. A residual is not an automatically valid control
 
-Its construction does not establish a causal role.
+> **Previous**  Fitting four independent coefficients leaves 20 residual degrees of freedom.  
+> **Next**  Which path should we trace after accounting for the allocation rule?  
 
-Residualisation is a way to calculate an adjusted linear slope. It does not authorise adding any predicted or residual quantity to a causal model. If a control is affected by the policy or selected through a shared consequence, partialling it out may change the target or create an unwanted relationship.
+In this graph, \(R\) is an observed staffing rule. \(U\) represents unmeasured student needs. Which part of staffing can the rule explain?
+
+Residualization is a way to calculate an adjusted linear slope. It does not authorize adding any predicted or residual quantity to a causal model. If a control is affected by the policy or selected through a shared consequence, partialing it out may change the target or create an unwanted relationship.
 
 Return to the control-selection discussion. First decide which comparison is justified by the economic timing and mechanism. Then use FWL to understand how that specified regression estimates its slope. The order matters: a precise computational identity cannot choose the causal model for us.
 
-In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
+In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualization is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=39&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=39&v=e65c653e684f). Try an available control and trace which routes open or close.
 
-### 40. DAG practice: partialling out and hidden needs
+### 40. DAG practice: partialing out and hidden needs
+
+> **Previous**  We can subtract only the variation predicted by the observed controls.  
+> **Next**  Why can the slope check pass while the staffing comparison remains confounded?  
 
 Can the observed allocation rule account for every reason a district receives extra teachers?
 
-The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
+The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualizing staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=40&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=40&v=e65c653e684f). Try an available control and trace which routes open or close.
 
-**Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
+**Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualizing staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-### 41. DAG practice: partialling out and hidden needs: explanation
+### 41. DAG practice: partialing out and hidden needs: explanation
+
+> **Previous**  The diagram separates the observed rule from unmeasured student needs.  
+> **Next**  How would we describe the adjusted district comparison in plain English?  
 
 Removing the part predicted by the rule can leave an open route through unobserved needs.
 
 The route \(X\leftarrow U\rightarrow Y\) is still open. Removing the fitted contributions of R does not condition on the unobserved common cause U. The FWL coefficient identity can hold exactly while that identification problem remains.
 
-Residualisation describes which observed linear variation drives a coefficient. Exogeneity concerns whether the remaining comparison is unrelated to relevant omitted outcome determinants under the model. Those are different statements. A clear empirical report can verify the first by calculation while explaining why the second is, or is not, credible.
+Residualization describes which observed linear variation drives a coefficient. Exogeneity concerns whether the remaining comparison is unrelated to relevant omitted outcome determinants under the model. Those are different statements. A clear empirical report can verify the first by calculation while explaining why the second is, or is not, credible.
 
-The route \(X\leftarrow U\rightarrow Y\) is still open. Removing the fitted contributions of R does not condition on the unobserved common cause U. The FWL coefficient identity can hold exactly while that identification problem remains. Residualisation describes which observed linear variation drives a coefficient. Exogeneity concerns whether the remaining comparison is unrelated to relevant omitted outcome determinants under the model. Those are different statements. A clear empirical report can verify the first by calculation while explaining why the second is, or is not, credible.
+The route \(X\leftarrow U\rightarrow Y\) is still open. Removing the fitted contributions of R does not condition on the unobserved common cause U. The FWL coefficient identity can hold exactly while that identification problem remains. Residualization describes which observed linear variation drives a coefficient. Exogeneity concerns whether the remaining comparison is unrelated to relevant omitted outcome determinants under the model. Those are different statements. A clear empirical report can verify the first by calculation while explaining why the second is, or is not, credible.
 
 ### 42. Explain what the estimate uses
+
+> **Previous**  Unmeasured needs still affect both staffing and scores in this graph.  
+> **Next**  How can we check both fits when we replace income with log income?  
 
 Describe the remaining comparison in ordinary language.
 
@@ -570,13 +696,16 @@ For the school application, say that the staffing coefficient uses variation in 
 
 Then state the remaining assumption: the adjusted staffing variation must not be related to relevant unobserved determinants in the way ruled out by the chosen error restriction. Readers can now distinguish the calculation from the design claim. They can also see why a small amount of remaining variation may limit precision.
 
-For the school application, say that the staffing coefficient uses variation in student–teacher ratios left after their linear relationships with income and language composition are accounted for.
+The staffing slope compares differences in staffing and scores left after accounting for income and language share in both regressions.
 
-Then state the remaining assumption: the adjusted staffing variation must not be related to relevant unobserved determinants in the way ruled out by the chosen error restriction.
+If unmeasured learning needs still affect both hiring and scores, the remaining variation may be a poor basis for a policy comparison.
 
-### 43. Verify partialling out without misusing its SE
+### 43. Verify partialing out without misusing its SE
 
-Use lab_03.do for partialling out. Reimport schools.csv in a fresh log for your own calculation. Verify 420 rows.
+> **Previous**  The slope relates staffing and score gaps after adjusting for the same controls.  
+> **Next**  Why do matching staffing slopes come with different reported standard errors?  
+
+Use lab_03.do for partialing out. Reimport schools.csv in a fresh log for your own calculation. Verify 420 rows.
 
 Open lab zero three to see how we remove the influence of the controls. For your own calculation, start with a fresh copy of the school data. Check that you have four hundred and twenty districts.
 
@@ -588,9 +717,12 @@ Repeat the comparison using log income throughout. For each specification, repor
 
 [Practice Q04.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=4&q=04.2)
 
-**Practice:** Remove language share and income from both variables. Check the staffing slope against the full fit. Repeat with log income, using the same rows. Give both full-model standard errors for each fit.
+**Practice:** Remove language share and income from both variables. Check the staffing slope against the full fit. Repeat with log income on the same rows. Report the conventional and robust standard errors from each full model.
 
-### 44. Verify partialling out without misusing its SE: explanation
+### 44. Verify partialing out without misusing its SE: explanation
+
+> **Previous**  Both supporting regressions must use the income measure in the full model.  
+> **Next**  What records let another researcher reproduce the staffing comparison?  
 
 Compare slopes within each specification on the same 420 districts.
 
@@ -608,9 +740,12 @@ Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robus
 
 Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=44&v=04f661a89d85). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&mode=class&page=44&v=e65c653e684f). Change one part of the calculation at a time.
 
 ### 45. Make the computation reproducible
+
+> **Previous**  The full model counts all four coefficients when estimating error variance.  
+> **Next**  What must we establish before judging uncertainty about a slope?  
 
 The same sample and control set are essential.
 
@@ -624,7 +759,10 @@ Reproducibility of a calculation does not establish its causal assumptions.
 
 ### 46. From OLS properties to statistical inference
 
-Full rank requires each column to add variation. Income in dollars and in thousands of dollars violates this condition.
+> **Previous**  The data definitions, sample, controls and commands identify the calculation.  
+> **Week 5**  Which staffing effects are consistent with the estimate and its uncertainty?  
+
+Full rank requires each column to add variation. Including income twice, once in dollars and once in thousands of dollars, violates this condition.
 
 Can we estimate two income effects by entering income in dollars and again in thousands of dollars? One column is exactly a multiple of the other. Full rank rules this out. Each column must add some variation beyond the others for a unique solution.
 
@@ -641,6 +779,9 @@ Inference needs a justified uncertainty calculation.
 Further examples, practice and technical derivations for study after class.
 
 ### 47. Matrix notation stacks the same regression equations
+
+> **In class**  Separate variation, mean assumptions and error spread play different roles.  
+> **Next**  How can one matrix operation remove the controls from both variables?  
 
 Define dimensions and operations before using the compact estimator.
 
@@ -662,11 +803,14 @@ Under full column rank, \(\widehat\beta=(X^{\prime} X)^{-1}X^{\prime} y\).
 
 ### 48. The residual-maker gives a compact FWL proof
 
+> **Previous**  Each district contributes one row and each coefficient has its own column.  
+> **Next**  Where does the assumption of zero average error enter the matrix proof?  
+
 Remove the same control space from the outcome and target regressor.
 
 Let x be the staffing column and let Z contain the intercept and the other controls. The projection matrix P sub Z maps a vector to its fitted values from OLS on Z. The residual-maker M sub Z is the identity matrix I minus that projection. I leaves a vector unchanged, so M sub Z keeps the remainder after fitting on Z.
 
-The residual-maker is symmetric, meaning its transpose equals itself, and idempotent, meaning that applying it twice changes nothing further. It also removes Z exactly. Minimising the full squared-error criterion over the coefficients on Z therefore leaves a criterion using M sub Z times y and M sub Z times x. Its one-regressor normal equation gives the displayed FWL coefficient. This proves the coefficient identity, while uncertainty still needs assumptions about error variation and an accounting of every fitted coefficient.
+The residual-maker is symmetric, meaning its transpose equals itself, and idempotent, meaning that applying it twice changes nothing further. It also removes Z exactly. Minimizing the full squared-error criterion over the coefficients on Z therefore leaves a criterion using M sub Z times y and M sub Z times x. Its one-regressor normal equation gives the displayed FWL coefficient. This proves the coefficient identity, while uncertainty still needs assumptions about error variation and an accounting of every fitted coefficient.
 
 \(\begin{aligned}P_Z&=Z(Z^{\prime}Z)^{-1}Z^{\prime}\\[2pt]M_Z&=I-P_Z\\[2pt]M_Z Z&=0\end{aligned}\)
 
@@ -676,13 +820,16 @@ The residual-maker is symmetric, meaning its transpose equals itself, and idempo
 
 ### 49. The estimator-error identity shows where unbiasedness comes from
 
+> **Previous**  The residual matrix subtracts the fitted part of each variable.  
+> **Next**  How does the matrix formula reflect the variation left after adjustment?  
+
 The design matrix \(X\) collects all the regressor columns, including the column of ones for the intercept.
 
 Substitute y equals X beta plus u into the OLS formula. The result is the true coefficient vector plus X prime X inverse times X prime u. Conditional on the entire design matrix, the matrix weights are fixed. If the error vector has conditional mean zero, the added term averages to zero, giving conditional unbiasedness.
 
 This conclusion requires full rank and the stated sampling and mean assumptions. It does not require normally distributed errors or equal error variances. The weights multiply the observed outcomes linearly, which is the meaning of linear estimator in the later efficiency result. A model can be linear in unknown coefficients even when its regressors contain logs, squares or products.
 
-\(\widehat\beta-\beta=(X\prime X)^{-1}X\prime u\).
+\(\widehat\beta-\beta=(X^{\prime} X)^{-1}X^{\prime} u\).
 
 \(E[u\mid X]=0\Rightarrow E[\widehat\beta\mid X]=\beta\).
 
@@ -690,19 +837,25 @@ Linearity of the estimator in outcomes and linearity of the model in parameters 
 
 ### 50. The conventional variance formula uses usable regressor variation
 
+> **Previous**  At fixed regressors the matrix weights on the population errors are fixed.  
+> **Next**  Which estimators does the least squares efficiency theorem compare?  
+
 Make the assumptions behind the precision calculation explicit.
 
-Suppose errors have conditional variance sigma squared, are uncorrelated across observations, and have zero mean conditional on the design. Equal conditional variances are called homoskedasticity. A covariance matrix collects the coefficient variances on its diagonal and the pairwise covariances off that diagonal. The covariance matrix of OLS is then sigma squared times X prime X inverse. For a particular regressor j, its variance can also be written using its total centred variation and the R squared from regressing it on the other inputs.
+Suppose errors have conditional variance sigma squared, are uncorrelated across observations, and have zero mean conditional on the design. Equal conditional variances are called homoskedasticity. A covariance matrix collects the coefficient variances on its diagonal and the pairwise covariances off that diagonal. The covariance matrix of OLS is then sigma squared times X prime X inverse. For a particular regressor j, its variance can also be written using its total centered variation and the R squared from regressing it on the other inputs.
 
 As that auxiliary R squared approaches one, less separate variation remains and the coefficient becomes less precise. Estimate sigma squared by residual sum of squares divided by n minus p, where p counts every fitted coefficient including the intercept. The conventional standard error is the square root of the corresponding estimated variance. Later, unequal variance and dependence will change this covariance formula.
 
-If \(\operatorname{Var}(u\mid X)=\sigma^2I\), \(\operatorname{Var}(\widehat\beta\mid X)=\sigma^2(X\prime X)^{-1}\).
+If \(\operatorname{Var}(u\mid X)=\sigma^2I\), \(\operatorname{Var}(\widehat\beta\mid X)=\sigma^2(X^{\prime} X)^{-1}\).
 
 \(\operatorname{Var}(\widehat\beta_j\mid X)=\dfrac{\sigma^2}{SST_j(1-R_j^2)}\), \(SST_j=\sum_i(X_{ij}-\overline X_j)^2\).
 
-\(s^2=SSR/(n-p)\), \(SE_j=\sqrt{s^2[(X\prime X)^{-1}]_{jj}}\).
+\(s^2=SSR/(n-p)\), \(SE_j=\sqrt{s^2[(X^{\prime} X)^{-1}]_{jj}}\).
 
 ### 51. Best linear unbiased has a precise comparison class
+
+> **Previous**  With error conditions fixed, less separate variation raises slope variance.  
+> **Week 5**  Which staffing effects are consistent with the estimate and its uncertainty?  
 
 An efficiency theorem is conditional on a model and a class of estimators.
 
@@ -718,10 +871,14 @@ Normality is not needed for this theorem.
 
 ## Worked example · Which variation is left?
 
+**Class slide 13**  Return to the two residual axes. For one district, subtract what income alone predicts.
+
 A district has 24 students per teacher and a score of 648. Separate regressions on income predict 22 students per teacher and 650 points.
 
 Where does this district sit after removing the linear association with income?
 
 First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=04f661a89d85&study=d4982f7d7137#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=e65c653e684f&study=5ef49f62f7f2#example)
+
+**Next**  How could we apply the two subtractions to wages and schooling?

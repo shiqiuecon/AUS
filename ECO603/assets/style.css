@@ -365,3 +365,53 @@ table.worked-grid { width:auto; min-width:min(72%,720px); max-width:100%; border
  .worked-grid th,.worked-grid td{white-space:normal;padding:5px 7px}
  .cell-check{min-width:40px;padding:3px 5px}
 }
+
+/* Two neighboring ideas remain separate from the narration highlights. */
+.page-thread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-block:1px solid var(--line);align-items:stretch;background:#f7fafb;min-width:0}
+.page-thread>*{margin:0;display:flex;align-items:center;gap:13px;min-width:0;border:none;background:transparent;text-align:left;padding:8px 14px;border-radius:0;color:#304c62;font:15px/1.32 Arial,sans-serif;text-decoration:none;letter-spacing:normal;box-shadow:none;white-space:normal}
+.page-thread>:last-child{border-left:1px solid #c9dfe0;background:#f1f9f8;color:#143e4d}
+.page-thread b{flex:none;color:#536678;font:700 11px/1.3 Arial,sans-serif;letter-spacing:.065em;text-transform:uppercase}
+.page-thread>:last-child b{color:#006865}
+.page-thread>:is(button,a):first-child b::before{content:'← ';letter-spacing:0}
+.page-thread>:is(button,a):last-child b::after{content:' →';letter-spacing:0}
+.page-thread>:is(button,a):hover,.page-thread>:is(button,a):focus-visible{background:#e3f1f3;color:#163552;text-decoration:none;cursor:pointer}
+.page-thread>:is(button,a):hover span{text-decoration:underline;text-underline-offset:3px}
+.page-thread>:is(button,a):focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+#page-thread{border-top:none}
+.reading section>.page-thread{margin:12px 0 16px}
+.reading .practice-item>.page-thread{margin:0 0 20px}
+.pdf-author{float:right;color:#506374;font-size:13px;letter-spacing:0}
+.pdf-footer{bottom:15px;padding:0;align-items:center;gap:14px;border:none}
+.pdf-footer>.page-thread{flex:1}
+.pdf-footer>.page-thread>div{font-size:15px;line-height:1.24;padding:7px 11px;gap:10px;background:white}
+.pdf-footer>.page-thread b{font-size:11px}
+.pdf-footer>span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pdf-slide{padding-top:25px}
+.pdf-slide .pdf-kicker{padding-bottom:9px}
+@media screen and (min-width:1500px){#page-thread>*{font-size:16px;min-height:50px}}
+@media screen and (max-width:1080px){
+ .page-thread>*{font-size:14px;padding:7px 10px;gap:8px}
+ .page-thread b{font-size:10.5px;letter-spacing:.04em}
+}
+@media screen and (max-width:720px){
+ .page-thread{grid-template-columns:1fr}
+ .page-thread>*{font-size:14px;line-height:1.22;padding:7px 10px;min-height:44px}
+ .page-thread>:last-child{border-left:none;border-top:1px solid #dce7eb}
+ .page-thread b{min-width:73px;font-size:10px}
+}
+@media screen and (max-width:720px){
+ body:has(#page-thread) .site-head{padding:10px 0 8px;gap:8px}
+ body:has(#page-thread) .brand{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+ body:has(#page-thread) .brand strong{font-size:23px;line-height:1.05}
+ body:has(#page-thread) .brand span{font-size:15px;line-height:1.1}
+ body:has(#page-thread) .site-head nav{font-size:15px;gap:13px;flex-wrap:wrap}
+ body:has(#page-thread) .lesson-bar{padding:9px 0;gap:7px;font-size:16px}
+ body:has(#page-thread) .lesson-route{gap:7px 12px;font-size:14px}
+ body:has(#page-thread) .lesson-route button{font-size:14px}
+ body:has(#page-thread) .lesson-links{gap:6px 13px}
+ body:has(#page-thread) .lesson-links a{font-size:13px}
+ body:has(#page-thread) .slide h1{font-size:clamp(25px,6.6vw,31px);margin-bottom:8px}
+ body:has(#page-thread) .slide .lede{font-size:19px;line-height:1.3}
+ body:has(#page-thread) .workspace{margin-top:12px}
+ #page-thread{scroll-margin-top:5px}
+}

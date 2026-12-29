@@ -6,7 +6,10 @@ Choose a specification for a realistic comparison and check whether it predicts 
 
 ### 01. Do prices differ by the same amount or the same percent?
 
-Levels use the original units, such as dollars. Logs help us compare proportional changes.
+> **Week 6**  More data cannot fix a model that answers the wrong question.  
+> **Next**  Which retail records can we use, and how do we measure income?  
+
+Compare the same retail records in dollars and percentages. How much does the choice of scale matter for soda prices?
 
 Suppose you are comparing soda prices in two areas with different family incomes. Should your result be in dollars or in percent? Does the answer change when the income difference is large? We will use the same retail observations to see what levels, logs and a curved relationship imply.
 
@@ -14,7 +17,10 @@ We then allow two district groups to have different staffing slopes. The same id
 
 ### 02. Define the observation and the usable sample
 
-Inspect the data before interpreting a transformed variable.
+> **Previous**  The question determines which price difference we want to report.  
+> **Next**  What does the straight line predict for a $10,000 income difference?  
+
+Each row links a soda price to local median family income. Keep the 401 records with positive values of both variables.
 
 The file contains retail-price records linked to local median family income. A median is the middle value when values are ordered. It differs from the arithmetic mean. Its five variables do not establish that each row is a unique geographic area, so we describe the observed records rather than claim one independent observation per postcode. The working sample contains 401 records with positive, observed price and income values.
 
@@ -25,6 +31,9 @@ Price is measured in dollars. Income is measured in dollars and is also scaled i
 Outcome: medium soda price, in dollars
 
 ### 03. A level–level model has a constant unit slope
+
+> **Previous**  The 401 usable records have positive prices and positive incomes.  
+> **Next**  How can a difference in logs tell us a price ratio?  
 
 A one-unit income change produces the same fitted dollar difference.
 
@@ -50,6 +59,9 @@ That is a small dollar difference even when a statistical test detects a relatio
 
 ### 04. A logarithm expresses a proportional scale
 
+> **Previous**  The line predicts about 0.9 cent more per soda for each extra $10,000.  
+> **Next**  What happens when we log the price but leave income in dollars?  
+
 For a small change, \(100\) times the log difference approximates the percentage change.
 
 A natural logarithm changes the scale of a positive number. Think of it as answering which power of the number e, about 2.718, produces the original number. A price of one has log zero. A price of two has log about 0.693. The exponential function reverses this operation: exponentiating 0.693 gives about two. We use natural logs throughout.
@@ -64,11 +76,14 @@ The useful property is that subtracting logs gives the log of a ratio. If price 
 
 ### 05. A log–level model gives a proportional outcome contrast
 
+> **Previous**  Taking the exponential of a log difference gives the original ratio.  
+> **Next**  How close is a log change of 0.08 to an 8% increase?  
+
 Keep the regressor units visible.
 
 First calculate the change on the scale we fitted. Only price is logged. If income changes by delta X units, the fitted log price changes by b times delta X. Check the units before substituting. When income is recorded in ten-thousand-dollar units, a ten-thousand-dollar increase is one unit.
 
-Exponentiate that log difference to get the ratio of the two exponentiated fits. Subtract one, then multiply by one hundred to get the exact percentage contrast. For a small log change, one hundred times b times delta X is a useful approximation. If X is a zero-or-one indicator, the change from zero to one also goes through the exact formula. On the next slide we will ask which price average these exponentiated fits describe.
+Exponentiate that log difference to get the ratio of the two exponentiated fits. Subtract one, then multiply by one hundred to get the exact percentage contrast. For a small log change, one hundred times b times delta X is a useful approximation. If X is a zero-or-one indicator, the change from zero to one also goes through the exact formula. When you convert a fitted log price back to dollars, which average price do you get?
 
 \(\widehat{\log P}=a+bX\)
 
@@ -76,15 +91,21 @@ Exponentiate that log difference to get the ratio of the two exponentiated fits.
 
 ### 06. Exact log change
 
-A log difference of 0.08 is close to eight percent. How close?
+> **Previous**  A given income increase implies a fixed percent change in fitted price.  
+> **Next**  How do we recover the exact percentage from a log change?  
+
+A policy indicator equals 1 when the policy applies and 0 otherwise. What changes when it switches from 0 to 1?
 
 In a log-outcome model, a policy dummy has coefficient 0.08. Give the usual approximate percentage contrast and the exact multiplicative contrast in the fitted exp(linear predictor).
 
 Convert the fitted log difference to a ratio with the exponential, then subtract one and multiply by 100. Name the prediction quantity.
 
-**Practice:** In a log-outcome model, a policy dummy has coefficient 0.08. Give the usual approximate percentage contrast and the exact multiplicative contrast in the fitted exp(linear predictor).
+**Practice:** A policy indicator has a coefficient of 0.08 in a log outcome regression. Give the approximate and exact percentage changes in the exponentiated fit. What does that fit measure?
 
 ### 07. Exact log change: explanation
+
+> **Previous**  The policy example asks for both an approximation and an exact ratio.  
+> **Next**  Which average do we get by taking the exponential of the mean log price?  
 
 Exponentiating the log difference gives the exact proportional change on the fitted scale.
 
@@ -93,6 +114,9 @@ Approximate: +8%. Exact: \(100[\exp(0.08)-1]=8.3287\%\). This is a contrast in t
 Approximate: +8%. Exact: \(100[\exp(0.08)-1]=8.3287\%\). This is a contrast in the exponentiated fitted log outcome. A conditional-mean claim in outcome levels additionally needs a justified retransformation treatment of the error distribution.
 
 ### 08. Which average does a log fit describe?
+
+> **Previous**  A log change of 0.08 means an increase of about 8.33% on the fitted scale.  
+> **Next**  What if we log income and keep price in dollars?  
 
 An average log is not the log of an arithmetic average.
 
@@ -108,6 +132,9 @@ State which prediction quantity is being compared.
 
 ### 09. A level–log model gives a level outcome contrast
 
+> **Previous**  Prices of $1 and $9 have a geometric mean of $3 and an arithmetic mean of $5.  
+> **Next**  How do we interpret a slope when both variables are in logs?  
+
 A percent change in X becomes a small change in log X.
 
 Now keep the outcome in levels and log the regressor. A proportional increase from X to 1.1X changes the fitted outcome by b log(1.1). For a small one-percent increase in X, the fitted level change is approximately b divided by one hundred.
@@ -119,6 +146,9 @@ The outcome units remain dollars, points or whatever its original definition spe
 \(\Delta\widehat Y=b\log(X_1/X_0)\)
 
 ### 10. A log–log slope is an elasticity
+
+> **Previous**  A fixed percentage rise in income now gives a fixed dollar difference.  
+> **Next**  How would you use an elasticity for a 10% price increase?  
 
 It relates proportional changes in both variables.
 
@@ -132,7 +162,10 @@ The finite percentage difference between the exponentiated fits is \(100\{(X_1/X
 
 ### 11. Elasticity
 
-Start with a price ratio of 1.10. How does the fitted quantity ratio respond?
+> **Previous**  An elasticity describes how two proportional changes relate locally.  
+> **Next**  How does a finite price increase differ from a tiny one?  
+
+Rebuild the demand example without looking back. Start from a price ratio of 1.10 and explain why the local approximation differs.
 
 In \(\log(quantity)=a-0.7\log(price)+u\), what is the local elasticity? What is the exact fitted quantity change for a 10% price rise?
 
@@ -142,6 +175,9 @@ An elasticity uses percentage changes on both sides. For the finite price increa
 
 ### 12. Elasticity: explanation
 
+> **Previous**  The proposed price increase gives a new price 1.10 times the old price.  
+> **Next**  What does the income elasticity tell us about soda prices?  
+
 For a finite price increase, raise the price ratio to the elasticity.
 
 The elasticity is −0.7. A 10% price rise multiplies fitted exponentiated log quantity by \(1.1^{-0.7}\). The percentage contrast is \(100[1.1^{-0.7}-1]\), about −6.45%, not exactly −7%. Causal interpretation requires price exogeneity or a valid identification strategy.
@@ -149,6 +185,9 @@ The elasticity is −0.7. A 10% price rise multiplies fitted exponentiated log q
 The elasticity is −0.7. A 10% price rise multiplies fitted exponentiated log quantity by \(1.1^{-0.7}\). The percentage contrast is \(100[1.1^{-0.7}-1]\), about −6.45%, not exactly −7%. Causal interpretation requires price exogeneity or a valid identification strategy.
 
 ### 13. Read the actual price–income elasticity
+
+> **Previous**  The fitted quantity falls by about 6.45% for this 10% price increase.  
+> **Next**  Is another hour of practice worth the same at every starting point?  
 
 A unit-free slope still needs an empirical interpretation.
 
@@ -172,6 +211,9 @@ Area costs and market characteristics can also vary with income. The regression 
 
 ### 14. A quadratic lets the slope change with X
 
+> **Previous**  A 1% income difference predicts only about a 0.04% price difference.  
+> **Next**  How many points does the curve predict for five more hours of practice?  
+
 Switch to a teaching example. Let \(X\) count hours of practice and \(\widehat Y\) be the predicted score in points.
 
 A quadratic includes both X and X squared. In our example, the fitted score is 500 plus eight times X minus 0.2 times X squared. If you move along the curve, the same one-unit change can have different effects on the fit at different starting values.
@@ -190,6 +232,9 @@ General slope: \(b_1+2b_2X\)
 
 ### 15. Use a finite quadratic difference for a finite change
 
+> **Previous**  The tangent shows how quickly the fitted score rises at a given hour.  
+> **Next**  How does one extra hour change predicted output in a production model?  
+
 The tangent is a straight line with the same slope as the curve at the starting point.
 
 Increase X from ten to fifteen in the teaching curve. The first fitted score is 560 and the second is 575, so the finite fitted difference is fifteen points. At the starting value ten, the local slope was four. Multiplying that slope by five would give twenty and overstate the finite difference because the slope falls along the curve.
@@ -203,6 +248,9 @@ Let delta denote a finite change from a starting value X. Expand the square of X
 Local approximation: \(4\times5=20\), not the finite difference.
 
 ### 16. What changes when hours rise from four to five?
+
+> **Previous**  From 10 to 15 hours the score rises by 15 points as the slope falls.  
+> **Next**  Which slope captures the gain over that entire hour?  
 
 Take the fitted production rule \(\widehat Y=10+12H-H^2\), where \(H\) denotes hours.
 
@@ -220,7 +268,10 @@ The fitted change is \(12(1)-9=3\) units of output.
 
 ### 17. Why does the derivative give a different answer?
 
-For the same rule the slope at four hours is \(12-2(4)=4\).
+> **Previous**  Going from four to five hours adds three units of predicted output.  
+> **Next**  Where does the practice score peak, and is that point in the data?  
+
+For the production rule \(\widehat Y=10+12H-H^2\), the slope at four hours is \(12-2(4)=4\).
 
 Compute the slope at five hours and at the midpoint of the interval.
 
@@ -240,7 +291,10 @@ The endpoint slope is 2. The midpoint slope is 3. A straight-line slope function
 
 ### 18. A turning point must be inside a meaningful range
 
-Do not report an unsupported optimum.
+> **Previous**  A quadratic’s midpoint slope gives its average slope over the interval.  
+> **Next**  Does the retail sample give us convincing evidence of curvature?  
+
+Return to the practice score \(\widehat Y=500+8X-0.2X^2\). Does the sample include the hours at which the fitted score peaks?
 
 A turning point is where the fitted local slope reaches zero. Solve b one plus twice b two times X equals zero. If b two is nonzero, X star is minus b one divided by twice b two. The squared coefficient tells us the shape. Negative gives a maximum. Positive gives a minimum.
 
@@ -250,7 +304,10 @@ In our example, X star is twenty. If the data only went up to fifteen, the fitte
 
 ### 19. Inspect the actual curvature rather than assume it
 
-A flexible model may provide little evidence of bending.
+> **Previous**  A fitted peak at 20 hours is hard to defend if observations stop at 15.  
+> **Next**  How can we ask Stata for the price slope at three income levels?  
+
+Now return to soda prices. Compare the squared income estimate with its standard error before interpreting a turning point.
 
 Read the command before the coefficients. In Stata, the c prefix marks income as continuous. The double-hash operator includes its main term and product. Using income on both sides of that product creates income squared.
 
@@ -274,6 +331,9 @@ c.inc10#c.inc10 |  -7.86e-06   .0008332    -0.01   0.992    -.0016458    .001630
 ```
 
 ### 20. Ask Stata for slopes at stated values
+
+> **Previous**  The squared income coefficient is small relative to its standard error.  
+> **Next**  How can a model of log prices predict the arithmetic mean price?  
 
 margins makes the comparison explicit.
 
@@ -309,6 +369,9 @@ inc10        |
 
 ### 21. Retransforming a log fit needs care
 
+> **Previous**  Each local slope combines the linear and squared income coefficients.  
+> **Next**  Could two groups have the same mean log price but different mean prices?  
+
 For prices 1 and 9, the correction factor is \(5/3\). Multiply the geometric mean by it to recover \(3(5/3)=5\).
 
 Let m of X be the population mean of log Y at the stated X, and u the remaining log error. Start from log Y equal to m of X plus u. On the original scale, Y is the exponential of m times the exponential of u.
@@ -325,6 +388,9 @@ The retransformation factor need not be one or constant across X.
 
 ### 22. Can two groups have equal mean logs and different mean prices?
 
+> **Previous**  The conversion depends on the distribution of log errors at each income.  
+> **Next**  Which observations could we lose by taking logs?  
+
 Group A always pays 10. Half of group B pays 5 and half pays 20.
 
 The mean log price in B equals \(\log(\sqrt{5\times20})=\log(10)\).
@@ -336,6 +402,9 @@ Calculate each group’s arithmetic mean price.
 The arithmetic means are 10 and 12.5. Exponentiating a fitted log mean loses the difference in dispersion that matters for expected spending.
 
 ### 23. Zeros and negative values are substantive information
+
+> **Previous**  A fixed price of $10 and an even mix of $5 and $20 have the same mean log.  
+> **Next**  Does logging both variables remove the influence of a common cause?  
 
 Do not hide them through an automatic log transformation.
 
@@ -349,9 +418,12 @@ In this retail application, the analysis explicitly requires positive observed p
 
 ### 24. Transforming the variables does not close a backdoor
 
+> **Previous**  Logging only positive values can exclude economically meaningful zeros.  
+> **Next**  How would you compare both models for a rise from $30,000 to $50,000?  
+
 A better scale and a credible comparison answer different questions.
 
-Suppose neighbourhood characteristics C influence both local income X and retail prices Y. That common-cause route is present whether we fit prices in dollars or log prices. Logging an observed variable changes its numerical scale. It does not remove the neighbourhood mechanism or turn an observational income comparison into a policy experiment.
+Suppose neighborhood characteristics C influence both local income X and retail prices Y. That common-cause route is present whether we fit prices in dollars or log prices. Logging an observed variable changes its numerical scale. It does not remove the neighborhood mechanism or turn an observational income comparison into a policy experiment.
 
 The diagram describes the economic variables before transformation. Choose a functional form that gives a useful local or finite contrast, and separately explain what adjustment or design addresses the alternative route. A curved line can fit the observed prices well while still mixing the income relationship with omitted local characteristics.
 
@@ -361,17 +433,23 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=04f661a89d85). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
 
 ### 25. Translate retail coefficients into a useful contrast
 
-First interpret a 20,000-dollar gain in levels and a 10% rise in logs. Then use identical endpoints.
+> **Previous**  Neighborhood conditions can still affect both income and prices.  
+> **Next**  How close are the two fitted percentage changes for that income rise?  
+
+Use lab_05.do and retail.csv. First compare a $20,000 increase in income in the level model with a separate 10% increase in the log model.
 
 First interpret two separate comparisons. In levels, raise income by twenty thousand dollars. In the log model, raise it by ten percent. Now give both fits the same question. When income rises from thirty to fifty thousand dollars, how much does each fitted price rise relative to its own starting value? Calculate both percentages before comparing.
 
 **Practice:** Move from 30,000 to 50,000 dollars in both fits. Compare percentage changes relative to each model’s own starting fit. Save your commands and log.
 
 ### 26. Translate retail coefficients into a useful contrast: explanation
+
+> **Previous**  Each model needs a starting price for the same $30,000 income.  
+> **Next**  Which income values make a fair comparison of fitted prices?  
 
 Use unrounded coefficients. For the second comparison, income rises from 30,000 to 50,000 dollars.
 
@@ -387,11 +465,14 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=04f661a89d85). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=e65c653e684f). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 27. Compare predictions for the same realistic change
 
-Use the equation, not just the coefficient label.
+> **Previous**  The level fit rises about 1.76% and the exponentiated log fit about 1.93%.  
+> **Next**  How should an analyst choose which price change to report?  
+
+Choose a second pair of incomes within the observed range. Compare the fitted percentage changes over those same endpoints.
 
 Choose two income values within the observed range and calculate the fitted price at each under the level and log specifications. Then subtract or divide according to the question. The same numerical coefficient can imply very different changes when units and transformations differ.
 
@@ -399,9 +480,12 @@ Comparing predictions also makes model differences understandable to a nontechni
 
 ### 28. Choose a form for a decision-sized comparison
 
+> **Previous**  A fair comparison uses the same endpoints within the observed income range.  
+> **Next**  Could the staffing slope differ across groups of school districts?  
+
 Keep fit, interpretation and design connected.
 
-An analyst studying affordability may want dollar price differences. A demand study may naturally focus on elasticities. A study of diminishing gains may need a changing slope. These choices follow the economic question rather than a competition to maximise R-squared across incompatible outcome scales.
+An analyst studying affordability may want dollar price differences. A demand study may naturally focus on elasticities. A study of diminishing gains may need a changing slope. These choices follow the economic question rather than a competition to maximize R-squared across incompatible outcome scales.
 
 Use graphs and stated prediction contrasts to communicate the model. Identify which comparisons are within the observed data and which rely on extrapolation. Then carry forward the same identification and uncertainty questions used in the linear model. Transforming variables can improve the representation of a relationship, but it does not itself make the regressor exogenous.
 
@@ -411,7 +495,10 @@ Use graphs and stated prediction contrasts to communicate the model.
 
 ### 29. Does the staffing association differ across district groups?
 
-An interaction lets slopes differ in a stated way.
+> **Previous**  The units and the size of the proposed change guide the choice of model.  
+> **Next**  How do we code the districts on either side of the 10% threshold?  
+
+We allowed a slope to vary with income. Now let the staffing slope vary across two groups defined by the share of English learners.
 
 A single staffing slope may hide different fitted patterns across districts. We will compare districts with English-learner shares below ten percent with those at or above ten percent. This threshold defines a descriptive grouping for the exercise, not a randomly assigned policy.
 
@@ -419,15 +506,21 @@ An interaction is a product of regressors that allows the relationship of one va
 
 ### 30. Define the indicator and reference group
 
+> **Previous**  An interaction lets the staffing slope vary with the English learner share.  
+> **Next**  Why do we leave out one group indicator when we use an intercept?  
+
 Read \(1\{\cdot\}\) as 1 when the statement inside is true and 0 otherwise. EL is the English-learner percentage.
 
 Let D equal one for the higher-English-learner-share group and zero for the lower-share group. An indicator, or dummy variable, is coded this way to represent a condition. The D equals zero group is the reference group: its line is described by the intercept and the main staffing coefficient before interaction additions.
 
-Changing the reference group changes how coefficients are labelled, but not the fitted group predictions when the same model is represented correctly. Always state the coding and threshold in words. Without that information, a group coefficient or interaction cannot be interpreted reliably.
+Changing the reference group changes how coefficients are labeled, but not the fitted group predictions when the same model is represented correctly. Always state the coding and threshold in words. Without that information, a group coefficient or interaction cannot be interpreted reliably.
 
 \(D_i=1\{\mathrm{EL}_i\ge10\}\)
 
 ### 31. Multiple categories require a base category when there is an intercept
+
+> **Previous**  Districts below 10% form the reference group and receive a zero.  
+> **Next**  How can we compare store sizes after changing the reference group?  
 
 An omitted category supplies the reference comparison.
 
@@ -445,6 +538,9 @@ Stata factor notation i.group records the category structure.
 
 ### 32. Why does an omitted category still have a fitted value?
 
+> **Previous**  The full set of group indicators adds up to the intercept column.  
+> **Next**  How do we let the two district groups have different staffing slopes?  
+
 A store can be small, medium or large. Let the fitted price be \(20+3M+7L\) with indicators for medium and large.
 
 Substitute both indicators for a small store.
@@ -457,7 +553,10 @@ Predictions are 20, 23 and 27. The large-minus-medium gap is 4. With medium as b
 
 ### 33. Write the interacted equation
 
-Include the main terms as well as their product.
+> **Previous**  Changing the base store changes the coefficients but preserves fitted prices.  
+> **Next**  What does each group’s line look like at a fixed income?  
+
+Return to districts. Let the product of staffing and the group indicator change the staffing slope while keeping the income slope common.
 
 Let X be the staffing ratio, D the zero-or-one higher-language-share group indicator, and W district income. Y remains the test score. Multiplying X by D gives an interaction regressor: it is zero for group zero and equals X for group one. This permits the fitted staffing slope to differ by group.
 
@@ -469,7 +568,10 @@ In the equation, beta zero is the group-zero intercept, beta one its staffing sl
 
 ### 34. Substitute zero and one before interpreting
 
-For the population mean slopes below assume \(E(u\mid X,D,W)=0\). Hold income \(W\) fixed.
+> **Previous**  Multiplying staffing by the group indicator lets the second slope differ.  
+> **Next**  Which way do the two fitted district lines actually slope?  
+
+Assume \(E(u\mid X,D,W)=0\) and fix income \(W\). The animation uses illustrative slopes. The school estimates come separately.
 
 Hold the other controls fixed and plug zero into the group indicator D. Both terms that contain D vanish. The first group's fitted line has staffing slope beta one.
 
@@ -485,13 +587,19 @@ For example, the first line falls two points per extra student. Shift the whole 
 
 ### 35. Read both fitted lines in the actual school data
 
-The reference slope and slope difference can have different signs.
+> **Previous**  The interaction measures the difference between the two staffing slopes.  
+> **Next**  Which Stata rows give the reference slope and the change in slope?  
+
+Now use the district estimates. The graph holds income at the sample mean as we compare the two staffing slopes.
 
 The lower-share group's staffing slope is 0.680. The interaction is -2.192, so the higher-share group's fitted slope is about -1.512. These are conditional associations with income held fixed. They do not establish that changing a district's group status would cause either pattern.
 
-The graph draws the two fitted lines at a common observed income value. Select the next step to show the difference. Use it to check that the interaction changes a slope, while the group main effect changes the intercept. The two changes enter different policy and group comparisons.
+Both lines hold income at the sample mean. Compare their slopes. The interaction changes the slope, while the group indicator shifts the intercept. Together they tell us how the fitted score gap varies with staffing.
 
 ### 36. Factor-variable syntax keeps the model explicit
+
+> **Previous**  At a common income the lower-share line slopes up and the other slopes down.  
+> **Next**  What does a reduction of two students per teacher predict in one group?  
 
 Use Stata’s interaction notation to include the needed terms.
 
@@ -519,6 +627,9 @@ Read the resulting row labels rather than assume every coefficient applies to ev
 
 ### 37. Calculate a policy contrast within a group
 
+> **Previous**  Stata reports the staffing slope and the interaction in separate rows.  
+> **Next**  How do we measure uncertainty when a slope adds two coefficients?  
+
 A two-student change uses that group’s total slope.
 
 For the higher-share group, a two-student reduction changes the fitted score by minus two times the sum of beta one and beta three. The grouping and income value are held fixed in this calculation. The result differs from simply multiplying the interaction coefficient by minus two.
@@ -539,7 +650,10 @@ The distinction matters in policy applications where one group responds differen
 
 ### 38. The SE of a sum needs covariance
 
-Coefficient estimates can move together across samples.
+> **Previous**  For the higher-share group the fitted score rises by about 3 points.  
+> **Next**  How do we test the higher-share staffing slope as a single quantity?  
+
+Use a small numerical example to see why adding two slope estimates also requires their covariance.
 
 The higher-group slope adds the staffing and interaction coefficients. Across repeated samples the two estimates can move together. Their covariance measures this co-movement as the average product of their deviations from their respective means.
 
@@ -551,7 +665,10 @@ Example: \(SE=\sqrt{0.04+0.09+2(-0.03)}=\sqrt{0.07}\approx0.265\)
 
 ### 39. Read the higher-group slope as one tested quantity
 
-Use the output for the combination the question asks about.
+> **Previous**  The variance of a sum includes twice the covariance of the estimates.  
+> **Next**  How does the gap in fitted scores vary with the staffing ratio?  
+
+Back in the district data, use lincom to estimate the higher-share slope and its uncertainty together.
 
 The lincom command adds the staffing main effect and the group interaction. Its coefficient is the higher-share group's total staffing slope. Its SE and interval use the covariance between those two estimates.
 
@@ -569,6 +686,9 @@ Compare this with the interaction row alone. A significant interaction tests a d
 
 ### 40. A group gap can depend on X
 
+> **Previous**  Stata combines both estimates and their uncertainty to test that slope.  
+> **Next**  What if both inputs in an interaction can vary continuously?  
+
 The group main effect is not the gap at every staffing ratio.
 
 The group indicator shifts the fitted intercept by beta two, and its interaction shifts the staffing slope by beta three. Subtract the fitted value for group zero from that for group one at the same staffing X and income. The gap is beta two plus beta three times X. It is not a single constant when the slopes differ.
@@ -581,7 +701,10 @@ Center at 20: \(X^c=X-20\)
 
 ### 41. An interaction between two continuous inputs changes both partial slopes
 
-The main coefficient is the slope at a specified value of the other input.
+> **Previous**  With different slopes, we need a staffing ratio to report the group gap.  
+> **Next**  What changes if we measure staffing relative to 20 students per teacher?  
+
+Replace the group indicator with a continuous input. How would the staffing slope vary with the exact share of English learners?
 
 The same interaction logic applies when both inputs are continuous. Let X and W be two measured predictors, and include their product with both main terms. The fitted local slope on X is b one plus b three times W. The fitted local slope on W is b two plus b three times X. Thus the interaction coefficient describes how one local slope changes when the other input rises by one unit.
 
@@ -595,7 +718,10 @@ Evaluate slopes or finite contrasts at explicitly stated input values.
 
 ### 42. Centering changes coefficient labels, not fitted values
 
-Choose a reference value that helps interpretation.
+> **Previous**  Each input’s slope depends on the value of the other input.  
+> **Next**  Would the two example lines cross where we actually observe both groups?  
+
+Return to the two district groups. Measure staffing relative to 20 students per teacher so the group coefficient describes a realistic gap.
 
 Define a centered ratio as X minus twenty. In the interacted equation, the group main effect now describes the fitted group gap at a ratio of twenty rather than zero. The interaction still describes the slope difference. Predictions at any actual staffing ratio remain unchanged when the model is re-expressed consistently.
 
@@ -604,6 +730,9 @@ This is a useful presentation choice, especially when an uncentered intercept li
 \(X_i^c=X_i-20\)
 
 ### 43. Where would the two fitted lines cross?
+
+> **Previous**  The group coefficient now gives the fitted gap at 20 students per teacher.  
+> **Next**  When could different fitted responses reflect different policy effects?  
 
 Suppose the reference group has line \(700-2X\) and the second group has \(680-X\).
 
@@ -617,7 +746,10 @@ The gap is \(-20+X\). The fitted lines cross at 20, beyond the range in which we
 
 ### 44. Separate group heterogeneity from causal identification
 
-First make both predictions for each district. Then use the training graph to check what happens with a control measured after treatment.
+> **Previous**  A crossing outside the common range relies on extrapolation.  
+> **Next**  How would you compare a two-student reduction across district groups?  
+
+For hiring, compare predicted scores under both policies for each district. In the separate training graph, test what happens if we control for skills acquired later.
 
 The school grouping is based on observed language composition. Its members can differ in many measured and unmeasured ways. An interaction describes how a conditional fitted relationship differs across these groups, but does not make the group comparison experimental.
 
@@ -625,25 +757,31 @@ For a causal heterogeneity claim, explain how staffing variation is identified w
 
 Suppose we want to evaluate a separate policy that offers teacher hiring to some districts. First use the design conditions from Week One to justify a causal comparison at the same prior characteristics. Fit one outcome equation for districts with the policy and another for districts without it. Then make both predictions for each target district, using that district's own prior characteristics in both equations. Average the prediction differences across the target districts. This is one way to estimate an average effect using regression adjustment.
 
-Now look at the training diagram. Training can build skills, and skills can raise earnings. On this path, skills are a mediator. Look at the arrow from prior ability into skills. Both training and ability point into skills, so skills are also a collider on a second path. Follow that second path backwards from skills to ability, then forwards to earnings. Conditioning on skills can both block part of the training effect and open this second path. An interaction term alone cannot tell us which variables to control for.
+Now look at the training diagram. Training can build skills, and skills can raise earnings. On this path, skills are a mediator. Look at the arrow from prior ability into skills. Both training and ability point into skills, so skills are also a collider on a second path. Trace that path from training to skills. Now follow the arrow backward to ability and then forward to earnings. Conditioning on skills can both block part of the training effect and open this second path. An interaction term alone cannot tell us which variables to control for.
 
 Teacher-hiring example. With a credible design, fit outcome means with and without the policy.
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=e65c653e684f). Try an available control and trace which routes open or close.
 
 ### 45. Turn an interaction into two policy contrasts
+
+> **Previous**  A causal comparison needs credible assignment and carefully chosen controls.  
+> **Next**  What does the refitted district model tell us at a ratio of 20?  
 
 What changes when zero on the new staffing scale means twenty students per teacher?
 
 Run lab_07.do. Compute the staffing slope for each language-share group and the fitted score contrast for a reduction of two students per teacher in each group, holding income fixed. Use the lincom output to assess the higher-share contrast. Explain why the group slope difference and the group intercept difference answer different questions.
 
-Centre staffing at 20 and refit the same interaction model. Interpret the resulting group-indicator coefficient and verify that fitted group slopes have not changed. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
+Center staffing at 20 and refit the same interaction model. Interpret the resulting group-indicator coefficient and verify that fitted group slopes have not changed. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
 
-**Practice:** Centre staffing at 20 and refit the same interaction model. Interpret the resulting group-indicator coefficient and verify that fitted group slopes have not changed. Keep your commands, log, output and interpretation.
+**Practice:** Center staffing at 20 and refit the same interaction model. Interpret the resulting group-indicator coefficient and verify that fitted group slopes have not changed. Keep your commands, log, output and interpretation.
 
 ### 46. Turn an interaction into two policy contrasts: explanation
+
+> **Previous**  Both comparisons hold income fixed and use the same change in staffing.  
+> **Next**  How do we record mortgage denials and the share of income paid?  
 
 The 95% confidence interval (CI) below concerns the higher group’s two-student change.
 
@@ -651,21 +789,24 @@ Start with the lower share group. Its slope is about zero point six eight. Add t
 
 Use lincom for the second contrast because its uncertainty depends on covariance between the staffing and interaction estimates. The interaction measures a difference in slopes, while the group indicator shifts the intercept. Neither is automatically a causal subgroup treatment effect. The adjusted comparison and the reason for different staffing choices within each group still need to be defended.
 
-The group gap at a staffing ratio of 20, holding income fixed, is -15.429199 score points with robust SE 1.128935. Centring changes the reference point for the intercept comparison. It does not change predictions or the two group slopes.
+The group gap at a staffing ratio of 20, holding income fixed, is -15.429199 score points with robust SE 1.128935. Centering changes the reference point for the intercept comparison. It does not change predictions or the two group slopes.
 
 Higher-share two-student contrast: \(+3.0244\) points, 95% CI \([0.9172,5.1316]\).
 
 Group gap at ratio 20: \(-15.429199\), robust SE \(1.128935\).
 
-Centring changes the reference point, not the predictions.
+Centering changes the reference point, not the predictions.
 
 ### 47. How does payment burden predict mortgage denial?
 
-A zero-or-one outcome is an event indicator.
+> **Previous**  At a ratio of 20, the higher-share group’s fitted score is 15 points lower.  
+> **Next**  Why can an average of zeros and ones represent a probability?  
+
+The district indicator was an input. For mortgage applications the indicator is the outcome. We start with a line and return to bounded probabilities in Week 15.
 
 A lender records whether each mortgage application is denied. Code denial as one and non-denial as zero. In the historical sample, payment-to-income ratio measures the proposed payment burden as a fraction. An applicant at 0.40 would devote forty percent of the measured income to the stated payment measure.
 
-Our first question is predictive: how does denial probability vary across observed applicants with different burdens? A separate causal question would ask what happens under a specified intervention changing burden for the same kind of applicant. Other borrower characteristics and selection into applying can separate those questions. We begin with a straight-line probability approximation, then build bounded probability functions and translate their coefficients into meaningful contrasts.
+Our first question is predictive: how does denial probability vary across observed applicants with different burdens? A separate causal question would ask what happens under a specified intervention changing burden for the same kind of applicant. Other borrower characteristics and selection into applying can separate those questions. For now, fit a straight line and check where it gives sensible probabilities. In week fifteen, we will use the same applications to compare two curves that stay between zero and one.
 
 Outcome: denied = 1, not denied = 0.
 
@@ -674,6 +815,9 @@ Payment-to-income ratio: a fraction, with 0.40 representing 40%.
 Define prediction before making an intervention claim.
 
 ### 48. The conditional mean of an indicator is a probability
+
+> **Previous**  Denial takes the value one and the payment share is a fraction.  
+> **Next**  How do percentage points differ from a relative percent change?  
 
 This gives the linear model a useful starting interpretation.
 
@@ -687,6 +831,9 @@ LPM: \(p(X)\approx a+bX\)
 
 ### 49. A probability change is not a relative percent change
 
+> **Previous**  At each payment share, the mean denial indicator gives the denial risk.  
+> **Next**  How would you report the change in risk between two applicants?  
+
 Keep percentage points and percent distinct.
 
 Suppose the probability of denial rises from eighteen percent to twenty three percent. Subtract eighteen from twenty three. The increase is five percentage points. For a relative change, divide five by the starting value of eighteen. That gives an increase of about twenty eight percent. We used the same two probabilities for both calculations.
@@ -699,7 +846,10 @@ Relative percent: \(100(0.05/0.18)\approx27.8\%\)
 
 ### 50. Probability scale
 
-A covariate vector is the list of input values for one prediction, such as an applicant’s income and payment burden.
+> **Previous**  A relative increase uses the starting probability as its denominator.  
+> **Next**  How can the same pair of probabilities give two different numbers?  
+
+Recover both measures without the animation. A covariate vector lists the inputs for one applicant, such as income and payment burden.
 
 An LPM predicts 0.18 at one covariate vector and 0.23 at another. State the change in percentage points and relative percent.
 
@@ -709,6 +859,9 @@ Subtract the two probabilities, then multiply by 100 for percentage points. For 
 
 ### 51. Probability scale: explanation
 
+> **Previous**  The exercise compares two predicted probabilities for different applicants.  
+> **Next**  What does the mortgage model predict as the payment share rises?  
+
 The relative increase depends on the starting probability.
 
 The change is 0.05, or 5 percentage points. Relative to 0.18 it is \(100\times0.05/0.18=27.78\%\). These are different scales. The contrast is predictive unless identification assumptions support a causal claim.
@@ -717,9 +870,12 @@ The change is 0.05, or 5 percentage points. Relative to 0.18 it is \(100\times0.
 
 ### 52. Read the actual LPM coefficient
 
-Use a feasible ratio change, not an entire unit by default.
+> **Previous**  A rise from 18% to 23% is 5 percentage points or about 28% in relative terms.  
+> **Next**  Why does the spread of a binary outcome depend on its probability?  
 
-In the Stata output, denial is coded as one and approval as zero. Look at the row labelled P I R. Those letters stand for the payment to income ratio. Its fitted slope is about zero point six zero four. Its robust standard error is about zero point zero nine eight.
+Use the estimated line to compare payment shares of 0.30 and 0.40. Keep the change in the input separate from the change in predicted risk.
+
+In the Stata output, denial is coded as one and approval as zero. Look at the row labeled P I R. Those letters stand for the payment to income ratio. Its fitted slope is about zero point six zero four. Its robust standard error is about zero point zero nine eight.
 
 An increase of one full unit would mean a rise of one hundred percentage points in the payment burden. Try a smaller increase. Move from thirty to forty percent. The ratio rises by one tenth. Multiply the fitted slope by one tenth to get about zero point zero six zero four. That is an increase of about six percentage points in the fitted probability of denial.
 
@@ -727,7 +883,9 @@ The straight-line approximation describes denial rates across the observed appli
 
 [Practice Q07.9](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=7&q=07.9)
 
-**Practice:** A linear probability model moves from 0.18 to 0.23. Report the change in percentage points and relative percent. Keep those units for Week 15.
+**Practice:** Use the intercept and slope to find both predicted denial probabilities. Report the increase in percentage points and as a percentage of the starting probability.
+
+**Explanation:** The fitted probabilities are about 0.1012 and 0.1615. The difference is about 6.04 percentage points. Relative to the first probability it is about 59.7%. These are fitted comparisons across applicants.
 
 ```text
 . regress deny pir, vce(robust)
@@ -742,6 +900,9 @@ The straight-line approximation describes denial rates across the observed appli
 ```
 
 ### 53. The LPM error variance is generally unequal
+
+> **Previous**  A rise from 30% to 40% predicts about 6 more denials per 100 applicants.  
+> **Next**  How do we calculate the average squared error at two denial probabilities?  
 
 Robust SEs address uncertainty, not invalid fitted probabilities.
 
@@ -763,6 +924,9 @@ At a 50% probability
 
 ### 54. How does a binary error change with the fitted mean?
 
+> **Previous**  A zero-or-one outcome varies most when each outcome is equally likely.  
+> **Next**  How can we tell whether the model predicts scores for new districts?  
+
 Suppose the conditional chance of denial is \(p\). The error is the actual indicator minus \(p\).
 
 The error takes values \(1-p\) and \(-p\) with probabilities \(p\) and \(1-p\).
@@ -775,7 +939,10 @@ The conditional variance is \(p(1-p)\). It rises from 0.09 to 0.25. A constant e
 
 ### 55. Can we predict a district left out of fitting?
 
-Fitting estimates coefficients. Tuning chooses settings using training data. Keep the test districts separate for the final check.
+> **Previous**  A denial probability of 0.5 gives more error variation than 0.1.  
+> **Next**  Why is a new score harder to predict than a mean score?  
+
+Return to district scores. Fit a prediction rule on one group of districts and see how well it works on districts we set aside.
 
 Suppose a ministry wants a score prediction for another district from the same historical population. A prediction uses available characteristics to forecast an outcome. We reserve 140 of the 420 districts as a test sample and fit using the other 280, the training sample. Test outcomes will be used only to evaluate frozen predictions.
 
@@ -789,7 +956,10 @@ The base model uses three predictors. The expanded model uses nine columns chose
 
 ### 56. Predicting a mean and predicting a new outcome have different uncertainty
 
-\(x_0\) lists the inputs for a new observation. A prime turns the column into a row. \(\widehat V\) estimates coefficient covariance.
+> **Previous**  We reserve 140 districts to test predictions made using the other 280.  
+> **Next**  How can a penalty stabilize a model with closely related predictors?  
+
+A new score adds fresh error to uncertainty about the fitted mean. In the optional notation, \(x_0\) lists the inputs, the prime turns a column into a row and \(\widehat V\) estimates coefficient covariance.
 
 Let x zero be a stated input vector including the intercept. Its fitted conditional mean is x zero prime b. Let V hat be the estimated covariance matrix of the coefficients. The estimated variance of our fitted mean is x zero prime V hat x zero. This measures uncertainty in estimating the regression mean at those inputs.
 
@@ -808,6 +978,9 @@ The last line assumes independent errors with a common variance. Specify whether
 
 ### 57. Ridge shrinks coefficients with a squared penalty
 
+> **Previous**  A new outcome adds its own random error to uncertainty about the mean.  
+> **Next**  Why should a penalty care whether we measure income in dollars or thousands?  
+
 When two predictors move together, their slopes can change sharply while their combined prediction barely changes.
 
 When two predictors are almost identical, their slopes can move in opposite directions with little change in the prediction. Read the inner sum first. Add the nine predictor contributions for one district. Include the intercept and subtract the prediction from the observed score. Now add the squared errors across training districts. Divide by twice the number of training districts. That gives half the mean squared error, which is the loss in the first equation.
@@ -820,9 +993,12 @@ Mean squared loss scaled by ½
 Ridge adds a penalty
 \(L(a,b)+\frac{\lambda}{2}\sum_j b_j^2\)
 
-Use training means and scales. A higher \(\lambda\) cannot increase the sum of squared slopes. A single slope can grow. Leave the intercept unpenalised.
+Use training means and scales. A higher \(\lambda\) cannot increase the sum of squared slopes. A single slope can grow. Leave the intercept unpenalized.
 
 ### 58. Why must the training scales be comparable?
+
+> **Previous**  Ridge charges a cost for large squared slopes and leaves the intercept alone.  
+> **Next**  How can a penalty remove a predictor from the fitted model?  
 
 A model uses income in dollars. A colleague measures the same income in thousands of dollars.
 
@@ -832,15 +1008,18 @@ How would a squared penalty treat the same fitted contribution?
 
 **Solution**
 
-Its contribution to the penalty would grow by a factor of a million. Standardise using the training mean and standard deviation, and apply those same numbers to validation and test rows.
+Its contribution to the penalty would grow by a factor of a million. Standardize using the training mean and standard deviation, and apply those same numbers to validation and test rows.
 
 ### 59. Lasso can set a predictor coefficient to zero
+
+> **Previous**  Scaling income using training data makes its penalty independent of units.  
+> **Next**  What happens to a slope of 0.8 under two different penalty strengths?  
 
 The one-predictor example uses a training mean of zero and \(n^{-1}\sum_i z_i^2=1\).
 
 Lasso changes the penalty from squared slopes to their absolute values. Absolute value measures magnitude without a sign. The corner of this cost at zero allows an estimated slope to become exactly zero. Thus lasso can select a smaller set of predictor columns, while ridge usually retains all of them with smaller magnitudes.
 
-In our one-standardised-predictor illustration, the OLS slope is 0.8. At lambda 0.3 the ridge slope is about 0.615 and the lasso slope is 0.5. At lambda 0.8 the lasso slope reaches zero.
+In our one-standardized-predictor illustration, the OLS slope is 0.8. At lambda 0.3 the ridge slope is about 0.615 and the lasso slope is 0.5. At lambda 0.8 the lasso slope reaches zero.
 
 Now double the penalty to one point six. The ridge coefficient gets smaller again, while the lasso coefficient stays at zero.
 
@@ -848,17 +1027,20 @@ These are transparent teaching calculations, not the district estimates. The sam
 
 Lasso objective: \(L(a,b)+\lambda\sum_j|b_j|\).
 
-One standardised predictor: \(\widehat b_R=0.8/(1+\lambda)\), \(\widehat b_L=\max(0.8-\lambda,0)\).
+One standardized predictor: \(\widehat b_R=0.8/(1+\lambda)\), \(\widehat b_L=\max(0.8-\lambda,0)\).
 
 These paths show how the penalties work. The fitted model uses nine correlated columns.
 
 ### 60. Which penalty sets the coefficient to zero?
 
-For the standardised single predictor, start from an unpenalised slope of 0.8.
+> **Previous**  Lasso penalizes absolute slopes and can shrink one all the way to zero.  
+> **Next**  How do we choose a penalty while protecting the 140 test districts?  
 
-Use penalties 0.4 and 0.8. Calculate both paths on the previous slide.
+For the standardized single predictor, start from an unpenalized slope of 0.8.
 
-Which variable would disappear under the larger penalty?
+Use \(\lambda=0.4\) and \(\lambda=0.8\). For each value compare \(0.8/(1+\lambda)\) with \(\max(0.8-\lambda,0)\).
+
+Which method drops the predictor at the larger penalty?
 
 Penalty | 0 | 0.4 | 0.8
 --- | --- | --- | ---
@@ -876,6 +1058,9 @@ Ridge gives about 0.571 and 0.444. Lasso gives 0.4 and zero. These formulas depe
 
 ### 61. Choose the penalty inside the training sample
 
+> **Previous**  The two penalties can leave different slopes for the same predictor.  
+> **Next**  What if the test error is larger than the error we saw during validation?  
+
 Reserve 140 districts for testing. Start with split_setup.do only. Leave prediction.do and the weekly replay closed.
 
 Set aside one hundred and forty districts for the final test. Divide the other two hundred and eighty districts into five groups, called folds. Fit on four folds and validate on one. Rotate the validation group until each fold has served once. Learn means and scales on the fitting rows each time.
@@ -884,7 +1069,7 @@ Start with the first fold in orange. Switch to the second and estimate the train
 
 Choose the penalty that gives the lowest average validation error. Refit on all training districts. Freeze the model before looking at the test outcomes. How do we measure the test error? Square each prediction error and average the squares. Take the square root to return to score points. This is the root mean squared error.
 
-Stop here. Run only the split setup. Write down your training restriction and count the test districts. Fit one model, check which rows entered the fit and calculate its test error. Explain what would go wrong if you chose the penalty on the test districts. Then compare your result with the next slide.
+Stop here. Run only the split setup. Write down your training restriction and count the test districts. Fit one model, check which rows entered the fit and calculate its test error. Explain what would go wrong if you chose the penalty on the test districts. Then compare the prediction errors for the same test districts. Would the extra variables change your choice of model?
 
 Five training folds: fit on four, validate on one, then rotate.
 
@@ -898,7 +1083,10 @@ Score frozen predictions on the separate 140-district test sample.
 
 ### 62. Which prediction error should guide the choice?
 
-Within training data, two penalties give average validation losses of 12 and 10. The test set is untouched.
+> **Previous**  Each training group takes a turn evaluating predictions from the other four.  
+> **Next**  How well did four models predict the same 140 district scores?  
+
+Consider a separate example. Two penalties give average validation losses of 12 and 10. Nobody has used the test outcomes.
 
 Choose one penalty and fit it again using all training rows.
 
@@ -909,6 +1097,9 @@ If test loss is 14, should you return to the test rows to choose another penalty
 Choose the second penalty and report 14 as its test loss. Repeated choices on those rows turn them into validation data and leave no independent check.
 
 ### 63. Compare actual predictions on the same held-out districts
+
+> **Previous**  Changing the penalty after seeing test results spoils the independent check.  
+> **Next**  Can a prediction model tell us which variables to control for?  
 
 Compare all four fits on the same 140 held-out districts. Use split_setup.do for the exact split and penalty settings.
 
@@ -930,11 +1121,14 @@ No test-error ranking identifies a causal staffing effect.
 
 ### 64. Predictive selection does not choose a causal adjustment set
 
+> **Previous**  Ridge had the smallest error on this split, but the differences were small.  
+> **Next**  What problems remain after we choose how to fit the relationship?  
+
 Return to the DAG when the question changes from prediction to intervention.
 
-The selected lasso retains some income and language columns and drops others. It may retain an interaction while dropping its main column. This reports a penalised prediction choice conditional on the other candidate columns, not a test that a structural staffing effect is zero.
+The selected lasso retains some income and language columns and drops others. It may retain an interaction while dropping its main column. This reports a penalized prediction choice conditional on the other candidate columns, not a test that a structural staffing effect is zero.
 
-If our question is a staffing intervention, begin again with its causal target and the DAG. A required pre-treatment confounder cannot be removed solely because prediction lasso gives it zero weight. A mediator or collider does not become a suitable causal control because it improves prediction. Ordinary p-values computed after using the same data to select predictors also need separate justification. Specialised inferential lasso methods use additional procedures and assumptions. Our short component concerns prediction and the disciplined evaluation of new observations.
+If our question is a staffing intervention, begin again with its causal target and the DAG. A required pre-treatment confounder cannot be removed solely because prediction lasso gives it zero weight. A mediator or collider does not become a suitable causal control because it improves prediction. Ordinary p-values computed after using the same data to select predictors also need separate justification. Specialized inferential lasso methods use additional procedures and assumptions. Our short component concerns prediction and the disciplined evaluation of new observations.
 
 Prediction selection depends on the candidate columns, penalty and sample.
 
@@ -948,17 +1142,25 @@ Keep prediction accuracy separate from evidence about an intervention.
 
 ### 65. From flexible models to variance and data problems
 
+> **Previous**  Selecting good predictors alone cannot establish a causal staffing effect.  
+> **Week 8**  How do we measure uncertainty when groups have different error spreads?  
+
+Choosing a curve, a group comparison or a prediction rule still leaves questions about the data.
+
 We have extended linear regression with logs, curvature, group indicators and interactions. The short prediction extension separated fitting data from evaluating predictions on held-out districts. These tools answer different tasks and do not choose the causal control set for us.
 
 Next we examine unequal error variance, weighting, measurement error and sample selection. Those problems affect different parts of the empirical argument, so each needs a response that matches its cause.
 
-From flexible models to variance and data problems
+How should we respond if errors vary across districts, staffing is recorded poorly or some districts never report scores?
 
 ## Appendix
 
 Further examples, practice and technical derivations for study after class.
 
 ### 66. Quadratic slope
+
+> **In class**  Unequal error variance and data problems call for different checks.  
+> **Next**  How should we judge the peak on the fitted score curve?  
 
 Distinguish the slope at one value of X from the gain over several units.
 
@@ -970,6 +1172,9 @@ Differentiate the fitted curve, substitute the requested starting X, and disting
 
 ### 67. Quadratic slope: explanation
 
+> **Previous**  The exercise asks about the slope at 10 hours and the location of the peak.  
+> **Next**  How does adjusted fit account for adding another predictor?  
+
 A quadratic has a different slope at each starting value.
 
 The slope is \(8-0.4X\), which equals 4 at \(X=10\). The turning point is \(X=20\), a maximum because the squared coefficient is negative. Check that \(X=20\) lies within the observed and substantively meaningful range. Extrapolated turning points are unreliable.
@@ -977,6 +1182,9 @@ The slope is \(8-0.4X\), which equals 4 at \(X=10\). The turning point is \(X=20
 The slope is \(8-0.4X\), which equals 4 at \(X=10\). The turning point is \(X=20\), a maximum because the squared coefficient is negative. Check that \(X=20\) lies within the observed and substantively meaningful range. Extrapolated turning points are unreliable.
 
 ### 68. Adjusted R squared changes the fit penalty, not the identification argument
+
+> **Previous**  The curve peaks at 20 hours, where we need data to support the prediction.  
+> **Next**  Which paths should we check after logging income and prices?  
 
 Compare the same outcome and observations before using a fit criterion.
 
@@ -992,15 +1200,21 @@ Use the same outcome and sample. Justify the control set separately.
 
 ### 69. DAG practice: logs and a common cause
 
+> **Previous**  A better fit can still leave the relevant causal question unanswered.  
+> **Next**  Why does the common cause remain after we change the scale?  
+
 Redraw the common cause after changing the measurement scale. Which arrows would disappear?
 
-Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
+Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=69&v=04f661a89d85). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=69&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
 
-**Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
+**Practice:** Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
 ### 70. DAG practice: logs and a common cause: explanation
+
+> **Previous**  The retail story links neighborhood conditions to income and prices.  
+> **Next**  How can we extend a comparison from one group to two?  
 
 Taking logarithms leaves the common cause in place.
 
@@ -1012,13 +1226,21 @@ The route \(X\leftarrow C\rightarrow Y\) remains. A numerical transformation doe
 
 ### 71. From curvature to indicators and interactions
 
+> **Previous**  The log changes how we measure prices without removing the common cause.  
+> **Next**  How would you calculate the slopes near and far from a border?  
+
+A quadratic lets the slope change along a curve. An interaction can give two groups different slopes.
+
 The retail example showed why a level difference, a log difference and a local slope answer different questions. A functional form should express a useful comparison over the observed range, with its units stated.
 
 We have already allowed slopes to differ across groups. Recall how we did it. An indicator tells us which group a district belongs to. An interaction lets the staffing slope vary by group. Use these ideas in the next example to compare locations near and far from a border.
 
-From curvature to indicators and interactions
+Use the same substitution as in the district model to compare locations near and far from a border.
 
 ### 72. Interaction contrast
+
+> **Previous**  A group indicator and its product with an input let us compare slopes.  
+> **Next**  What does the product term tell us about the two border slopes?  
 
 Set \(\mathrm{near}=0\) for locations far from the border and \(\mathrm{near}=1\) for locations near it.
 
@@ -1030,6 +1252,9 @@ This constructed border example uses the same zero-or-one substitution as the sc
 
 ### 73. Interaction contrast: explanation
 
+> **Previous**  The border indicator takes the value one for nearby locations.  
+> **Next**  How would you find the uncertainty of the higher-share staffing slope?  
+
 The interaction measures the difference between the two slopes.
 
 Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, −0.9. The near-group intercept shift c is a different quantity.
@@ -1037,6 +1262,9 @@ Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, �
 Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, −0.9. The near-group intercept shift c is a different quantity.
 
 ### 74. Uncertainty of a sum
+
+> **Previous**  The far slope is 0.4 and the near slope is −0.5 in this example.  
+> **Next**  How does a negative covariance affect the uncertainty of that sum?  
 
 Can two reported standard errors tell you the uncertainty of their sum?
 
@@ -1048,6 +1276,9 @@ Use the variance of a sum. A negative covariance can make the sum more precise t
 
 ### 75. Uncertainty of a sum: explanation
 
+> **Previous**  The district calculation combines two estimates from the same regression.  
+> **Next**  Which quantity should a policy memo report for a staffing comparison?  
+
 You also need to know how the two estimates move together across samples.
 
 No. Add their variances and twice their covariance, then take the square root. With variances 0.04 and 0.09 and covariance −0.03, the result is the square root of 0.07, about 0.265. Stata’s lincom uses the fitted covariance matrix for the actual model.
@@ -1055,6 +1286,9 @@ No. Add their variances and twice their covariance, then take the square root. W
 No. Add their variances and twice their covariance, then take the square root. With variances 0.04 and 0.09 and covariance −0.03, the result is the square root of 0.07, about 0.265. Stata’s lincom uses the fitted covariance matrix for the actual model.
 
 ### 76. Build an empirical comparison before reading stars
+
+> **Previous**  Negative covariance reduces the variance of the sum for fixed variances.  
+> **Next**  What could go wrong if we hold skills fixed after job training?  
 
 Stars mark p-value thresholds in some tables. Choose the comparison first, then report its estimate and interval.
 
@@ -1068,25 +1302,33 @@ In a policy memo, report a feasible change within each group and the evidence fo
 
 ### 77. DAG practice: a binary treatment still needs a control argument
 
+> **Previous**  A useful estimate and interval refer to the same feasible change.  
+> **Next**  Which paths change when we compare people with equal skills after training?  
+
 Is the proposed control measured before participation or produced by it?
 
-Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
+A program affects earnings in two ways. It has a direct effect and also builds skills that affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two paths change when you hold skills fixed? Would adding a group interaction solve either problem?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=77&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=77&v=e65c653e684f). Try an available control and trace which routes open or close.
 
-**Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
+**Practice:** Training affects skills and earnings. Skills also affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two changes can occur when we hold skills fixed? Would a group interaction resolve them?
 
 ### 78. DAG practice: a binary treatment still needs a control argument: explanation
 
-Trace which part of the programme effect would be removed by conditioning.
+> **Previous**  The example asks how skills connect training, prior ability and earnings.  
+> **Week 8**  How do we measure uncertainty when groups have different error spreads?  
 
-Conditioning on skills blocks the mediated programme route \(X\rightarrow M\rightarrow Y\). It can also open \(X\rightarrow M\leftarrow U\rightarrow Y\), where skills are a collider and ability influences earnings. A regression can consequently mix a changed target with new selection.
+Trace which part of the program effect would be removed by conditioning.
+
+Conditioning on skills blocks the mediated program route \(X\rightarrow M\rightarrow Y\). It can also open \(X\rightarrow M\leftarrow U\rightarrow Y\), where skills are a collider and ability influences earnings. A regression can consequently mix a changed target with new selection.
 
 A group interaction changes the specified shape or subgroup slope. It does not automatically supply the missing causal control argument. Define the intervention and whether its total or a suitable direct effect is wanted, then assess assignment and mediator–outcome assumptions before interpreting the interaction causally.
 
-Conditioning on skills blocks the mediated programme route \(X\rightarrow M\rightarrow Y\). It can also open \(X\rightarrow M\leftarrow U\rightarrow Y\), where skills are a collider and ability influences earnings. A regression can consequently mix a changed target with new selection. A group interaction changes the specified shape or subgroup slope. It does not automatically supply the missing causal control argument. Define the intervention and whether its total or a suitable direct effect is wanted, then assess assignment and mediator–outcome assumptions before interpreting the interaction causally.
+Conditioning on skills blocks the mediated program route \(X\rightarrow M\rightarrow Y\). It can also open \(X\rightarrow M\leftarrow U\rightarrow Y\), where skills are a collider and ability influences earnings. A regression can consequently mix a changed target with new selection. A group interaction changes the specified shape or subgroup slope. It does not automatically supply the missing causal control argument. Define the intervention and whether its total or a suitable direct effect is wanted, then assess assignment and mediator–outcome assumptions before interpreting the interaction causally.
 
 ## Worked example · Does one more year always pay the same?
+
+**Class slide 15**  Use the same one-unit comparison at two starting points on a curved wage profile.
 
 Predicted hourly pay in dollars after x years is 10 plus 2 times x minus 0.05 times x squared. Compare workers whose other inputs are equal.
 
@@ -1094,4 +1336,6 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=04f661a89d85&study=d4982f7d7137#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=e65c653e684f&study=5ef49f62f7f2#example)
+
+**Next**  How does one extra hour change predicted output in a production model?

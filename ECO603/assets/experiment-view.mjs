@@ -1,4 +1,4 @@
-import {escapeHTML} from './common.mjs?v=079e8a7eaa71';
+import {escapeHTML} from './common.mjs?v=880417748f58';
 import {timeSlopeExperiment,OLSExperiment,coinExperiment,dependenceExperiment,instrumentExperiment} from './experiments.mjs?v=727d19ef72d7';
 import {playVisualChanges,visualLayer,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
 
@@ -126,7 +126,7 @@ function experimentOutput(kind,settings,context) {
    const {mean,sd}=experimentStats(draws);
    return [name,...[target,target-model.truth,mean,sd].map(v=>experimentNumber(v))];
   });
-  return `<p><strong>The total effect is ${experimentNumber(model.truth,2)}.</strong> It adds up the changes along all directed paths when the input rises by one. ${selected?'The second line holds '+escapeHTML(selected)+' fixed.':'Choose a control in the graph to change the second line.'} The population slope is where the estimates centre across repeated samples. Bias is that slope minus the total effect. Standard deviation (SD) measures how widely individual estimates vary.</p>
+  return `<p><strong>The total effect is ${experimentNumber(model.truth,2)}.</strong> It adds up the changes along all directed paths when the input rises by one. ${selected?'The second line holds '+escapeHTML(selected)+' fixed.':'Choose a control in the graph to change the second line.'} The population slope is where the estimates center across repeated samples. Bias is that slope minus the total effect. Standard deviation (SD) measures how widely individual estimates vary.</p>
    ${experimentComparison(series,bottom,top,model.truth,'estimated slopes')}${experimentTable(titles,values)}
    <p>Change the sample size to compare the spread with the bias. Each average in the table comes from ${experimentRuns} generated samples. A larger sample can narrow the spread while leaving the bias unchanged.</p>`;
  }

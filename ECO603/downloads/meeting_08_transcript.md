@@ -6,6 +6,9 @@ Match a variance correction, a different estimator or a data audit to the proble
 
 ### 01. Which regression problem needs which response?
 
+> **Week 7**  A good prediction on average can hide large errors in one group.  
+> **Next**  What does the widening fan of errors tell us?  
+
 Can a model predict both groups correctly on average and still miss by much more in one group?
 
 Imagine two groups of districts. Both groups have average errors of zero, but one has many more large misses in either direction. This difference in error variance is called heteroskedasticity. It can make the usual standard errors misleading even when the regression gets the average right.
@@ -17,6 +20,9 @@ Unequal error variance changes how we calculate uncertainty. Weighting needs its
 Measurement error and sample selection can change what the estimated slope measures.
 
 ### 02. Unequal error spread is heteroskedasticity
+
+> **Previous**  We need to distinguish errors in the mean from differences in spread.  
+> **Next**  Can the arrows in a causal graph tell us how large the errors are?  
 
 It concerns the error variance at different regressor values.
 
@@ -32,7 +38,10 @@ Unequal variance does not by itself invalidate the OLS coefficient under exogene
 
 ### 03. A DAG does not encode the size of the noise
 
-Use a mean-zero innovation with a regressor-dependent scale.
+> **Previous**  The errors can average zero at every input while their spread changes.  
+> **Next**  How can two groups save the same amount on average but differ in risk?  
+
+The fan of errors widened around zero. The graph shows what affects scores. The equation tells us how the spread varies.
 
 An innovation is a new unpredictable disturbance. Let epsilon be independent of X, with mean zero and variance one. In this model, the outcome equals an intercept plus a staffing slope times X, plus sigma of X times epsilon. Sigma of X is a positive scale factor that can change with staffing.
 
@@ -44,11 +53,14 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=04f661a89d85). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
 
 ### 04. Can two groups have one regression line?
 
-At a fixed income, saving is 100 on average. One group saves 90 or 110 with equal probability. Another saves 70 or 130.
+> **Previous**  The equation specifies how the spread changes with the input.  
+> **Next**  How can we estimate a slope’s uncertainty when error variances differ?  
+
+At the same income, households in group A save 90 or 110 with equal probability. Those in group B save 70 or 130, also with equal probability.
 
 Compute each conditional mean and variance.
 
@@ -59,6 +71,9 @@ What would a graph of the signed gaps show that a mean line misses?
 Both means are 100. Variances are 100 and 900. The second group has a wider vertical spread around the same line.
 
 ### 05. Robust covariance replaces a constant-variance calculation
+
+> **Previous**  Both groups average 100 in savings, but one has nine times the variance.  
+> **Next**  Which observations contribute most to the variance of a simple slope?  
 
 Week 4 gave \(w_i=rX_i/\sum_j rX_j^2\). Now let each district have its own conditional error variance \(\sigma_i^2\).
 
@@ -76,6 +91,9 @@ HC1 multiplies HC0 by \(n/(n-p)\). The same OLS fit supplies the residuals.
 
 ### 06. Which observations carry the uncertainty?
 
+> **Previous**  A robust calculation uses each row’s squared residual and slope weight.  
+> **Next**  How do four fitted residuals enter the robust variance calculation?  
+
 With a constant and one regressor, set \(x_i=X_i-\bar X\) and \(S=\sum x_i^2\). Assume conditionally uncorrelated errors with variance \(\sigma_i^2\).
 
 The slope error is \(\sum_i(x_i/S)u_i\).
@@ -88,20 +106,23 @@ The variance is \(\sum_i x_i^2\sigma_i^2/S^2\). A large error variance matters e
 
 ### 07. Use a residual in place of an unknown error
 
-A simple robust estimate substitutes squared fitted residuals for the variances. Consider centred inputs \((-2,-1,1,2)\) and residuals \((1,-2,2,-1)\).
+> **Previous**  A noisy outcome matters more when its input lies far from the mean.  
+> **Next**  Can a different standard error change a test of the same slope?  
+
+A simple robust estimate substitutes squared fitted residuals for the variances. Consider centered inputs \((-2,-1,1,2)\) and residuals \((1,-2,2,-1)\).
 
 The squared inputs add to 10. Multiply each squared input by its squared residual.
 
 Find the uncorrected robust variance estimate. Is one squared residual a precise estimate for one district?
 
-Centred input | −2 | −1 | 1 | 2
+Centered input | −2 | −1 | 1 | 2
 --- | --- | --- | --- | ---
 Residual | 1 | −2 | 2 | −1
 Product of squares | ? | ? | ? | ?
 
 **Solution**
 
-Centred input | −2 | −1 | 1 | 2
+Centered input | −2 | −1 | 1 | 2
 --- | --- | --- | --- | ---
 Residual | 1 | −2 | 2 | −1
 Product of squares | 4 | 4 | 4 | 4
@@ -110,9 +131,12 @@ The four products are each 4. The estimate is \(16/100=0.16\). The large-sample 
 
 ### 08. How can the decision change without refitting?
 
+> **Previous**  The squared inputs and squared residuals give a variance estimate of 0.16.  
+> **Next**  How can we test two restrictions together when error variances differ?  
+
 The slope is 0.6. The conventional standard error is 0.25 and the robust one is 0.40.
 
-Calculate the two statistics for testing zero in a large independent sample.
+In a large independent sample, test a zero slope at 5% against a two-sided alternative. Divide the estimate by each standard error.
 
 Compare each with 1.96. What assumption should guide the choice?
 
@@ -122,17 +146,23 @@ The statistics are 2.4 and 1.5. If conditional spread can vary, use a valid robu
 
 ### 09. How do we test two restrictions robustly?
 
+> **Previous**  A different standard error can change which values a test rejects.  
+> **Next**  How could we test for a curved wage profile using the restricted fit?  
+
 A Wald test measures how far the unrestricted estimates are from the null, accounting for uncertainty. Suppose two zero restrictions give robust t statistics 2 and 1.5.
 
 In this illustration the two estimates have zero estimated covariance. Square and add the statistics.
 
-Compare with the two-restriction large-sample cutoff 5.991.
+Compare the sum with the 5% cutoff of 5.991 for two restrictions. Why does the covariance assumption matter?
 
 **Solution**
 
 The statistic is \(4+2.25=6.25\). Reject at five percent under the stated conditions. With nonzero covariance use the joint test after robust estimation.
 
 ### 10. Can we test a missing slope using only the restricted model?
+
+> **Previous**  We can add squared test statistics here because estimated covariance is zero.  
+> **Next**  How do two residuals per worker give us a test for curvature?  
 
 In a wage regression, test whether experience squared adds information beyond schooling and experience. Independent workers may have different error variances.
 
@@ -146,9 +176,12 @@ Regress experience squared on the same constant, schooling and experience. Save 
 
 ### 11. Build a robust LM test one product at a time
 
-For worker \(i\), multiply the two residuals to form \(g_i=r_i e_i\). Under the null, the population counterpart has mean zero.
+> **Previous**  First remove what the other inputs explain about squared experience.  
+> **Next**  How strong is the evidence for a bend in the wage profile?  
 
-With independent draws, a correctly specified null mean, finite product variance and sufficient variation, standardize the sum by \(\sqrt{\sum_i g_i^2}\).
+Let \(e_i\) be the restricted wage residual. Let \(r_i\) be the residual from regressing squared experience on a constant, schooling and experience.
+
+Form \(g_i=r_i e_i\). Its population counterpart has mean zero under the null. For independent draws, a correct null mean, finite product variance and enough variation, divide \(\sum_i g_i\) by \(\sqrt{\sum_i g_i^2}\) and square the ratio.
 
 Why use the individual squared products instead of one common error variance?
 
@@ -158,21 +191,27 @@ They allow each row to contribute according to its own spread and residualized i
 
 ### 12. Test the missing term with unequal error variances
 
+> **Previous**  The test compares the sum of residual products with their combined variation.  
+> **Next**  What do squared residuals reveal about the spread of district scores?  
+
 In a constructed sample of 400 workers, \(\sum_i g_i=30\) and \(\sum_i g_i^2=200\).
 
-Reconstruct the robust statistic. The five percent critical value for one restriction is 3.841.
+Compute \(LM=(\sum_i g_i)^2/\sum_i g_i^2\). Compare it with 3.841, the 5% cutoff for one restriction.
 
-Can we tell from the test whether the wage profile bends upwards or downwards?
+Does the squared statistic alone reveal the direction of curvature? What extra information does the signed sum provide?
 
 **Solution**
 
-\(LM=30^2/200=4.5\). Reject the restriction at five percent using the large-sample reference. The squared statistic carries no sign. Fit the expanded equation to estimate the direction and size of the curvature.
+\(LM=30^2/200=4.5\), so reject at 5%. Squaring loses the sign. The fitted coefficient on squared experience is \(\sum_i g_i/\sum_i r_i^2\). Its numerator is positive and its denominator is positive, so the fitted curve bends upward.
 
 ### 13. Look for a variance pattern before choosing a remedy
 
-A squared residual is an observable clue about error spread.
+> **Previous**  The squared statistic measures evidence against zero and loses the sign.  
+> **Next**  How could a straight line fitted to a curve mislead us about error variance?  
 
-The population error is not observed. After fitting the staffing equation, we can examine residuals, the observed scores minus their fitted predictions. Squaring a residual records its size without cancelling positive and negative errors. The plot shows these squared residuals against language composition in the actual district data.
+Return to the school districts. A squared residual measures the size of a miss but loses its sign.
+
+The population error is not observed. After fitting the staffing equation, we can examine residuals, the observed scores minus their fitted predictions. Squaring a residual records its size without canceling positive and negative errors. The plot shows these squared residuals against language composition in the actual district data.
 
 The gold points average squared residuals within five ranges of language share. A changing pattern motivates a variance question, but it does not prove the proposed mean equation is correct. An omitted nonlinear mean can also create a residual pattern. Check the economic specification, then use a formal diagnostic to state precisely which variance restriction is being examined.
 
@@ -184,9 +223,12 @@ Gold: average squared residual within each of five language-share ranges.
 
 ### 14. Could a curved mean resemble a variance problem?
 
-Fit a straight line to a curved relationship. Residuals tend to be positive at both ends and negative in the middle.
+> **Previous**  Grouping squared residuals by language share can reveal a pattern in spread.  
+> **Next**  Can staffing and language share predict the size of squared residuals?  
 
-Before squaring anything, group neighbouring fitted values and inspect the average signed residual.
+Fit a straight line to a U-shaped relationship. Suppose residuals are generally positive at both ends and negative in the middle.
+
+Group nearby input values and inspect the average signed residual before looking at squared residuals.
 
 Why might a plot of squared residuals alone mislead us?
 
@@ -195,6 +237,9 @@ Why might a plot of squared residuals alone mislead us?
 Systematic errors in the mean also enlarge squared residuals. Check the mean pattern first, then revisit spread around the revised mean.
 
 ### 15. Breusch–Pagan turns the variance question into a test
+
+> **Previous**  Signed residuals can reveal a missed curve before we examine their squares.  
+> **Next**  How do we turn the auxiliary regression fit into a variance test?  
 
 The Breusch–Pagan (BP) test asks whether staffing and language share help predict squared residuals.
 
@@ -229,11 +274,14 @@ Prob > chi2 = 0.0000
 
 ### 16. Turn a variance pattern into a test
 
-Fit the outcome equation and keep its squared residuals. In an auxiliary regression explain them using income and district size with a constant.
+> **Previous**  The district test gives strong evidence against constant error variance.  
+> **Next**  How does the White test check a wider range of variance patterns?  
+
+In a separate example, regress squared residuals on a constant, income and district size. Assume the same conditions as in the district test.
 
 Suppose \(n=300\) and the auxiliary \(R^2=0.024\). Use the large-sample studentized test under independent sampling and the usual null regularity conditions.
 
-Calculate the statistic and count the tested slopes.
+Compute the test statistic. How many slopes do we test if neither input repeats information in the other or the constant?
 
 **Solution**
 
@@ -241,7 +289,10 @@ The statistic is \(300(0.024)=7.2\). With two independent slopes the five percen
 
 ### 17. White allows a broader variance pattern
 
-Use the same error and sampling conditions as for the preceding test. Check that the five new slopes are jointly estimable.
+> **Previous**  Multiplying 0.024 by 300 gives a statistic of 7.2 for two restrictions.  
+> **Next**  How many distinct terms do we get with two continuous inputs?  
+
+Return to staffing and language share. Use the same sampling and error assumptions as for the Breusch–Pagan test. Check that the five slopes can be estimated together.
 
 The White test uses the original regressors, their squares and their pairwise products to look for a broader pattern in squared residuals. With staffing and language share, this adds staffing squared, language share squared and their product. There are five auxiliary slopes to test jointly. Their units differ, but the joint null is that every slope is zero.
 
@@ -270,6 +321,9 @@ Prob > chi2 = 0.0000
 
 ### 18. Which columns belong in the White test?
 
+> **Previous**  The White test adds squares and products to the original inputs.  
+> **Next**  What changes when one of the inputs takes only zero and one?  
+
 The original model has two continuous inputs \(X\) and \(Z\) plus an intercept.
 
 Build the auxiliary regression using levels, squares and their product.
@@ -281,6 +335,9 @@ How many independent slopes are tested if none of these columns repeats a linear
 Use \(X,Z,X^2,Z^2,XZ\). There are five restrictions if none of these columns is an exact linear combination of the others and the intercept.
 
 ### 19. What changes if one input is an indicator?
+
+> **Previous**  The two inputs, their squares and their product can give five slopes.  
+> **Next**  What can we conclude if the variance test falls below its cutoff?  
 
 Replace \(Z\) with an indicator taking only zero and one. Keep the constant and the continuous input.
 
@@ -294,6 +351,9 @@ Because \(Z^2=Z\), we keep \(X,Z,X^2,XZ\). With four independent slopes the refe
 
 ### 20. How broad should the diagnostic be?
 
+> **Previous**  Squaring an indicator repeats it, reducing the number of distinct terms.  
+> **Next**  When should a larger district receive more weight in the fitted line?  
+
 For the four-slope check take \(n=200\) and \(R^2=0.045\).
 
 Compare the statistic with the five percent cutoff of 9.488.
@@ -306,21 +366,27 @@ The statistic is 9, below the cutoff. We did not detect the tested pattern. A sh
 
 ### 21. Weighted least squares changes how the line is fitted
 
-Here \(n_i\) is district enrolment. STR is students per teacher and EL is the English-learner percentage.
+> **Previous**  A test can miss a pattern, especially in a small sample.  
+> **Next**  How much weight should a less precise survey receive?  
+
+Here \(n_i\) is district enrollment. STR is students per teacher and EL is the English-learner percentage.
 
 With robust OLS we keep the fitted line and revise its uncertainty. Weighted least squares, or WLS, changes the line itself. Think of two districts with the same residual. If one receives twice the weight, its squared residual counts twice as much. Give each district a positive weight. Multiply its squared residual by that weight before adding the loss. Districts with larger weights contribute more to the fitting objective.
 
-If error variances are known up to a common scale, inverse-variance weights can improve precision under a correct mean model and independent errors. A district average might have a variance proportional to one over enrolment if pupil errors are independent with the same variance. That suggests weighting by enrolment. Pupils in a district can also share shocks, so explain why the model is plausible before using those weights.
+If error variances are known up to a common scale, inverse-variance weights can improve precision under a correct mean model and independent errors. A district average might have a variance proportional to one over enrollment if pupil errors are independent with the same variance. That suggests weighting by enrollment. Pupils in a district can also share shocks, so explain why the model is plausible before using those weights.
 
 To see the weighted calculation as ordinary least squares, multiply each row by the square root of its weight. Transform the outcome, every regressor and the column of ones. Keeping a new, unweighted intercept would change the model you fit.
 
-WLS minimises \(\sum_i w_i(y_i-a-b_1STR_i-b_2EL_i)^2\).
+WLS minimizes \(\sum_i w_i(y_i-a-b_1STR_i-b_2EL_i)^2\).
 
 Candidate model: \(\operatorname{Var}(u_i\mid X_i,n_i)=\sigma^2/n_i\Rightarrow w_i=n_i\).
 
 Multiply \(y_i\), every regressor and the constant by \(\sqrt{n_i}\).
 
 ### 22. How much weight should the noisier estimate get?
+
+> **Previous**  Weights rise with enrollment if variance is proportional to its inverse.  
+> **Next**  How much precision do we gain by weighting the two survey estimates?  
 
 Two independent surveys estimate the same district mean without bias. Originally both have standard deviation 2.
 
@@ -338,11 +404,14 @@ The weight ratio is \((1/16)/(1/4)=1/4\). Normalized weights are 0.8 and 0.2.
 
 ### 23. What does the weighted mean predict?
 
+> **Previous**  Doubling the standard deviation cuts the relative weight to one quarter.  
+> **Next**  How can we apply weights to every part of a regression equation?  
+
 The survey estimates are 70 and 90 with variances 4 and 16. Use weights 0.8 and 0.2.
 
 Compare the weighted average with the ordinary average.
 
-Use independence to compare their variances. Which assumption makes this a meaningful efficiency comparison?
+Use independence to compare the variances of the two averages. What makes this a fair comparison of precision?
 
 Weights | First | Second | Mean | Variance
 --- | --- | --- | --- | ---
@@ -360,7 +429,10 @@ The means are 74 and 80. The variances are \(0.8^2(4)+0.2^2(16)=3.2\) and \((4+1
 
 ### 24. How do the weights change a regression row?
 
-Suppose \(Y_i=a+bX_i+u_i\) and the conditional error standard deviation is proportional to a known positive number \(s_i\).
+> **Previous**  For this common target, weighting reduces variance from 5 to 3.2.  
+> **Next**  Does weighting by enrollment improve the district estimate in practice?  
+
+Apply the same weighting idea to a regression. Suppose \(Y_i=a+bX_i+u_i\), with error standard deviation proportional to a known \(s_i>0\).
 
 Divide the equation by \(s_i\). The transformed outcome is \(Y_i/s_i\).
 
@@ -368,15 +440,18 @@ What are the two transformed regressors? Why is a fresh column of ones usually w
 
 **Solution**
 
-They are \(1/s_i\) and \(X_i/s_i\). Least squares on those columns with no extra constant minimises \(\sum_i (Y_i-a-bX_i)^2/s_i^2\).
+They are \(1/s_i\) and \(X_i/s_i\). Least squares on those columns with no extra constant minimizes \(\sum_i (Y_i-a-bX_i)^2/s_i^2\).
 
 ### 25. Read a weighted fit without assuming it must be better
 
+> **Previous**  Dividing a row by its error scale also transforms the constant.  
+> **Next**  What if students in the same district share a shock?  
+
 A variance model and an economic target both matter.
 
-In the actual school data, enrolment weighting changes the staffing slope from -1.101 to -1.326. The corresponding heteroskedasticity-robust standard errors are 0.433 and 0.661. The weighted estimate is not automatically more precise. The proposed inverse-enrolment variance model can be a poor description of district-level errors.
+In the actual school data, enrollment weighting changes the staffing slope from -1.101 to -1.326. The corresponding heteroskedasticity-robust standard errors are 0.433 and 0.661. The weighted estimate is not automatically more precise. The proposed inverse-enrollment variance model can be a poor description of district-level errors.
 
-The enrolment-weighted fit gives larger districts more influence. If the conditional mean is misspecified, it can also change the approximation target. The same weighted coefficient is reproduced by the transformed regression in the do-file. That verifies the calculation, not the variance model or a causal staffing effect. Explain why the weights suit the question, use a justified uncertainty calculation, and report sensitivity to weighting.
+The enrollment-weighted fit gives larger districts more influence. If the conditional mean is misspecified, it can also change the approximation target. The same weighted coefficient is reproduced by the transformed regression in the do-file. That verifies the calculation, not the variance model or a causal staffing effect. Explain why the weights suit the question, use a justified uncertainty calculation, and report sensitivity to weighting.
 
 OLS and WLS use the same 420 districts.
 
@@ -386,7 +461,7 @@ Weighting does not remove an omitted common cause.
 
 **Practice:** Use enrol in variance.csv. Which column is easy to forget when transforming the weighted model?
 
-**Explanation:** Multiply the constant column by the square root of enrolment as well.
+**Explanation:** Multiply the constant column by the square root of enrollment as well.
 
 ```text
 . regress score str el [aw=enrol], vce(robust)
@@ -403,7 +478,10 @@ Weighting does not remove an omitted common cause.
 
 ### 26. When should a larger district receive more weight?
 
-Within each district suppose pupil errors are independent, share variance 100 and have mean zero. A district mean averages \(m\) pupils.
+> **Previous**  Here the weighted staffing slope has a larger robust standard error.  
+> **Next**  How can we account for both unequal variances and related errors?  
+
+Assume independent errors across students within a district, each with mean zero and variance 100. The district error is their average.
 
 Compare the variances for 25 and 100 pupils.
 
@@ -413,11 +491,14 @@ What happens to the weight ratio if every pupil also shares a district shock wit
 
 Without the shock variances are 4 and 1. With the shock they are 8 and 5. The larger district’s relative weight falls from 4 to \(8/5\).
 
-### 27. Generalised least squares includes variance and dependence
+### 27. Generalized least squares includes variance and dependence
+
+> **Previous**  A shared shock limits the precision gain from a larger enrollment.  
+> **Next**  How could we estimate weights when the error variances are unknown?  
 
 WLS is one special case of a broader transformation idea.
 
-Variance describes each error's spread. Covariance describes how two errors move together. Generalised least squares, or GLS, uses an assumed structure for both to transform the regression into an equation with equal-variance errors and zero covariance between different errors. Weighted least squares is the special case with unequal variances but no cross-observation error covariance.
+Variance describes each error's spread. Covariance describes how two errors move together. Generalized least squares, or GLS, uses an assumed structure for both to transform the regression into an equation with equal-variance errors and zero covariance between different errors. Weighted least squares is the special case with unequal variances but no cross-observation error covariance.
 
 Feasible GLS first estimates the variance or dependence structure and then performs the transformation. Its precision advantage depends on a credible mean equation, exogeneity and a sufficiently accurate error model. Estimating that structure adds uncertainty. For independent districts with uncertain variance patterns, robust OLS is a defensible starting point. For dated errors that move together, a model of that dependence may motivate another transformation. We return to that time-series case later. None of these transformations supplies a missing causal identification argument.
 
@@ -433,6 +514,9 @@ Choose separately: mean specification, estimator and uncertainty calculation.
 
 ### 28. What if the variance is unknown?
 
+> **Previous**  Generalized least squares allows for unequal spread and shared shocks.  
+> **Next**  What changes when we ask Stata for robust district standard errors?  
+
 Start with an ordinary fit. Use residuals to model expected squared errors as a positive function of observed inputs.
 
 Predict a variance for each row, then weight by its reciprocal. This is feasible weighted least squares.
@@ -445,7 +529,10 @@ Show ordinary and weighted estimates on the same observations with suitable robu
 
 ### 29. Compare conventional and robust output
 
-Same coefficients, different estimated uncertainty.
+> **Previous**  A model of squared residuals can supply weights that need sensitivity checks.  
+> **Next**  What should guide our choice of standard error?  
+
+Return to unweighted least squares on 420 districts. Compare the conventional staffing standard error of 0.380 with the robust one below.
 
 The conventional staffing standard error is 0.380. The heteroskedasticity robust standard error is 0.433. Both commands fit the same line to the same 420 districts, which is why their coefficients agree.
 
@@ -470,7 +557,10 @@ Use the covariance from the fitted model for joint inference.
 
 ### 30. Do not choose an SE by the resulting significance
 
-Match it to the sampling and dependence structure.
+> **Previous**  The slope stays fixed as its standard error rises from 0.38 to 0.43.  
+> **Next**  What would you expect to change after adding Stata’s robust option?  
+
+Choose uncertainty measures from the sampling design. Then use the training graph to check whether changing a standard error could remove the path through motivation.
 
 A robust SE can be larger or smaller than its conventional counterpart. Choosing the smaller one to obtain a preferred conclusion would reverse the reasoning needed for credible inference. First ask how observations were obtained and how their errors might be related.
 
@@ -478,9 +568,12 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=30&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=30&v=e65c653e684f). Try an available control and trace which routes open or close.
 
 ### 31. Robust does what?
+
+> **Previous**  The way we sample observations and how their errors are related both matter.  
+> **Next**  Which problems can a robust standard error address?  
 
 The vce(robust) option estimates coefficient uncertainty allowing unequal error variance.
 
@@ -492,6 +585,9 @@ Keep the regression equation and sample fixed. Separate the fitted coefficient f
 
 ### 32. Robust does what?: explanation
 
+> **Previous**  The exercise keeps the observations and the regression equation fixed.  
+> **Next**  What happens when independent reporting noise enters the input?  
+
 Serial dependence means observations or errors on different dates are statistically related.
 
 On the same sample the OLS coefficient does not change. The estimated covariance matrix changes, so SEs, intervals and tests can change. Heteroskedasticity-robust inference does not remove omitted-variable bias or automatically allow serial dependence.
@@ -499,6 +595,9 @@ On the same sample the OLS coefficient does not change. The estimated covariance
 On the same sample the OLS coefficient does not change. The estimated covariance matrix changes, so SEs, intervals and tests can change. Heteroskedasticity-robust inference does not remove omitted-variable bias or automatically allow serial dependence.
 
 ### 33. Measurement error creates a different source of inconsistency
+
+> **Previous**  Robust standard errors allow unequal variances but leave slope bias in place.  
+> **Next**  Why does the same reporting error appear on both sides of the equation?  
 
 Start from \(Y=a+\beta X+u\). Classical measurement error here means adding independent, mean-zero noise to \(X\).
 
@@ -516,6 +615,9 @@ Start with a slope of two. The true input is equally likely to be minus one or p
 
 ### 34. Why does a reporting error enter twice?
 
+> **Previous**  Here equal signal and noise variances halve the limiting slope.  
+> **Next**  Does the separate simulation show the expected drop in the slope?  
+
 True income \(X\) is recorded as \(W=X+v\). The outcome equation is \(Y=a+bX+u\).
 
 Substitute \(X=W-v\). Identify the new error term.
@@ -528,7 +630,10 @@ The error is \(u-bv\). Its covariance with \(W\) is \(-b\operatorname{Var}(v)\).
 
 ### 35. Check attenuation in a separate generated comparison
 
-Use a clean outcome equation and known noise variance.
+> **Previous**  A recorded input can share noise with the new regression error.  
+> **Next**  Where would a positive slope settle if staffing contained random noise?  
+
+Switch from the animation’s true slope of 2 to a simulated slope of 1. Here true input variance and measurement noise variance both equal 2.
 
 The measurement-error example generates an outcome whose direct X slope is one, with no omitted ability effect in that outcome equation. The observed noisy regressor adds independent variance-two noise to a true regressor with variance two. The predicted reliability ratio is one half.
 
@@ -548,7 +653,10 @@ The actual Stata estimate is 0.518, close to the predicted limit of 0.5 in this 
 
 ### 36. Measurement error
 
-Here \(X^*\) is the true input and \(x\) is the reading. Assume both true input and independent noise have positive finite variance.
+> **Previous**  The simulated slope is near 0.52, close to the predicted limit of 0.5.  
+> **Next**  How does the share of true input variance determine the limiting slope?  
+
+Let \(X\) be true staffing and \(W\) its recorded value. Assume independent observations and finite positive variances for true staffing and measurement noise.
 
 Suppose our recorded input equals the true input plus measurement noise. The noise has mean zero, positive variance and is independent of both the true input and the outcome error. Assume the true input varies and is uncorrelated with the outcome error. If its slope is positive, where will the estimated slope settle as the sample grows?
 
@@ -557,6 +665,9 @@ Use the separate measurement-error experiment and its independence assumptions. 
 **Practice:** Let \(W=X+M\), where true staffing \(X\) varies and mean-zero noise \(M\) has positive variance and is independent of both \(X\) and the error \(u\). Assume \(E[u\mid X]=0\). With a positive slope, where does simple OLS on recorded staffing settle?
 
 ### 37. Measurement error: explanation
+
+> **Previous**  The staffing exercise adds independent noise to a varying true input.  
+> **Next**  What if the extra noise affects the outcome instead of the input?  
 
 Independent measurement noise can pull a simple regression slope toward zero.
 
@@ -570,6 +681,9 @@ Recorded staffing \(W=X+M\)
 
 ### 38. Outcome noise has another role
 
+> **Previous**  In this example the estimated slope settles between zero and the true slope.  
+> **Next**  Can we still learn about staffing when some districts omit their records?  
+
 Mean-zero independent outcome error need not attenuate the slope.
 
 If the outcome is measured with an additional error unrelated to the regressors, that error enters the regression disturbance. Under the required mean assumptions, the coefficient can remain unbiased or consistent, while uncertainty increases. This differs from adding classical noise to a regressor.
@@ -582,21 +696,27 @@ The direction of measurement matters.
 
 ### 39. Missing observations can change the population represented
 
-Complete-case analysis needs a selection argument.
+> **Previous**  Noise in the outcome can reduce precision while preserving the slope.  
+> **Next**  What can a survey of higher-income households tell us about saving?  
+
+Now ask which districts report a complete record. In this graph, reporting depends on staffing alone.
 
 Suppose a study observes staffing and scores only for districts that submit complete records. S marks whether the record is observed. In this first diagram, the selection arrow starts at the included staffing input X. Districts at some staffing ratios might be more likely to report complete records. The unobserved error U is independent of X in this proposed model.
 
 Trace a path from X to U after selecting observed records. The selection rule uses X alone, so conditioning on S does not open a route between them in this graph. With a correct conditional mean and enough variation in the observed inputs, the conditional slope can still be valid.
 
-The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. On the next slide, selection depends on the outcome and the causal argument changes.
+The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. Keep track of what determines who responds. Would our argument still work if the outcome itself affected the decision to reply?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=39&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=39&v=e65c653e684f). Try an available control and trace which routes open or close.
 
 [Practice Q08.8](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=8&q=08.8)
 
 **Practice:** Draw the selection diagram on paper. If a low score affects who replies, which arrow would you add? Predict what restricting the sample to replies could do.
 
 ### 40. What if only higher incomes are surveyed?
+
+> **Previous**  Reporting based only on staffing can preserve a correctly specified slope.  
+> **Next**  What changes if a record appears only because of its outcome?  
 
 Suppose saving is \(Y=2+0.2X+u\), where \(X\) is income in thousands and \(E[u\mid X]=0\).
 
@@ -606,27 +726,33 @@ Can the slope still be estimated? What would we hesitate to report?
 
 **Solution**
 
-With remaining income variation and a correctly specified common line, selection on income leaves the conditional error mean at zero in the observed range. Low-income behaviour remains unobserved.
+With remaining income variation and a correctly specified common line, selection on income leaves the conditional error mean at zero in the observed range. Low-income behavior remains unobserved.
 
 ### 41. A missing-data assumption should be stated in context
 
-Explain what makes the analysed cases informative.
+> **Previous**  An income cutoff can preserve a common slope but narrow the observed range.  
+> **Next**  Why would low-income households need unusually high saving shocks to reply?  
+
+Now let the outcome affect whether we observe a record. Follow the arrows from the input and the error into the outcome.
 
 In this diagram, recording depends on the outcome. Look at the path from input X to error U. Both arrows point into Y, so Y is a collider on that path. S, the indicator that a record is observed, is a consequence of Y.
 
 Select observed cases. Conditioning on S can open the path through Y, even though you did not put Y itself on the right-hand side of the regression. Among the recorded cases, the input may now predict part of the error. That threatens the zero conditional-mean condition.
 
-Compare this with the previous slide, where selection depended only on X. In your own work, report which records are absent and what could explain it. A claim about the observed sample and a claim about all eligible units need different evidence.
+Think back to selection based only on the input. Here the outcome matters too. Which records are missing, and what could explain their absence? That distinction matters when you use the sample to draw conclusions about all eligible units.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=41&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=41&v=e65c653e684f). Try an available control and trace which routes open or close.
 
 ### 42. What if only large savers reply?
 
-Keep the same saving rule but suppose a household responds only when \(Y>10\).
+> **Previous**  Selecting by outcome can connect an input to a previously independent error.  
+> **Next**  What must hold for a regression on complete records to keep its slope?  
+
+Return to household saving, \(Y=2+0.2X+u\), with income \(X\) in thousands. Invite all households. Now only those with \(Y>10\) respond.
 
 At income 30 a response requires \(u>2\). At income 50 it requires \(u>-2\).
 
-Explain why respondents at low income are unusual even at the same income.
+Why can the average error among respondents differ between incomes of 30 and 50?
 
 Income | 30 | 50
 --- | --- | ---
@@ -640,15 +766,18 @@ Income | 30 | 50
 Fitted saving | 8 | 12
 Error must exceed | 2 | −2
 
-Low-income respondents need a favourable saving shock to appear. Their average error can be positive and change with income. The selected regression can miss the population slope.
+Respondents need \(u>2\) at income 30 but only \(u>-2\) at income 50. This can make the mean error vary with income among respondents and distort the fitted slope.
 
 ### 43. Selection on observed inputs needs a conditional-mean argument
 
+> **Previous**  A savings cutoff can change the average error at each income.  
+> **Next**  Which path could open when we keep records based on the outcome?  
+
 A nonrandom sample can preserve a coefficient while changing its target population.
 
-Let S equal one when an observation is included in the analysed file. For the stated linear conditional-mean model, a useful condition is that the error still has mean zero given X and S equal to one. Selection depending only on observed X can preserve that condition when the original conditional mean is correct and selection carries no further error information.
+Let S equal one when an observation is included in the analyzed file. For the stated linear conditional-mean model, a useful condition is that the error still has mean zero given X and S equal to one. Selection depending only on observed X can preserve that condition when the original conditional mean is correct and selection carries no further error information.
 
-This does not guarantee representativeness or support for every population prediction. Selecting districts by observed enrolment can remove part of the input range. Selection related to an outcome or an unobserved cause can instead alter the conditional error mean. The reason for missingness, the functional form and the target population all matter. A label such as complete cases alone does not establish validity.
+This does not guarantee representativeness or support for every population prediction. Selecting districts by observed enrollment can remove part of the input range. Selection related to an outcome or an unobserved cause can instead alter the conditional error mean. The reason for missingness, the functional form and the target population all matter. A label such as complete cases alone does not establish validity.
 
 Suppose some districts have missing income records. You could enter zero for a missing value and add an indicator to mark the missing entries. That keeps those districts in the fit. The indicator still leaves the differences in their true incomes unaccounted for. If income and staffing are related, the staffing slope can be biased even when the income entries go missing by chance. A complete-case fit uses the districts with all required variables. Use the selection argument above to assess that fit.
 
@@ -662,15 +791,21 @@ Filling missing inputs with zeros and adding an indicator can bias another slope
 
 ### 44. DAG practice: selection on an outcome descendant
 
-Draw the arrows into sample inclusion. Which people are missing when we analyse only selected records?
+> **Previous**  Among observed cases the mean error should still be zero at each input value.  
+> **Next**  How can filtering records make an input predict the error?  
+
+Draw the arrows into sample inclusion. Which people are missing when we analyze only selected records?
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=44&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=44&v=e65c653e684f). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
 ### 45. DAG practice: selection on an outcome descendant: explanation
+
+> **Previous**  The diagram makes the outcome a cause of whether we see the record.  
+> **Next**  When can weights recover the mix of rural and urban households?  
 
 Conditioning on sample inclusion can connect a regressor to an outcome disturbance.
 
@@ -682,9 +817,12 @@ Y is a collider on \(X\rightarrow Y\leftarrow U\). The observation indicator S i
 
 ### 46. Can weighting repair missing replies?
 
+> **Previous**  Selecting on a consequence of the outcome can open a path through it.  
+> **Next**  How can we tell whether one unusual district changes the fitted line?  
+
 Suppose rural and urban households are equally numerous. Response probabilities are one quarter and one half, respectively.
 
-Assume respondents represent their own location and both probabilities are known.
+Assume known response probabilities and representative replies within each location. Here weights adjust for missing replies. Earlier they addressed unequal variances.
 
 How many households should each response represent? What if response also depends on hidden saving shocks?
 
@@ -694,7 +832,10 @@ Weight a rural response by 4 and an urban response by 2. These weights correct l
 
 ### 47. Leverage and influence are different
 
-An unusual regressor value need not be a bad observation.
+> **Previous**  Response weights need respondents to represent others within their group.  
+> **Next**  Which of two unusual workers would change the wage slope more?  
+
+Even if every district responds, one unusual district can matter. Move the last point and watch what happens to the slope.
 
 An observation has high leverage when its regressor values are unusual relative to the rest of the sample. Think of a district with a staffing ratio far beyond the others. If it lies close to the line implied by the main group, it may have high leverage without greatly changing the fitted slope. A large residual instead means that its outcome lies far from the fitted prediction.
 
@@ -712,6 +853,9 @@ Influence: material change in the fitted result when the case changes.
 
 ### 48. Which point can pull the line?
 
+> **Previous**  An unusual input gives the district leverage, but its outcome matters too.  
+> **Next**  Why could two identical residuals differ in how surprising they are?  
+
 A worker with ordinary schooling earns far more than predicted. A second has unusually long schooling and earnings close to the fitted line.
 
 The first has a large residual. The second has unusual inputs and therefore potentially high leverage.
@@ -724,7 +868,10 @@ We need both the residual size and the leverage. Refit without each observation 
 
 ### 49. Why scale a residual by its leverage?
 
-Leverage \(h_i\) measures how strongly a row’s own outcome affects its fitted value. Under the conventional model the residual standard deviation is \(\sigma\sqrt{1-h_i}\).
+> **Previous**  Refitting without each worker reveals how much each one changes the slope.  
+> **Next**  How can we summarize the change in fitted values after deleting one row?  
+
+Leverage \(h_i\) measures how strongly a row’s own outcome affects its fitted value. With uncorrelated errors of equal variance \(\sigma^2\) given the inputs, the residual standard deviation is \(\sigma\sqrt{1-h_i}\).
 
 Two residuals equal 3, the fitted error scale is 2 and leverages are 0.10 and 0.75.
 
@@ -736,17 +883,23 @@ The scaled residuals are about 1.58 and 3. The high-leverage observation can pul
 
 ### 50. How far did the fitted values move?
 
+> **Previous**  At high leverage the same raw miss can look more unusual.  
+> **Next**  How would you investigate a district with unusually high income?  
+
 Cook’s distance measures the overall change in fitted values after removing one observation. Let \(p\) count fitted coefficients and \(r_i\) be the scaled residual.
 
-Use \(D_i=(r_i^2/p)h_i/(1-h_i)\) with \(p=3\).
+Use \(D_i=(r_i^2/p)h_i/(1-h_i)\) with \(p=3\). The two scaled residuals are about 1.58 and 3. Their leverages are 0.10 and 0.75.
 
 Compare the two observations from the preceding calculation.
 
 **Solution**
 
-The distances are about 0.093 and 9. The second deserves close inspection. A genuine household can be influential without being a data error.
+The distances are about 0.093 and 9. Inspect the second observation carefully. A large distance alone cannot tell us if the record is wrong.
 
 ### 51. Influence
+
+> **Previous**  Cook’s distance combines a scaled residual with the observation’s leverage.  
+> **Next**  How should leverage and influence shape the decision to keep a district?  
 
 Would a district far from the other income values matter if it lay exactly on the fitted line?
 
@@ -758,6 +911,9 @@ Distinguish an unusual X value from a case that materially changes the fitted li
 
 ### 52. Influence: explanation
 
+> **Previous**  The district stands apart from its neighbors on the income scale.  
+> **Next**  How would you distinguish unequal spread, noisy staffing and missing records?  
+
 Leverage measures the opportunity to move the line. Influence depends on the observed outcome too.
 
 No. A distant x value can have high leverage. Influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
@@ -765,6 +921,9 @@ No. A distant x value can have high leverage. Influence also depends on its resi
 No. A distant x value can have high leverage. Influence also depends on its residual and its effect on the fit. Verify the observation, explain substantive relevance and show defensible sensitivity analysis. Delete a confirmed error for a documented reason, not because it changes significance.
 
 ### 53. Choose the covariance and estimator for the stated problem
+
+> **Previous**  Check the record and report how much the estimate changes without it.  
+> **Next**  When would payroll data or a follow-up survey improve the comparison?  
 
 Decide whether each problem affects uncertainty, the fitted coefficients or the comparison itself.
 
@@ -782,6 +941,9 @@ Does a small robust p-value establish a valid causal comparison? How could payro
 
 ### 54. Choose the covariance and estimator for the stated problem: explanation
 
+> **Previous**  The three cases call for a decision about which assumption failed.  
+> **Next**  How could we tell whether one extreme income drives the result?  
+
 Match each correction to the assumption that failed.
 
 If only the spread varies across independent districts, robust standard errors can help. If staffing is measured poorly, compare the records with payroll data in a representative validation sample. If some districts never respond, try following them up. Weighting by observed characteristics needs respondents who represent missing districts within those groups and a positive chance of response. A different standard error cannot supply that evidence.
@@ -793,6 +955,9 @@ Check staffing against payroll records in a representative sample.
 Follow up nonrespondents. Weighting requires comparability within observed groups and positive response probabilities.
 
 ### 55. Sensitivity analysis answers a stated question
+
+> **Previous**  Better records can address problems a new standard error cannot fix.  
+> **Next**  What should we verify before interpreting a policy estimate?  
 
 Change one defensible feature and explain the comparison.
 
@@ -806,6 +971,9 @@ For example, compare a fitted income relationship with and without one verified 
 
 ### 56. The data audit belongs before the policy sentence
 
+> **Previous**  A sensitivity check changes one defensible choice and tracks the result.  
+> **Next**  How would you check the simulations and identify an influential district?  
+
 Units, ranges and recording rules affect interpretation.
 
 Check how variables were measured, whether their ranges are possible and whether units changed over time or across sources. A thousand-dollar income variable interpreted as dollars creates a thousand-fold coefficient mistake even if the regression runs successfully.
@@ -818,21 +986,27 @@ Record sample restrictions and verify identifiers before merging data.
 
 ### 57. Separate simulation truth from estimated evidence
 
-Write down the known slope and the value the short regression approaches before opening the simulated results.
+> **Previous**  A unit mismatch or incorrect record match can change the comparison.  
+> **Next**  How do the sample estimates compare with known limits and a refitted slope?  
+
+Revisit the Week 6 simulations before checking the districts. Number the school records in their original order before sorting.
 
 Run the sixth lab file. Start with the simulated sample of four thousand observations. What is the true coefficient in the first experiment? Where does the short regression slope settle as the sample grows? Compare the two estimates with their respective targets. Then explain the separate experiment with measurement error.
 
-Then use the actual schools.csv data. Fit score on staffing, language share and income. Identify the largest Cook distance and compare the staffing slope with and without that district. Cook distance summarises how much omitting a case changes the fitted regression. Report this as sensitivity, not an instruction to delete it. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
+Then use the actual schools.csv data. Fit score on staffing, language share and income. Identify the largest Cook distance and compare the staffing slope with and without that district. Cook distance summarizes how much omitting a case changes the fitted regression. Report this as sensitivity, not an instruction to delete it. Write and run your own commands, then save the code, execution log and an explanation in your own words. The independent practice file is a worked reference.
 
 **Practice:** Run lab_06.do. Identify the true coefficient, the short slope's probability limit and the two fits from 4,000 observations. Compare the two sampling distributions as sample size grows. Explain the separate measurement-error result. In schools.csv, regress score on staffing, language share and income. Identify the largest Cook distance and compare the staffing slope with and without that district. Report the result as sensitivity analysis. Retain your commands, log and interpretation.
 
 ### 58. Separate simulation truth from estimated evidence: explanation
 
-Compare the estimates with both the true slope and the predicted limit.
+> **Previous**  The lab separates results with known targets from a check on actual schools.  
+> **Next**  When will collecting more observations help us answer the question?  
 
-In the simulation, omitting the common cause moves the target from one to one and a half. The large sample gives about one point five two without the control and about one with it. In the separate measurement error experiment, the estimate is about zero point five two, close to its limit of one half.
+With 4,000 observations the slopes are 1.5163 without ability and 0.9977 with it. As samples grow, the distributions narrow around 1.5 and 1. The separate noisy input gives 0.5178.
 
-Now check the actual districts. Number the rows before sorting. Row four hundred and five has the largest Cook's distance, about zero point one six. Leaving it out changes the staffing slope from about minus zero point zero seven to minus zero point zero nine. Investigate the record and explain the sensitivity before deciding whether exclusion is defensible.
+The true slope stays at one. When we leave out the common cause, the fitted slope approaches one and a half. With four thousand observations, we estimate about one point five two without the control and about one with it. In a separate experiment, measurement error gives an estimate of about zero point five two, close to its limit of one half.
+
+Now check the actual districts. Number the rows before sorting. Row four hundred and five has the largest Cook's distance, about zero point one six. Leaving it out changes the staffing slope from about minus zero point zero seven to minus zero point zero nine. Investigate the record before deciding whether to exclude it.
 
 The simulation sets the direct effect to 1. Omitting the common cause gives a probability limit of 1.5.
 
@@ -841,6 +1015,9 @@ Real-data sensitivity: staffing slope \(-0.068776\rightarrow-0.093391\).
 Original row 405 has the largest Cook’s distance (0.156537). Investigate before excluding it.
 
 ### 59. Choose a remedy for the named problem
+
+> **Previous**  Omitting district row 405 changes the slope enough to warrant a closer look.  
+> **Next**  How should we handle a unit error and a genuinely high earner?  
 
 More observations, better measurement and better design do different jobs.
 
@@ -854,6 +1031,9 @@ State the problem before proposing a remedy.
 
 ### 60. What would you send back to the data team?
 
+> **Previous**  Greater precision cannot correct a systematic error in the comparison.  
+> **Next**  What changes when the observations follow each other over time?  
+
 One observation reports yearly earnings in a column intended for monthly earnings. Another is a verified high earner.
 
 Specify a correction, a sensitivity estimate and the rows used in the main fit.
@@ -866,19 +1046,25 @@ Correct the unit using the source record. Retain the genuine earner when the tar
 
 ### 61. From data problems to ordered observations
 
+> **Previous**  Correct the unit error and check sensitivity to the verified high earner.  
+> **Week 9**  Did accidents change because of a law or a seasonal pattern?  
+
 A lagged response arrives later. Feedback occurs when an outcome also affects a future input.
 
 A variance correction changes how uncertainty is calculated. Weighting changes how the line is fitted. A measurement or selection problem may change the relationship that the data can identify. We should name the problem before selecting a command.
 
 The next block follows observations through time. Time ordering creates new possibilities for lagged responses and feedback, and changes the assumptions needed for both coefficients and uncertainty.
 
-From data problems to ordered observations
+When the same location reports every month, what might a change in one month tell us about the next?
 
 ## Appendix
 
 Further examples, practice and technical derivations for study after class.
 
 ### 62. A robust Wald test uses the covariance of the restrictions
+
+> **In class**  Time order lets earlier inputs affect later outcomes and allows feedback.  
+> **Next**  How does Cook’s distance extend the idea of a scaled residual?  
 
 Nonsingular means the covariance matrix can be inverted. Redundant restrictions can prevent this.
 
@@ -898,19 +1084,24 @@ For one restriction, \(W=t^2\).
 
 ### 63. Residual scaling and Cook’s distance answer different diagnostic questions
 
+> **Previous**  The joint test uses the covariance of the estimated restrictions.  
+> **Week 9**  Did accidents change because of a law or a seasonal pattern?  
+
 \(s\) estimates the error standard deviation. The factor \(\sqrt{1-h_i}\) adjusts the residual scale for leverage.
 
-The OLS hat matrix maps the observed outcome vector to its fitted values. Its diagonal entry h i is the leverage of observation i. The average leverage is p divided by n, where p includes the intercept. Under the conventional variance model, residual i has variance sigma squared times one minus h i. Dividing a residual by its estimated scale gives an internally studentised residual.
+The OLS hat matrix maps the observed outcome vector to its fitted values. Its diagonal entry h i is the leverage of observation i. The average leverage is p divided by n, where p includes the intercept. Under the conventional variance model, residual i has variance sigma squared times one minus h i. Dividing a residual by its estimated scale gives an internally studentized residual.
 
 Cook's distance combines residual size with leverage to describe how omitting a case can change the fitted coefficient vector. Its displayed formula uses p equal to the total number of fitted coefficients. A value above a rule-of-thumb threshold is an investigation signal, not a formal proof that a valid observation should be removed. Check coding and units, then report a clearly specified sensitivity comparison.
 
-\(h_i=[X(X\prime X)^{-1}X\prime]_{ii}\), \(\sum_i h_i=p\).
+\(h_i=[X(X^{\prime} X)^{-1}X^{\prime}]_{ii}\), \(\sum_i h_i=p\).
 
-Internally studentised residual: \(r_i=\widehat u_i/[s\sqrt{1-h_i}]\).
+Internally studentized residual: \(r_i=\widehat u_i/[s\sqrt{1-h_i}]\).
 
 Cook distance: \(D_i=\dfrac{\widehat u_i^2}{p s^2}\dfrac{h_i}{(1-h_i)^2}\).
 
 ## Worked example · Does the line move?
+
+**Class slide 5**  Keep the fitted line fixed and change how you calculate its uncertainty.
 
 For independent observations, the error variance grows with income. On the same sample, the fitted slope is 3. The conventional standard error is 1 and the robust one is 2.
 
@@ -918,4 +1109,6 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=04f661a89d85&study=d4982f7d7137#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=3&v=e65c653e684f&study=5ef49f62f7f2#example)
+
+**Next**  Which observations contribute most to the variance of a simple slope?

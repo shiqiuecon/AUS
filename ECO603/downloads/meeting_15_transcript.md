@@ -6,7 +6,10 @@ Estimate a binary-outcome model and report effects on the probability scale.
 
 ### 01. How should we model a mortgage decision probability?
 
-Return to Week 7’s mortgage applicants. The index here is a weighted score. Maximum likelihood fits the model by asking which coefficients best explain the observed decisions.
+> **Week 14**  With a yes-or-no outcome, we can study the probability of the event.  
+> **Next**  How does switching the event from denial to approval change the rate?  
+
+In the Week 7 mortgage data, one means denial and zero means approval. We will convert a weighted score, called an index, into a probability of denial.
 
 Our outcome is mortgage denial, coded one for denial and zero otherwise. The earlier linear probability model treated its conditional mean as a linear function of payment burden and the chosen controls. We now use the same application to introduce logit and probit probability models.
 
@@ -17,6 +20,9 @@ Same mortgage application and zero-or-one outcome.
 Compare probability models and interpretable contrasts on the same observations.
 
 ### 02. Which event is coded one?
+
+> **Previous**  A probability model converts a weighted score into a chance of denial.  
+> **Next**  What turns a score that can take any value into a probability?  
 
 A file contains 20 denials and 80 approvals. A model uses a single constant to describe the denial rate.
 
@@ -30,17 +36,23 @@ The mean is 0.20 for denial and 0.80 for approval. With the second coding an inc
 
 ### 03. Build a probability from an unrestricted index
 
-First compute the index. Then convert it to a predicted probability.
+> **Previous**  The same 100 decisions give a denial rate of 20% and an approval rate of 80%.  
+> **Next**  Can we read a bank’s raw index as a denial probability?  
+
+Return to denial as the event. Compute the index \(z\) from the payment ratio \(X\), intercept \(a\), and slope \(b\). Then convert \(z\) to a probability \(p\).
 
 A linear index is the intercept plus the coefficient-weighted predictors. With one predictor, call it z equal to a plus b times X. The index can be any real number. To obtain a probability, pass it through an increasing S-shaped function that returns a value between zero and one.
 
-For the logistic function, an index of zero gives probability one half, an index of minus two gives about 0.119 and an index of two gives about 0.881. The same index change does not produce a constant probability change along the curve. This is the key difference from the LPM. The next slide introduces the logistic and normal cumulative functions explicitly, so that their coefficients and probability contrasts have a defined meaning.
+For the logistic function, an index of zero gives probability one half, an index of minus two gives about 0.119 and an index of two gives about 0.881. The same index change does not produce a constant probability change along the curve. This is the key difference from the LPM. How does each model turn an index into a probability? Watch what happens to the slope as you move away from the middle of the curve.
 
 Index: \(z=a+bX\)
 
 Logistic examples: \(z=-2,0,2\Rightarrow p\approx0.119,0.500,0.881\)
 
 ### 04. What is an index doing inside a probability model?
+
+> **Previous**  A logistic curve maps each index value to a probability between zero and one.  
+> **Next**  How do logit and probit convert an index into a probability?  
 
 Suppose a bank uses an index \(z=-3+5r\), where \(r\) is the payment-to-income ratio stored as a fraction.
 
@@ -62,6 +74,9 @@ The indices are \(-2,-1,0\). They rank the applications. A probability requires 
 
 ### 05. Logit and probit keep fitted probabilities in range
 
+> **Previous**  The index ranks applications but can take negative values.  
+> **Next**  How far apart are the two probabilities at an index of negative one?  
+
 Increasing S-shaped functions convert the index into a probability.
 
 A cumulative distribution function gives the probability that a reference variable is at or below a given value. Logit uses the logistic function, written capital Lambda. Plug the index z into the displayed formula to get a probability. Probit uses capital Phi. Find z on a standard normal curve and take the area to its left.
@@ -78,6 +93,9 @@ Both models map the index \(z=a+bX\) to a probability strictly between zero and 
 
 ### 06. Evaluate two probability curves at the same point
 
+> **Previous**  Both curves give a probability of one half at an index of zero.  
+> **Next**  Why can a yes-or-no decision hide the scale of the underlying score?  
+
 For an index of \(-1\), a standard normal table gives \(\Phi(-1)\approx0.159\).
 
 Compute \(1/(1+e^1)\) for the logistic curve. Repeat both calculations at zero.
@@ -89,6 +107,9 @@ What does this tell us about comparing raw coefficients?
 At \(-1\), logit gives about 0.269 and probit about 0.159. Both give 0.5 at zero. Different scales can describe similar probabilities after fitting. Compare fitted probabilities for common inputs.
 
 ### 07. Why fix the scale of an unobserved index?
+
+> **Previous**  The two curves can assign different probabilities to the same index value.  
+> **Next**  What does a one-unit increase in the input change in a logit model?  
 
 Imagine denial occurs whenever a hidden score \(a+bX+e\) exceeds zero. We observe only the decision.
 
@@ -102,7 +123,10 @@ The sign never changes. The binary outcomes cannot identify the overall scale. P
 
 ### 08. A logit coefficient changes log odds
 
-Translate it before discussing probabilities.
+> **Previous**  Doubling every term in the hidden score leaves the decision unchanged.  
+> **Next**  What happens if we double the odds of denial starting at 20%?  
+
+For denial probability \(p\), the odds compare the chance of denial with the chance of approval. A logit slope measures the change in the logarithm of those odds.
 
 Start at a denial probability of 0.20. Its odds are the probability of denial divided by the probability of no denial. Divide 0.20 by 0.80 to get 0.25, or one to four.
 
@@ -123,6 +147,9 @@ When \(b=0.5\), increasing \(X\) by one moves a probability of \(0.20\) to \(0.2
 
 ### 09. Does doubling the odds double the probability?
 
+> **Previous**  The slope measures a change in log odds, so the starting probability matters.  
+> **Next**  What if the same doubling starts at a probability of one half?  
+
 Focus on denial among applicants. The odds compare denials with approvals.
 
 Suppose a bank denies one application in five.
@@ -139,7 +166,10 @@ Double the odds to \(1/2\). The probability becomes \(1/(1+2)=1/3\).
 
 ### 10. How does a logit slope multiply odds?
 
-Suppose an indicator coefficient is \(\log 2\). At fixed other inputs, switching it on adds \(\log 2\) to log odds.
+> **Previous**  Doubling those odds raises the probability from one fifth to one third.  
+> **Next**  Does a logit slope of 0.5 mean a gain of 50 percentage points?  
+
+Double the odds again. A logit coefficient of \(\log 2\) for an indicator does the same when we switch it on and hold the other inputs fixed.
 
 Exponentiate the difference to find the odds multiplier.
 
@@ -151,15 +181,23 @@ Odds rise from 1 to 2. Probability rises from \(1/2\) to \(2/3\), a gain of abou
 
 ### 11. Logit coefficient
 
+> **Previous**  The same odds multiplier can produce different probability changes.  
+> **Next**  How do we translate a logit coefficient into a probability change?  
+
 Would the same change in log odds have the same probability effect at every starting point?
 
 In a logit model, the coefficient is one half. A student says that a one unit increase in the predictor raises the probability by fifty percentage points. What is wrong with that interpretation?
 
 Name the coefficient’s index scale. Use the two starting-probability examples to explain why no single probability increase follows from the coefficient alone.
 
+[Practice Q15.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.3)
+
 **Practice:** Why is a logit coefficient of 0.5 not a 50-percentage-point increase in probability?
 
 ### 12. Logit coefficient: explanation
+
+> **Previous**  Interpreting the slope requires a starting point for the comparison.  
+> **Next**  Where on the probit curve does a small change matter most?  
 
 Translate the coefficient into predicted probabilities for a stated comparison.
 
@@ -169,7 +207,10 @@ It is a change in the log odds per unit of the regressor, conditional on the spe
 
 ### 13. Probit also uses an index coefficient
 
-Its probability effect depends on the reference density.
+> **Previous**  Choose two input values and compare their predicted probabilities.  
+> **Next**  How much does the probit curve flatten near its upper limit?  
+
+Follow the probit curve as payment burden rises. The index slope moves us along the curve. Its height gives a probability, and its steepness tells us how fast that probability changes.
 
 In probit, a plus b times X determines a location on the standard-normal curve. Capital Phi is the cumulative area to that location. Lowercase phi is the density, the height of the bell curve there. A small index movement adds approximately its width times that local height to the cumulative probability.
 
@@ -183,6 +224,9 @@ Local slope: \(\partial p/\partial X=b\phi(a+bX)\)
 
 ### 14. When does the same index change have less effect?
 
+> **Previous**  The local probability slope depends on the height of the normal density.  
+> **Next**  Which candidate better predicts one denial followed by one approval?  
+
 A probit index rises by 0.5. Compare a move from 0 to 0.5 with a move from 2 to 2.5.
 
 The corresponding cumulative normal values are 0.5000, 0.6915, 0.9772 and 0.9938.
@@ -195,7 +239,10 @@ The first gain is 19.15 percentage points and the second is 1.66. Near the upper
 
 ### 15. Compare two candidate models on observed events
 
-Likelihood evaluates coefficient choices with the observed outcomes held fixed.
+> **Previous**  An index increase of 0.5 adds far less probability near the upper limit.  
+> **Next**  What factor does an approval contribute to the likelihood?  
+
+Two independent applicants receive a denial and an approval, in that order. Each candidate supplies two denial probabilities. Which one gives the observed pair more support?
 
 Two independent applications come in. The first is denied. The second is approved. Model A gives the first a denial probability of eight tenths. It gives the second a denial probability of two tenths, so the probability of approval is eight tenths. Multiply eight tenths by eight tenths. The probability of seeing both outcomes is sixty four hundredths. Under model B, each observed event has probability four tenths. Their product is only sixteen hundredths.
 
@@ -208,6 +255,9 @@ Candidate A: \(0.8(1-0.2)=0.64\)
 Candidate B: \(0.4(1-0.6)=0.16\)
 
 ### 16. How much probability did the model give the observed decision?
+
+> **Previous**  The likelihood rewards models that assign high probability to observed decisions.  
+> **Next**  How do we fit one model to all the observed decisions?  
 
 Three applications result in denial, approval and denial. Predicted denial probabilities are 0.8, 0.3 and 0.6.
 
@@ -233,7 +283,10 @@ The product is \(0.8(1-0.3)0.6=0.336\). Each row contributes the probability the
 
 ### 17. Maximum likelihood chooses probabilities that support the observed events
 
-\(L\) is the probability of the observed decisions as a function of the coefficients. Its logarithm is \(\ell\).
+> **Previous**  For an approval, use one minus the predicted denial probability.  
+> **Next**  Which model gives more support to the same three mortgage decisions?  
+
+Assume independent applications given their inputs. \(L\) is the probability of the observed sequence as a function of the coefficients. Its logarithm is \(\ell\).
 
 Let theta denote the list of coefficients and p i of theta the predicted denial probability for applicant i. A Bernoulli outcome is a single zero-or-one event. A denial contributes its predicted probability p i, and an approval contributes one minus p i. The exponents in the formula select one of these contributions.
 
@@ -249,7 +302,10 @@ Given the observed inputs, assume the applications are independent. The capital 
 
 ### 18. Compare two fits using the same applications
 
-A second model assigns denial probabilities 0.7, 0.2 and 0.5 for the same decisions of denial, approval and denial.
+> **Previous**  For independent decisions, multiply the probabilities of the events observed.  
+> **Next**  Why can we compare sums of logs instead of products of probabilities?  
+
+Return to the three applicants with different risks. The first model gave denial probabilities 0.8, 0.3, and 0.6. A second gives 0.7, 0.2, and 0.5. The decisions were denial, approval, and denial.
 
 Compute the second likelihood. Compare it with 0.336 from the first model.
 
@@ -260,6 +316,9 @@ Why must we use the same observations?
 The second likelihood is \(0.7(0.8)0.5=0.28\). The first model assigns greater joint probability to these decisions. Likelihoods of different samples describe different events.
 
 ### 19. Why take logs before adding the contributions?
+
+> **Previous**  The first fit assigns greater probability to this sequence of decisions.  
+> **Next**  What single probability best fits two denials in five decisions?  
 
 For the first model the likelihood is \(0.8(0.7)0.6\).
 
@@ -273,7 +332,10 @@ The log likelihoods are about \(-1.091\) and \(-1.273\). The first is larger. Th
 
 ### 20. Find the best constant probability by hand
 
-In five independent decisions, two applicants are denied. Suppose everyone has the same denial probability \(p\).
+> **Previous**  Taking logs preserves the ranking of positive likelihoods.  
+> **Next**  What if one cutoff predicts every denial and approval correctly?  
+
+Try the common-probability model with five independent decisions instead of three. Two applicants are denied. Give each application the same denial probability \(p\).
 
 The log likelihood is \(2\log p+3\log(1-p)\). Its slope is \(2/p-3/(1-p)\).
 
@@ -284,6 +346,9 @@ Set the slope to zero. Why is the solution a maximum?
 The solution is \(p=2/5\). The derivative is positive below 0.4 and negative above it. Here the most likely common probability is the observed fraction.
 
 ### 21. What if one input predicts every decision perfectly?
+
+> **Previous**  The likelihood peaks at the observed denial share of two fifths.  
+> **Next**  Why are the reported probit and logit slopes so different?  
 
 Suppose every applicant above a cutoff is denied and every applicant below it is approved. Nobody lies exactly at the cutoff.
 
@@ -297,11 +362,14 @@ Predicted probabilities move closer to the observed zeros and ones without reach
 
 ### 22. Compare the actual fitted probit and logit scales
 
+> **Previous**  Perfect separation can keep the likelihood rising as the slope grows.  
+> **Next**  Which results can we compare for the same change in payment burden?  
+
 Here pir is payment divided by income. Stata’s \(z\) column divides each estimate by its robust standard error to test zero. It is separate from the prediction index.
 
 Find the payment-burden coefficient in each fit. It is 2.968 in probit and 5.884 in logit. These numbers multiply the input in different indexes. The functions then turn the indexes into probabilities at different rates.
 
-To compare the fits, hold the input values and sample fixed. Predict denial probabilities at the same payment burdens under both models. If you want a change, subtract the two probabilities within each model first. The next slide reports predictions at stated input values so we can compare on one scale.
+To compare the fits, hold the input values and sample fixed. Predict denial probabilities at the same payment burdens under both models. If you want a change, subtract the two probabilities within each model first. Now we can compare predicted probabilities at the same payment burdens. Which borrowers do the two models disagree about most?
 
 ```text
 . probit deny pir, vce(robust)
@@ -317,17 +385,23 @@ To compare the fits, hold the input values and sample fixed. Predict denial prob
 
 ### 23. Which output numbers belong on a common scale?
 
-Logit and probit are fitted on the same applicants with the same input definitions.
+> **Previous**  The fitted coefficients multiply payment burden on different index scales.  
+> **Next**  How does predicted denial change when payment burden rises from 30% to 40%?  
 
-Choose a low and high payment burden within the observed data. Record the two probabilities from each model.
+Use the same applicants and compare payment ratios of 0.30 and 0.40 in both models. These are fractions of income.
+
+Compute the two fitted indexes for each model, then use the corresponding probability curve or Stata’s margins command.
 
 Why compare probability gaps instead of dividing the two reported slopes?
 
 **Solution**
 
-Both gaps measure changes in denial probability for the same applicants. Raw slopes belong to different index scales. A slope ratio has no direct interpretation as a relative change in denial risk.
+The probit increase is about 6.08 percentage points and the logit increase about 6.36. Both changes measure denial probability for the same change in payment burden. Dividing raw slopes compares different index scales.
 
 ### 24. Predict probabilities at meaningful ratio values
+
+> **Previous**  Both models express changes in denial probability on the same scale.  
+> **Next**  How should we enter a five-point increase in the payment ratio?  
 
 Read each model’s probability at 0.30 and 0.40. Subtract within the model, then multiply by 100.
 
@@ -339,7 +413,7 @@ Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
 
-[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=24&v=04f661a89d85). Start at a payment ratio of 0.30. Compare changes within each model.
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=24&v=e65c653e684f). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
@@ -357,7 +431,10 @@ Expression: Pr(deny), predict()
 
 ### 25. Check the unit of a policy-sized change
 
-A payment ratio stored as a fraction increases from 0.30 to 0.35. A fitted index slope is 4.
+> **Previous**  Probit predicts a rise of 6.08 percentage points and logit predicts 6.36.  
+> **Next**  How can we measure the effect of a very small change in payment burden?  
+
+Use a separate example to check the units. A payment ratio stored as a fraction rises from 0.30 to 0.35. Suppose the logit index slope is 4.
 
 Calculate the index change first. Then take a baseline logit index of zero.
 
@@ -368,6 +445,9 @@ What is the probability change in percentage points?
 The index rises by \(4(0.05)=0.20\). The probability rises from 0.5 to about 0.5498, or 4.98 percentage points. Feeding in 5 instead of 0.05 would change the question.
 
 ### 26. A marginal effect is a local probability slope
+
+> **Previous**  A move from 30% to 35% changes the input by 0.05.  
+> **Next**  Where is the logit curve steepest when the index slope is constant?  
 
 Hold the other inputs fixed. Is the change a small movement along a curve or a switch from zero to one?
 
@@ -390,6 +470,9 @@ Binary switch
 
 ### 27. Why is the marginal effect largest near the middle?
 
+> **Previous**  The marginal effect is the slope of the probability curve at a given input.  
+> **Next**  How do we summarize slopes that differ across applicants?  
+
 For the logistic curve, differentiating \(p=1/(1+e^{-z})\) gives \(dp/dz=p(1-p)\).
 
 When \(z=a+bX\), a small input change has slope \(bp(1-p)\).
@@ -410,7 +493,10 @@ The slopes are 0.18, 0.50 and 0.18 per input unit. Since \(p(1-p)=1/4-(p-1/2)^2\
 
 ### 28. An average marginal effect averages individual slopes
 
-Stata reports 0.5665 for the mortgage probit. The two-person logit calculation below is a separate example.
+> **Previous**  The probability slope is largest in magnitude at a probability of one half.  
+> **Next**  What changes when we average the inputs before calculating the slope?  
+
+The average probit slope is 0.5665 per unit of the payment ratio. For a small increase of 0.01, that suggests about 0.57 percentage points on average. The two-person logit is a separate example.
 
 A marginal effect for a continuous predictor is the local probability slope at specified covariates. Because logit and probit are nonlinear, this slope can differ across applicants. An average marginal effect, abbreviated AME, evaluates the slope at each observed applicant's covariates and averages the results. It is not generally the slope at the average covariate values.
 
@@ -441,6 +527,9 @@ dy/dx wrt:  pir
 
 ### 29. A partial effect at average inputs is a different object
 
+> **Previous**  An average marginal effect averages the slopes at each applicant’s own inputs.  
+> **Next**  What does adding the atmeans option change in Stata?  
+
 Average partial effect (APE) means average the slopes. Partial effect at the average (PEA) means average the inputs first.
 
 Call applicant i's fitted index z. Capital G converts the index into a probability. Lowercase g measures how steep that curve is at the index. Suppose a continuous predictor enters the index once, with coefficient b and no interactions. To get the probability slope, multiply b by the slope of the curve at that applicant's index.
@@ -459,13 +548,21 @@ For an indicator, compare the fitted probabilities at zero and one.
 
 ### 30. Distinguish an average slope from a slope at average inputs
 
+> **Previous**  A slope at average inputs can differ from the average of individual slopes.  
+> **Next**  Which calculation keeps the observed mix of mortgage applicants?  
+
 In Stata, dydx(pir) requests a probability slope for payment burden. The atmeans option first sets inputs to their sample averages.
 
 Look at the margins command for the mortgage model. The derivative option asks for the slope with respect to the payment to income ratio. Which slopes does Stata average? What changes when you add the option called at means? Explain how you would handle an indicator instead.
 
+[Practice Q15.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.2)
+
 **Practice:** For the mortgage probit model, explain what margins, dydx(pir) averages and what adding atmeans changes. Which reported quantity uses the observed covariate distribution? How should an indicator regressor be handled?
 
 ### 31. Distinguish an average slope from a slope at average inputs: explanation
+
+> **Previous**  The two calculations differ in when they take the average.  
+> **Next**  Why use both endpoint predictions for a move from 30% to 40%?  
 
 Averaging slopes across applicants differs from evaluating a single slope at average inputs.
 
@@ -475,13 +572,19 @@ The average marginal effect averages the model’s input-specific local slopes o
 
 ### 32. A finite probability change can differ from a local approximation
 
-The previous example averaged slopes. For a move from 0.30 to 0.40, predict at each endpoint and subtract.
+> **Previous**  Averaging individual slopes preserves the observed mix of applicants.  
+> **Next**  How should we compare a predictor that switches from zero to one?  
+
+Return to a move from 0.30 to 0.40. Read each curve at both payment ratios and subtract. How does the result compare with using a single local slope?
 
 For a continuous ratio increase of 0.10, multiplying a derivative by 0.10 is a local approximation. In an S-shaped model the slope changes along that movement. Calculating fitted probabilities at both endpoints gives the exact contrast within the fitted model.
 
 This is the same distinction used for logs and quadratic regressions earlier in the course. A policy-sized contrast should follow the change decision-makers actually contemplate. The exactness concerns the fitted function, not a guarantee that the contrast is causal or that all its parameters are known without uncertainty.
 
 ### 33. How do we measure an indicator’s probability effect?
+
+> **Previous**  The slope can change along the curve, so one local slope may miss the full change.  
+> **Next**  How do we know whether predicted probabilities work on new applications?  
 
 Hold the same applicant characteristics fixed. Switching an indicator from zero to one moves the logit index from \(-1\) to 0.
 
@@ -494,6 +597,9 @@ Why avoid interpreting a derivative as the exact effect here?
 The difference is \(0.500-0.269=0.231\), or 23.1 percentage points. The only observed settings are zero and one, so compare the two complete predictions.
 
 ### 34. Prediction performance needs more than a significance test
+
+> **Previous**  Subtract the two predicted probabilities with the other inputs held fixed.  
+> **Next**  Can a rule be 90% accurate and still miss every denial?  
 
 Check the probability model against its task.
 
@@ -509,7 +615,10 @@ Assess new-data performance and the costs of different errors.
 
 ### 35. Can accuracy hide a useless rule?
 
-Ten of 100 applications are denied. An analyst predicts approval for everyone.
+> **Previous**  Calibration checks event rates, while classification uses a decision threshold.  
+> **Next**  What if 15 of 50 applicants with a predicted risk of 20% are denied?  
+
+Try a new sample with ten denials among 100 applications, twice the denial share in the animation. An analyst predicts approval for everyone.
 
 Compute the percentage correctly classified and the share of denials detected.
 
@@ -521,7 +630,10 @@ Accuracy is 90 percent and no denials are detected. Check calibration by compari
 
 ### 36. How should a probability forecast be checked?
 
-A held-out set contains 50 applications predicted near 0.20. Fifteen are denied.
+> **Previous**  A rule that always predicts approval can look accurate when denials are rare.  
+> **Next**  Can a good prediction tell us what changing a borrower’s burden would do?  
+
+Now check calibration on 50 applications left out of the fit. The predicted denial probabilities average 0.20. Fifteen applications are denied.
 
 Calculate the observed proportion and its difference from 0.20.
 
@@ -533,7 +645,10 @@ The observed proportion is 0.30, ten points above the prediction. Sampling varia
 
 ### 37. A fitted denial gap is not automatically a treatment effect
 
-Selection and omitted applicant characteristics can remain.
+> **Previous**  A ten-point gap in one small group could reflect sampling variation.  
+> **Next**  What path might open if we study only people who applied?  
+
+A well-calibrated model can still miss a cause of denial. Who applied for a mortgage, and what could affect both applying and receiving a denial?
 
 An adjusted probability difference can still reflect unmeasured characteristics, selection into applications or aspects of the decision process outside the model. Choosing logit instead of OLS addresses the mean function's shape, not the exogeneity of a regressor.
 
@@ -541,19 +656,27 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=37&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=37&v=e65c653e684f). Try an available control and trace which routes open or close.
 
 ### 38. DAG practice: selected applicants and prediction
+
+> **Previous**  The lender observes applicants, who may differ from other households.  
+> **Next**  Why can prediction among applicants still be useful after selection?  
 
 What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=38&v=04f661a89d85). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=38&v=e65c653e684f). Try an available control and trace which routes open or close.
+
+[Practice Q15.5](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.5)
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
 ### 39. DAG practice: selected applicants and prediction: explanation
+
+> **Previous**  Payment burden and financial readiness can both influence the decision to apply.  
+> **Next**  Does a rise from 35% to 45% payment burden raise denial risk by at least ten points?  
 
 The sample of applicants can differ systematically from the population of households.
 
@@ -563,7 +686,10 @@ Selecting on application opens \(X\rightarrow S\leftarrow U\rightarrow Y\), beca
 
 ### 40. Write a compact applied research memo
 
-An analyst wants to make a claim about an individual borrower. What can the applicant data support?
+> **Previous**  A useful prediction among applicants can leave the causal question unresolved.  
+> **Next**  Does adding a squared term change the prediction from 30% to 40%?  
+
+For the lender’s claim, use payment ratios of 35% and 45%. What do these applications tell us about a particular borrower?
 
 An analyst says that raising a borrower's payment ratio from thirty five to forty five percent will increase the probability of denial by at least ten percentage points. Would you sign that statement?
 
@@ -583,7 +709,10 @@ Write four sentences. Address the threshold and distinguish a fitted association
 
 ### 41. Compare probabilities on one common scale
 
-Compare fitted probabilities for the same applicants before and after adding curvature.
+> **Previous**  The lender’s claim requires a comparison at two stated ratios and an interval.  
+> **Next**  How different is the quadratic probit prediction on the same applications?  
+
+For a separate comparison, return to 30% and 40%. Fit probit and logit on the same applicants. After each fit, run margins, at(pir=(.3 .4 .5)) and compare the first two predictions.
 
 Return to the original comparison. The payment ratio rises from thirty percent to forty percent. Fit probit and logit on the same applications. Use the margins command after each fit.
 
@@ -593,9 +722,12 @@ Now add the square of the payment ratio to the probit model. Use the factor vari
 
 [Practice Q15.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.1)
 
-**Practice:** Use probit deny c.pir##c.pir for the quadratic so margins changes both terms. Run margins, at(pir=(.3 .4 .5)) after each fit. Compare the two probability changes from 0.30 to 0.40. Add squared payment burden to the probit index. Recalculate the 0.30-to-0.40 fitted probability difference on the same observations and compare it with the original fit. Keep your commands, log, output and interpretation.
+**Practice:** Add a squared term with probit deny c.pir##c.pir so margins updates both terms. Recalculate the 0.30-to-0.40 probability change. Compare it with the original fit. Keep the commands, log, output, and interpretation.
 
 ### 42. Compare probabilities on one common scale: explanation
+
+> **Previous**  Both payment burden and its square must change when we compare the endpoints.  
+> **Next**  Can these predictions extend to households that decided against applying?  
 
 \(2.968(0.10)=0.2968\) is the change in the probit index. To get the probability change, apply \(\Phi\) at both endpoints.
 
@@ -611,6 +743,9 @@ Recompute both terms at both endpoints. The quadratic probit change is 5.9786 pe
 
 ### 43. Which people are outside the data?
 
+> **Previous**  Adding the square moves the fitted increase from 6.08 to 5.98 percentage points.  
+> **Next**  How should we choose a method for a new empirical question?  
+
 The file records decisions only for applicants. A lender wants to predict denial for everyone who considered applying.
 
 Draw a story in which both expected denial and financial resources affect the decision to apply.
@@ -623,21 +758,27 @@ They describe observed applicants under the fitted model. People who stayed away
 
 ### 44. Choose the method that addresses the empirical problem
 
-A technical tool is useful when its role is explicit.
+> **Previous**  People who never apply may differ from those whose decisions we observe.  
+> **Practice**  What comparison would you defend, and what assumption does it need?  
+
+Start with the claim you want to make. Which part of the problem is about prediction, which is about a causal comparison, and which is about uncertainty?
 
 Multiple regression accounts for stated observed differences. Fixed effects remove stable unit components. IV uses instrument-induced variation under additional assumptions. Dynamic models represent dated adjustment, and robust, HAC or clustered covariance methods address specified uncertainty structures. Logit and probit provide bounded probability functions.
 
 These roles can be combined, but none is a universal stamp of credibility. Begin each new application with the comparison and the threat it faces. Then choose and justify the smallest set of methods that makes the result meaningful, reproducible and honest about what remains unresolved.
 
-Multiple regression accounts for stated observed differences.
+Regression adjusts for observed differences. Fixed effects can remove stable unit differences. An instrument needs its own causal argument.
 
-These roles can be combined, but none is a universal stamp of credibility.
+Logit and probit keep fitted probabilities in range. Match the standard errors to how observations are related.
 
 ## Appendix
 
 Further examples, practice and technical derivations for study after class.
 
 ### 45. A latent-variable representation fixes an otherwise arbitrary scale
+
+> **In class**  The method must address the specific threat to the comparison we want.  
+> **Next**  How does each observed decision enter the log likelihood?  
 
 Only the sign of the unobserved index is observed.
 
@@ -657,13 +798,16 @@ Positive rescaling of the whole latent equation leaves the binary decision uncha
 
 ### 46. The Bernoulli log-likelihood makes the fitting criterion explicit
 
+> **Previous**  A positive rescaling preserves the sign of the hidden score.  
+> **Next**  Does it matter whether we average inputs or probability slopes first?  
+
 \(\beta\) is the list of coefficients called \(\theta\) earlier. \(G\) converts each fitted index to a probability.
 
 Let p i of beta be the probability of denial for applicant i. The response function applies the index built from the applicant's inputs and the coefficient list beta. The outcome is either one for denial or zero for approval. This is a Bernoulli outcome.
 
 The exponents select the observed event. With Y equal to one, the first term remains and the other term is raised to zero, so this applicant contributes p i. With Y equal to zero, the contribution is one minus p i. Under conditional independence, multiply the contributions across applicants.
 
-Taking logs turns that product into a sum. The log increases with the product, so either criterion selects the same coefficients. An optimisation routine can use the gradient, the list of slopes of the objective with respect to the coefficients, to find a maximum. The familiar large-sample inference needs a correctly specified probability model, suitable sampling and enough information about the coefficients near the target.
+Taking logs turns that product into a sum. The log increases with the product, so either criterion selects the same coefficients. An optimization routine can use the gradient, the list of slopes of the objective with respect to the coefficients, to find a maximum. The familiar large-sample inference needs a correctly specified probability model, suitable sampling and enough information about the coefficients near the target.
 
 \(p_i(\beta)=G(x_i\prime\beta)\), \(Y_i\in\{0,1\}\).
 
@@ -672,6 +816,9 @@ Taking logs turns that product into a sum. The log increases with the product, s
 \(\ell(\beta)=\sum_i\{Y_i\log p_i(\beta)+(1-Y_i)\log[1-p_i(\beta)]\}\).
 
 ### 47. Average marginal effect
+
+> **Previous**  Use the log of the predicted chance of the observed decision for each applicant.  
+> **Next**  How should we average effects for a continuous input or an indicator?  
 
 Decide what to average first, the inputs or the individual slopes.
 
@@ -682,6 +829,9 @@ Evaluate each applicant’s local slope before averaging. Compare this order wit
 **Practice:** Distinguish an average marginal effect from the marginal effect evaluated at the mean covariate vector.
 
 ### 48. Average marginal effect: explanation
+
+> **Previous**  The two calculations summarize different points on a nonlinear curve.  
+> **Practice**  What comparison would you defend, and what assumption does it need?  
 
 For a nonlinear model the order of these two operations matters.
 
@@ -695,10 +845,14 @@ Indicator: average the fitted probability differences from changing zero to one.
 
 ## Worked example · How large is the approval gap?
 
+**Class slide 32**  Switch from denial to approval. Keep the order of the two profiles fixed when taking the difference.
+
 This new example counts approvals. A fitted model predicts probabilities of 0.20 and 0.30 for two applicant profiles, holding the other inputs fixed.
 
 Would you report a ten percent increase?
 
 A new example now counts approvals. With a hundred similar applicants, moving from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=04f661a89d85&study=d4982f7d7137#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=e65c653e684f&study=5ef49f62f7f2#example)
+
+**Next**  How should we compare a predictor that switches from zero to one?

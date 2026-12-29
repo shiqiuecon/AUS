@@ -6,11 +6,14 @@ Use persistence and stationarity to decide what a fitted time-series relationshi
 
 ### 01. When is a persistent time series stable enough for the model?
 
+> **Week 10**  Even after removing a trend or a seasonal pattern, shocks can persist.  
+> **Next**  How much of a one-time shock carries into each new period?  
+
 How long does a shock last? Does the distribution stay stable? Can yesterday’s information improve today’s prediction?
 
 A lagged outcome can carry a shock forward for several periods. Our next question is whether this propagation settles into a stable process and whether past information still helps predict the remaining error. Stationarity concerns stability of distributions or moments. Weak dependence concerns restrictions on information shared across distant dates.
 
-We now introduce an autoregressive model, which predicts an outcome using its own past values. We compare a fading response with a random walk, in which new shocks accumulate permanently, and then examine a finite-memory moving-average example. We then make dynamic completeness explicit. These are assumptions and modelling questions, not conclusions that follow from seeing a smooth line in the data.
+We now introduce an autoregressive model, which predicts an outcome using its own past values. We compare a fading response with a random walk, in which new shocks accumulate permanently, and then examine a finite-memory moving-average example. We then make dynamic completeness explicit. These are assumptions and modeling questions, not conclusions that follow from seeing a smooth line in the data.
 
 Distinguish persistence, stationarity and dependence.
 
@@ -18,7 +21,10 @@ Then ask whether the conditional mean has used the relevant past information.
 
 ### 02. An AR(1) model carries the outcome forward
 
-The persistence parameter determines whether shocks fade.
+> **Previous**  Persistence tells us how long a shock affects later outcomes.  
+> **Next**  What mean can the process sustain from one date to the next?  
+
+An autoregression uses past outcomes. Here \(a\) is the intercept, \(\rho\) is the share carried forward, and \(\varepsilon_t\) is a new shock with mean zero given the past.
 
 An autoregressive model predicts a series using its own earlier values. Order one means that the immediately preceding outcome enters. In the equation, a is an intercept, rho is the coefficient carrying yesterday's level into today, and epsilon is a new innovation: an unexpected disturbance with mean zero given the earlier history.
 
@@ -29,6 +35,9 @@ Set rho to 0.6 and give the series a one-unit innovation, holding later innovati
 One innovation with \(\rho=0.6\): \(1,0.6,0.36,0.216,\ldots\)
 
 ### 03. What does a long-run mean have to satisfy?
+
+> **Previous**  With a lag coefficient of 0.6, each period retains 60% of the last effect.  
+> **Next**  What happens if a surprise pushes the outcome from 5 to 7?  
 
 Consider \(Y_t=2+0.6Y_{t-1}+\varepsilon_t\) with mean-zero innovations. Suppose the mean is the same at both dates.
 
@@ -41,6 +50,9 @@ Solve for \(m\). Would a process starting at zero already have that mean?
 The equation \(m=2+0.6m\) gives \(m=5\). A process starting at zero has mean 2 after one step. Stability alone does not make an arbitrary start stationary.
 
 ### 04. Trace a surprise around that mean
+
+> **Previous**  The stable mean is 5, but a process that starts at zero takes time to get there.  
+> **Next**  Which features must stay stable when we shift the observation dates?  
 
 Start at 5 and add a one-time innovation of 2. Set all later innovations to zero.
 
@@ -64,13 +76,16 @@ The outcomes are 7, 6.2 and 5.72. The deviations are 2, 1.2 and 0.72. The remain
 
 ### 05. Stationarity describes stable statistical features
 
+> **Previous**  After two periods, 36% of the original gap remains.  
+> **Next**  How much variation comes from past outcomes and how much from new shocks?  
+
 For the usual AR(1) with fresh shocks of positive variance, \(|\rho|<1\) makes past shocks fade. The starting value also matters.
 
 A series can fluctuate from month to month and still have stable statistical features. Under covariance stationarity, its mean and finite variance stay the same over time. The covariance of two dates depends on their distance apart. For example, the covariance of January and February is the same as the covariance of June and July.
 
 In the autoregression, when the absolute value of rho is below one, the effects of older shocks get smaller. With independent mean-zero shocks of constant finite variance, a stationary regime exists. To start in that regime, the initial value must have the appropriate distribution. Starting from a fixed arbitrary value can give an adjustment period.
 
-The next slide distinguishes this condition from strict stationarity, which concerns the full joint distribution. We use covariance stationarity for the calculations in this lesson.
+For our calculations, we need stable means, variances, and covariances. Strict stationarity asks a different question. Does the entire joint distribution stay the same when we shift all the dates together?
 
 Covariance stationary: stable finite mean/variance and lag-dependent covariance.
 
@@ -80,7 +95,10 @@ Strict stationarity concerns full joint distributions.
 
 ### 06. Solve for the variance at a stable distribution
 
-Use the previous equation. Innovations are independent of the past with variance 4. Suppose the outcome variance is a constant \(V\).
+> **Previous**  The mean and variance stay fixed, and covariance depends only on the gap in time.  
+> **Next**  How closely related are outcomes five periods apart?  
+
+Return to \(Y_t=2+0.6Y_{t-1}+\varepsilon_t\). The new shock is independent of the past and has variance 4. Assume the outcome has constant variance \(V\).
 
 A constant adds no variance. Multiplying the previous outcome by 0.6 multiplies its variance by 0.36.
 
@@ -92,7 +110,10 @@ Independence makes the covariance zero. Thus \(V=0.36V+4\), giving \(V=6.25\). T
 
 ### 07. How fast does correlation fade?
 
-For the stationary process, take the covariance of the current equation with last period’s outcome.
+> **Previous**  With a lag coefficient of 0.6 and shock variance 4, the stable variance is 6.25.  
+> **Next**  What else must stay the same for strict stationarity?  
+
+Keep the same stationary model. Take the covariance of \(Y_t\) with \(Y_{t-1}\). The new shock is independent of past outcomes.
 
 The innovation is independent of the past. The lag-one covariance is \(0.6V\).
 
@@ -103,6 +124,9 @@ Divide by the common variance and repeat for two and five lags.
 The correlations are 0.6, 0.36 and about 0.078. A persistent process can still lose most of its linear association over a sufficiently long interval.
 
 ### 08. Strict and covariance stationarity make different distributional claims
+
+> **Previous**  In this model, each extra period multiplies the correlation by 0.6.  
+> **Next**  Can the distribution change while means and covariances stay the same?  
 
 Moment statements require the corresponding moments to exist.
 
@@ -118,6 +142,9 @@ The three moment conditions define covariance stationarity. Check weak dependenc
 
 ### 09. Can the first two moments hide change?
 
+> **Previous**  Shifting all dates together must preserve the entire joint distribution.  
+> **Next**  How can neighboring outcomes share a shock without a lagged outcome?  
+
 Independent draws alternate between two distributions. Odd dates give \(-1\) or 1 equally often. Even dates give \(-2,0,2\) with probabilities \(1/8,3/4,1/8\).
 
 Compute both means, both variances and the covariance across different dates.
@@ -129,6 +156,9 @@ Does shifting the dates by one preserve the full distribution?
 The means are zero, variances one and cross-date covariances zero. But zero occurs only on even dates. Covariance stationarity therefore need not imply strict stationarity.
 
 ### 10. A moving-average example makes shared shocks visible
+
+> **Previous**  Only even dates can yield zero, although both sets of dates have variance one.  
+> **Next**  How does the shared shock determine the correlation between neighbors?  
 
 This moving average combines today’s and yesterday’s shocks. It is a model of the series, distinct from smoothing observed values.
 
@@ -146,7 +176,10 @@ At \(\theta=0.5,\sigma^2=1\): \(\rho(1)=0.5/1.25=0.4\).
 
 ### 11. What do adjacent moving averages share?
 
-Let \(Y_t=e_t+0.5e_{t-1}\) with independent mean-zero shocks of variance 4.
+> **Previous**  In this moving average, yesterday’s shock enters both outcomes.  
+> **Next**  Can two models agree at one lag and disagree at two?  
+
+Keep the previous shock’s weight at 0.5 but raise the shock variance from 1 to 4. The shocks in \(Y_t=e_t+0.5e_{t-1}\) are independent with mean zero.
 
 Write \(Y_{t-1}=e_{t-1}+0.5e_{t-2}\). Circle the repeated shock.
 
@@ -157,6 +190,9 @@ Compute the covariance and divide by the common variance.
 Only \(e_{t-1}\) appears in both. Its contribution is \(0.5(4)=2\). Each outcome has variance \(4+0.25(4)=5\), so their correlation is 0.4.
 
 ### 12. What happens two dates apart?
+
+> **Previous**  With shock variance 4, the shared shock gives covariance 2 and correlation 0.4.  
+> **Next**  What happens when each shock stays in the series forever?  
 
 Write \(Y_{t-2}=e_{t-2}+0.5e_{t-3}\) beside \(Y_t=e_t+0.5e_{t-1}\).
 
@@ -170,7 +206,10 @@ The moving average has independent shock sets at this distance, so correlation i
 
 ### 13. A unit root does not let shocks fade in the usual way
 
-A random walk accumulates innovations.
+> **Previous**  At lag two, the moving average loses all correlation, but the lag model retains some.  
+> **Next**  Will two economies converge if they face the same future shocks?  
+
+A random walk adds each new shock to the previous level. Assume independent shocks with mean zero and common variance \(\sigma^2\).
 
 Set the autoregressive coefficient to one and the intercept to zero. Each date's level is the previous level plus a new shock. This is a random walk. The coefficient of one is the unit root in this model.
 
@@ -188,7 +227,10 @@ If \(Y_0=0\), \(\operatorname{Var}(Y_t)=t\sigma^2\)
 
 ### 14. Does a gap between two economies disappear?
 
-Let \(g_h\) denote their difference after \(h\) periods. Hold all future innovations identical across economies.
+> **Previous**  A random walk accumulates shocks, so its variance grows over time.  
+> **Next**  How does the variance of a random walk compare with that of its changes?  
+
+Now compare two economies with the same growth rule. Let \(g_h\) be their gap after \(h\) periods. Give them identical future shocks.
 
 Start two economies one unit apart and give them exactly the same future shocks.
 
@@ -204,11 +246,14 @@ With persistence 1 every future gap stays at 1.
 
 ### 15. Why does a random walk spread out?
 
+> **Previous**  A unit root preserves the initial gap even when all later shocks match.  
+> **Next**  How does a sustained input increase affect a stable outcome over time?  
+
 Start at zero and add independent mean-zero shocks with variance 4. After \(t\) periods the outcome is the sum of \(t\) shocks.
 
 Calculate the variance after 1, 4 and 25 periods.
 
-What changes if we use the first difference of this particular series?
+Find the variance and standard deviation after 1, 4, and 25 periods. What changes if we use the first difference?
 
 Periods | 1 | 4 | 25
 --- | --- | --- | ---
@@ -222,9 +267,12 @@ Periods | 1 | 4 | 25
 Variance | 4 | 16 | 100
 Standard deviation | 2 | 4 | 10
 
-The variances are 4, 16 and 100. The first difference is the new shock, with variance 4. The level has no constant variance.
+The variances are 4, 16, and 100. Their square roots give standard deviations of 2, 4, and 10. The first difference is the new shock, with variance 4 at every date.
 
 ### 16. A permanent input change can be amplified by outcome persistence
+
+> **Previous**  Each change contains just the new shock, while the level contains all past shocks.  
+> **Next**  On the third date, how do one-time and sustained increases compare?  
 
 Use \(Y_t=a+\rho Y_{t-1}+\beta X_t+\varepsilon_t\) with \(|\rho|<1\). Here \(\Delta Y_h\) compares two paths at the same date.
 
@@ -240,11 +288,14 @@ Long-run gap: \(\Delta Y=0.6\Delta Y+0.2\Rightarrow\Delta Y=0.5\), using \(\beta
 
 ### 17. Why does a permanent input have a larger response?
 
-Each period a sustained input change adds 0.2. The model retains 60 percent of the previous gap.
+> **Previous**  New effects of 0.2 combine with earlier effects to give a long-run gap of 0.5.  
+> **Next**  How much of last month’s accident pattern carries into this month’s fit?  
 
-After three periods the gap is \(0.2(1+0.6+0.6^2)\).
+Count the date of the first increase as period 1. Each increase adds 0.2. The model carries 60% of the preceding gap into the next period.
 
-Compare with the gap after three periods for a single initial input change.
+With a sustained increase, the gap in period 3 is \(0.2(1+0.6+0.6^2)\).
+
+What is the gap in period 3 if the input rises only in period 1? Compare the two paths.
 
 Period | 1 | 2 | 3
 --- | --- | --- | ---
@@ -262,7 +313,10 @@ The sustained change gives 0.392. A single change contributes only \(0.2(0.6)^2=
 
 ### 18. Inspect persistence in the accident model
 
-The fitted lag is a conditional association.
+> **Previous**  Only the sustained change adds a fresh 0.2 to the gap each period.  
+> **Next**  Why does a small error in a lag coefficient near one matter so much?  
+
+Now estimate persistence in the accident data. The coefficient on last month’s log accidents holds the time trend and month of the year fixed.
 
 First read the command. We predict log accidents using last month's value, a time trend and month indicators. The lagged log accident coefficient is about zero point six eight. Its standard error is about zero point zero eight. This standard error allows unequal error variances and dependence over time. That is what the letters H A C refer to. Later we add the laws and economic conditions. Watch how the coefficient changes when we change the comparison.
 
@@ -286,7 +340,10 @@ This estimate does not prove that errors are independent or that every other reg
 
 ### 19. What does a coefficient very close to one imply?
 
-Two fitted autoregressions give persistence values 0.95 and 0.99. The immediate input response is 0.2 in each.
+> **Previous**  With calendar controls, the fitted slope on last month’s log accidents is 0.68.  
+> **Next**  How does switching from levels to changes alter the question?  
+
+For a separate example, suppose two stable autoregressions have lag coefficients of 0.95 and 0.99. A permanent unit increase in the input raises both outcomes by 0.2 on impact.
 
 Assume for this exercise that both are stable equations and the input stays higher.
 
@@ -297,6 +354,9 @@ Compute the two implied long-run differences. Why report uncertainty about persi
 The differences are \(0.2/0.05=4\) and \(0.2/0.01=20\). Small estimation errors near one can produce very large changes in a long-run calculation.
 
 ### 20. Differencing changes the target relationship
+
+> **Previous**  Moving from 0.95 to 0.99 multiplies the implied long-run response by five.  
+> **Next**  Can differencing independent observations create dependence?  
 
 Monthly growth in percent is \(100[\exp(\Delta\log Y_t)-1]\), approximately \(100\Delta\log Y_t\) for small changes.
 
@@ -310,6 +370,9 @@ A level relationship and a relationship between changes answer different empiric
 
 ### 21. What if we difference a series that was already unpredictable?
 
+> **Previous**  A small change in log accidents approximates the proportional change in accidents.  
+> **Next**  Why might two unrelated series appear to move together?  
+
 Let \(Y_t=e_t\) be independent mean-zero noise with variance 1. The difference is \(e_t-e_{t-1}\).
 
 Write the previous difference and identify the shock shared with opposite signs.
@@ -321,6 +384,9 @@ Compute the lag-one covariance and correlation of the differences.
 The covariance is \(-1\). Each difference has variance 2, so correlation is \(-0.5\). Differencing can introduce dependence.
 
 ### 22. Unrelated trending series can appear related
+
+> **Previous**  Consecutive changes share a shock with opposite signs.  
+> **Next**  What should we check before interpreting a slope between rising series?  
 
 A stochastic trend builds up as random shocks accumulate. A deterministic trend follows a fixed calendar rule.
 
@@ -334,15 +400,23 @@ Inspect time plots and model the source of persistence before interpreting a slo
 
 ### 23. Trending regression
 
+> **Previous**  Unrelated series can both accumulate shocks and produce a striking fit.  
+> **Next**  How can we decide what to do about the trends?  
+
 Would the two series still move together after accounting for their separate trends?
 
 Two unrelated series both rise over time and produce a high \(R^2\) when regressed on each other. What should you do before interpreting the slope?
 
 A high fit can come from unrelated persistent paths. Ask whether the regression errors and reference approximation satisfy the needed conditions.
 
+[Practice Q11.2](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=11&q=11.2)
+
 **Practice:** Two unrelated series both rise over time and produce a high \(R^2\) when regressed on each other. What should you do before interpreting the slope?
 
 ### 24. Trending regression: explanation
+
+> **Previous**  The puzzle is whether the relationship survives after we account for each trend.  
+> **Next**  How much new information does a longer series provide?  
 
 A high share of explained variation can reflect two unrelated trends.
 
@@ -351,6 +425,9 @@ Inspect their time plots and consider deterministic trends, stochastic trends an
 Inspect their time plots and consider deterministic trends, stochastic trends and stationarity. A high \(R^2\) does not establish a meaningful relationship. Choose a specification and inference procedure justified by the series' properties. Differencing every series automatically is also not a substitute for reasoning.
 
 ### 25. Weak dependence concerns information far apart in time
+
+> **Previous**  How a trend arises helps us choose a model and interpret its fit.  
+> **Next**  What does the time average tell us if every month repeats one draw?  
 
 How much information would a hundred copies of one random draw give us?
 
@@ -362,9 +439,12 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=25&v=04f661a89d85). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=25&v=e65c653e684f). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 26. Is a constant distribution enough for averaging?
+
+> **Previous**  Distant dates can share the same information even in a stationary series.  
+> **Next**  What lets a long series pin down a regression slope?  
 
 Draw one random value \(A\) for the whole economy and repeat it every month. Assume \(E[A]=0\) and positive finite variance.
 
@@ -374,9 +454,12 @@ Does the sample mean approach zero as we collect more months?
 
 **Solution**
 
-Generally it does not. This strictly stationary process keeps dependence at all distances. A law of large numbers needs an additional condition that allows averages to stabilise.
+Generally it does not. This strictly stationary process keeps dependence at all distances. A law of large numbers needs an additional condition that allows averages to stabilize.
 
 ### 27. Can a long series reveal the slope?
+
+> **Previous**  Averaging copies of a single draw leaves the original draw unchanged.  
+> **Next**  What if the current input and error stay correlated as the sample grows?  
 
 For \(T\) months let \(Y_t=\alpha+\beta X_t+u_t\). Bars are sample means. A long sample can help even when strict exogeneity fails.
 
@@ -394,13 +477,16 @@ Assume the law of large numbers holds for these sample moments.
 
 The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=27&v=04f661a89d85). When will more months help you learn the slope?
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=27&v=e65c653e684f). When will more months help you learn the slope?
 
 **Practice:** For two months with variance 1 each and covariance 0.5, what is the variance of their average? Count both orders of the pair.
 
 **Explanation:** \((1+1+2(0.5))/4=0.75\). Independence would give 0.50.
 
 ### 28. Which condition identifies the slope in a long series?
+
+> **Previous**  With stable averages and input variation, zero input-error covariance is key.  
+> **Next**  How do links across months affect uncertainty about a consistent slope?  
 
 Suppose the numerator and denominator averages converge, but \(E[X_tu_t]=0.6\), \(E[u_t]=0\) and \(\operatorname{Var}(X_t)=3\).
 
@@ -414,7 +500,10 @@ The limiting slope differs from the target by \(0.6/3=0.2\). A longer history ca
 
 ### 29. Which months contribute to uncertainty?
 
-Let \(h\) count months between observations. Assume a joint central limit theorem for the relevant averages and a finite sum of absolute autocovariances.
+> **Previous**  In this example, the fitted slope stays 0.2 above its target in the limit.  
+> **Next**  How do we count positive and negative covariances at different lags?  
+
+Return to the stationary model with zero input–error covariance. Let \(h\) count months between observations. Assume a joint central limit theorem for the averages and a finite sum of absolute autocovariances.
 
 Subtract the population mean from the input and multiply by the error. Call this month's contribution small s. Let Q be input variance and T the number of months.
 
@@ -432,9 +521,12 @@ Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=29&v=04f661a89d85). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=29&v=e65c653e684f). Raise persistence and then increase the number of months.
 
 ### 30. Count both directions in the covariance sum
+
+> **Previous**  Long-run variance counts links between months as well as individual variances.  
+> **Next**  Can earlier information still improve our prediction of accidents?  
 
 A monthly contribution has variance 2, lag-one covariance 0.3 and lag-two covariance \(-0.1\). More distant covariances vanish.
 
@@ -448,13 +540,16 @@ It is \(2+2(0.3-0.1)=2.4\). Using only 2 would miss a net positive contribution 
 
 ### 31. Dynamic completeness is a conditional-mean claim
 
+> **Previous**  Each pair enters twice because we can count the dates in either order.  
+> **Next**  What happens if we leave yesterday’s input out of the prediction?  
+
 Past information should not predict the remaining mean error.
 
 Imagine that you have used the included variables to predict the average accident count for a month. Would earlier travel or enforcement data improve that prediction? A model is dynamically complete relative to a stated set of information when the remaining history in that set adds no mean prediction. The condition depends on which information is available.
 
 Adding the previous outcome might capture omitted history. It also changes the comparison we fit. If earlier shocks remain related to the current error, the lagged outcome may carry some of that relationship into the regressors. Check timing and the mean restriction before choosing the lag.
 
-A residual pattern can tell you where to investigate. The next slide states the conditional-mean restriction precisely so we can see what a residual diagnostic can address.
+A residual pattern can tell you where to investigate. Ask what you already knew when you made the forecast. Could any of that information have helped you predict the error?
 
 Dynamic completeness: omitted history adds no conditional-mean prediction for the stated information set.
 
@@ -462,7 +557,10 @@ A lagged outcome changes both the comparison and the needed assumptions.
 
 ### 32. Can a missing lag generate predictable residuals?
 
-Suppose \(Y_t=0.5X_t+0.3X_{t-1}+e_t\), where inputs are independent across dates with mean zero and independent of the noise.
+> **Previous**  In a complete model, the available history cannot improve the mean prediction.  
+> **Next**  When can we call a prediction error a new surprise?  
+
+Let \(Y_t=0.5X_t+0.3X_{t-1}+e_t\). Inputs and shocks have mean zero. All draws are independent across dates and between the two series.
 
 Predict using only \(0.5X_t\).
 
@@ -473,6 +571,9 @@ If yesterday’s input was 10, what is the expected error given both inputs?
 The remaining error is \(0.3X_{t-1}+e_t\). Given yesterday’s input it has mean 3. A forecast using that information could do better.
 
 ### 33. Define the information set before calling an error an innovation
+
+> **Previous**  Yesterday’s input can predict the part of today’s outcome we missed.  
+> **Next**  Can past inputs predict an error even when past errors cannot?  
 
 First choose a prediction rule \(m_t\). Then ask whether the full information set \(I_t\) improves on it.
 
@@ -488,6 +589,9 @@ Mean unpredictability, zero autocovariance and a diagnostic test result are dist
 
 ### 34. Does zero serial correlation establish a complete mean?
 
+> **Previous**  An innovation has mean zero given the information available for prediction.  
+> **Next**  How does adding controls change the lag estimate for accidents?  
+
 Keep the omitted-lag example with independent inputs and independent noise at all dates.
 
 Consecutive forecast errors now use different input draws and different noise draws.
@@ -500,15 +604,23 @@ Yes. Past errors alone miss information carried by the past input. A residual co
 
 ### 35. Fit a dynamic conditional mean in the same monthly data
 
-Start with the persistence block in lab_10.do. Both equations include lagged log accidents. Reimport traffic.csv and declare the monthly date.
+> **Previous**  Uncorrelated errors can still hide the influence of an omitted input.  
+> **Next**  What does the new lag estimate mean with the extra controls in place?  
+
+Start with the persistence model in lab_10.do. Compare the calendar-only controls with a richer model on the same dates. Reimport traffic.csv and run tsset month_id.
 
 Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output.
+
+[Practice Q11.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=11&q=11.3)
 
 **Practice:** Using traffic.csv, fit the model in the dynamic block of overleaf_technical.do with four-month Newey–West covariance. State the estimation dates, interpret the lagged log-accident coefficient, and explain why its estimated value does not prove stationarity or dynamic completeness. Save your commands, log and output. Compare the earlier lag slope on the same dates. Which inputs now stay fixed?
 
 ### 36. Fit a dynamic conditional mean in the same monthly data: explanation
 
-A lagged outcome requires an earlier observation.
+> **Previous**  The two models use the same dates so we can compare their lag estimates.  
+> **Next**  Which March predictors could a forecaster use at the end of February?  
+
+Both regressions need the previous month’s accident count. Compare the lag slopes using the same 107 months.
 
 Both accident models use the same one hundred and seven months and four month covariance window. The lag coefficient falls from about zero point six eight to zero point three three when we also hold unemployment, laws and weekend counts fixed.
 
@@ -524,7 +636,10 @@ A fitted coefficient in the stable range does not prove stationarity or dynamic 
 
 ### 37. Choose a forecast that could really have been made
 
-A model predicts March collisions using March unemployment, which is released in April.
+> **Previous**  Adding laws, unemployment, and weekend counts lowers the lag slope to about 0.33.  
+> **Next**  How does holding last month’s accidents fixed change the law comparison?  
+
+Now turn the fitted equation into a forecast. It uses March unemployment to predict March accidents, but the March unemployment figure comes out in April.
 
 At the end of February, list which quantities are actually known.
 
@@ -532,11 +647,14 @@ How would you change the forecasting comparison?
 
 **Solution**
 
-Use the latest published unemployment or a forecast available at the cutoff. A fit using realised March unemployment answers a different question. Check release dates as well as observation dates.
+Use the latest published unemployment or a forecast available at the cutoff. A fit using realized March unemployment answers a different question. Check release dates as well as observation dates.
 
 ### 38. Add a lagged outcome with its timing made explicit
 
-With trend and month controls the lag slope was 0.678. Adding the laws, unemployment and the weekend measure gives 0.333.
+> **Previous**  A forecast can only use information released by the forecast date.  
+> **Next**  How can we compare forecasts from the two accident models fairly?  
+
+Return to the fitted relationship using recorded data. The lag slope falls from 0.678 to 0.333 when we add the laws, unemployment, and weekend counts.
 
 The dynamic accident fit adds last month's log accidents to the controls used earlier. Its lagged-outcome coefficient is 0.333, and its seat-belt-law coefficient is 0.065. The model uses 107 observations because the earliest month lacks a lag.
 
@@ -564,6 +682,9 @@ The law coefficient now describes a comparison at fixed previous accidents as we
 
 ### 39. Which prediction errors would you save?
 
+> **Previous**  The law coefficient now compares months with the same past accident level.  
+> **Next**  What can the fitted errors tell us about the missing history?  
+
 Compare a static accident equation with one using the previous outcome.
 
 Start both evaluations on the first common date and update each fit only with information then available.
@@ -576,11 +697,16 @@ A lower average error could reflect the easier dates. Compare errors for the sam
 
 ### 40. From dynamic completeness to serial-correlation diagnosis
 
+> **Previous**  Use the same dates, horizons, and information cutoffs to compare forecast errors.  
+> **Week 12**  How do we check whether errors from nearby months move together?  
+
+Suppose last month’s accidents help predict this month’s total. Does earlier information still help after fitting the model?
+
 An autoregressive model uses past outcomes, while a distributed-lag model describes the time pattern of an input. Stability and appropriate moment conditions are needed before turning those coefficients into long-run statements.
 
 We next inspect what the fitted errors still remember across dates. Residual correlation can diagnose missing dynamics or a dependent error process, but a test result must be interpreted together with the regressors and the economic model.
 
-From dynamic completeness to serial-correlation diagnosis
+Check whether residuals in neighboring months move together. A pattern can point to a missing predictor or to a disturbance that lasts several months.
 
 ## Appendix
 
@@ -588,17 +714,25 @@ Further examples, practice and technical derivations for study after class.
 
 ### 41. AR long run
 
-In the new steady state, how does the change this period compare with the change last period?
+> **In class**  Correlation across residuals gives us a reason to revisit the model.  
+> **Next**  How large is that steady gap when 60% carries forward?  
+
+Compare the two paths at the same date. In a steady state, how does the gap this period compare with the previous gap?
 
 For \(Y_t=a+0.6Y_{t-1}+0.2X_t+e_t\), what is the long-run response to a permanent unit increase in x under a stable model?
 
 Write the recursion for the difference between two paths. In a stable long run, solve for the same level difference on both sides.
 
+[Practice Q11.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=11&q=11.1)
+
 **Practice:** For \(Y_t=a+0.6Y_{t-1}+0.2X_t+e_t\), what is the long-run response to a permanent unit increase in x under a stable model?
 
 ### 42. AR long run: explanation
 
-A permanent increase adds a new response each period while earlier responses fade.
+> **Previous**  At a steady gap, the new effect must replace what fades each period.  
+> **Week 12**  How do we check whether errors from nearby months move together?  
+
+Here \(\Delta Y\) means the long-run gap between two paths at the same date. Each period adds a new response while earlier responses fade.
 
 What keeps the difference at its new level? Each period carries forward sixty percent of the previous difference. That leaves forty percent to replace. The permanent input increase adds two tenths each period. At the new steady state, forty percent of the gap must equal two tenths. Divide zero point two by zero point four to get zero point five. This calculation assumes a stable model, an exogenous permanent input increase and no change in the other determinants.
 
@@ -606,10 +740,14 @@ The steady-state change solves \(\Delta Y=0.6\Delta Y+0.2\), so \(\Delta Y=0.2/(
 
 ## Worked example · How much of a shock survives?
 
+**Class slide 2**  Keep the one-time shock but change the persistence rate to one half.
+
 A surprise raises a monthly outcome by 8 units. Each month half of the previous deviation carries forward. Hold all subsequent shocks equal across the two paths.
 
 After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=04f661a89d85&study=d4982f7d7137#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=e65c653e684f&study=5ef49f62f7f2#example)
+
+**Next**  What mean can the process sustain from one date to the next?

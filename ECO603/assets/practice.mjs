@@ -1,14 +1,14 @@
 import {dagSVG,dagInitialState} from './dag.mjs?v=cf000bedae04';
-import {data,escapeHTML as e,typeset} from './common.mjs?v=079e8a7eaa71';
-import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=7fc852ed0d52';
-import {openExperiment} from './experiment-view.mjs?v=7d6ae8d20545';
+import {data,escapeHTML as e,typeset,pageThread} from './common.mjs?v=880417748f58';
+import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=fcd9f4787296';
+import {openExperiment} from './experiment-view.mjs?v=62c4ab6e397e';
 const $=s=>document.querySelector(s),select=$('#week-filter'),initial=new URLSearchParams(location.search).get('week'),storageKey='eco603-practice-v1';
 if([...select.options].some(o=>o.value===initial))select.value=initial;
 let notes={},reviewed={},index=0,migrationApplied=false;
 const dagStates=new Map();
 let practiceExplorers=[];
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');notes=saved.notes||{};reviewed=saved.reviewed||{};migrationApplied=saved.syllabusMigration===1;}catch{}
-const id=q=>`${q.week}:${q.code==="06.1"?q.priorTitle:q.title}`;
+const id=q=>`${q.week}:${q.code==="06.1"?q.priorTitle:q.legacyTitle||q.title}`;
 let migrated=false;
 if(!migrationApplied)for(const q of data.practice){
  if(q.origin_week===undefined)continue;
@@ -26,7 +26,13 @@ function progress(){const qs=questions();$('#practice-count').textContent=`${qs.
 function noteBox(k,label,uid){
  return `<label for="response-${uid}">${e(label)}</label><textarea id="response-${uid}" data-key="${e(k)}">${e(notes[k]||'')}</textarea>`;
 }
-function practiceBody(q,n,visual,workedGraph){
+function practiceBody(q,n,visual,workedGraph,qs){
+ const position=qs.indexOf(q),before=qs[position-1],after=qs[position+1];
+ const lesson='lesson.html?meeting='+String(q.week).padStart(2,'0')+'&mode=class&page=1&v='+data.revision;
+ const thread=pageThread([
+  before?{label:'Q'+before.code,text:before.thread[1],to:position-1}:{label:'Week '+q.week,text:q.opening,href:lesson},
+  after?{label:'Q'+after.code,text:after.thread[0],to:position+1}:{label:'Revisit',text:q.returnQuestion,href:lesson}
+ ]);
  const k=id(q),old=q.priorTitle&&q.week+':'+q.priorTitle,cmd=text=>text?'<pre class="try-code">'+e(text)+'</pre>':'';
  const prompt=q.parts?'':'<p>'+e(q.prompt)+'</p>'+cmd(q.commands);
  const archive=old&&old!==k&&notes[old]?'<details><summary>Earlier notes · '+e(q.priorTitle)+'</summary><p>'+e(notes[old])+'</p></details>':'';
@@ -36,7 +42,7 @@ function practiceBody(q,n,visual,workedGraph){
  noteBox(k,q.firstAttempt?'First attempt':'Your reasoning',n)+`<details><summary>Reveal worked explanation</summary>${workedGraph}<p>${e(q.answer)}</p>${cmd(q.solutionCode)}</details>`;
  const feedback=q.firstAttempt?'<section class="practice-part"><h3>Check your reasoning</h3><p>Check the population and units, the assumption behind your choice, the sample and uncertainty, and the conclusion the evidence supports.</p>'+noteBox(k+'/revision','One sentence to improve',n+'-rev')+
  '<h3>Try a changed case</h3><p>'+e(q.retry[0])+'</p>'+noteBox(k+'/retry','New decision',n+'-retry')+'<details><summary>Check the changed case</summary><p>'+e(q.retry[1])+'</p></details></section>':'';
- return `<section class="practice-item"><p class="eyebrow">Q${q.code}${q.recommended?' · Recommended':''}${q.role?' · '+e(q.role):''}</p><h2>${e(q.title)}</h2>${first}${prompt}${drawing}${solution}${visual}${feedback}${archive}<label class="review-check"><input type="checkbox" data-reviewed="${e(k)}" ${reviewed[k]?'checked':''}> I have worked through this question</label></section>`;
+ return `<section class="practice-item" id="practice-${q.code}"><nav class="page-thread" aria-label="Connected ideas">${thread}</nav><p class="eyebrow">Q${q.code}${q.recommended?' · Recommended':''}${q.role?' · '+e(q.role):''}</p><h2>${e(q.title)}</h2>${first}${prompt}${drawing}${solution}${visual}${feedback}${archive}<label class="review-check"><input type="checkbox" data-reviewed="${e(k)}" ${reviewed[k]?'checked':''}> I have worked through this question</label></section>`;
 }
 function drawStory(box,q,n){
  const spec=q.worked_graph,ids=spec.nodes.map(x=>x.id),label=Object.fromEntries(spec.nodes.map(x=>[x.id,x.label]));
@@ -106,7 +112,7 @@ function render(){
   }
   if(q.activity)visual+=`<button type="button" class="activity-button" data-practice-activity="${n}">${e(q.activity.label)}</button>`;
   const workedGraph=q.worked_graph?`<div class="dag-stage">${dagSVG(q.worked_graph)}</div>`:'';
-  return practiceBody(q,n,visual,workedGraph);
+  return practiceBody(q,n,visual,workedGraph,qs);
  }).join('');
  $('#practice-list').querySelectorAll('textarea').forEach(el=>el.oninput=()=>{notes[el.dataset.key]=el.value;save();});
  $('#practice-list').querySelectorAll('[data-reviewed]').forEach(el=>el.onchange=()=>{reviewed[el.dataset.reviewed]=el.checked;save();progress();});
@@ -127,6 +133,16 @@ function render(){
  for(const box of document.querySelectorAll('[data-draw]')){
   const n=Number(box.dataset.draw);drawStory(box,data.practice[n],n);
  }
+ for(const b of document.querySelectorAll('#practice-list [data-thread]')){
+  b.onclick=()=>{
+   index=+b.dataset.thread;
+   if(!all)render();
+   const el=document.getElementById('practice-'+qs[index].code);
+   el.scrollIntoView({block:'start'});
+   el.querySelector('h2').tabIndex=-1;
+   el.querySelector('h2').focus({preventScroll:true});
+  };
+ }
  progress();typeset($('#practice-list'));
 }
 select.onchange=()=>{index=0;render();};
@@ -136,3 +152,6 @@ $('#clear-progress').onclick=()=>{if(!confirm('Clear the notes and review marks 
 const requestedCode=new URLSearchParams(location.search).get('q');
 index=Math.max(0,questions().findIndex(q=>q.code===requestedCode));
 render();
+
+if(requestedCode&&qsHasPage(requestedCode))document.getElementById('practice-'+requestedCode).scrollIntoView({block:'start'});
+function qsHasPage(code){return questions().some(q=>q.code===code)&&document.getElementById('practice-'+code)}
