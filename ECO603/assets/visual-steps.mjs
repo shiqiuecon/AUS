@@ -1,6 +1,6 @@
 /* Classroom demonstrations. The frame number is the entire state of a
    demonstration. Redrawing a frame never changes the slide or its audio clock. */
-export function mountVisualSteps({key,data,typeset,goTo,pause}){
+export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,seek,time,resync}){
  const scenes=new Map();
  const add=(id,title,question,frames,draw,source='Illustration')=>{
   if(id.slice(0,2)===key)scenes.set(+id.slice(3),{title,question,frames,draw,source});
@@ -156,14 +156,14 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
  txt(430,328,k===0?'?   Missing control value':'Columns identify the same districts throughout.',muted));
  add('04_04','Subtract two predictions','Where does the first district sit after adjustment?',[
   'The first district has 17.89 students per teacher and a score of 690.80.',
-  'Subtract the staffing prediction based on the controls. The district has 1.17 fewer students per teacher than predicted.',
-  'Subtract the score prediction too. On the residual plot this district lies left of zero and 17.88 points above zero.'
- ],k=>card(174,85,304,'Students per teacher',k?'17.89 − 19.06':'17.89',k?sea:ink)+
- card(174,246,304,'Score',k>1?'690.80 − 672.92':'690.80',k>1?sea:ink)+
+  'Subtract the predicted score from the observed score. The score gap is positive, at 17.88 points.',
+  'Now subtract predicted staffing. The district sits 1.17 students per teacher left of zero and 17.88 score points above zero.'
+ ],k=>card(174,85,304,'Students per teacher',k>1?'17.89 − 19.06':'17.89',k>1?sea:ink)+
+ card(174,246,304,'Score',k?'690.80 − 672.92':'690.80',k?sea:ink)+
  line(361,189,821,189)+line(592,44,592,288)+txt(592,29,'Score gap',muted)+txt(595,328,'Staffing gap',muted)+
- (k?line(443,189,443,k===1?189:85,warm,4,'6 5','lift')+txt(444,216,'−1.17',warm):'')+
- (k>1?line(443,85,592,85,warm,3,'6 5')+txt(646,92,'+17.88',warm):'')+
- (k?dot(443,k>1?85:189,sea,'district',11):''),'First district · rounded');
+ (k>1?line(443,189,443,85,warm,4,'6 5','lift')+txt(444,216,'−1.17',warm):'')+
+ (k?line(k===1?592:443,85,592,85,warm,3,'6 5')+txt(646,92,'+17.88',warm):'')+
+ (k?dot(k===1?592:443,85,sea,'district',11):''),'First district · rounded');
  add('04_15','Spread the remaining variation','Which staffing comparison gives a more precise slope?',[
   'After adjustment, these four staffing gaps are close to zero. Their squared sum is 10. Assume independent errors with a common variance.',
   'Double every gap, holding the error variance fixed. The squared sum rises fourfold to 40.',
@@ -291,12 +291,12 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
  label(430,262,['18 events per 100','23 events per 100','5 extra for every 18 originally'][k])+txt(430,310,'Each block is one case. Colored blocks are events.',muted));
  add('07_41','Shrink a coefficient','Which penalty can remove this predictor entirely?',[
   'Start with one standardized predictor and no penalty. Both fitted slopes equal 0.8.',
-  'At a penalty of 0.4, ridge leaves about 0.57 and lasso leaves 0.4.',
+  'At a penalty of 0.3, ridge leaves about 0.615 and lasso leaves 0.5.',
   'At 0.8, lasso reaches zero. Ridge still assigns a slope of about 0.44.',
   'Increase the penalty again. Lasso stays at zero. Ridge continues to shrink. These formulas are specific to this one-predictor example.'
  ],k=>{
-  const x=scale(0,1.6,91,783),y=scale(-.03,.85,269,54),t=[0,.4,.8,1.6][k],r=v=>.8/(1+v),l=v=>Math.max(0,.8-v);
-  return keyline('Ridge  '+fmt(r(t)),'Lasso  '+fmt(l(t)))+axes(x,y,[0,.4,.8,1.2,1.6],[0,.4,.8],'Penalty strength · vertical axis shows the fitted slope')+
+  const x=scale(0,1.6,91,783),y=scale(-.03,.85,269,54),t=[0,.3,.8,1.6][k],r=v=>.8/(1+v),l=v=>Math.max(0,.8-v);
+  return keyline('Ridge  '+fmt(r(t),3),'Lasso  '+fmt(l(t)))+axes(x,y,[0,.3,.8,1.2,1.6],[0,.4,.8],'Penalty strength · vertical axis shows the fitted slope')+
    curve(x,y,0,1.6,r)+curve(x,y,0,1.6,l,warm)+line(x(t),53,x(t),268,ink,2,'6 5','penalty')+dot(x(t),y(r(t)),sea,'ridge',11)+dot(x(t),y(l(t)),warm,'lasso',8);
  });
  add('07_42','Rotate the validation fold','Which districts can help choose the penalty?',[
@@ -337,13 +337,13 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
  add('08_15','Move one unusual observation','Does a distant point always pull the line?',[
   'Start with five points and their least-squares line. Watch the slope when we add a sixth point.',
   'Add a point far to the right on the fitted line. It has high leverage but leaves this fit unchanged.',
-  'Keep the same input and move its outcome down. The line rotates. This observation now has substantial influence.'
+  'Keep the same input and move its outcome up. The line rotates. This observation now has substantial influence.'
  ],k=>{
-  const x=scale(0,10,92,788),y=scale(0,12,265,52),p=[[1,2.5],[2,2],[3,4],[4,6],[5,5.5]];
-  if(k)p.push([9,k===1?10:3]);
+  const x=scale(0,10,92,788),y=scale(-2,20,265,52),p=[[1,2.5],[2,2],[3,4],[4,6],[5,5.5]];
+  if(k)p.push([9,k===1?10:17]);
   const mx=sum(p.map(d=>d[0]))/p.length,my=sum(p.map(d=>d[1]))/p.length;
   const b=sum(p.map(([a,v])=>(a-mx)*(v-my)))/sum(p.map(([a])=>(a-mx)**2));
-  return keyline('Original slope 1','Current slope '+fmt(b))+axes(x,y,[0,2,4,6,8,10],[0,4,8,12],'Input · vertical axis shows outcome')+
+  return keyline('Original slope 1','Current slope '+fmt(b))+axes(x,y,[0,2,4,6,8,10],[0,5,10,15,20],'Input · vertical axis shows outcome')+
    line(x(0),y(1),x(10),y(11),sea,5,'7 6')+line(x(0),y(my-b*mx),x(10),y(my+b*(10-mx)),warm,4,'','fit')+
    all(p,([a,v],i)=>dot(x(a),y(v),i===5?warm:ink,'case'+i,i===5?12:8));
  });
@@ -436,11 +436,11 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
  label(430,249,['Own variance · 1','Running sum · 1.2','Long-run variance · 1.4'][k])+rect(150,279,[400,480,560][k],24,sea,5,'sum'));
 
  add('12_04','Carry yesterday’s error forward','Which part of this month’s error was predictable?',[
-  'Suppose last month’s error was 2. Each month carries half the previous error forward.',
-  'With no new shock, this month inherits 1.',
-  'Add an unexpected shock of −1.5. This month’s error is now −0.5, even though the inherited part is positive.',
-  'With no further shock, next month inherits −0.25. The model is carrying errors forward.'
- ],k=>timeline([2,k>1?-.5:1,-.25],k===3?2:k?1:0,'Error by month',-1,2.4,[-1,0,1,2],'Months since the initial error'));
+  'Suppose last month’s error was 2. Each month carries 60% of the previous error forward.',
+  'Before adding the new shock, this month inherits 1.2.',
+  'Add an unexpected shock of −1.5. This month’s error is now −0.3, even though the inherited part is positive.',
+  'With no further shock, next month inherits −0.18. The model is carrying errors forward.'
+ ],k=>timeline([2,k>1?-.3:1.2,-.18],k===3?2:k?1:0,'Error by month',-1,2.4,[-1,0,1,2],'Months since the initial error'));
  add('12_06','Average two correlated errors','How much uncertainty survives averaging?',[
   'Each error has variance one. With zero covariance, the variance of their average is 0.50.',
   'Let the covariance rise to 0.50. The two cross terms add 0.25 after dividing by four. The variance of the average rises to 0.75.',
@@ -467,10 +467,10 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
  });
  add('13_12','Propagate an inflation shock','What is the response four quarters after a unit shock?',[
   'Raise the shock by one unit this quarter. Keep all other external draws fixed. The immediate inflation response is 0.8.',
-  'One quarter later the model carries forward 60% of 0.8, giving 0.48.',
+  'One quarter later the model carries forward 60% of 0.8, giving 0.48. One more quarter gives 0.288.',
   'Continue multiplying by 0.6. At quarter four the response is about 0.104.',
   'The known path decays smoothly. An estimate from a finite sample can move above or below that path.'
- ],k=>timeline(seq(7,i=>.8*.6**i),[0,1,4,6][k],'Inflation response per unit shock',0,.95,[0,.4,.8],'Quarters after the shock'),'Known simulation rule');
+ ],k=>timeline(seq(7,i=>.8*.6**i),[0,2,4,6][k],'Inflation response per unit shock',0,.95,[0,.4,.8],'Quarters after the shock'),'Known simulation rule');
  add('13_17','Slide the forecast window','Can independent shocks produce correlated projection errors?',[
   'In this example each two-period projection error adds two future shocks. Assume independent shocks with variance one.',
   'Move the start date forward by one. Both errors contain the second shock. Each error has variance two and their covariance is one.',
@@ -510,7 +510,7 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
  ],k=>{
   const [a,b]=[[3,2],[9,6],[4.5,5],[4.5,3]][k];
   return rows([['Eligible',a],['Comparison',b,warm]],10,['Location A','Location B','Different location weights','Common location weights'][k]+' · changes in percentage points')+
-   label(430,321,'Difference   '+(a>b?'+':'')+fmt(a-b)+' points');
+   label(430,321,'Difference   '+(a>b?'+':'')+fmt(a-b)+(a-b===1?' point':' points'));
  });
  add('14_45','Switch on the offer','Whose attendance changes when a training place is offered?',[
   'Imagine ten people with no defiers. Three attend either way, three attend only if offered, and four never attend.',
@@ -581,7 +581,7 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
   const mark=el.dataset.mark;
   if(!['tangent','touch','peak','here','v','h','ridge','lasso'].includes(mark))return;
   let X,Y,F,D,span;
-  switch(key+'_'+selected){
+  switch(key+'_'+(selected??slide)){
    case '07_10':
     X=scale(0,30,89,795);Y=scale(490,600,266,52);F=t=>500+8*t-.2*t*t;D=t=>8-.4*t;span=4;break;
    case '07_41':
@@ -624,7 +624,7 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
      const values=alongCurve(el,origin,attr);
      if(a===b&&!values)continue;
      const tween=document.createElementNS(svg.namespaceURI,'animate');
-     const mode=values?{values}:['07_10','07_41','15_3','15_7','15_10'].includes(key+'_'+selected)?{from:a,to:b}:
+     const mode=values?{values}:['07_10','07_41','15_3','15_7','15_10'].includes(key+'_'+(selected??slide))?{from:a,to:b}:
        {from:a,to:b,calcMode:'spline',keyTimes:'0;1',keySplines:'0.32 0 0.18 1'};
      for(const [n,v] of Object.entries({attributeName:attr,dur:'.58s',...mode}))tween.setAttribute(n,v);
      el.append(tween);tween.beginElement();
@@ -645,7 +645,7 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
   '<h2 id="motion-title"></h2><div id="motion-choices"></div>'+
   '<div id="motion-body"><button id="motion-stage" type="button" aria-describedby="motion-caption"></button>'+
   '<div id="motion-caption" role="status" aria-atomic="true"></div>'+
-  '<div class="motion-nav"><button id="motion-reset">Restart</button><button id="motion-auto" aria-pressed="false">Play steps</button><span id="motion-count"></span><button id="motion-prev">← Back</button><button id="motion-next">Next →</button></div></div>';
+  '<div class="motion-nav"><button id="motion-reset">Restart</button><button id="motion-auto" aria-pressed="false">Play steps</button><button id="motion-listen" aria-pressed="false" title="Play this passage of the lecture with automatic steps">Listen</button><span id="motion-count"></span><button id="motion-prev">← Back</button><button id="motion-next">Next →</button></div></div>';
  document.body.append(dialog);
  const get=name=>dialog.querySelector('#motion-'+name);
  const here=buttons.firstElementChild,list=buttons.lastElementChild,stage=get('stage'),choices=get('choices');
@@ -657,7 +657,7 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
   clearTimeout(clock);clock=0;get('auto').textContent='Play steps';get('auto').setAttribute('aria-pressed','false');
  }
  function refresh(n){
-  slide=n;
+  dismiss();suppressed=false;slide=n;
   here.hidden=!scenes.has(slide);
   if(!here.hidden)here.title=scenes.get(slide).title+' (V)';
   list.textContent=here.hidden?'Animations ('+scenes.size+')':'All animations';
@@ -682,13 +682,15 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
   if(done)stop();
  }
  function manual(n){
-  stop();
+  stopVoice();stop();
   if(n!==currentFrame&&n>=0&&n<=last())frame(n);
   if(!dialog.contains(document.activeElement)||document.activeElement.disabled)stage.focus({preventScroll:true});
  }
  function show(n){
-  stop();pause();selected=n;
+  stopVoice();stop();pause();dismiss();selected=n;
   if(n&&slide!==n)goTo(n-1,false);
+  get('listen').hidden=!n||!timing()||!document.querySelector('#voice-enabled').checked;
+  get('listen').textContent='Listen';
   get('menu').hidden=!n;choices.hidden=!!n;get('body').hidden=!n;
   get('location').textContent='Lecture '+Number(key)+(n?'  /  Slide '+n+'  ·  '+active().source:'  /  Animations');
   get('title').textContent=n?active().question:'Choose a slide to animate';
@@ -714,12 +716,13 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
   clock=setTimeout(()=>{frame(currentFrame+1);if(currentFrame<last())schedule()},ms);
  }
  get('auto').onclick=()=>{
+  stopVoice();
   if(clock){stop();return}
   if(currentFrame===last())frame(0);
   get('auto').textContent='Pause';get('auto').setAttribute('aria-pressed','true');schedule();
  };
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- dialog.addEventListener('close',()=>{if(dialog.open)return;stop();selected=null;stage.replaceChildren();stamp();document.querySelector('#slide-title').focus({preventScroll:true})});
+ dialog.addEventListener('close',()=>{if(dialog.open)return;stopVoice();stop();selected=null;stage.replaceChildren();stamp();document.querySelector('#slide-title').focus({preventScroll:true})});
  dialog.onkeydown=ev=>{
   if(!selected||ev.ctrlKey||ev.altKey||ev.metaKey)return;
   const forward=['ArrowRight','ArrowDown','PageDown'].includes(ev.key);
@@ -734,5 +737,109 @@ export function mountVisualSteps({key,data,typeset,goTo,pause}){
    ev.preventDefault();open();
   }
  });
- return {open,refresh};
+ // A single lecture recording drives the inline view and the large view.
+ // Silent classroom playback retains its own timing and never starts speech.
+ const timelineForSlide=data.lessons[key].motion||{};
+ const timing=()=>timelineForSlide[slide];
+ const viewport=document.querySelector('#slide-viewport');
+ const panel=document.createElement('section');
+ panel.id='motion-study';panel.hidden=true;
+ panel.setAttribute('aria-labelledby','study-question');
+ panel.innerHTML='<div class="study-toolbar"><span id="study-status"></span><button type="button" id="study-show" title="Keep the slide visible until the next slide">Show slide</button></div>'+
+  '<h2 id="study-question"></h2><div id="study-graphic"></div><div id="study-note"></div>';
+ viewport.prepend(panel);
+ const graphic=panel.querySelector('#study-graphic'),status=panel.querySelector('#study-status');
+ const follow=document.querySelector('#motion-follow');
+ let enabled=false,suppressed=false,inlineStep=-1,savedScroll=0;
+ let listening=false,resume=null,firstSpokenFrame=0;
+ const visible=()=>!panel.hidden;
+ function hidePanel(){
+  if(panel.hidden)return;
+  panel.hidden=true;viewport.classList.remove('showing-motion');
+  inlineStep=-1;graphic.replaceChildren();fitSlide();
+  viewport.scrollTop=savedScroll;
+ }
+ function dismiss(){enabled=false;hidePanel()}
+ panel.querySelector('#study-show').onclick=()=>{
+  suppressed=true;dismiss();
+  document.querySelector('#slide-title').focus({preventScroll:true});
+ };
+ follow.onchange=()=>{
+  suppressed=false;
+  if(follow.checked){enabled=true;resync()}else dismiss();
+ };
+ function paused(){
+  if(!listening)return;
+  listening=false;resume=time();
+  get('listen').textContent='Resume';get('listen').setAttribute('aria-pressed','false');
+ }
+ function stopVoice(){
+  if(listening)pause();
+  resume=null;
+  get('listen').textContent='Listen';get('listen').setAttribute('aria-pressed','false');
+ }
+ get('listen').onclick=()=>{
+  if(listening){pause();return}
+  stop();
+  const segment=timing();
+  if(resume===null)firstSpokenFrame=currentFrame;
+  const t=resume??segment.listen[currentFrame];
+  resume=null;listening=true;
+  get('listen').setAttribute('aria-pressed','true');get('listen').textContent='Pause voice';
+  listen(Math.max(0,t));
+ };
+ function paintInline(n,transition){
+  if(n===inlineStep)return;
+  const scene=scenes.get(slide);
+  if(!scene||!scene.frames[n])return;
+  const entering=panel.hidden;
+  if(entering){
+   savedScroll=viewport.scrollTop;viewport.scrollTo(0,0);
+   panel.querySelector('#study-question').textContent=scene.question;
+   panel.hidden=false;viewport.classList.add('showing-motion');
+  }
+  const before=graphic.firstElementChild;
+  graphic.innerHTML='<svg viewBox="0 0 860 346" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+scene.draw(n)+'</svg>';
+  if(transition)animate(graphic.firstElementChild,before||document.createElement('div'));
+  else graphic.querySelector('[data-travel]')?.remove();
+  const note=panel.querySelector('#study-note');
+  note.textContent=scene.frames[n];typeset(note);
+  status.textContent='Step '+(n+1)+' of '+scene.frames.length+'  ·  '+scene.source;
+  panel.dataset.frame=String(n+1);
+  inlineStep=n;
+  if(entering){
+   const box=panel.getBoundingClientRect();
+   const dock=document.querySelector('.lesson-player').getBoundingClientRect();
+   if(((box.bottom>dock.top+1||innerWidth<=720)&&box.top>4)||box.top< -4)panel.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ }
+ function sync(t,playing,voice,transition){
+  const segment=timing();
+  if(!segment||!voice)return false;
+  const n=segment.steps.findLastIndex(onset=>t+.01>=onset);
+  if(dialog.open){
+   if(!listening)return false;
+   if(t>=segment.end-.025){
+    stopVoice();get('listen').textContent='Replay';firstSpokenFrame=0;resume=segment.steps[0];
+    return true;
+   }
+   const activeStep=Math.max(firstSpokenFrame,n);
+   if(activeStep!==currentFrame)frame(activeStep);
+   return false;
+  }
+  if(playing)enabled=true;
+  if(enabled&&!suppressed&&follow.checked&&n>=0&&t<segment.end-.025){
+   paintInline(n,transition);
+  }else hidePanel();
+  return false;
+ }
+ function nextCue(){
+  if(!visible())return false;
+  const clip=timing();
+  if(inlineStep<clip.steps.length-1)seek(clip.steps[inlineStep+1]);
+  else{suppressed=true;dismiss()}
+  return true;
+ }
+ return {open,refresh,sync,paused,visible,dismiss,nextCue,scrub(){enabled=true}};
+
 }

@@ -141,7 +141,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=10&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 11. Check whether fixed effects absorb a regressor
 
@@ -285,7 +285,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=20&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=20&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 21. Parallel trends is about unobserved untreated changes
 
@@ -295,7 +295,11 @@ Read the four rates in this constructed example. A is the eligible group's rate 
 
 The missing quantity is the eligible group's later rate without expansion. Parallel untreated trends says that without expansion the two groups would have had the same average change. It allows them to start at different levels. Use the comparison group's three-point increase for the eligible group. The assumed eligible post rate without expansion is 43 percent. It appears on the dashed line.
 
-Compare the observed 48 with that assumed 43. The five-point difference estimates the average effect for the eligible group under the design assumptions. Here the treatment is exposure to expanded preschool access, which can affect eligible mothers even if some do not use a preschool place. The slider changes the assumed missing path. The observed difference stays at five points. What changes is the effect we infer from the assumed path without expansion.
+Compare the observed 48 with that assumed 43. The five-point difference estimates the average effect for the eligible group under the design assumptions. Here the treatment is exposure to expanded preschool access, which can affect eligible mothers even if some do not use a preschool place.
+
+Try a different assumption. Suppose employment would have reached forty-six percent without expansion. The observed rate is still forty-eight percent, so the implied effect is now two percentage points. The observed difference in changes is still five.
+
+The slider changes the assumed missing path. The observed difference stays at five points. What changes is the effect we infer from the assumed path without expansion.
 
 Observed DiD in percentage points
 \(\underbrace{(48-40)}_{B-A}-\underbrace{(63-60)}_{D-C}=5\)
@@ -341,7 +345,7 @@ Without expansion under parallel trends \(0.40+0.03=0.43\).
 
 Observed eligible rate \(0.48\). Extra change \(0.48-0.43=0.05\).
 
-[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=e9c0eabfcb61). Choose the group and period. Watch which terms remain.
+[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=23&v=a58ec2690004). Choose the group and period. Watch which terms remain.
 
 ### 24. Different characteristics can imply different untreated changes
 
@@ -365,7 +369,7 @@ First compare mothers within location A. Employment rises three percentage point
 
 Now suppose 75 percent of the eligible group lives in A, while 25 percent of the comparison group lives there. The two groups' overall changes use different location weights. The eligible change is 4.5 points. The comparison change is five points. Subtracting those overall changes gives minus 0.5 points, even though both within-location contrasts are positive.
 
-What changed? We mixed places with different untreated trends in different proportions. If the untreated trends assumption is credible within location, make the comparison there first. On the next slide, we use the eligible group's weights to combine the local contrasts.
+What changed? We mixed places with different untreated trends in different proportions. If parallel trends are credible within each location, compare the two groups there first. Now use the eligible group's location weights for both groups. Three quarters of two plus one quarter of six gives a comparison increase of three points. Subtract three from four point five. The difference is now positive, at one and a half percentage points. On the next slide we get the same result by weighting the two local contrasts.
 
 In location A, the difference in employment changes is \(3-2=1\) percentage point.
 
@@ -513,7 +517,7 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=34&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
 
 ### 35. Exogeneity and exclusion justify the comparison
 
@@ -531,7 +535,7 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=35&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
 
 ### 36. Derive the simple IV ratio
 
@@ -719,6 +723,8 @@ A binary encouragement example introduces the treatment-response groups.
 
 For a separate constructed example, randomly assign an offer of a training place. Z is the zero-or-one offer and D is zero-or-one attendance. A complier attends if offered but does not attend without the offer. An always-taker attends either way. A never-taker attends neither way. A defier would attend only without the offer.
 
+Picture ten people with no defiers. Three always attend, three attend only if offered, and four never attend. Without an offer, three attend. With the offer, six attend. The three who switch account for the entire change in attendance.
+
 Monotonicity rules out defiers for this direction of encouragement. It does not require everyone to attend or every effect to be positive. Suppose the offer raises attendance from 0.30 to 0.60 and raises average scores by 0.90 points. We next explain whose causal effect the ratio three can represent under the additional assumptions.
 
 Compliers: attend only if offered. Always-takers/never-takers: unchanged attendance.
@@ -759,7 +765,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=e9c0eabfcb61). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=47&v=a58ec2690004). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -789,7 +795,7 @@ Test the tax coefficient after adjusting the outcome to \(\log Q+\log P\) and co
 
 Anderson–Rubin \(p=0.6914\). Exogeneity and exclusion still need justification.
 
-[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=48&v=e9c0eabfcb61). Which elasticities predict falling spending?
+[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=48&v=a58ec2690004). Which elasticities predict falling spending?
 
 ```text
 . estat weakrobust, betanull(-1)
@@ -813,7 +819,11 @@ Treat an assumed exclusion violation as a sensitivity scenario, not an estimate.
 
 The IV DAG rules out a direct tax-to-quantity route that bypasses price. For a sensitivity exercise, let gamma be the quantity-equation slope of that extra tax channel. Let pi be the controlled tax-to-log-price slope and r the controlled reduced-form quantity slope. Under this additive extension, the reduced form combines beta times pi with gamma.
 
-If gamma is zero, division gives the original controlled elasticity, about -1.143. If we instead assume gamma is 0.005 log-quantity units per real cent of tax, subtract that channel before dividing, giving about -1.326. Move the control to compare such assumptions. Gamma is not estimated by this calculation. The graph shows how a direct channel would change the interpretation while leaving the first stage strong. It does not cover every possible threat to instrument exogeneity.
+If gamma is zero, division gives the original controlled elasticity, about -1.143. If we instead assume gamma is 0.005 log-quantity units per real cent of tax, subtract that channel before dividing, giving about -1.326.
+
+What if the direct effect were negative instead? Subtracting a negative number brings the implied elasticity closer to zero. Only the assumed direct channel has changed.
+
+Move the control to compare such assumptions. Gamma is not estimated by this calculation. The graph shows how a direct channel would change the interpretation while leaving the first stage strong. It does not cover every possible threat to instrument exogeneity.
 
 Extended reduced form: \(r=\beta\pi+\gamma\).
 
@@ -1040,7 +1050,7 @@ Do year indicators remove differences in location quality across homes?
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=65&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 **Practice:** In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
@@ -1197,7 +1207,7 @@ If tax affects smoking directly, which part of the change in sales can still be 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=79&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
@@ -1219,4 +1229,4 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=a58ec2690004&study=0d990f4ed824#example)

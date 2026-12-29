@@ -156,6 +156,8 @@ Use the three constructed districts in the question. Their staffing ratios are 1
 
 Find the two sample averages. Subtract each average from its observations, multiply the paired deviations and add. Divide by the sum of squared staffing deviations. Then use the mean point to get the intercept.
 
+Pause here to finish the calculation. When you are ready, check the three points. The staffing mean is twenty. Measure each score from the average score. The paired products add to minus sixty. Divide by eight to get a slope of minus seven and a half.
+
 Plug each ratio into your line and subtract the fitted score from the observed score. Check that the residuals sum to zero, allowing for rounding. A zero residual sum checks the least-squares calculation. It cannot check whether staffing is related to the unobserved population error.
 
 **Practice:** Find the slope, intercept, fitted scores and residuals for X=(18,20,22) and Y=(680,670,650).
@@ -185,6 +187,8 @@ Use the same residual sum of squares (SSR) as on the graph.
 Let S S T denote total variation around the mean. S S R is the sum of squared residuals, the loss you just changed on the graph. E S S is the explained sum of squares, measuring how much the fitted scores vary around the mean.
 
 Each deviation from the mean equals a fitted deviation plus a residual. Square that sum. Ordinary least squares with an intercept makes the cross products add to zero. Summing leaves explained plus residual variation. R squared is therefore one minus the residual share, provided total variation is positive.
+
+Return to our three districts. Predicting the mean for everyone gives a total sum of squares of about 466.67. Tilt the line through the mean point. Now measure the remaining vertical gaps. Their squares add to about 16.67, so the fitted line explains 450 of the original total.
 
 Total variation
 \(\mathrm{SST}=\sum_i(Y_i-\overline Y)^2\)
@@ -317,4 +321,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=a58ec2690004&study=0d990f4ed824#example)

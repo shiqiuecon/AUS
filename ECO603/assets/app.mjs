@@ -1,4 +1,4 @@
-import {mountVisualSteps} from './visual-steps.mjs?v=2b6ce3847cb3';
+import {mountVisualSteps} from './visual-steps.mjs?v=70fcf32af092';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url} from './common.mjs?v=fa386f321f8c';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=b02d91cd91ad';
@@ -73,6 +73,9 @@ function setGraphValue(next){
 function updateAudio(relative,animate=relative===undefined&&reading&&!audio?.paused){
  const c=current().narration;if(!c)return;
  const time=relative??Math.max(0,Math.min(c.duration,audio.currentTime-c.offset));
+ // The same decoded audio clock drives speech, plots and classroom frames.
+ // A manual frame change never seeks unless the student chooses Listen.
+ if(classroom.sync(time,reading,voiceMode(),animate))return;
  graphReveal?.advance(time);
  paintAudioTime(c,time);
  const threshold=time+.02;
@@ -130,7 +133,7 @@ function paintSpokenHighlights(clip,part,latest){
  if(row&&highlights)document.querySelectorAll('.stata-row').forEach(n=>{if((n.dataset.original||n.textContent).trim().startsWith(row.row)){n.classList.add('spoken-row');if(following)followPart(n);}});
 }
 function followPart(el){
- if(!el||innerWidth<=720||!reading||Number($('#zoom').value)>1)return;
+ if(classroom.visible()||!el||innerWidth<=720||!reading||Number($('#zoom').value)>1)return;
  const area=$('#slide-viewport'),a=area.getBoundingClientRect(),r=el.getBoundingClientRect();
  if(r.bottom>a.bottom-5||r.top<a.top)area.scrollTop+=r.top-a.top-25;
 }
@@ -181,7 +184,7 @@ if(audio){
 
 const stepLimit=()=>current().steps??({schools:1,dag:2,counterfactual:2,adjustment:1,residual:1,serial:1,traffic:1}[current().kind]||0);
 function stopAnimation(){cancelAnimationFrame(frame);animating=false;const p=$('#animate');if(p)p.textContent='Animate reveal';}
-function stopReading(){audioRequest++;clearTimeout(timer);cancelAnimationFrame(audioFrame);if(audio&&!audio.paused)audio.pause();reading=false;$('#play').textContent=ended?'Play again':voiceMode()?'Play':'Read along';$('#play').setAttribute('aria-pressed','false');}
+function stopReading(){classroom.paused();audioRequest++;clearTimeout(timer);cancelAnimationFrame(audioFrame);if(audio&&!audio.paused)audio.pause();reading=false;$('#play').textContent=ended?'Play again':voiceMode()?'Play':'Read along';$('#play').setAttribute('aria-pressed','false');}
 function clearGraphReveal(){graphReveal?.stop();graphReveal=null;}
 function invalidateGraphCue(){seenEvents=-1;graphCue=null;clearGraphReveal();}
 function updateGraph(transition){
@@ -366,7 +369,7 @@ function render(){
  lastSentenceKey='';marked=null;
  $('#script').innerHTML=s.script.split('\n\n').map((p,j)=>`<button type="button" class="script-paragraph" id="script-${key}-${index+1}-${j+1}" data-paragraph="${j+1}" aria-label="Focus paragraph ${j+1}">${sentenceHTML(p,j,s.narration)}</button>`).join('');
  $('#script').scrollTop=0;
- $('#script').querySelectorAll('.script-paragraph').forEach((b,j)=>b.onclick=()=>{focusParagraph(j);if(voiceMode()){seekAudio(current().narration.cues[j].time);startAudio();}else if(reading)scheduleReading();});
+ $('#script').querySelectorAll('.script-paragraph').forEach((b,j)=>b.onclick=()=>{focusParagraph(j);if(voiceMode()){classroom.scrub();seekAudio(current().narration.cues[j].time);startAudio();}else if(reading)scheduleReading();});
  $('#slide-body').innerHTML=s.body.length?`<div class="concept-lines">${s.body.map((b,j)=>`<div class="concept-line" data-part="${j+1}">${e(b)}</div>`).join('')}</div>`:'';
  $('#slide-exercise').innerHTML=s.exercise?`<div class="exercise"><h3>Try it before revealing</h3><p>${e(s.exercise)}</p>${s.answer?`<details><summary>Reveal explanation</summary><p>${e(s.answer)}</p></details>`:''}</div>`:'';
  const exercise=$('#slide-exercise .exercise');
@@ -433,6 +436,7 @@ function goTo(n,focus=true){ended=false;stopReading();index=Math.max(0,Math.min(
 function moveWithinRoute(offset){const target=index+offset;if(target>=routeStart()&&target<=routeEnd())goTo(target);}
 function nextStep(){
  stopReading();
+ if(classroom.nextCue())return;
  if(step<stepLimit()){
   stopAnimation();invalidateGraphCue();step++;
   const cue=current().narration?.events.find(ev=>ev.manual&&(ev.dag?.step??ev.step)===step);
@@ -462,8 +466,8 @@ $('#class-practice').href=url(`practice.html?week=${Number(key)}&v=${data.revisi
 $('#class-plan').onclick=()=>{stopReading();plan.showModal();};
 $('#close-plan').onclick=()=>plan.close();
 $('#speed').onchange=()=>{speed=Number($('#speed').value);if(audio)audio.playbackRate=speed;if(reading&&!voiceMode())scheduleReading();};
-$('#audio-seek').oninput=()=>seekAudio(Number($('#audio-seek').value),!reading);
-$('#voice-enabled').onchange=()=>{stopReading();clearGraphReveal();$('.audio-progress').hidden=!voiceMode();$('#audio-seek').disabled=!voiceMode();if(voiceMode())seekAudio(current().narration.cues[paragraph].time,true);stopReading();};
+$('#audio-seek').oninput=()=>{classroom.scrub();seekAudio(Number($('#audio-seek').value),!reading);};
+$('#voice-enabled').onchange=()=>{stopReading();classroom.dismiss();clearGraphReveal();$('.audio-progress').hidden=!voiceMode();$('#audio-seek').disabled=!voiceMode();if(voiceMode())seekAudio(current().narration.cues[paragraph].time,true);stopReading();};
 const slideOptions=lesson.slides.map((s,i)=>`<option value="${i}">${i+1}. ${e(s.title)}</option>`);
 $('#slide-picker').innerHTML=`<optgroup label="Core lesson">${slideOptions.slice(0,coreCount).join('')}</optgroup><optgroup label="Appendix">${slideOptions.slice(coreCount).join('')}</optgroup>`;
 $('#slide-picker').onchange=()=>goTo(Number($('#slide-picker').value));
@@ -484,7 +488,7 @@ $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await docum
 document.addEventListener('fullscreenchange',()=>{$('#fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
 $('#read-transcript').onclick=()=>{stopReading();$('#transcript-title').textContent=`${index+1}. ${current().title}`;$('#transcript-text').innerHTML=current().script.split('\n\n').map(p=>`<p>${e(p)}</p>`).join('');typeset($('#transcript-text'));$('#transcript-dialog').showModal();};$('#close-transcript').onclick=()=>$('#transcript-dialog').close();
 const viewport=$('#slide-viewport');let drag=null;
-viewport.addEventListener('pointerdown',ev=>{if(!viewport.classList.contains('slide-zoomed')||ev.target.closest('input,select,button,a,summary,textarea,[data-dag-node],[data-plot-target]'))return;drag={x:ev.clientX,y:ev.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(ev.pointerId);viewport.classList.add('panning');});
+viewport.addEventListener('pointerdown',ev=>{if(classroom.visible()||!viewport.classList.contains('slide-zoomed')||ev.target.closest('input,select,button,a,summary,textarea,[data-dag-node],[data-plot-target]'))return;drag={x:ev.clientX,y:ev.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(ev.pointerId);viewport.classList.add('panning');});
 viewport.addEventListener('pointermove',ev=>{if(!drag)return;viewport.scrollLeft=drag.left+drag.x-ev.clientX;viewport.scrollTop=drag.top+drag.y-ev.clientY;});
 const release=()=>{drag=null;viewport.classList.remove('panning');};viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);
 document.addEventListener('keydown',ev=>{if(document.querySelector('dialog[open]')||ev.target.closest('input,textarea,select,button,summary,a,[role="button"]'))return;if(ev.code==='Space'){ev.preventDefault();readAlong();}if(ev.key==='ArrowRight'||ev.key==='PageDown'){ev.preventDefault();moveWithinRoute(1);}if(ev.key==='ArrowLeft'||ev.key==='PageUp'){ev.preventDefault();moveWithinRoute(-1);}if(ev.key==='Home'){ev.preventDefault();goTo(routeStart());}if(ev.key==='End'){ev.preventDefault();goTo(routeEnd());}if(ev.key==='ArrowDown'){ev.preventDefault();nextStep();}});
@@ -492,6 +496,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopReadin
 window.ECODeck=Object.freeze({getState:()=>({index,step,paragraph,playing:reading,speed,slides:lesson.slides.length,mode:voiceMode()?'audio':'reading',audioTime:audio?Math.max(0,audioPosition()-(current().narration?.offset||0)):0,audioDuration:current().narration?.duration||0,audioStatus:audio?{ready:audio.readyState,seeking:audio.seeking,paused:audio.paused,seekable:[...Array(audio.seekable.length)].map((_,i)=>[audio.seekable.start(i),audio.seekable.end(i)])}:null,dagState:current().kind==='causal'?value:null}),goTo:(i)=>goTo(i),play:readAlong,pause:stopReading,focusParagraph,metadata:()=>lesson.slides.map(s=>({title:s.title,script:s.script,kind:s.kind}))});
 // Save the requested view before render() normalizes old slide bookmarks.
 const requestedAnimation=location.hash==='#animate';
-const classroom=mountVisualSteps({key,data,typeset,goTo,pause(){stopReading();stopAnimation();clearGraphReveal();}});
+const classroom=mountVisualSteps({
+ key,data,typeset,goTo,fitSlide,
+ pause(){stopReading();stopAnimation();clearGraphReveal();},
+ listen(t){ended=false;seekAudio(t,true);startAudio();},
+ seek(t){seekAudio(t,true);},
+ time:()=>Math.max(0,audioPosition()-(current().narration?.offset||0)),
+ resync(){if(voiceMode())updateAudio(Math.max(0,audioPosition()-current().narration.offset),false);}
+});
 render();
 if(requestedAnimation)classroom.open();

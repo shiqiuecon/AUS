@@ -34,6 +34,8 @@ Increasing S-shaped functions convert the index into a probability.
 
 A cumulative distribution function gives the probability that a reference variable is at or below a given value. Logit uses the logistic function, written capital Lambda. Plug the index z into the displayed formula to get a probability. Probit uses capital Phi. Find z on a standard normal curve and take the area to its left.
 
+Follow the logit curve. At minus four, the probability is under two percent. At minus one, it rises to about twenty-seven percent. At zero, it reaches half. At two, it is about eighty-eight percent. At four, it is close to one, but still below it.
+
 Both models give a probability of one half when the index is zero. At an index of one, logit gives about 0.731 and probit about 0.841. The same index can produce different probabilities. When you compare fitted models, use the same applicant inputs, then compare the resulting probabilities. The coefficients describe the index on its own scale.
 
 Logit: \(p(X)=\Lambda(z)=1/(1+e^{-z})\)
@@ -97,6 +99,8 @@ Candidate B: \(0.4(1-0.6)=0.16\)
 
 Let theta denote the list of coefficients and p i of theta the predicted denial probability for applicant i. A Bernoulli outcome is a single zero-or-one event. A denial contributes its predicted probability p i, and an approval contributes one minus p i. The exponents in the formula select one of these contributions.
 
+Suppose three independent applications have the same denial probability. We observe two denials and one approval. Try a probability of one fifth. Raising it to one half makes this sequence more likely. At two thirds, the likelihood peaks. At nine tenths, the approval becomes so unlikely that the product falls.
+
 Given the observed inputs, assume the applications are independent. The capital product symbol multiplies their probabilities, as in the two-applicant example. This product is the likelihood as a function of the coefficients. Taking logs changes the product to a sum. The logarithm is increasing, so the coefficient values that maximize the sum also maximize the product. With the fit in hand, we return to the probability scale for the comparisons we want to report.
 
 \(L(\theta)=\prod_i p_i(\theta)^{Y_i}[1-p_i(\theta)]^{1-Y_i}\)
@@ -137,7 +141,7 @@ Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
 
-[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=9&v=e9c0eabfcb61). Start at a payment ratio of 0.30. Compare changes within each model.
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=9&v=a58ec2690004). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
@@ -158,6 +162,8 @@ Expression: Pr(deny), predict()
 Hold the other inputs fixed. Is the change a small movement along a curve or a switch from zero to one?
 
 Start with one applicant. Raise the payment burden by a very small amount and see how quickly the predicted probability of denial changes. That local slope is the marginal effect. Mathematically it is a derivative. In logit, multiply the coefficient by the probability and by one minus that probability. In probit, multiply by the normal density at the index.
+
+Let the index equal the input. On the left, the tangent is nearly flat. In the middle, the same small input change has a much larger effect on the fitted probability. On the right, the curve is nearly flat again.
 
 For a zero-or-one regressor, the meaningful change is usually the probability at one minus the probability at zero, with a specified treatment of other covariates. A derivative treating the indicator as continuous would answer a different mathematical question. Define the change before asking software for an effect.
 
@@ -235,7 +241,7 @@ Check the probability model against its task.
 
 Prediction asks how well the fitted probabilities describe new outcomes. Calibration means that events occur at roughly the predicted frequency among comparable cases assigned similar probabilities. For example, among 100 applications assigned a probability near 0.20, we would expect roughly 20 denials over repeated comparable sets, allowing sampling variation.
 
-Classification instead converts probabilities into yes-or-no predictions using a threshold. If only five percent of applications are denied, predicting no denial for everyone gives 95-percent accuracy while finding no denials at all. Evaluate probability quality and decision costs, preferably on data not used to fit the model, rather than relying only on coefficient significance or raw accuracy. None of these prediction checks supplies the assumptions needed for a causal intervention claim.
+Classification uses a threshold to turn a probability into a yes or no prediction. Consider a hundred cases with five denials. Predicting approval for everyone misses all five. Now flag ten cases, including four actual denials. We miss one denial and raise six false alarms. Accuracy falls to ninety-three percent, yet we find four denials. Which error matters more for this decision? Assess both costs on new data. Good prediction alone cannot establish a causal effect.
 
 Calibration: observed event frequencies agree with predicted probabilities.
 
@@ -253,7 +259,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 16. Write a compact applied research memo
 
@@ -415,7 +421,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=28&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 **Practice:** All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
@@ -435,4 +441,4 @@ Would you report a ten percent increase?
 
 A new example now counts approvals. With a hundred similar applicants, moving from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=13&v=a58ec2690004&study=0d990f4ed824#example)

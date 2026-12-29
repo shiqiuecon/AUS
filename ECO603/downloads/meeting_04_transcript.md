@@ -192,6 +192,8 @@ Little variation after adjustment means a weak comparison.
 
 Start with the weighted error sum for the staffing slope. Suppose that, given the regressors, errors from different districts are uncorrelated and each has variance sigma squared. The variance of the weighted sum is sigma squared times the sum of squared weights. Substituting the weights gives sigma squared divided by the sum of squared staffing remainders. Equal conditional error variance is called homoskedasticity.
 
+Look at the four staffing gaps. Their squares add to ten. Double every gap, keeping the error variance fixed. The squares now add to forty. That cuts the variance of the slope to a quarter, so its standard deviation falls by half.
+
 To estimate sigma squared, divide the sum of squared residuals by the residual degrees of freedom. Why do we subtract p from n? We have n districts. Fitting p independent coefficients, including the intercept, imposes p restrictions on the residuals. That leaves n minus p independent pieces of information about the error variance. Substitute this estimate into the variance formula for the slope. Take the square root to get its conventional standard error.
 
 When controls predict staffing very closely, the staffing remainders are small and the same amount of error variation can produce a less precise slope. A control can improve the comparison while leaving less independent variation for estimating the coefficient.
@@ -207,6 +209,8 @@ Conventional \(SE(\widehat\beta_1)=\sqrt{s^2/\sum_i rX_i^2}\).
 High correlation is different from exact dependence.
 
 Multicollinearity describes strong linear relationships among regressors. With exact dependence, separate coefficients cannot be estimated. With strong but imperfect relationships, OLS can still be unbiased under exogeneity, but some coefficients may be imprecise because little independent variation remains.
+
+Watch the vertical gaps between the points and the line. As the gaps shrink, we have less information to separate the two slopes. Once every point lies on the line, there is no separate variation left.
 
 For example, including income measured in dollars and the same income divided by one thousand creates exact dependence. Including income and a related but distinct education measure creates a different issue. The first is a redundant equation. The second may be a legitimate but demanding comparison. Always connect the numerical diagnostic to the variables' definitions.
 
@@ -292,7 +296,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -340,7 +344,7 @@ Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robus
 
 Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=e9c0eabfcb61). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=a58ec2690004). Change one part of the calculation at a time.
 
 ### 25. From OLS properties to statistical inference
 
@@ -496,7 +500,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -518,4 +522,4 @@ Where does this district sit after removing the linear association with income?
 
 First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=a58ec2690004&study=0d990f4ed824#example)

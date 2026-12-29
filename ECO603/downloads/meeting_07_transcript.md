@@ -142,6 +142,8 @@ A quadratic includes both X and X squared. In our example, the fitted score is 5
 
 Take the derivative to find the local slope. The intercept contributes zero. The X term contributes eight. The squared term contributes minus 0.4 times X. That gives a slope of four at ten and zero at twenty. In the general formula, replace eight by b one and minus 0.2 by b two.
 
+Follow the tangent, the straight line that gives the slope at the marked point. At five hours, the slope is six points per hour. At fifteen hours, it falls to two. At twenty, the tangent is flat. At twenty-five, the slope is negative.
+
 We can fit the model with OLS because the unknown coefficients multiply known columns: a constant, X, and X squared. For a sizable change in X, calculate the fitted value at each endpoint. The derivative describes the slope at a point.
 
 \(\widehat Y=500+8X-0.2X^2\)
@@ -275,7 +277,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=17&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
 
 ### 18. Translate retail coefficients into a useful contrast
 
@@ -301,7 +303,7 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=e9c0eabfcb61). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=19&v=a58ec2690004). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 20. Does the staffing association differ across district groups?
 
@@ -358,6 +360,8 @@ Hold the other controls fixed and plug zero into the group indicator D. Both ter
 Now plug in one. The group term adds beta two to the intercept. The product of staffing and the group indicator adds beta three to the staffing slope. The second group's slope is beta one plus beta three. The interaction coefficient beta three gives the difference between the slopes.
 
 The intercept gap measures the difference between groups at zero students per teacher. Use a realistic ratio to compare fitted scores in the data range. To compare the effects of a staffing change, calculate the change along each group's fitted line.
+
+For example, the first line falls two points per extra student. Shift the whole line up ten points. The two slopes still match. Now tilt the second line so it falls just one point per student. The difference in slopes is plus one.
 
 \(D=0:\quad \partial E(Y\mid X,D,W)/\partial X=\beta_1\)
 
@@ -475,7 +479,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=31&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 32. Turn an interaction into two policy contrasts
 
@@ -623,7 +627,11 @@ The one-predictor example uses a training mean of zero and \(n^{-1}\sum_i z_i^2=
 
 Lasso changes the penalty from squared slopes to their absolute values. Absolute value measures magnitude without a sign. The corner of this cost at zero allows an estimated slope to become exactly zero. Thus lasso can select a smaller set of predictor columns, while ridge usually retains all of them with smaller magnitudes.
 
-In our one-standardised-predictor illustration, the OLS slope is 0.8. At lambda 0.3 the ridge slope is about 0.615 and the lasso slope is 0.5. At lambda 0.8 the lasso slope reaches zero. These are transparent teaching calculations, not the district estimates. The same numerical lambda does not imply equal complexity across the two penalties. With correlated columns, dropping one column does not establish that its underlying economic variable is irrelevant or has zero causal effect.
+In our one-standardised-predictor illustration, the OLS slope is 0.8. At lambda 0.3 the ridge slope is about 0.615 and the lasso slope is 0.5. At lambda 0.8 the lasso slope reaches zero.
+
+Now double the penalty to one point six. The ridge coefficient gets smaller again, while the lasso coefficient stays at zero.
+
+These are transparent teaching calculations, not the district estimates. The same numerical lambda does not imply equal complexity across the two penalties. With correlated columns, dropping one column does not establish that its underlying economic variable is irrelevant or has zero causal effect.
 
 Lasso objective: \(L(a,b)+\lambda\sum_j|b_j|\).
 
@@ -636,6 +644,8 @@ These paths show how the penalties work. The fitted model uses nine correlated c
 Reserve 140 districts for testing. Start with split_setup.do only. Leave prediction.do and the weekly replay closed.
 
 Set aside one hundred and forty districts for the final test. Divide the other two hundred and eighty districts into five groups, called folds. Fit on four folds and validate on one. Rotate the validation group until each fold has served once. Learn means and scales on the fitting rows each time.
+
+Start with the first fold in orange. Switch to the second and estimate the training means again. On the third fold, compare the penalties on the same validation cases. Move to the fourth. The separate test sample stays untouched. By the fifth, every training district has served once in validation.
 
 Choose the penalty that gives the lowest average validation error. Refit on all training districts. Freeze the model before looking at the test outcomes. How do we measure the test error? Square each prediction error and average the squares. Take the square root to return to score points. This is the root mean squared error.
 
@@ -814,7 +824,7 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=56&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighbourhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
@@ -914,7 +924,7 @@ Is the proposed control measured before participation or produced by it?
 
 Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=66&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 **Practice:** Programme participation affects post-programme skills and earnings. Prior ability affects skills and earnings. If the programme is initially independent of ability, what two changes can occur when skills are held fixed? Would adding a group interaction automatically resolve them?
 
@@ -954,4 +964,4 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=a58ec2690004&study=0d990f4ed824#example)

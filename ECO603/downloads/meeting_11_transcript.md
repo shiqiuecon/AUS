@@ -66,7 +66,7 @@ A moving average process of order one uses two shocks at each date. Add today's 
 
 The process variance is one plus theta squared, multiplied by sigma squared. That is gamma of zero. Gamma of h is the covariance of observations h dates apart. Today and tomorrow share today's shock. Its weight is one today and theta tomorrow, so gamma of one is theta times sigma squared. At gaps of two or more dates, there is no shared shock and the covariance is zero.
 
-Take theta equal to one half and set the shock variance to one. The series has variance 1.25 and covariance 0.5 at a gap of one. Divide 0.5 by 1.25 to get a lag-one correlation of 0.4. Rho of h denotes correlation at a stated gap here. The earlier autoregression used rho for the coefficient on the previous outcome.
+Take theta equal to one half and set the shock variance to one. In the first row, today's value uses all of today's shock and half of yesterday's. Its variance is one plus one quarter. Now look at tomorrow. The two rows share today's shock. The first uses the full shock and the second uses half. The covariance is one half. Divide by the common variance of one point two five to get a correlation of zero point four. Move the second row one more day. No shock appears in both rows, so the covariance is zero. Rho of h denotes correlation at a stated gap here. The earlier autoregression used rho for the coefficient on the previous outcome.
 
 \(Y_t=e_t+\theta e_{t-1}\), with iid mean-zero shocks of variance \(\sigma^2\).
 
@@ -81,6 +81,8 @@ A random walk accumulates innovations.
 Set the autoregressive coefficient to one and the intercept to zero. Each date's level is the previous level plus a new shock. This is a random walk. The coefficient of one is the unit root in this model.
 
 Start at zero and add one to today's shock while holding the other shocks fixed. Today's level rises by one. Tomorrow starts from that higher level, so the difference remains one. Starting from zero, the level at date t is the sum of t shocks. If the shocks are independent with variance sigma squared, the level variance is t times sigma squared. That growing spread violates covariance stationarity.
+
+Compare two responses to one extra unit of shock. After one period, the stable process retains sixty percent of the shock. After four periods, it retains about thirteen percent. After eight, less than two percent remains. The random walk keeps the full increase throughout.
 
 Subtract the previous level from the current one. The first difference equals the new shock in this model. Differencing removes the accumulated level here and changes what we study from a level to a change.
 
@@ -164,7 +166,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=e9c0eabfcb61). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=11&v=a58ec2690004). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 12. Can a long series reveal the slope?
 
@@ -184,7 +186,7 @@ Assume the law of large numbers holds for these sample moments.
 
 The top approaches zero and the bottom a positive number. Hence \(\widehat\beta\xrightarrow{p}\beta\).
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=e9c0eabfcb61). When will more months help you learn the slope?
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=12&v=a58ec2690004). When will more months help you learn the slope?
 
 **Practice:** For two months with variance 1 each and covariance 0.5, what is the variance of their average? Count both orders of the pair.
 
@@ -210,7 +212,7 @@ Long-run variance \(S=\operatorname{Var}(s_t)+2\sum_{h=1}^{\infty}\operatorname{
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=e9c0eabfcb61). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=13&v=a58ec2690004). Raise persistence and then increase the number of months.
 
 ### 14. Dynamic completeness is a conditional-mean claim
 
@@ -348,4 +350,4 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=a58ec2690004&study=0d990f4ed824#example)

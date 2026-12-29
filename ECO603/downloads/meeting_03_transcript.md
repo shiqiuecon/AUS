@@ -82,6 +82,8 @@ Substitute the supporting equation for Z in the longer score equation. Beta two 
 
 The short slope includes the longer staffing slope and the extra product. Delta one tells us how language share moves with staffing. Beta two tells us how score moves with language share in the longer model. We need both signs to predict how omitting Z changes the slope.
 
+Try a target slope of two. With no linear link between the two predictors, the short slope stays at two. Now let the omitted predictor rise one for one with the included predictor. If its coefficient is minus one, the short slope falls to one. Reverse that coefficient to plus one. The short slope rises to three.
+
 \(\begin{aligned}E(Z\mid X)&=\delta_0+\delta_1X\\[2pt]v&=Z-E(Z\mid X)\end{aligned}\)
 
 Substitute: \(Y=(\beta_0+\beta_2\delta_0)+(\beta_1+\beta_2\delta_1)X+(\beta_2v+u)\).
@@ -245,7 +247,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 18. Why adjustment alone cannot guarantee identification
 
@@ -283,7 +285,7 @@ Otherwise a coefficient change can have two explanations.
 
 Suppose income is missing for some districts. A longer regression will drop those observations. Comparing its staffing coefficient with a short regression using all districts changes both the variables and the population represented by the sample. We cannot assign the entire movement to controlling for income.
 
-First find the observations with complete data for the longer model. Refit the short model using only those observations. Now any difference in the slopes comes from the change in specification. Check separately how the sample changed. This comparison cannot undo selection from missing records. In our main example, all four hundred and twenty districts have the required values.
+Imagine eight districts, two with missing income. Refit the short model on the six complete cases. Comparing the two short fits isolates the sample change. Now add income on those same six cases. Only this last comparison isolates the change in specification. Missing records can still introduce selection bias. Our main example has complete data for all four hundred and twenty districts.
 
 Compare identical observations
 
@@ -385,7 +387,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -399,7 +401,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -515,7 +517,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -537,4 +539,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=a58ec2690004&study=0d990f4ed824#example)

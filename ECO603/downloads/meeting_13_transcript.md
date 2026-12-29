@@ -20,6 +20,8 @@ HAC allows unequal variance and serial dependence. Let \(r_t\) be the input left
 
 Call the input left after removing other predictors r. Multiply it by the fitted residual. This is our sample version of the monthly contribution from Week Eleven. We use these products to estimate uncertainty under unequal variance and serial dependence.
 
+Watch how the weights change. With a window of one month, adjacent months get half weight. With two months, the weights are two thirds and one third. Extend the window to four months. Even the weight on the nearest pair changes.
+
 At lag four the weights for gaps of one through four months are zero point eight, zero point six, zero point four and zero point two. More distant pairs get zero weight. Divide by the square of the total squared input remainders. The formula omits a small sample adjustment.
 
 Four months is an illustration. Compare windows of one, four and eight months on the same observations. For general weak dependence, consistency usually requires the window to grow with the sample while remaining small relative to it. The slope stays fixed throughout.
@@ -50,7 +52,7 @@ Conventional diagnostic: regress residual squares on a constant and their select
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=e9c0eabfcb61). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=3&v=a58ec2690004). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -126,7 +128,7 @@ Read the seat belt law row. The coefficient is still about zero point zero nine 
 
 Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=e9c0eabfcb61). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=a58ec2690004). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -237,6 +239,8 @@ What happens to inflation after an unexpected rise in costs? To learn how to est
 
 Define the intervention as increasing the current s by one while holding all other external draws and the previous inflation value fixed. The inflation mechanism is then allowed to carry the change forward. Inflation rises by 0.8 immediately, 0.48 next quarter and 0.288 the quarter after. At horizon h, measured in quarters after the initial date, the known response is 0.8 times 0.6 to power h. This response is known because we specified the causal mechanism and its inputs. It is not a fitted historical policy effect.
 
+Continue to quarter four. Sixty percent carries forward each quarter, leaving a response of about zero point one zero four. That smooth path comes from our rule. Sampling variation can make an estimated path look quite different.
+
 \(\pi_t=0.6\pi_{t-1}+0.8s_t+\varepsilon_t\)
 
 Hold the other external draws fixed and let inflation respond over time.
@@ -307,7 +311,11 @@ A sensible mean model can still leave serial dependence.
 
 Consider a two-period outcome sum. At starting date t, its error contains the shocks from t plus one and t plus two. Now move the starting date one period later. Its error contains the shocks from t plus two and t plus three.
 
-Point to the shared term. Both contain the shock at t plus two. Even if all the underlying shocks are independent, these two errors move together because they contain the same shock. The example illustrates overlap. The exact error in the inflation regression depends on that regression and its horizon.
+Point to the shared term. Both contain the shock at t plus two. Even if all the underlying shocks are independent, these two errors move together because they contain the same shock.
+
+Now move the second window forward one more period. The two sums share no shock. With independent shocks, their covariance falls to zero.
+
+The example illustrates overlap. The exact error in the inflation regression depends on that regression and its horizon.
 
 When you choose the covariance calculation, ask which dates can share shocks at the horizon you are studying. This dependence concerns uncertainty about the response. Whether the response identifies a causal effect is a separate question about the shock and controls.
 
@@ -342,7 +350,7 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=19&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 20. Distinguish an estimated shock from a known innovation
 
@@ -474,7 +482,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=e9c0eabfcb61). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=29&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
@@ -644,7 +652,7 @@ When do expectations change relative to the shock?
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=44&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
@@ -666,4 +674,4 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=a58ec2690004&study=0d990f4ed824#example)

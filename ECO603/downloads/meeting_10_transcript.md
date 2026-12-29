@@ -66,7 +66,7 @@ Fit a model with separate slopes and test whether they sum to one. Under that re
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=e9c0eabfcb61). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=4&v=a58ec2690004). Predict the change in real spending first. Then vary the sum of the two slopes.
 
 ### 05. A trend is a gradual time pattern
 
@@ -85,6 +85,8 @@ Small-change interpretation: about \(100g\)% per month
 Use a reference month to avoid redundant indicators.
 
 Seasonality is a recurring calendar pattern, such as travel or weather conditions that differ across months. With an intercept, eleven month indicators compare February through December with January. Including all twelve would create an exact linear dependence with the intercept.
+
+Start with a steady upward trend. Add a jump every July. Those three peaks belong to the same calendar month. Remove that recurring July effect, and the original trend remains.
 
 These effects need not be the same as a gradual trend. The trend compares the sequence across years, while month indicators allow a repeated annual pattern. A seasonal outcome plot does not by itself prove that the regression errors are serially correlated: the model may explain that seasonal component. We will examine remaining residual dependence separately.
 
@@ -192,11 +194,13 @@ Suppose both enforcement and reporting changed in July. What would accidents hav
 
 Imagine that a new traffic law and a new reporting system both start in July. Even if driving stays exactly the same, more accidents may appear in the records. A July indicator for the season cannot separate two changes that began on the same date.
 
+Suppose recorded accidents rise from a hundred to a hundred and ten. Could reporting alone explain the increase? Yes, if ten more accidents enter the records. But accidents on the old reporting basis could even fall to ninety-five, with fifteen extra reports. Both stories fit the same total.
+
 Look at the diagram for a proposed explanation. Earlier accidents and economic conditions may affect both adoption and later accidents. Toggle the proposed history and economic controls separately. Trace which backdoor route closes each time. A calendar date by itself cannot account for these prior causes.
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=e9c0eabfcb61). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=11&v=a58ec2690004). Try an available control and trace which routes open or close.
 
 ### 12. A linear trend does not remove every nonstationary process
 
@@ -306,4 +310,4 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=e9c0eabfcb61&study=8d804fb0320e#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=a58ec2690004&study=0d990f4ed824#example)
