@@ -179,7 +179,7 @@ Use \(\log(C/P)=\log C-\log P\) and the same rule for real income. If only purch
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=6308a1f2e409). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=9f05888e8466). Predict the change in real spending first. Then vary the sum of the two slopes.
 
 **Practice:** If the income slope is 0.7, what price slope would keep the prediction consistent with unchanged purchasing power?
 
@@ -589,7 +589,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=31&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=31&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 32. Before–after is not enough
 
@@ -628,7 +628,7 @@ Each normally rises by one dollar a month. A surprise adds five dollars today.
 
 Tomorrow price A returns to its old trend. Price B remains five dollars above its old trend.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=34&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=34&v=9f05888e8466).
 
 **Practice:** After subtracting the old trend, what are tomorrow’s deviations for A and B?
 
@@ -814,6 +814,6 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  What if monthly pay rises just as fast as the cost of the basket?

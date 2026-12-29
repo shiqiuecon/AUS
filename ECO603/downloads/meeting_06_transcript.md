@@ -119,7 +119,7 @@ For independent draws from the same distribution with a finite expected absolute
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=6308a1f2e409). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=9f05888e8466). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 08. Can a biased rule converge to the target?
 
@@ -274,7 +274,7 @@ Start with the orange bars for samples of one hundred. Now increase the sample s
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same center. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labor-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=6308a1f2e409). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=9f05888e8466). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
 
 **Practice:** Switch from 100 to 1,000 observations and then include ability. Which change mainly reduces spread? Which moves the center?
 
@@ -455,7 +455,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analog: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\) The arrow describes a limiting distribution. The normal curve has mean zero and variance \(\Omega\) under the stated conditions.
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=26&v=6308a1f2e409). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=26&v=9f05888e8466). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
 
 ### 27. Why multiply by the square root of sample size?
 
@@ -589,7 +589,7 @@ Under the joint hypothesis, suppose the two estimates divided by their standard 
 
 The sum of their squares then has an approximate chi-squared distribution with two degrees of freedom, one per independent direction.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=34&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=34&v=9f05888e8466).
 
 **Practice:** The standardized estimates are 2 and −2. What is the sum of their squares?
 
@@ -815,6 +815,6 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  What if more variation in schooling comes from sources unrelated to ability?

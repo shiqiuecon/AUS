@@ -235,7 +235,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=13&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=13&v=9f05888e8466). Trace the paths and explain why each one is open or blocked.
 
 ### 14. Which part of the analysis is threatened?
 
@@ -324,7 +324,7 @@ Each monthly error has variance 4. If independent, their average has variance 2.
 
 If the second error repeats the first exactly, their average is the first error.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=18&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=18&v=9f05888e8466).
 
 **Practice:** Under exact repetition, what is the variance of the two-month average?
 
@@ -688,7 +688,7 @@ Now consider three jobs. Forecast this month's accidents using information throu
 
 Finally test the eleven month indicators together. Keep all one hundred and eight months and use a four month covariance window. Does the earlier seasonal conclusion survive?
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=38&v=6308a1f2e409). Give the target and available information first. Which action follows?
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=38&v=9f05888e8466). Give the target and available information first. Which action follows?
 
 [Practice Q12.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=12&q=12.1)
 
@@ -715,7 +715,7 @@ BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
 For forecasting, test a useful lag on future months. For a credible static slope, allow for dependence in the standard error. For policy responding to hidden risk, first investigate assignment.
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=39&v=6308a1f2e409). First identify the source of the problem.
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&mode=class&page=39&v=9f05888e8466). First identify the source of the problem.
 
 ### 40. How would a residual check change for a forecast?
 
@@ -824,6 +824,6 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  Which covariance would give the two-month average a variance of 0.75?

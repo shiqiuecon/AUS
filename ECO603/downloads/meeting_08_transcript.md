@@ -53,7 +53,7 @@ Compare this with a diagram containing an unmeasured common cause of X and the o
 
 \(E(u\mid X)=0,\quad\operatorname{Var}(u\mid X)=\sigma(X)^2\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=6308a1f2e409). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=3&v=9f05888e8466). Trace the paths and explain why each one is open or blocked.
 
 ### 04. Can two groups have one regression line?
 
@@ -276,7 +276,7 @@ The residuals are \(-1,1\) in group A and \(-4,4\) in group B. Both means are ze
 
 Squared residuals measure the size of a miss without letting opposite signs cancel.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=16&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=16&v=9f05888e8466).
 
 **Practice:** What are the group means of the squared residuals?
 
@@ -618,7 +618,7 @@ District-level independent sampling suggests one set of methods. Repeated observ
 
 Here X is training, Y is earnings, C is prior education and U is unmeasured motivation. Changing the covariance formula leaves the common-cause arrows unchanged. Conditioning on prior education can close its route, but unmeasured motivation still connects training and earnings. Use the DAG to discuss identification and the SE calculation to discuss uncertainty under the stated comparison. A preferred p-value cannot substitute for either argument.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=32&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=32&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 33. Robust does what?
 
@@ -759,7 +759,7 @@ Trace a path from X to U after selecting observed records. The selection rule us
 
 The sample can still contain a different mix of districts. Record who was lost and how the range of inputs changed. If the question concerns all districts, explain how your observed comparisons represent the ones that are missing. Keep track of what determines who responds. Would our argument still work if the outcome itself affected the decision to reply?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=41&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=41&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 [Practice Q08.8](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=8&q=08.8)
 
@@ -795,7 +795,7 @@ Select observed cases. Conditioning on S can open the path through Y, even thoug
 
 Think back to selection based only on the input. Here the outcome matters too. Which records are missing, and what could explain their absence? That distinction matters when you use the sample to draw conclusions about all eligible units.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=43&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=43&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 44. What if only large savers reply?
 
@@ -860,7 +860,7 @@ Draw the arrows into sample inclusion. Which people are missing when we analyze 
 
 Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=46&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&mode=class&page=46&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 **Practice:** Suppose X and the outcome disturbance U are independent before selection, both affect Y, and a record is observed depending on Y. Why can restricting attention to observed records create an X–U association? Compare this with selection depending only on included X.
 
@@ -1179,6 +1179,6 @@ What changes when we allow the variance to differ?
 
 The line stays in place when we change how we measure uncertainty. A larger robust standard error makes the same estimate less convincing.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=4&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=08&slide=4&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  Which observations contribute most to the variance of a simple slope?

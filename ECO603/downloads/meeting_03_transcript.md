@@ -19,7 +19,7 @@ Multiple regression uses several predictors. The adjusted slope compares fitted 
 
 Now let income change too. What does the new difference include?
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=1&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=1&v=9f05888e8466).
 
 **Practice:** Would a difference in fitted scores prove that hiring changed scores?
 
@@ -61,9 +61,9 @@ Can the data separate these slopes? If income alone reproduced staffing exactly 
 
 Keep last week’s line and add two inputs. \(Y_i=\beta_0+\beta_1X_i+\beta_2Z_i+\beta_3W_i+u_i\)
 
-If \(E[u\mid X,Z,W]=0\), the part before the error gives the average score at each combination of inputs.
+If \(E[u\mid X,Z,W]=0\), the first four terms give the mean score at those inputs.
 
-Compare 21 with 20 at the same \(Z,W\). The other terms cancel. The mean difference is \(\beta_1(21-20)=\beta_1\).
+At fixed \(Z,W\), the mean score changes by \(\beta_1(21-20)=\beta_1\).
 
 To estimate a separate slope, staffing must vary beyond what the other columns reproduce exactly. An exact linear dependence is perfect multicollinearity.
 
@@ -247,7 +247,7 @@ One more student per teacher predicts a 2 percentage point increase in the share
 
 At fixed staffing, a 1 percentage point increase in that share predicts a 0.5 point drop in the score.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=13&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=13&v=9f05888e8466).
 
 **Practice:** Which supporting regression produces the slope we need?
 
@@ -569,7 +569,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=30&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=30&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 31. A confounder and a mediator do different jobs
 
@@ -588,7 +588,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=31&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=31&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 32. Why a collider can be a bad control
 
@@ -605,7 +605,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=32&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=32&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 33. Confounder or mediator?
 
@@ -942,7 +942,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=53&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&mode=class&page=53&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -969,6 +969,6 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=11&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=11&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  What does the schooling slope include when ability is left out?

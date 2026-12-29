@@ -380,7 +380,7 @@ Multiplication by \(-2\) reverses the sign of an estimation error and doubles it
 
 An interaction lets the slope differ by group. A contrast may then involve several coefficients.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=21&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=21&v=9f05888e8466).
 
 **Practice:** If the slope’s standard error is 0.5 points per student per teacher, what is the standard error of the gain?
 
@@ -557,7 +557,7 @@ Heteroskedasticity means the conditional error variance differs across groups. A
 
 Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=30&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=30&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 **Practice:** Select prior education as a control in the training diagram. Which alternative route remains? If the analyst changes conventional SEs to heteroskedasticity-robust SEs, does that close the route or change the training coefficient on an identical specification and sample?
 
@@ -762,7 +762,7 @@ With income: gain \(0.137551\), robust SE \(0.580319\).
 
 The smaller adjusted association does not establish a causal intervention effect.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=41&v=6308a1f2e409). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=41&v=9f05888e8466). Which gains would cover the cost?
 
 [Practice Q05.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=5&q=05.3)
 
@@ -819,7 +819,7 @@ Test a gain of one point
 
 The normal approximation gives \(2.202592\pm1.96(0.865694)\), about \([0.51,3.90]\). It includes gains smaller than the cost of 1 point.
 
-[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=44&v=6308a1f2e409). Which gains would cover the cost?
+[Change the hiring threshold](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&mode=class&page=44&v=9f05888e8466). Which gains would cover the cost?
 
 ### 45. From finite-sample inference to large-sample reasoning
 
@@ -882,6 +882,6 @@ Can we rule out a decline of only one tenth of a point?
 
 The estimate is two standard errors below zero. The interval just excludes zero, yet it still allows a very small effect.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=7&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=05&slide=7&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  Can an interval exclude zero and still include gains below a policy target?

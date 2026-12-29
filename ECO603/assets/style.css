@@ -531,3 +531,9 @@ table.worked-grid { width:auto; min-width:min(72%,720px); max-width:100%; border
  .slide:has(.paired-figure:not(.zoomed)) .exercise{padding-top:5px;margin-top:5px}
  .slide:has(.paired-figure:not(.zoomed)) .exercise :is(p,h3){margin:3px 0}
 }
+
+/* The exercise has its own lower inset. Leave room for the player without
+   making the viewport scroll just to display a second blank margin. */
+@media screen and (min-width:1090px) {
+ .workspace .slide-viewport:not(.showing-motion):has(#slide-exercise .exercise) {padding-bottom:5px}
+}

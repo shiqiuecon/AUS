@@ -17,7 +17,7 @@ Each dot represents one worker in a population of six. This is a hypothetical ex
 
 Select 14 years. One earns 34,000 dollars a year. The other earns 42,000.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=1&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=1&v=9f05888e8466).
 
 **Practice:** If you report one average for this group, whose earnings should you include?
 
@@ -38,7 +38,7 @@ A conditional mean is an average within a specified group. Here we group workers
 
 Compare the three group averages. What stays the same from one step to the next?
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=2&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=2&v=9f05888e8466).
 
 **Practice:** A seventh worker joins the 14-year group and earns 44 thousand dollars. Which average changes?
 
@@ -86,7 +86,7 @@ The slope is the rise divided by the run. Here \(\dfrac{38-30}{14-12}=4\) thousa
 
 The next two groups give the same slope. One straight line passes through all three means.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=4&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=4&v=9f05888e8466).
 
 **Practice:** Use just the groups at 12 and 16 years. Would you draw a different line?
 
@@ -120,7 +120,7 @@ At 12 years the average is 30 thousand dollars. One step to the right adds 4, gi
 
 Interpolation uses a model to fill in a value between observed groups. Here we assume a straight line between them.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=6&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=6&v=9f05888e8466).
 
 **Practice:** At 15 years, is 42 thousand dollars a group average in these data?
 
@@ -141,7 +141,7 @@ Expand the brackets. Since \(30-48=-18\), the same line gives \(-18+4X\).
 
 The intercept is the height at \(X=0\). Extending the line outside the observed range is extrapolation.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=7&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=7&v=9f05888e8466).
 
 **Practice:** Does the negative intercept tell us that a worker without schooling loses 18,000 dollars a year?
 
@@ -172,7 +172,7 @@ Add the error \(u_i\) to the line to recover actual earnings. \(Y_i=\underbrace{
 
 At 14 years, \(42=-18+4(14)+4\). Which 4 is the slope?
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=8&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=8&v=9f05888e8466).
 
 **Practice:** Choose worker C, earning 34. Which 4 changes?
 
@@ -191,7 +191,7 @@ At 14 years the line gives 38. The higher earner in that group has error \(u_i=4
 
 The other worker has error \(34-38=-4\). The sign tells us which side of the line the worker is on.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=9&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=9&v=9f05888e8466).
 
 **Practice:** Do the two errors cancel? Does that make each worker’s earnings predictable?
 
@@ -227,7 +227,7 @@ Try slope 2 through the point \((14,38)\). The three group errors average \(-4,0
 
 If \(E[u\mid X=x]=0\) at every observed level, then \(E[Y\mid X=x]=\beta_0+\beta_1x\). An overall average of zero is too weak.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=11&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=11&v=9f05888e8466).
 
 **Practice:** The line with slope 2 still passes through the middle mean. How far off is it at 16 years?
 
@@ -263,7 +263,7 @@ A hat marks an estimate. Our rule for calculating estimates is the estimator. He
 
 At 14 years, \(-37+5.5(14)=40\). The population line gives 38. Other samples can give different fits.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=13&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=13&v=9f05888e8466).
 
 **Practice:** Which part is an estimate and which part is the rule for finding it?
 
@@ -284,7 +284,7 @@ Sample residual \(e_i=Y_i-\widehat Y_i=42-40=2\). This gap uses the fitted line.
 
 We can compute the residual from data. The population coefficients, called parameters, are usually unknown.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=14&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=14&v=9f05888e8466).
 
 **Practice:** Our data include the worker earning 50 at 16 years. Find the residual and the population error.
 
@@ -305,7 +305,7 @@ Suppose family resources help pay for school and also help a worker find a bette
 
 This common cause can create a positive slope even if schooling has no effect on earnings.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=15&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=15&v=9f05888e8466).
 
 **Practice:** If resources were the only common cause, what comparison would address this path?
 
@@ -324,7 +324,7 @@ At \(X=20\) students per teacher, scores \(Y=60\) and \(Y=80\) are equally likel
 
 Here \(E[Y\mid X=20]=70\). The line can get the average right and still miss both districts.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=16&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=16&v=9f05888e8466).
 
 **Practice:** If the true conditional mean is 70, what does an observed score of 80 imply?
 
@@ -381,7 +381,7 @@ For the constant, \(b_0=\widehat\beta_0\approx698.933\). We use \(b\) as shortha
 
 At 22 students per teacher, \(\widehat Y=698.933-2.279808(22)\approx648.78\) points.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=19&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=19&v=9f05888e8466).
 
 **Practice:** Which part of the line changes the fitted score as you move from 22 to 20 students per teacher?
 
@@ -410,7 +410,7 @@ The fitted score rises from 648.78 to 653.34 points. Moving left on this line ta
 
 A hiring effect requires a credible comparison of the same districts under different staffing policies.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=20&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=20&v=9f05888e8466).
 
 **Practice:** Use the same slope to calculate the fitted score change when the ratio rises from 20 to 23.
 
@@ -519,7 +519,7 @@ Try slope 4. The squared gaps add to \((-4)^2+2^2+2^2=24\).
 
 At slope 5.5, the same sum is \((-1)^2+2^2+(-1)^2=6\). Smaller is better.
 
-[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=27&v=6308a1f2e409).
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&mode=class&page=27&v=9f05888e8466).
 
 **Practice:** Compare slopes 5 and 6 with 5.5. Which wins? Recover its intercept.
 
@@ -1110,6 +1110,6 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=28&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=28&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  What does hiring two teachers change in a district with 440 students?

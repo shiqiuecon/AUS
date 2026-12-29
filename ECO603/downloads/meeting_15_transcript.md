@@ -130,7 +130,7 @@ The cumulative distribution function (CDF) counts probability up to a cutoff. Fo
 
 Raising the score adds only the thresholds it crosses. The same increase can cross many in the middle and few near the ends.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=6&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=6&v=9f05888e8466).
 
 **Practice:** If the score now reaches 37 of those 100 thresholds, by how many percentage points did the denial probability change?
 
@@ -476,7 +476,7 @@ Probit \(100(0.1569683-0.0961532)\approx6.08\) percentage points.
 
 Logit \(100(0.1578074-0.0942269)\approx6.36\) percentage points.
 
-[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=26&v=6308a1f2e409). Start at a payment ratio of 0.30. Compare changes within each model.
+[Compare two curves](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=26&v=9f05888e8466). Start at a payment ratio of 0.30. Compare changes within each model.
 
 ```text
 . margins, at(pir=(.3 .4 .5))
@@ -723,7 +723,7 @@ If the research question is causal, specify the intervention and identify a cred
 
 The selection node S means applying for a mortgage. Every observed application has S equal to one. In this possible graph, payment burden and unmeasured financial readiness both affect applying, while readiness also affects denial. Selecting applicants can open the shared-consequence route. Predicting denial within the observed applicant population is still a meaningful task. A causal burden effect or a claim about all potential borrowers needs additional selection and identification arguments.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=39&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=39&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 ### 40. DAG practice: selected applicants and prediction
 
@@ -734,7 +734,7 @@ What must happen before a household appears in the mortgage application data?
 
 All observed records are mortgage applicants. In the diagram, payment burden and unmeasured readiness affect applying, while readiness also affects denial. Trace the route opened by selecting applicants. Does this make within-applicant prediction meaningless, or does it change the causal claim that needs defending?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=40&v=6308a1f2e409). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&mode=class&page=40&v=9f05888e8466). Try an available control and trace which routes open or close.
 
 [Practice Q15.5](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=15&q=15.5)
 
@@ -926,6 +926,6 @@ Would you report a ten percent increase?
 
 A new example now counts approvals. With a hundred similar applicants, moving from twenty to thirty predicted approvals means ten percentage points, or a fifty percent increase relative to the starting rate.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=15&slide=15&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  How should we compare a predictor that switches from zero to one?

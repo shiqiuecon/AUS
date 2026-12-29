@@ -101,7 +101,7 @@ Take each month’s deviation from its mean. Multiply the deviations at two date
 
 The average product in the population is their covariance. For the same series at different dates, this is autocovariance. The lag is the gap between dates.
 
-[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=5&v=6308a1f2e409).
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=5&v=9f05888e8466).
 
 **Practice:** Sales are 2 above the mean and then 3 below it. What does this pair contribute to the lag-one average?
 
@@ -482,7 +482,7 @@ With weak dependence, observations far enough apart share little information in 
 
 The repeated draw has the same distribution every month, but every observation equals the first. Its time average is still that single draw.
 
-[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=26&v=6308a1f2e409). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
+[Simulate dependent observations](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=26&v=9f05888e8466). Keep the sample size fixed and raise persistence. Observe how the distribution of the sample mean changes. Then try a longer series at the same persistence.
 
 ### 27. Is a constant distribution enough for averaging?
 
@@ -524,7 +524,7 @@ Assume a law of large numbers for these averages. The numerator approaches zero 
 
 Then \(\widehat\beta\xrightarrow{p}\beta\). The arrow means convergence in probability. The estimate can still be biased in short samples.
 
-[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=28&v=6308a1f2e409). When will more months help you learn the slope?
+[Simulate a long series](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=28&v=9f05888e8466). When will more months help you learn the slope?
 
 **Practice:** Once averages settle, how does dependence affect precision? Two monthly contributions have variance 1 each and covariance 0.5. Find the variance of their average, counting both orders of the pair.
 
@@ -585,7 +585,7 @@ Long-run variance adds covariance in both time directions. \(S=\operatorname{Var
 
 Check assumptions separately for a trend or policy break.
 
-[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=31&v=6308a1f2e409). Raise persistence and then increase the number of months.
+[Compare sampling distributions](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&mode=class&page=31&v=9f05888e8466). Raise persistence and then increase the number of months.
 
 ### 32. Count both directions in the covariance sum
 
@@ -820,6 +820,6 @@ After two months, how far apart are the paths?
 
 Half the shock survives each month. After two months a quarter remains, even though the original shock happened only once.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=6308a1f2e409&study=4f759bd411f4#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=11&slide=2&v=9f05888e8466&study=4f759bd411f4#example)
 
 **Next**  What mean can the process sustain from one date to the next?
