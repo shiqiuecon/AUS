@@ -706,7 +706,11 @@ export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,se
  }
  const open=()=>show(scenes.has(slide)?slide:null);
  here.onclick=open;get('menu').onclick=list.onclick=()=>show(null);
- get('close').onclick=()=>dialog.close();
+ // The browser fires close asynchronously. Stop the audio before
+ // changing dialog.open so a final frame cannot reopen the inline panel.
+ function leave(){stopVoice();stop();dismiss()}
+ get('close').onclick=()=>{leave();dialog.close()};
+ dialog.addEventListener('cancel',leave);
  get('prev').onclick=()=>manual(currentFrame-1);
  get('reset').onclick=()=>manual(0);
  get('next').onclick=()=>manual(currentFrame+1);
@@ -722,7 +726,7 @@ export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,se
   get('auto').textContent='Pause';get('auto').setAttribute('aria-pressed','true');schedule();
  };
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- dialog.addEventListener('close',()=>{if(dialog.open)return;stopVoice();stop();selected=null;stage.replaceChildren();stamp();document.querySelector('#slide-title').focus({preventScroll:true})});
+ dialog.addEventListener('close',()=>{if(dialog.open)return;leave();selected=null;stage.replaceChildren();stamp();document.querySelector('#slide-title').focus({preventScroll:true})});
  dialog.onkeydown=ev=>{
   if(!selected||ev.ctrlKey||ev.altKey||ev.metaKey)return;
   const forward=['ArrowRight','ArrowDown','PageDown'].includes(ev.key);
@@ -827,6 +831,7 @@ export function mountVisualSteps({key,data,typeset,goTo,fitSlide,pause,listen,se
    if(activeStep!==currentFrame)frame(activeStep);
    return false;
   }
+  if(listening){leave();return true}
   if(playing)enabled=true;
   if(enabled&&!suppressed&&follow.checked&&n>=0&&t<segment.end-.025){
    paintInline(n,transition);

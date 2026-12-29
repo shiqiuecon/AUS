@@ -247,7 +247,7 @@ New application: training → earnings.
 
 Prior education may be a common cause. Motivation remains unmeasured.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=a58ec2690004). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=17&v=985e255fbd7d). Try an available control and trace which routes open or close.
 
 ### 18. Why adjustment alone cannot guarantee identification
 
@@ -387,7 +387,7 @@ Confounder: a prior common influence
 
 Mediator: part of the effect pathway
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=a58ec2690004). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=27&v=985e255fbd7d). Try an available control and trace which routes open or close.
 
 ### 28. Why a collider can be a bad control
 
@@ -401,7 +401,7 @@ The graph makes scholarship selection the common consequence of preparation and 
 
 \(\text{Preparation}\rightarrow\text{Selection}\leftarrow\text{Need}\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=a58ec2690004). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=28&v=985e255fbd7d). Try an available control and trace which routes open or close.
 
 ### 29. Confounder or mediator?
 
@@ -517,7 +517,7 @@ Follow the direct route from training to earnings and the route through skills s
 
 Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=a58ec2690004). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=39&v=985e255fbd7d). Try an available control and trace which routes open or close.
 
 **Practice:** Training can affect earnings directly and through acquired skills. The target is the total effect of training. Use the diagram to explain what conditioning on acquired skills removes. Does the graph alone guarantee that an adjusted regression identifies a direct effect?
 
@@ -539,4 +539,4 @@ Does omitting income make the class size slope more positive or more negative?
 
 Income predicts both class size and test scores. Leaving income out gives smaller classes some of the credit for the advantage of richer districts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=a58ec2690004&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=03&slide=9&v=985e255fbd7d&study=0d990f4ed824#example)

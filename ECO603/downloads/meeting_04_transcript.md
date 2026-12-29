@@ -296,7 +296,7 @@ Return to the control-selection discussion. First decide which comparison is jus
 
 In this separate diagram, R is an observed staffing-allocation rule, while unmeasured learning needs U influence staffing and scores. Removing the fitted R component does not block the route through U. Residualisation is a calculation on the observed variables. It does not certify that the remaining variation is unrelated to every omitted outcome determinant.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=a58ec2690004). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=21&v=985e255fbd7d). Try an available control and trace which routes open or close.
 
 ### 22. Explain what the estimate uses
 
@@ -344,7 +344,7 @@ Income  \(b=-0.068776\). Full SEs  \(0.276908\) conventional, \(0.290160\) robus
 
 Log income  \(b=-0.385338\). Full SEs  \(0.272036\) conventional, \(0.289855\) robust.
 
-[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=a58ec2690004). Change one part of the calculation at a time.
+[Trace the standard error](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=24&v=985e255fbd7d). Change one part of the calculation at a time.
 
 ### 25. From OLS properties to statistical inference
 
@@ -500,7 +500,7 @@ Can the observed allocation rule account for every reason a district receives ex
 
 The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=a58ec2690004). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=36&v=985e255fbd7d). Try an available control and trace which routes open or close.
 
 **Practice:** The observed allocation rule R helps explain staffing. Unmeasured needs U affect both staffing and scores. After residualising staffing and scores on R, has the graph-based identification problem necessarily disappeared? State the route and distinguish the calculation from the assumption.
 
@@ -522,4 +522,4 @@ Where does this district sit after removing the linear association with income?
 
 First subtract what income predicts from each observation. This district has two more students per teacher and scores two points lower than income predicts.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=a58ec2690004&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=04&slide=8&v=985e255fbd7d&study=0d990f4ed824#example)

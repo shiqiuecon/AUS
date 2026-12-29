@@ -321,4 +321,4 @@ What does moving from 22 to 20 predict?
 
 The ratio falls by two students per teacher. Multiply that change by the negative slope, and the fitted score rises by four points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=a58ec2690004&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=02&slide=14&v=985e255fbd7d&study=0d990f4ed824#example)

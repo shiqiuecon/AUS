@@ -72,7 +72,7 @@ Mean model: which variables predict the outcome?
 
 SE calculation: how much uncertainty remains?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=a58ec2690004). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=5&v=985e255fbd7d). Trace the paths and explain why each one is open or blocked.
 
 ### 06. Why dependence changes uncertainty
 
@@ -214,7 +214,7 @@ Now consider three jobs. Forecast this month's accidents using information throu
 
 Finally test the eleven month indicators together. Keep all one hundred and eight months and use a four month covariance window. Does the earlier seasonal conclusion survive?
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=13&v=a58ec2690004). Give the target and available information first. Which action follows?
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=13&v=985e255fbd7d). Give the target and available information first. Which action follows?
 
 [Practice Q12.1](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=12&q=12.1)
 
@@ -238,7 +238,7 @@ BG(4): \(H_0:\rho_1=\cdots=\rho_4=0\). \(\chi^2=16.907\), \(p=0.0020\).
 
 Name the goal first. Forecast from available history, report a static slope or identify a change caused by policy.
 
-[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=a58ec2690004). First identify the source of the problem.
+[Choose a remedy](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=14&v=985e255fbd7d). First identify the source of the problem.
 
 ### 15. Choose an action that addresses the actual problem
 
@@ -330,4 +330,4 @@ If covariance rises from zero to 0.5, does the average become more precise?
 
 When adjacent errors tend to move together, averaging them cancels less noise. The variance of the average rises from one half to three quarters.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=a58ec2690004&study=0d990f4ed824#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=12&slide=6&v=985e255fbd7d&study=0d990f4ed824#example)

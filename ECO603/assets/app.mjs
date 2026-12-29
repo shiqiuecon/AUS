@@ -1,4 +1,4 @@
-import {mountVisualSteps} from './visual-steps.mjs?v=70fcf32af092';
+import {mountVisualSteps} from './visual-steps.mjs?v=f31f6247d790';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url} from './common.mjs?v=fa386f321f8c';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=b02d91cd91ad';
