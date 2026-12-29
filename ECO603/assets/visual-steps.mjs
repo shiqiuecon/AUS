@@ -3,7 +3,7 @@
 export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,listen,seek,time,resync}){
  const scenes=new Map();
  const add=(id,title,question,frames,draw,source='Illustration')=>{
-  if(id.slice(0,2)===key)scenes.set(+id.slice(3),{title,question,frames,draw,source});
+  if(id.slice(0,2)===key)scenes.set(data.lessons[key].studyMap?.[+id.slice(3)]??+id.slice(3),{title,question,frames,draw,source});
  };
  const ink='#163552',sea='#006f70',warm='#b14a25',muted='#54697a',rule='#cbd9df',light='#e5f3f0',sand='#fff0df';
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -581,7 +581,7 @@ export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,l
   const mark=el.dataset.mark;
   if(!['tangent','touch','peak','here','v','h','ridge','lasso'].includes(mark))return;
   let X,Y,F,D,span;
-  switch(key+'_'+(selected??slide)){
+  switch(key+'_'+(data.lessons[key].slides[(selected??slide)-1]?.sourceNumber??selected??slide)){
    case '07_10':
     X=scale(0,30,89,795);Y=scale(490,600,266,52);F=t=>500+8*t-.2*t*t;D=t=>8-.4*t;span=4;break;
    case '07_41':
@@ -624,7 +624,7 @@ export function mountVisualSteps({key,data,typeset,pageFor,goTo,fitSlide,pause,l
      const values=alongCurve(el,origin,attr);
      if(a===b&&!values)continue;
      const tween=document.createElementNS(svg.namespaceURI,'animate');
-     const mode=values?{values}:['07_10','07_41','15_3','15_7','15_10'].includes(key+'_'+(selected??slide))?{from:a,to:b}:
+     const mode=values?{values}:['07_10','07_41','15_3','15_7','15_10'].includes(key+'_'+(data.lessons[key].slides[(selected??slide)-1]?.sourceNumber??selected??slide))?{from:a,to:b}:
        {from:a,to:b,calcMode:'spline',keyTimes:'0;1',keySplines:'0.32 0 0.18 1'};
      for(const [n,v] of Object.entries({attributeName:attr,dur:'.58s',...mode}))tween.setAttribute(n,v);
      el.append(tween);tween.beginElement();

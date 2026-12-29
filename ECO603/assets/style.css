@@ -415,3 +415,62 @@ table.worked-grid { width:auto; min-width:min(72%,720px); max-width:100%; border
  body:has(#page-thread) .workspace{margin-top:12px}
  #page-thread{scroll-margin-top:5px}
 }
+
+/* Small diagrams and retrieval checks in the normal slide and practice view. */
+.idea-lab {margin:.55rem 0;border:1px solid #c2d7dc;border-radius:12px;background:#f9fcfc;overflow:hidden;color:#153951;font:500 16px/1.36 system-ui,sans-serif}
+.idea-lab :is(button,[role=button]) {cursor:pointer;touch-action:manipulation}
+.idea-tools,.idea-steps,.idea-paths {display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 9px}
+.idea-tools strong {margin-right:auto;font:600 16px/1.3 system-ui,sans-serif}
+.idea-lab button {padding:6px 11px;border:1px solid #a0b8c4;background:white;border-radius:7px;color:#153951;font:600 15px/1.25 system-ui,sans-serif;min-height:34px}
+.idea-lab button[aria-pressed=true] {background:#006c66;color:white;border-color:#006c66}
+.idea-lab button:disabled{opacity:.55;cursor:default}
+.idea-lab button:focus-visible,.idea-lab button:enabled:hover {outline:2px solid #a44819;outline-offset:1px}
+.idea-lab g[data-act]:is(:focus,:hover) rect {stroke:#ac501c;stroke-width:4}
+.idea-lab g[data-act]:focus {outline:0}
+.idea-map {display:block;width:min(100%,820px);margin:0 auto;overflow:visible;font-family:system-ui,sans-serif;touch-action:manipulation}
+.idea-print .idea-map {width:560px;max-width:95%;margin:0 auto}
+.idea-steps {font-size:14px;background:white;color:#325370;padding:4px}
+.idea-steps span {min-width:7em;text-align:center}
+.idea-steps button {padding:3px 9px;min-height:29px;border-color:transparent;color:#005d5d}
+.idea-status {padding:6px 10px;background:#e4f4f0;color:#0d514f;text-align:center;font-weight:600;min-height:1.45em}
+.idea-status[data-correct=false]{background:#ffefdc;color:#84340e}
+.idea-paths span {padding:2px 9px;border-left:4px solid;font-size:15px;background:white}
+.idea-paths span b {display:block;font-weight:600}
+.idea-table {display:flex;gap:.25rem 1.3rem;flex-wrap:wrap;justify-content:center;text-align:center;padding:4px 6px 9px;font-variant-numeric:tabular-nums;font-size:15px}
+.idea-table span {background:#dce8ef;display:inline-block;margin:0 2px;padding:2px 5px;border-radius:4px}
+.idea-table span.dim {opacity:.55;text-decoration:line-through}
+.idea-review {margin:16px 0;border-top:1px solid #bed1d7}
+.idea-review summary {padding:10px 3px;color:#075e5d;cursor:pointer;font-weight:600}
+.idea-review details + details {border-top:1px solid #d2e0e6}
+.idea-review p {margin:.4rem 0}
+@keyframes idea-line {from{stroke-dashoffset:25;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
+@media(prefers-reduced-motion:no-preference){.idea-lab .idea-map path{animation:idea-line .32s ease-out}}
+@media(max-width:600px){.idea-lab,.idea-tools strong,.idea-lab button,.idea-table {font-size:14px}.idea-tools strong{width:100%}.idea-lab button{padding:6px 8px}.idea-map text{font-size:22px}.idea-paths span{font-size:13px}.idea-lab g[data-act] rect{stroke-width:3}}
+@media(min-width:1090px){
+ body .slide:has(#visual .idea-lab) {
+  display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);
+  grid-template-rows:auto auto min-content 1fr;align-items:start;column-gap:22px;
+  max-width:none;min-height:0;
+ }
+ .slide:has(#visual .idea-lab) :is(#slide-title,#lead){grid-column:1/-1}
+ body .slide:has(#visual .idea-lab) #visual{grid-row:3/5;grid-column:1;min-width:0}
+ body .slide:has(#visual .idea-lab) :is(#slide-body,#slide-exercise){grid-column:2;min-width:0}
+ body .slide:has(#visual .idea-lab) #slide-title{font-size:clamp(31px,3vw,44px);margin:5px 0}
+ body .slide:has(#visual .idea-lab) .concept-line {font-size:21px;line-height:1.22;padding:6px 10px}
+ body .slide:has(#visual .idea-lab) .exercise{margin-top:8px}
+ body .slide:has(#visual .idea-lab) #lead{font-size:21px;margin-bottom:6px}
+ .idea-lab .idea-steps {min-height:34px}
+}
+
+@media(min-width:1090px){
+ body:not(.focus) .workspace:has(.idea-map){grid-template-columns:minmax(0,2.55fr) minmax(285px,1fr);gap:18px}
+ body:not(.focus) .slide:has(.idea-map) #slide-title{font-size:33px}
+ body:not(.focus) .slide:has(.idea-map) .concept-line{font-size:19px;line-height:1.24;padding:5px 9px}
+ body:not(.focus) .slide:has(.idea-map) #slide-exercise p{font-size:17px;line-height:1.3}
+ body:not(.focus) .slide:has(.idea-map) #lead{font-size:19px}
+ body:not(.focus) .idea-tools{gap:5px;padding:5px}
+ body:not(.focus) .idea-tools strong{font-size:15px}
+ body:not(.focus) .idea-lab button{padding:5px 7px}
+ body:not(.focus) .idea-paths{gap:3px}
+ body:not(.focus) .idea-paths span{font-size:14px}
+}

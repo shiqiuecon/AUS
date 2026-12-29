@@ -1,4 +1,5 @@
-import {mountVisualSteps} from './visual-steps.mjs?v=57b1217a088e';
+import {mountFoundation} from './foundations.mjs?v=88b4cd338b30';
+import {mountVisualSteps} from './visual-steps.mjs?v=5e3db9ccd7b2';
 import {dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,url,classLesson,classTable,pageThread} from './common.mjs?v=880417748f58';
 import {graph,graphKinds,captions,scenarioCaptions,chartControls,schoolOverlay} from './graphs.mjs?v=4ce00fc5b90e';
@@ -6,7 +7,7 @@ import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=fcd9f4787296
 import {openExperiment} from './experiment-view.mjs?v=62c4ab6e397e';
 import {bindPlotControls,plotAction} from './plot-controls.mjs?v=4959f6bb995f';
 import {playVisualChanges,visualSnapshot} from './visual-reveals.mjs?v=73e3f1f37c3d';
-import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
+import {courseLocation} from './course-location.mjs?v=59589945340f';
 const {params,key,previous}=courseLocation(data,location.search),sourceLesson=data.lessons[key];
 const fullClass=params.get('mode')==='class'||(!params.has('slide')&&!params.has('mode')&&!previous);
 const lesson=fullClass?classLesson(sourceLesson):sourceLesson;
@@ -17,7 +18,7 @@ const viewQuery=()=>fullClass?'mode=class&page='+(index+1):'mode=study&slide='+(
 const $=s=>document.querySelector(s);
 let index=Math.max(0,Math.min(lesson.slides.length-1,(Math.trunc(Number(fullClass?params.get('page'):(previous?.slide??params.get('slide'))))||1)-1));
 let step=0,value=0,initialGraphValue=0,frame=0,animating=false,progress=1,paragraph=0,reading=false,speed=1,timer=0,following=true,highlights=true,ended=false;
-let dagExplorer=null,paintPlotControl=null;
+let foundationLab=null,dagExplorer=null,paintPlotControl=null;
 let graphCue=null,graphReveal=null;
 const current=()=>lesson.slides[index];
 const coreCount=lesson.delivery.core;
@@ -95,6 +96,7 @@ function updateAudio(relative,animate=relative===undefined&&reading&&!audio?.pau
  focusParagraph(part,part!==paragraph);
  trackSentence(c,part,time,true);
  const latest=events.slice(0,count).reverse();
+ foundationLab?.sync(latest.find(ev=>ev.target==='diagram')?.frame??0,relative!==undefined||reading);
  const cue=latest.find(ev=>ev.target==='graph')||null;
  if(cue!==graphCue&&graphKinds.has(current().kind)){
   graphCue=cue;
@@ -165,6 +167,7 @@ function tickAudio(){
 }
 async function startAudio(){
  if(!voiceMode())return;
+ if(foundationLab)invalidateGraphCue();
  const c=current().narration,request=++audioRequest,slideIndex=index;
  const position=audioPosition();
  stopAnimation();
@@ -219,7 +222,7 @@ function renderStata(box,s){
   if(line.includes('|')&&/\s+\[95% conf\. interval\]/.test(line))shown=line.split('[95%')[0].trimEnd();
   const fit=line.match(/^(.*?\|\s+[-.\d]+\s+[-.\d]+\s+[-.\d]+\s+[-.\d]+)\s+[-.\d]+\s+[-.\d]+\s*$/);
   if(fit)shown=fit[1];
-  if(key==='14'&&studyFor()===48&&/Note:|default because|identified\./.test(line))return '';
+  if(key==='14'&&s.sourceNumber===48&&/Note:|default because|identified\./.test(line))return '';
   if(/^\s*\|\s*$/.test(line))return '';
   return '<span class="stata-row" data-original="'+e(line.trim())+'">'+e(shown)+'</span>';
  }).join('');
@@ -229,7 +232,7 @@ function renderStata(box,s){
   '13_03':'ARCH(1) · p = 0.554',
   '14_48':'Test −1    ·    estimate −1.143    ·    p = 0.6914',
   '15_09':'Probit +6.08 points    ·    Logit +6.36 points'
- }[key+'_'+String(studyFor()).padStart(2,'0')];
+ }[key+'_'+String(s.sourceNumber).padStart(2,'0')];
  box.innerHTML='<div class="output-head"><b>'+(headline||'Stata · selected lines')+'</b><button type="button">Expand output</button></div><pre class="stata key-output" tabindex="0" aria-label="Selected Stata results">'+table+'</pre>'+(s.output_note?'<p class="graph-caption">'+e(s.output_note)+'</p>':'');
  const opener=box.querySelector('button');
  opener.onclick=()=>{
@@ -247,6 +250,11 @@ function showVisual(){
  if(s.kind==='output')renderStata(visual,s);
  else if(!graphKinds.has(s.kind))visual.innerHTML='';
  else buildGraph(s,visual);
+ foundationLab=null;
+ if(s.foundation){
+  if(s.choices)foundationLab=mountFoundation($('#slide-exercise .exercise p').parentElement.insertBefore(document.createElement('div'),$('#slide-exercise details')),s,stopReading,fitSlide);
+  else foundationLab=mountFoundation(visual,s,stopReading,fitSlide);
+ }
  if(s.deferPlot){
   const hidden=[...visual.children];
   hidden.forEach(el=>el.style.display='none');
@@ -504,6 +512,7 @@ function goTo(n,focus=true){ended=false;stopReading();index=Math.max(0,Math.min(
 function moveWithinRoute(offset){const target=index+offset;if(target>=routeStart()&&target<=routeEnd())goTo(target);}
 function nextStep(){
  stopReading();
+ if(foundationLab?.next())return;
  if(classroom.nextCue())return;
  if(step<stepLimit()){
   stopAnimation();invalidateGraphCue();step++;

@@ -1,3 +1,4 @@
+import {mountFoundation} from './foundations.mjs?v=88b4cd338b30';
 import {dagSVG,dagInitialState} from './dag.mjs?v=cf000bedae04';
 import {data,escapeHTML as e,typeset,pageThread} from './common.mjs?v=880417748f58';
 import {bindDAGExplorer,dagExplorerHTML} from './dag-explorer.mjs?v=fcd9f4787296';
@@ -112,8 +113,15 @@ function render(){
   }
   if(q.activity)visual+=`<button type="button" class="activity-button" data-practice-activity="${n}">${e(q.activity.label)}</button>`;
   const workedGraph=q.worked_graph?`<div class="dag-stage">${dagSVG(q.worked_graph)}</div>`:'';
+  if(q.code==='01.1')visual+='<p><a href="practice.html?week=1&amp;q=01.3#checks-01.3">Try the five Week 1 graph exercises</a></p>';
+  if(q.drills)visual+='<aside class="idea-review" id="checks-'+q.code+'"><h3>'+(q.week===1?'Draw and test a DAG':'Quick check')+'</h3>'+q.drills.map((s,i)=>
+   `<details><summary>${e(s.title)}</summary><p>${e(s.lead)}</p>${s.body.map(b=>'<p>'+e(b)+'</p>').join('')}<p><b>${e(s.exercise)}</b></p><div data-drill="${n}-${i}"></div><details><summary>Check reasoning</summary><p>${e(s.answer)}</p></details><a href="lesson.html?meeting=${q.code.slice(0,2)}&amp;mode=study&amp;slide=${s.slide}&amp;v=${data.revision}">Hear this explanation</a></details>`).join('')+'</aside>';
   return practiceBody(q,n,visual,workedGraph,qs);
  }).join('');
+ for(const el of $('#practice-list').querySelectorAll('[data-drill]')){
+  const [n,i]=el.dataset.drill.split('-');
+  mountFoundation(el,data.practice[n].drills[i]);
+ }
  $('#practice-list').querySelectorAll('textarea').forEach(el=>el.oninput=()=>{notes[el.dataset.key]=el.value;save();});
  $('#practice-list').querySelectorAll('[data-reviewed]').forEach(el=>el.onchange=()=>{reviewed[el.dataset.reviewed]=el.checked;save();progress();});
  for(const container of $('#practice-list').querySelectorAll('.practice-dag')){
@@ -155,3 +163,5 @@ render();
 
 if(requestedCode&&qsHasPage(requestedCode))document.getElementById('practice-'+requestedCode).scrollIntoView({block:'start'});
 function qsHasPage(code){return questions().some(q=>q.code===code)&&document.getElementById('practice-'+code)}
+
+if(location.hash==='#checks-01.3'){document.getElementById('checks-01.3')?.scrollIntoView({block:'start'});}

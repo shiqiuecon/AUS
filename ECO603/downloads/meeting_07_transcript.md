@@ -433,7 +433,7 @@ Functional form chooses the scale and shape.
 
 Identification addresses the alternative causal explanations.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=24&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
 ### 25. Translate retail coefficients into a useful contrast
 
@@ -465,7 +465,7 @@ Log model, 10% income rise  \(100(1.1^{0.037475}-1)\approx0.3578\%\)
 
 Common endpoints  \(100[(5/3)^{0.037475}-1]\approx1.9328\%\)
 
-[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=e65c653e684f). Hold the starting income fixed. Compare both models at the same endpoint.
+[Compare price changes](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=26&v=ec6251a7b087). Hold the starting income fixed. Compare both models at the same endpoint.
 
 ### 27. Compare predictions for the same realistic change
 
@@ -763,7 +763,7 @@ Teacher-hiring example. With a credible design, fit outcome means with and witho
 
 Use each target district’s prior characteristics for both predictions. Average the differences.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=44&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 ### 45. Turn an interaction into two policy contrasts
 
@@ -957,7 +957,7 @@ The base model uses three predictors. The expanded model uses nine columns chose
 ### 56. Predicting a mean and predicting a new outcome have different uncertainty
 
 > **Previous**  We reserve 140 districts to test predictions made using the other 280.  
-> **Next**  How can a penalty stabilize a model with closely related predictors?  
+> **Next**  Should a prediction method favor income in dollars over income in thousands?  
 
 A new score adds fresh error to uncertainty about the fitted mean. In the optional notation, \(x_0\) lists the inputs, the prime turns a column into a row and \(\widehat V\) estimates coefficient covariance.
 
@@ -976,9 +976,28 @@ New observation
 
 The last line assumes independent errors with a common variance. Specify whether you want a mean or a new individual outcome.
 
-### 57. Ridge shrinks coefficients with a squared penalty
+### 57. What does a change of units cost?
 
 > **Previous**  A new outcome adds its own random error to uncertainty about the mean.  
+> **Next**  How can a penalty stabilize a model with closely related predictors?  
+
+Should a prediction method favor income in dollars over income in thousands?
+
+Suppose income rises by a thousand dollars. A slope of two points per thousand dollars is just two thousandths of a point per dollar. The prediction is identical. A penalty is an extra cost for large coefficients. Would it treat those two numbers alike? No. Measure predictors in comparable units using the training data before you penalize their coefficients.
+
+A slope of \(2\) per thousand dollars is \(0.002\) per dollar. Either predicts 2 more points for a thousand-dollar increase.
+
+A penalty adds a cost based on coefficient size to the fitting objective. Units now matter even if predictions agree.
+
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=57&v=ec6251a7b087).
+
+**Practice:** With the same penalty multiplier, which slope pays a larger squared penalty?
+
+**Explanation:** \(2^2=4\) exceeds \(0.002^2=0.000004\). Use training means and standard deviations to center and scale predictors. Reuse those values on new data.
+
+### 58. Ridge shrinks coefficients with a squared penalty
+
+> **Previous**  Put predictors on comparable scales using training data before penalizing coefficients.  
 > **Next**  Why should a penalty care whether we measure income in dollars or thousands?  
 
 When two predictors move together, their slopes can change sharply while their combined prediction barely changes.
@@ -995,7 +1014,7 @@ Ridge adds a penalty
 
 Use training means and scales. A higher \(\lambda\) cannot increase the sum of squared slopes. A single slope can grow. Leave the intercept unpenalized.
 
-### 58. Why must the training scales be comparable?
+### 59. Why must the training scales be comparable?
 
 > **Previous**  Ridge charges a cost for large squared slopes and leaves the intercept alone.  
 > **Next**  How can a penalty remove a predictor from the fitted model?  
@@ -1010,7 +1029,7 @@ How would a squared penalty treat the same fitted contribution?
 
 Its contribution to the penalty would grow by a factor of a million. Standardize using the training mean and standard deviation, and apply those same numbers to validation and test rows.
 
-### 59. Lasso can set a predictor coefficient to zero
+### 60. Lasso can set a predictor coefficient to zero
 
 > **Previous**  Scaling income using training data makes its penalty independent of units.  
 > **Next**  What happens to a slope of 0.8 under two different penalty strengths?  
@@ -1031,7 +1050,7 @@ One standardized predictor: \(\widehat b_R=0.8/(1+\lambda)\), \(\widehat b_L=\ma
 
 These paths show how the penalties work. The fitted model uses nine correlated columns.
 
-### 60. Which penalty sets the coefficient to zero?
+### 61. Which penalty sets the coefficient to zero?
 
 > **Previous**  Lasso penalizes absolute slopes and can shrink one all the way to zero.  
 > **Next**  How do we choose a penalty while protecting the 140 test districts?  
@@ -1056,7 +1075,7 @@ Lasso | 0.8 | 0.4 | 0
 
 Ridge gives about 0.571 and 0.444. Lasso gives 0.4 and zero. These formulas depend on a single standardized predictor and the stated loss scaling.
 
-### 61. Choose the penalty inside the training sample
+### 62. Choose the penalty inside the training sample
 
 > **Previous**  The two penalties can leave different slopes for the same predictor.  
 > **Next**  What if the test error is larger than the error we saw during validation?  
@@ -1081,7 +1100,7 @@ Score frozen predictions on the separate 140-district test sample.
 
 **Practice:** Record the estimation restriction and test count. Fit one model and calculate its test error in score points. Explain why tuning on the test observations would distort the comparison.
 
-### 62. Which prediction error should guide the choice?
+### 63. Which prediction error should guide the choice?
 
 > **Previous**  Each training group takes a turn evaluating predictions from the other four.  
 > **Next**  How well did four models predict the same 140 district scores?  
@@ -1096,7 +1115,7 @@ If test loss is 14, should you return to the test rows to choose another penalty
 
 Choose the second penalty and report 14 as its test loss. Repeated choices on those rows turn them into validation data and leave no independent check.
 
-### 63. Compare actual predictions on the same held-out districts
+### 64. Compare actual predictions on the same held-out districts
 
 > **Previous**  Changing the penalty after seeing test results spoils the independent check.  
 > **Next**  Can a prediction model tell us which variables to control for?  
@@ -1119,7 +1138,7 @@ No test-error ranking identifies a causal staffing effect.
 
 **Explanation:** No. These small RMSE differences describe this particular evaluation.
 
-### 64. Predictive selection does not choose a causal adjustment set
+### 65. Predictive selection does not choose a causal adjustment set
 
 > **Previous**  Ridge had the smallest error on this split, but the differences were small.  
 > **Next**  What problems remain after we choose how to fit the relationship?  
@@ -1140,7 +1159,7 @@ Keep prediction accuracy separate from evidence about an intervention.
 
 **Explanation:** No. Causal controls follow the intervention target and identification assumptions.
 
-### 65. From flexible models to variance and data problems
+### 66. From flexible models to variance and data problems
 
 > **Previous**  Selecting good predictors alone cannot establish a causal staffing effect.  
 > **Week 8**  How do we measure uncertainty when groups have different error spreads?  
@@ -1157,7 +1176,7 @@ How should we respond if errors vary across districts, staffing is recorded poor
 
 Further examples, practice and technical derivations for study after class.
 
-### 66. Quadratic slope
+### 67. Quadratic slope
 
 > **In class**  Unequal error variance and data problems call for different checks.  
 > **Next**  How should we judge the peak on the fitted score curve?  
@@ -1170,7 +1189,7 @@ Differentiate the fitted curve, substitute the requested starting X, and disting
 
 **Practice:** For \(\widehat{score}=500+8X-0.2X^2\), give the slope at \(X=10\) and the turning point. What must be checked before using the turning point?
 
-### 67. Quadratic slope: explanation
+### 68. Quadratic slope: explanation
 
 > **Previous**  The exercise asks about the slope at 10 hours and the location of the peak.  
 > **Next**  How does adjusted fit account for adding another predictor?  
@@ -1181,7 +1200,7 @@ The slope is \(8-0.4X\), which equals 4 at \(X=10\). The turning point is \(X=20
 
 The slope is \(8-0.4X\), which equals 4 at \(X=10\). The turning point is \(X=20\), a maximum because the squared coefficient is negative. Check that \(X=20\) lies within the observed and substantively meaningful range. Extrapolated turning points are unreliable.
 
-### 68. Adjusted R squared changes the fit penalty, not the identification argument
+### 69. Adjusted R squared changes the fit penalty, not the identification argument
 
 > **Previous**  The curve peaks at 20 hours, where we need data to support the prediction.  
 > **Next**  Which paths should we check after logging income and prices?  
@@ -1198,7 +1217,7 @@ An added regressor can raise \(R^2\) and lower adjusted \(R^2\).
 
 Use the same outcome and sample. Justify the control set separately.
 
-### 69. DAG practice: logs and a common cause
+### 70. DAG practice: logs and a common cause
 
 > **Previous**  A better fit can still leave the relevant causal question unanswered.  
 > **Next**  Why does the common cause remain after we change the scale?  
@@ -1207,11 +1226,11 @@ Redraw the common cause after changing the measurement scale. Which arrows would
 
 Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=69&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=70&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** Neighborhood characteristics influence local income and retail prices. Would replacing prices and income by their logarithms close the common-cause route? Explain the distinct roles of the graph and the functional form.
 
-### 70. DAG practice: logs and a common cause: explanation
+### 71. DAG practice: logs and a common cause: explanation
 
 > **Previous**  The retail story links neighborhood conditions to income and prices.  
 > **Next**  How can we extend a comparison from one group to two?  
@@ -1224,7 +1243,7 @@ The graph states the proposed causal relationships and helps assess controls or 
 
 The route \(X\leftarrow C\rightarrow Y\) remains. A numerical transformation does not remove the economic mechanism represented by C. A better fit or a convenient elasticity therefore does not establish causal income variation. The graph states the proposed causal relationships and helps assess controls or alternative designs. The equation chooses how a given comparison is represented numerically and which finite or local contrast is reported. An applied analysis needs both a defensible comparison and a useful specification.
 
-### 71. From curvature to indicators and interactions
+### 72. From curvature to indicators and interactions
 
 > **Previous**  The log changes how we measure prices without removing the common cause.  
 > **Next**  How would you calculate the slopes near and far from a border?  
@@ -1237,7 +1256,7 @@ We have already allowed slopes to differ across groups. Recall how we did it. An
 
 Use the same substitution as in the district model to compare locations near and far from a border.
 
-### 72. Interaction contrast
+### 73. Interaction contrast
 
 > **Previous**  A group indicator and its product with an input let us compare slopes.  
 > **Next**  What does the product term tell us about the two border slopes?  
@@ -1250,7 +1269,7 @@ This constructed border example uses the same zero-or-one substitution as the sc
 
 **Practice:** In \(Y=a+0.4X-0.9(X\times near)+c\,near+u\), near is 0 or 1. What are the x slopes far from and near the border?
 
-### 73. Interaction contrast: explanation
+### 74. Interaction contrast: explanation
 
 > **Previous**  The border indicator takes the value one for nearby locations.  
 > **Next**  How would you find the uncertainty of the higher-share staffing slope?  
@@ -1261,7 +1280,7 @@ Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, �
 
 Far: 0.4. Near: \(0.4-0.9=-0.5\). The interaction is the difference in slopes, −0.9. The near-group intercept shift c is a different quantity.
 
-### 74. Uncertainty of a sum
+### 75. Uncertainty of a sum
 
 > **Previous**  The far slope is 0.4 and the near slope is −0.5 in this example.  
 > **Next**  How does a negative covariance affect the uncertainty of that sum?  
@@ -1274,7 +1293,7 @@ Use the variance of a sum. A negative covariance can make the sum more precise t
 
 **Practice:** In the lesson’s interaction model, the higher-group staffing slope is beta one plus beta three. Can its standard error be obtained by adding the two coefficient standard errors?
 
-### 75. Uncertainty of a sum: explanation
+### 76. Uncertainty of a sum: explanation
 
 > **Previous**  The district calculation combines two estimates from the same regression.  
 > **Next**  Which quantity should a policy memo report for a staffing comparison?  
@@ -1285,7 +1304,7 @@ No. Add their variances and twice their covariance, then take the square root. W
 
 No. Add their variances and twice their covariance, then take the square root. With variances 0.04 and 0.09 and covariance −0.03, the result is the square root of 0.07, about 0.265. Stata’s lincom uses the fitted covariance matrix for the actual model.
 
-### 76. Build an empirical comparison before reading stars
+### 77. Build an empirical comparison before reading stars
 
 > **Previous**  Negative covariance reduces the variance of the sum for fixed variances.  
 > **Next**  What could go wrong if we hold skills fixed after job training?  
@@ -1300,7 +1319,7 @@ For each question, write the required expression: a reference slope, a second-gr
 
 In a policy memo, report a feasible change within each group and the evidence for any difference between them.
 
-### 77. DAG practice: a binary treatment still needs a control argument
+### 78. DAG practice: a binary treatment still needs a control argument
 
 > **Previous**  A useful estimate and interval refer to the same feasible change.  
 > **Next**  Which paths change when we compare people with equal skills after training?  
@@ -1309,11 +1328,11 @@ Is the proposed control measured before participation or produced by it?
 
 A program affects earnings in two ways. It has a direct effect and also builds skills that affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two paths change when you hold skills fixed? Would adding a group interaction solve either problem?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=77&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&mode=class&page=78&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 **Practice:** Training affects skills and earnings. Skills also affect earnings. Prior ability affects both skills and earnings. Suppose participation is initially independent of ability. What two changes can occur when we hold skills fixed? Would a group interaction resolve them?
 
-### 78. DAG practice: a binary treatment still needs a control argument: explanation
+### 79. DAG practice: a binary treatment still needs a control argument: explanation
 
 > **Previous**  The example asks how skills connect training, prior ability and earnings.  
 > **Week 8**  How do we measure uncertainty when groups have different error spreads?  
@@ -1336,6 +1355,6 @@ Who gains more from one additional year, a worker at year 2 or year 10?
 
 Compare the same one year increase in experience at two starting points. The squared term makes the predicted gain smaller for the more experienced worker.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=e65c653e684f&study=5ef49f62f7f2#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=07&slide=11&v=ec6251a7b087&study=17ed69d9b213#example)
 
 **Next**  How does one extra hour change predicted output in a production model?

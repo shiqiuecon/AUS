@@ -111,7 +111,7 @@ Law of large numbers: sample averages approach population means under stated con
 
 Consistent estimator: concentrates near its target as the sample grows.
 
-[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=e65c653e684f). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
+[Try the coin tosses](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=7&v=ec6251a7b087). Follow the running share as the tosses accumulate. Try a longer sequence and compare where the share ends up.
 
 ### 08. Can a biased rule converge to the target?
 
@@ -256,7 +256,7 @@ Start with the orange bars for samples of one hundred. Now increase the sample s
 
 Select the larger sample size. Both collections should become less spread out, but they need not move toward the same center. The short estimates concentrate near 1.5, while the controlled estimates concentrate near one. These are simulation results, not observed labor-market effects. They illustrate the specific assumptions we built into the experiment.
 
-[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=e65c653e684f). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
+[Run new samples](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=16&v=ec6251a7b087). Compare samples of 100 and 1,000 people. How does the spread of each slope change? Which one stays centered on the direct effect?
 
 ### 17. More data, wrong limit
 
@@ -416,7 +416,7 @@ Average of independent zero-or-one draws, each with mean 1/2: \(SD(\overline Y)=
 
 Coefficient analog: \(\sqrt n(\widehat\beta-\beta)\overset d\longrightarrow N(0,\Omega)\)
 
-[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=25&v=e65c653e684f). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
+[Explore the sampling distribution](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=25&v=ec6251a7b087). The scaled difference has a standard deviation of 0.5. The animation divides it by 0.5 so its standard deviation is 1. Compare the raw and scaled spreads as the sample grows.
 
 ### 26. Why multiply by the square root of sample size?
 
@@ -525,7 +525,7 @@ The intervals are about \([0.912,2.088]\) and \([1.441,1.559]\). Valid inference
 ### 32. Why estimate an interval around a random estimate?
 
 > **Previous**  A narrower interval can be less likely to cover the causal effect.  
-> **Next**  What can a restricted regression tell us about omitted terms?  
+> **Next**  How can we check two zero restrictions without letting opposite signs cancel?  
 
 Suppose a slope estimate is 0.24 with a valid large-sample standard error of 0.10.
 
@@ -537,9 +537,28 @@ Construct the matching 95% confidence interval. Does it give the same decision?
 
 The statistic is \((0.24-0.05)/0.10=1.9\), below the cutoff of 1.96. The interval \([0.044,0.436]\) contains 0.05. Both methods fail to reject the claim at 5%.
 
-### 33. A restricted-model LM test asks what the omitted columns still explain
+### 33. Why square the departures?
 
 > **Previous**  A two-sided test and its matching interval agree on which values to reject.  
+> **Next**  What can a restricted regression tell us about omitted terms?  
+
+How can we check two zero restrictions without letting opposite signs cancel?
+
+Suppose two estimates target coefficients that are both zero under our hypothesis. Express each estimate in standard error units. If the resulting numbers are approximately independent standard normal draws, the sum of their squares is approximately chi squared with two degrees of freedom. Why square them? A large positive and a large negative departure should both count against the hypothesis. Correlated estimates require a correction for their covariance.
+
+Under the joint hypothesis, suppose the two estimates divided by their standard errors are approximately independent standard normal draws.
+
+The sum of their squares then has an approximate chi-squared distribution with two degrees of freedom, one per independent direction.
+
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&mode=class&page=33&v=ec6251a7b087).
+
+**Practice:** The standardized estimates are 2 and −2. What is the sum of their squares?
+
+**Explanation:** \(2^2+(-2)^2=8\). In general a joint test must account for covariance. This calculation illustrates the reference distribution.
+
+### 34. A restricted-model LM test asks what the omitted columns still explain
+
+> **Previous**  A joint check counts departures in both directions and must allow for correlation between estimates.  
 > **Next**  Can experience explain what a schooling-only wage model misses?  
 
 To test several exclusions together, start with the restricted model from Week 5. A Lagrange multiplier (LM) test uses its residuals.
@@ -554,9 +573,9 @@ Multiply the supporting regression's R squared by the sample size. Under the nul
 
 Fit the restricted model, then regress its residuals on all unrestricted regressors.
 
-Conventional auxiliary statistic: \(LM=nR^2_{aux}\xrightarrow{d}\chi_q^2\).
+Under the null and classical conditions, \(LM=nR^2_{\mathrm{aux}}\xrightarrow{d}\chi_q^2\). The arrow means the distribution approaches the stated reference as the sample grows.
 
-### 34. What does the restricted fit leave behind?
+### 35. What does the restricted fit leave behind?
 
 > **Previous**  The test looks for patterns the excluded terms explain in the residuals.  
 > **Next**  Which coefficients count when we choose a reference distribution?  
@@ -571,7 +590,7 @@ Why can a regression of those residuals on schooling alone teach us nothing new?
 
 Least squares already made the residuals orthogonal to the constant and schooling. Include both proposed terms alongside the original columns to check what remains predictable.
 
-### 35. Why count restrictions instead of columns?
+### 36. Why count restrictions instead of columns?
 
 > **Previous**  The second regression uses the first regression’s residuals as its outcome.  
 > **Next**  How would you test two exclusions using a reported fit of 0.012?  
@@ -586,7 +605,7 @@ Count the free slopes in the larger model and the restrictions in the null.
 
 There are three slopes but only two excluded terms. The conventional large-sample reference uses two degrees of freedom.
 
-### 36. Count the restrictions before choosing an LM reference
+### 37. Count the restrictions before choosing an LM reference
 
 > **Previous**  Each independent restriction adds one degree of freedom to the test.  
 > **Next**  How much confidence can we place in a decision near the cutoff?  
@@ -597,7 +616,7 @@ A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012 an
 
 **Practice:** A conventional homoskedastic LM exercise has n=500, auxiliary R squared 0.012000 and two excluded-coefficient restrictions. Calculate the statistic and compare it with the 5% chi-squared critical value 5.991 for two degrees of freedom. Would a three-degree-of-freedom critical value answer the stated question? Treat the supplied value as exact. Could rounding it to three decimals hide a different decision?
 
-### 37. Count the restrictions before choosing an LM reference: explanation
+### 38. Count the restrictions before choosing an LM reference: explanation
 
 > **Previous**  The decision uses the sample size, the auxiliary fit and two restrictions.  
 > **Next**  Can two fits printed as 0.012 produce different decisions?  
@@ -612,7 +631,7 @@ The LM statistic is \(500\times 0.012=6\). With \(q=2\) restrictions, the 5% cut
 
 A value printed as 0.012 can give an LM statistic from about 5.75 to 6.25. Use the unrounded value.
 
-### 38. Could two identical printouts imply opposite decisions?
+### 39. Could two identical printouts imply opposite decisions?
 
 > **Previous**  The rounded fit puts the test close enough to the cutoff to need more digits.  
 > **Next**  Which model do we fit first for each test?  
@@ -637,7 +656,7 @@ Auxiliary fit share | Full value | Statistic | Decision
 
 The statistics are 5.95 and 6.05. Only the second rejects. Save the full-precision statistic when writing a reproducible decision.
 
-### 39. Which test starts with which model?
+### 40. Which test starts with which model?
 
 > **Previous**  Rounding can hide differences that put the statistic on opposite sides.  
 > **Next**  How does precision change when we use all 420 districts instead of 105?  
@@ -652,7 +671,7 @@ When would you expect similar conclusions, and when would you check the assumpti
 
 For the same restrictions in a large sample, both tests have the same limiting null distribution under suitable assumptions. Small samples can give different decisions. Unequal variances require an appropriate version of each test.
 
-### 40. Compare sample size and precision in the district data
+### 41. Compare sample size and precision in the district data
 
 > **Previous**  The Wald test starts with the full fit, the multiplier test with the restricted fit.  
 > **Next**  Why does the district standard error fall by less than half?  
@@ -679,7 +698,7 @@ display se105 / _se[str]
 
 **Practice:** Record the selected IDs. Use the commands shown to compare the staffing standard errors and check how staffing varies in each sample. Change the seed in a copy of the setup. Start from the original CSV order and check that the IDs change while the full fit stays fixed.
 
-### 41. Compare sample size and precision in the district data: explanation
+### 42. Compare sample size and precision in the district data: explanation
 
 > **Previous**  We fit the same staffing equation to the smaller and larger samples.  
 > **Next**  How could you isolate the role of ability in a simulation?  
@@ -703,7 +722,7 @@ Ratio of standard errors
 
 The ratio need not equal two. Staffing variation and the residuals differ across the two samples.
 
-### 42. Design a simulation that could disprove your intuition
+### 43. Design a simulation that could disprove your intuition
 
 > **Previous**  The samples differ in more than size, so the precision gain can differ too.  
 > **Week 7**  Should a change in income predict a dollar change or a percent change?  
@@ -722,7 +741,7 @@ With the shared ability component the estimates cluster near 1.5. With \(X=V\) t
 
 Further examples, practice and technical derivations for study after class.
 
-### 43. The OLS large-sample argument separates a stable denominator from random scores
+### 44. The OLS large-sample argument separates a stable denominator from random scores
 
 > **In class**  Changing how schooling is generated lets us test the source of the bias.  
 > **Week 7**  Should a change in income predict a dollar change or a percent change?  
@@ -751,6 +770,6 @@ Where will repeated estimates cluster as the sample grows?
 
 More observations make the estimates cluster closer together. If ability is missing from the model, that cluster can still be centered on the wrong value.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=e65c653e684f&study=5ef49f62f7f2#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=06&slide=6&v=ec6251a7b087&study=17ed69d9b213#example)
 
 **Next**  What if more variation in schooling comes from sources unrelated to ability?

@@ -218,7 +218,7 @@ Year effects: common date shifts. State effects: stable additive state differenc
 
 A location common cause is not removed by a common calendar control.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=13&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=13&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 ### 14. What year effects absorb
 
@@ -419,7 +419,7 @@ Return to home prices near an incinerator. A difference in differences (DiD) com
 
 In the incinerator example, common time conditions affect prices while stable location quality affects proximity and prices. Do year indicators close the location route? If proximity never changes, what happens to its level coefficient under unit fixed effects, and what extra comparison could support a DiD question?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=26&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=26&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 [Practice Q14.11](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=14&q=14.11)
 
@@ -504,7 +504,7 @@ Define the expansion comparison before interpreting a coefficient as an attendan
 
 Parallel untreated trends means both groups would have had the same average change without expansion.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=31&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=31&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 ### 32. Build the missing path before subtracting
 
@@ -645,7 +645,7 @@ Without expansion under parallel trends \(0.40+0.03=0.43\).
 
 Observed eligible rate \(0.48\). Extra change \(0.48-0.43=0.05\).
 
-[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=38&v=e65c653e684f). Choose the group and period. Watch which terms remain.
+[Rebuild the four means](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=38&v=ec6251a7b087). Choose the group and period. Watch which terms remain.
 
 ### 39. Recover all four means from one equation
 
@@ -886,7 +886,7 @@ experimental |
 ### 50. Separate spillovers, treatment versions and anticipation
 
 > **Previous**  A gap between untreated groups casts doubt on the proposed comparison.  
-> **Next**  Can a third variable isolate a useful source of price changes?  
+> **Next**  How could we study training when motivation affects both enrollment and pay?  
 
 Return to Head Start. What does an offered place include, when can families respond, and can the offer affect other families?
 
@@ -900,9 +900,28 @@ Well-defined treatment: specify the preschool access or service bundle being com
 
 No anticipation: the baseline outcome is not already affected by the future intervention.
 
-### 51. From panel comparisons to instrumental variation
+### 51. What makes an invitation useful?
 
 > **Previous**  The service, timing, and effects on other families all shape the comparison.  
+> **Next**  Can a third variable isolate a useful source of price changes?  
+
+How could we study training when motivation affects both enrollment and pay?
+
+Training and earnings may both reflect motivation. Imagine a randomly assigned invitation that encourages some people to enroll. We call the invitation a candidate instrument, a source of variation in training. It must change enrollment. Random assignment helps separate the invitation from motivation. We still need to defend a separate claim. Could the invitation affect earnings even without changing training?
+
+A randomly assigned invitation is a candidate instrument, a source of variation in enrollment. It must change enrollment and be unrelated to omitted causes of pay.
+
+Exclusion means the invitation affects pay only through training. Random assignment alone cannot establish this.
+
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=51&v=ec6251a7b087).
+
+**Practice:** Which feature threatens exclusion even if invitations are randomly assigned?
+
+**Explanation:** A job referral can raise pay without training. Low take-up can weaken the instrument. It is a separate problem.
+
+### 52. From panel comparisons to instrumental variation
+
+> **Previous**  A useful instrument must change the input without providing a separate route to the outcome.  
 > **Next**  How would a higher cigarette price affect sales and spending?  
 
 Can a third variable help us separate a change in the input from hidden causes of the outcome?
@@ -913,7 +932,7 @@ An instrument is an observed variable proposed as a source of regressor variatio
 
 An instrument must predict the input, be unrelated to omitted causes in the outcome equation, and affect the outcome only through the input.
 
-### 52. Do higher cigarette prices reduce sales?
+### 53. Do higher cigarette prices reduce sales?
 
 > **Previous**  An instrument can isolate a source of price variation under additional assumptions.  
 > **Next**  How do we express cigarette demand in percentage terms?  
@@ -934,7 +953,7 @@ IV stands for instrumental variables. Explain why the proposed source of price v
 
 **Practice:** Before looking at the data, predict the sign of demand elasticity. Which value leaves spending unchanged? Write one way the tax could affect sales outside the price channel.
 
-### 53. Define the demand equation and its units
+### 54. Define the demand equation and its units
 
 > **Previous**  Spending depends on how much quantity changes when the price rises.  
 > **Next**  Does the proposed tax predict a change in cigarette prices?  
@@ -951,7 +970,7 @@ The consumer price index converts the source money prices to a common price scal
 
 Source deflator has base one: real cents per pack equal nominal cents divided by the recorded price index.
 
-### 54. Relevance is the first instrument requirement
+### 55. Relevance is the first instrument requirement
 
 > **Previous**  The slope of log sales on log price is a price elasticity in this model.  
 > **Next**  Could the tax affect sales through a route that bypasses price?  
@@ -968,9 +987,9 @@ Relevance: \(\pi_1\ne0\)
 
 \(Z\) measures tax in real cents per pack and \(X=\log P\) is log price.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=54&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=55&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
-### 55. Exogeneity and exclusion justify the comparison
+### 56. Exogeneity and exclusion justify the comparison
 
 > **Previous**  A relevant instrument predicts price after accounting for the other controls.  
 > **Next**  How would a tax-funded campaign change the causal diagram?  
@@ -989,9 +1008,9 @@ Exclusion: no causal instrument-to-quantity channel bypassing price.
 
 Required IV moment: \(\operatorname{Cov}(Z,u)=0\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=55&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=56&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
-### 56. Draw the exclusion claim for a cigarette tax
+### 57. Draw the exclusion claim for a cigarette tax
 
 > **Previous**  We need evidence about why taxes change and how they reach sales.  
 > **Next**  How do we recover a price response from two tax slopes?  
@@ -1006,7 +1025,7 @@ Which new route would threaten exclusion?
 
 Tax → campaign → sales bypasses price if the campaign changes purchases directly. A strong tax–price relation cannot remove that route.
 
-### 57. Derive the simple IV ratio
+### 58. Derive the simple IV ratio
 
 > **Previous**  A campaign that directly affects sales creates a route around price.  
 > **Next**  How much does the outcome change per unit of treatment in this example?  
@@ -1025,7 +1044,7 @@ Reduced form: \(Y=c+\rho Z+\eta,\quad\rho=\beta\pi_1\)
 
 \(\widehat\beta_{IV}=\widehat\rho/\widehat\pi_1\)
 
-### 58. Wald ratio
+### 59. Wald ratio
 
 > **Previous**  Under the instrument assumptions, dividing the slopes cancels the tax units.  
 > **Next**  What assumptions would make the ratio a causal slope?  
@@ -1040,7 +1059,7 @@ Use the constant-slope model just derived. Divide the outcome-per-instrument slo
 
 **Practice:** A proposed instrument increases treatment by 0.30 units. Its reduced-form outcome coefficient is −0.09. Compute the simple IV ratio and name the conditions behind a causal interpretation.
 
-### 59. Wald ratio: explanation
+### 60. Wald ratio: explanation
 
 > **Previous**  The two changes must refer to the same shift in the instrument.  
 > **Next**  What does the ordinary regression of log sales on log price tell us?  
@@ -1060,7 +1079,7 @@ Outcome units per treatment unit
 
 A causal slope interpretation requires the stated constant-slope model and a relevant, exogenous instrument that satisfies exclusion.
 
-### 60. Inspect the OLS demand comparison first
+### 61. Inspect the OLS demand comparison first
 
 > **Previous**  The estimated ratio is −0.30 outcome units per treatment unit.  
 > **Next**  How much does fitted log price change per real cent of sales tax?  
@@ -1085,7 +1104,7 @@ Compare OLS and IV through those sources and their assumptions. Their relative s
 ------------------------------------------------------------------------------
 ```
 
-### 61. Read the actual first stage
+### 62. Read the actual first stage
 
 > **Previous**  The fitted slope of −1.213 may reflect other forces that affect demand.  
 > **Next**  How does the tax slope for log sales compare with the price slope?  
@@ -1108,7 +1127,7 @@ The first stage coefficient is about zero point zero three zero seven three. One
 ------------------------------------------------------------------------------
 ```
 
-### 62. Read the reduced form using the same controls and sample
+### 63. Read the reduced form using the same controls and sample
 
 > **Previous**  The estimated tax slope for log price is about 0.0307 per real cent.  
 > **Next**  Where do fitted price and observed price enter two-stage least squares?  
@@ -1131,7 +1150,7 @@ The reduced form is informative about the policy–outcome relation, but interpr
 ------------------------------------------------------------------------------
 ```
 
-### 63. What the two stages actually fit
+### 64. What the two stages actually fit
 
 > **Previous**  The ratio of the two tax slopes gives a price elasticity near −1.084.  
 > **Next**  How different are the two residuals in a simple sales example?  
@@ -1154,7 +1173,7 @@ Structural residual
 
 Two-stage least squares uses the variation predicted by the instruments. IV inference uses the structural residuals.
 
-### 64. Which residual belongs to the structural equation?
+### 65. Which residual belongs to the structural equation?
 
 > **Previous**  Fitted price supplies the variation, and actual price enters the demand residual.  
 > **Next**  How should we calculate uncertainty when the two residuals differ?  
@@ -1169,7 +1188,7 @@ Which residual estimates the disturbance in the demand equation?
 
 The fitted-price residual is \(70-(100-20)=-10\). The structural residual is \(70-(100-24)=-6\). This distinction is one reason ordinary second-stage uncertainty is inappropriate.
 
-### 65. Use the dedicated IV estimator for uncertainty
+### 66. Use the dedicated IV estimator for uncertainty
 
 > **Previous**  In this example, actual price gives a residual of −6 and fitted price gives −10.  
 > **Next**  Can an ordinary second-stage regression give us the right standard error?  
@@ -1184,7 +1203,7 @@ ivregress 2sls logq (logp = salestax), vce(robust)
 
 For log price \(X\), manual minus structural residual \(=\widehat\beta(X-\widehat X)\).
 
-### 66. Two stages and uncertainty
+### 67. Two stages and uncertainty
 
 > **Previous**  The instrumental variables estimator uses the structural residual for inference.  
 > **Next**  Why do we need a separate calculation for the standard error?  
@@ -1199,7 +1218,7 @@ Compare actual X with first-stage fitted X in the residual. The variance calcula
 
 **Practice:** Why not report ordinary OLS standard errors from regressing y on first-stage fitted x?
 
-### 67. Two stages and uncertainty: explanation
+### 68. Two stages and uncertainty: explanation
 
 > **Previous**  Matching the fitted slope alone leaves the uncertainty calculation unsettled.  
 > **Next**  Does the dedicated estimator reproduce the ratio of the two tax slopes?  
@@ -1210,7 +1229,7 @@ The second-stage fitted regressor is generated, and the relevant structural resi
 
 The second-stage fitted regressor is generated, and the relevant structural residual and variance calculation differ from the naive second-stage OLS calculation. Use a proper IV estimator such as ivregress 2sls with a justified covariance option.
 
-### 68. Compare the actual IV coefficient with its ratio
+### 69. Compare the actual IV coefficient with its ratio
 
 > **Previous**  The usual second-stage formula uses a different residual from the demand model.  
 > **Next**  How does holding real income fixed change the price estimate?  
@@ -1233,7 +1252,7 @@ The IV estimate has more sampling uncertainty than the OLS benchmark here. That 
 ------------------------------------------------------------------------------
 ```
 
-### 69. Included exogenous controls belong in the IV specification
+### 70. Included exogenous controls belong in the IV specification
 
 > **Previous**  The price coefficient is about −1.084 with a robust standard error of 0.312.  
 > **Next**  How can we reproduce the income-adjusted estimate from the two tax slopes?  
@@ -1259,7 +1278,7 @@ Income adjustment can account for observed demand differences under the model. I
 ------------------------------------------------------------------------------
 ```
 
-### 70. Hold income fixed in both supporting IV regressions
+### 71. Hold income fixed in both supporting IV regressions
 
 > **Previous**  With log income included, the estimated elasticity is about −1.143.  
 > **Next**  Would changing tax units from cents to dollars change the ratio?  
@@ -1289,7 +1308,7 @@ Read the dedicated IV result for its uncertainty.
 ------------------------------------------------------------------------------
 ```
 
-### 71. Instrument scaling does not change the simple ratio
+### 72. Instrument scaling does not change the simple ratio
 
 > **Previous**  The two regressions need the same income control and the same 48 states.  
 > **Next**  Whose attendance changes when a training place is offered?  
@@ -1302,7 +1321,7 @@ Scaling does not solve a weak or invalid instrument. It changes labels and coeff
 
 \(\dfrac{\widehat\rho/c}{\widehat\pi_1/c}=\dfrac{\widehat\rho}{\widehat\pi_1}\) for nonzero \(c\)
 
-### 72. Whose treatment changes when encouragement changes?
+### 73. Whose treatment changes when encouragement changes?
 
 > **Previous**  Changing units rescales both tax slopes by the same factor.  
 > **Next**  Whose treatment effect can the offer identify if effects differ?  
@@ -1321,7 +1340,7 @@ Let \(D(z)\) be the person’s attendance under offer status \(z\). Monotonicity
 
 Constructed ratio: \(0.90/(0.60-0.30)=3\) score points.
 
-### 73. With heterogeneous effects, say whose response IV identifies
+### 74. With heterogeneous effects, say whose response IV identifies
 
 > **Previous**  Three of the ten people in this example attend only when offered a place.  
 > **Next**  What if an offer raises participation from 40% to 60%?  
@@ -1340,7 +1359,7 @@ LATE: average treatment effect for compliers under the binary-IV assumptions.
 
 An IV population is determined by the instrument and the maintained model.
 
-### 74. Who contributes to the encouragement effect?
+### 75. Who contributes to the encouragement effect?
 
 > **Previous**  Under the stated assumptions, the ratio identifies the average for compliers.  
 > **Next**  Why is the ratio fragile when the first stage is weak?  
@@ -1355,7 +1374,7 @@ What share changes participation and what effect does the ratio recover?
 
 The participation change is 0.20. The ratio \(2/0.20=10\) points is the average effect for people induced to participate under these assumptions. It need not apply to everyone.
 
-### 75. Weak instruments make the ratio fragile
+### 76. Weak instruments make the ratio fragile
 
 > **Previous**  In this example, the offer changes attendance for one person in five.  
 > **Next**  How much can a tiny change in participation move the ratio?  
@@ -1374,7 +1393,7 @@ The robust F statistic tests the excluded tax slope. Partial R-squared measures 
 
 Instrument strength, exclusion and exogeneity each require separate evidence.
 
-[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=75&v=e65c653e684f). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
+[Simulate a weaker first stage](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=76&v=ec6251a7b087). Hold the sample size fixed and reduce the first-stage slope. Compare the spread of IV and OLS estimates and count the extreme estimates outside the plot.
 
 ```text
 . estat firststage
@@ -1388,7 +1407,7 @@ Instrument strength, exclusion and exogeneity each require separate evidence.
   --------------------------------------------------------------------------
 ```
 
-### 76. How can a small first stage amplify a tiny error?
+### 77. How can a small first stage amplify a tiny error?
 
 > **Previous**  A small denominator can magnify sampling error in the estimated slopes.  
 > **Next**  Can we rule out unchanged cigarette spending at fixed income?  
@@ -1413,7 +1432,7 @@ First stage | Initial ratio | Revised first stage | New ratio
 
 The first ratio moves from 0.10 to about 0.103. The second moves from 2 to 4. A denominator near zero makes conventional approximations unreliable.
 
-### 77. A weak-instrument-robust test asks a stated coefficient question
+### 78. A weak-instrument-robust test asks a stated coefficient question
 
 > **Previous**  Halving the smaller denominator doubles the estimated effect.  
 > **Next**  How would a direct tax effect change the implied price elasticity?  
@@ -1432,7 +1451,7 @@ Test the tax coefficient after adjusting the outcome to \(\log Q+\log P\) and co
 
 Anderson–Rubin \(p=0.6914\). Exogeneity and exclusion still need justification.
 
-[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=77&v=e65c653e684f). Which elasticities predict falling spending?
+[Change the demand elasticity](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=78&v=ec6251a7b087). Which elasticities predict falling spending?
 
 ```text
 . estat weakrobust, betanull(-1)
@@ -1450,7 +1469,7 @@ Note: Anderson–Rubin test reported by
       identified.
 ```
 
-### 78. How sensitive is IV to an excluded tax channel?
+### 79. How sensitive is IV to an excluded tax channel?
 
 > **Previous**  The test leaves a price elasticity of −1 compatible with the data.  
 > **Next**  Which extra arrow would challenge the claim that tax acts only through price?  
@@ -1475,7 +1494,7 @@ We assume a value for the direct channel and estimate the supporting regression 
 
 **Explanation:** No. It is an explicitly assumed sensitivity value.
 
-### 79. DAG practice: challenge exclusion with one extra arrow
+### 80. DAG practice: challenge exclusion with one extra arrow
 
 > **Previous**  Each value of the direct tax effect is an assumption in the sensitivity analysis.  
 > **Next**  Why can a strong first stage coexist with a violation of exclusion?  
@@ -1484,11 +1503,11 @@ First turn off the direct tax channel. Trace the route through price. Then turn 
 
 The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=79&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&mode=class&page=80&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
 **Practice:** The tax instrument predicts cigarette price. Add a direct tax-to-quantity arrow that bypasses price. Could the first stage stay strong? Why would dividing the reduced form by the first stage then fail to isolate the intended price elasticity?
 
-### 80. DAG practice: challenge exclusion with one extra arrow: explanation
+### 81. DAG practice: challenge exclusion with one extra arrow: explanation
 
 > **Previous**  The diagram asks whether tax can reach sales along more than one route.  
 > **Next**  How should we compare the price results with and without income controls?  
@@ -1501,7 +1520,7 @@ The reduced-form instrument association would combine the price channel and that
 
 The first stage can remain strong because the tax-to-price arrow has not disappeared. Relevance does not rule out a second route from the instrument to quantity that bypasses price. The reduced-form instrument association would combine the price channel and that additional direct channel. Dividing by the first stage no longer isolates the price response under the original exclusion argument. Use the graph to name a concrete institutional threat and assess it separately from the numerical strength of the first stage.
 
-### 81. Reconstruct IV and assess the instrument separately
+### 82. Reconstruct IV and assess the instrument separately
 
 > **Previous**  A tax can predict price and still influence smoking through another channel.  
 > **Next**  Does either model rule out unchanged spending?  
@@ -1516,7 +1535,7 @@ Test unit elasticity separately in each model. Can you defend a fall in demand m
 
 **Practice:** Add log real income to the first stage, reduced form and IV equation, using the same 48 states. Verify the controlled ratio and compare the elasticity with the original no-income result. Keep your commands, log, output and interpretation. Would a 1% price rise reduce spending? Test unit elasticity separately in each specification. Revisit your predicted sign, spending threshold and exclusion threat. Use unrounded slopes.
 
-### 82. Reconstruct IV and assess the instrument separately: explanation
+### 83. Reconstruct IV and assess the instrument separately: explanation
 
 > **Previous**  Both models need a spending test and a separate case for the tax instrument.  
 > **Next**  Could a training reminder affect employment without changing attendance?  
@@ -1535,7 +1554,7 @@ Unit elasticity remains plausible. Original \(z\approx-0.268\). Controlled Ander
 
 Use the same controls and states in both stages. Justify exclusion separately.
 
-### 83. Next, change the outcome from a level to a probability
+### 84. Next, change the outcome from a level to a probability
 
 > **Previous**  Both estimates are compatible with unchanged spending under the model assumptions.  
 > **Week 15**  How can we model mortgage denial and keep probabilities in range?  
@@ -1560,7 +1579,7 @@ Next week, compare models for a zero-or-one outcome on the probability scale.
 
 Further examples, practice and technical derivations for study after class.
 
-### 84. First differences
+### 85. First differences
 
 > **In class**  The reminder example links a causal path to a yes-or-no employment outcome.  
 > **Next**  Why does a common semester effect survive differencing?  
@@ -1575,7 +1594,7 @@ Begin with the same student in both semesters. Which terms must have exactly the
 
 **Practice:** In \(GPA_{it}=\beta\,season_{it}+\alpha_i+\lambda_t+u_{it}\) for two semesters, write the differenced equation and say what disappears.
 
-### 85. First differences: explanation
+### 86. First differences: explanation
 
 > **Previous**  The comparison follows the same student across two semesters.  
 > **Next**  How does two-stage least squares combine several instruments?  
@@ -1586,7 +1605,7 @@ A stable student effect drops out. A change common to all students can remain.
 
 \(\Delta GPA_i=\beta\Delta season_i+\Delta\lambda+\Delta u_i\). The time-invariant \(\alpha_i\) disappears, as do coefficients on time-invariant regressors. Semester effects do not disappear. With two periods they become a common intercept. Time-varying confounding can remain.
 
-### 86. Two-stage least squares projects regressors onto the instrument space
+### 87. Two-stage least squares projects regressors onto the instrument space
 
 > **Previous**  A stable student baseline cancels while the shared semester change remains.  
 > **Next**  Could nearby school availability affect scores beyond school attendance?  
@@ -1603,7 +1622,7 @@ The matrix expression is X prime P sub Z X inverse times X prime P sub Z y, when
 
 Population moments: \(E[z_iu_i]=0\), with the required rank condition.
 
-### 87. School availability illustrates the exclusion question
+### 88. School availability illustrates the exclusion question
 
 > **Previous**  The predictions must vary enough to distinguish the slopes we want to estimate.  
 > **Next**  What if a nearby school predicts less attendance at that type of school?  
@@ -1618,7 +1637,7 @@ Suppose nearby single-sex school availability predicts attendance at that school
 
 Residential choice, local resources or school competition may create other relationships.
 
-### 88. Unexpected first-stage sign
+### 89. Unexpected first-stage sign
 
 > **Previous**  Residential choices and school resources can also connect availability to scores.  
 > **Next**  Which checks are useful when the first-stage sign is unexpected?  
@@ -1633,7 +1652,7 @@ In this separate school-attendance example, relevance asks for a nonzero slope. 
 
 **Practice:** School availability predicts less attendance at the intended school type. Is a negative first-stage coefficient alone proof that IV is invalid?
 
-### 89. Unexpected first-stage sign: explanation
+### 90. Unexpected first-stage sign: explanation
 
 > **Previous**  A negative first stage means attendance moves in the opposite direction.  
 > **Next**  How does predicted treatment variation enter the precision calculation?  
@@ -1644,7 +1663,7 @@ A negative slope can still predict attendance. Relevance requires a first stage 
 
 No. Relevance requires a nonzero first stage, not a prescribed positive sign. An unexpected sign should prompt checks of coding, selection, theory and strength. It does not by itself prove or disprove exclusion or exogeneity.
 
-### 90. The simple IV precision formula shows the cost of a weak first stage
+### 91. The simple IV precision formula shows the cost of a weak first stage
 
 > **Previous**  Check the coding, selection, and strength before interpreting a surprising sign.  
 > **Next**  Do extra instruments automatically make the result more credible?  
@@ -1661,7 +1680,7 @@ Simple homoskedastic strong-IV approximation: \(\operatorname{Var}(\widehat\beta
 
 Instrument validity, first-stage strength and the validity of an inference approximation are distinct.
 
-### 91. A larger instrument set adds assumptions as well as information
+### 92. A larger instrument set adds assumptions as well as information
 
 > **Previous**  Less explained variation can make the estimated slope less precise.  
 > **Next**  What evidence should a policy reader see before trusting an instrument?  
@@ -1676,7 +1695,7 @@ Overidentified: more excluded instruments than endogenous regressors.
 
 A compatibility test cannot certify all substantive instrument assumptions.
 
-### 92. Write the IV argument as a chain of evidence
+### 93. Write the IV argument as a chain of evidence
 
 > **Previous**  Each additional instrument brings assumptions that a statistical test cannot verify.  
 > **Week 15**  How can we model mortgage denial and keep probabilities in range?  
@@ -1701,6 +1720,6 @@ Should we credit the policy with all eight points?
 
 Follow the same two districts over time. The treated district gains eight points, but the comparison district gains three, leaving a difference of five points.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=e65c653e684f&study=5ef49f62f7f2#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=14&slide=21&v=ec6251a7b087&study=17ed69d9b213#example)
 
 **Next**  What if eligible mothers would have gained two extra points anyway?

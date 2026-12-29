@@ -179,7 +179,7 @@ Fit a model with separate slopes and test whether they sum to one. Under that re
 
 In an unrestricted nominal equation, test \(H_0:b_W+b_P=1\).
 
-[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=e65c653e684f). Predict the change in real spending first. Then vary the sum of the two slopes.
+[Test purchasing power](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=9&v=ec6251a7b087). Predict the change in real spending first. Then vary the sum of the two slopes.
 
 ### 10. Where does the coefficient on prices come from?
 
@@ -548,7 +548,7 @@ Look at the diagram for a proposed explanation. Earlier accidents and economic c
 
 To report a causal result, say what would have happened to accidents without the law and what evidence supports that path. In some settings, a comparable region or a credible rule determining adoption gives more information than a longer series from one region.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=30&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=30&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 ### 31. Before–after is not enough
 
@@ -566,7 +566,7 @@ Describe the accident path that would have occurred under the specified no-law p
 ### 32. Before–after is not enough: explanation
 
 > **Previous**  We observe the accident path under the law and need a comparison for it.  
-> **Next**  Why can a straight trend fail to explain a wandering series?  
+> **Next**  Can two prices with the same usual drift respond differently to a surprise?  
 
 The missing comparison is what accidents would have been in those same months without the law.
 
@@ -574,9 +574,28 @@ Traffic volume, seasonality, fuel prices, enforcement, reporting or other polici
 
 Traffic volume, seasonality, fuel prices, enforcement, reporting or other policies may also change. A defensible causal comparison must rule out relevant counterfactual changes. Adding a trend is useful only insofar as its assumptions are credible.
 
-### 33. A linear trend does not remove every nonstationary process
+### 33. What remains after removing the trend?
 
 > **Previous**  We need evidence about those same months under a policy without the law.  
+> **Next**  Why can a straight trend fail to explain a wandering series?  
+
+Can two prices with the same usual drift respond differently to a surprise?
+
+Imagine two prices that usually rise by one dollar each month. A surprise raises both by five dollars today. One price returns to its old trend tomorrow. The other stays five dollars above it. Subtract the old trend from both. Only the second still carries the full surprise. A rising line alone cannot tell us whether a shock lasts.
+
+Each normally rises by one dollar a month. A surprise adds five dollars today.
+
+Tomorrow price A returns to its old trend. Price B remains five dollars above its old trend.
+
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&mode=class&page=33&v=ec6251a7b087).
+
+**Practice:** After subtracting the old trend, what are tomorrow’s deviations for A and B?
+
+**Explanation:** A is back on trend, so its deviation is zero. B still exceeds the trend by five dollars. The example concerns the effect of this one shock.
+
+### 34. A linear trend does not remove every nonstationary process
+
+> **Previous**  Removing a predictable drift can leave a persistent shock in the remaining series.  
 > **Next**  Would adding a squared time term establish what happens without the law?  
 
 In a simple random walk, each new shock changes the level permanently. A fixed trend cannot absorb those surprises.
@@ -589,7 +608,7 @@ A fixed calendar drift and accumulated unexpected changes are different mechanis
 
 Inspect whether deviations fade before relying on a trend regression.
 
-### 34. Would a flexible trend settle the causal question?
+### 35. Would a flexible trend settle the causal question?
 
 > **Previous**  A fixed trend cannot remove the lasting impact of accumulated surprises.  
 > **Next**  How would you isolate the role of the trend in the traffic estimate?  
@@ -604,7 +623,7 @@ Explain what the extra term can capture and what it cannot establish.
 
 It permits the background slope to vary. A different extrapolation after adoption can change the fitted policy gap. Neither trend proves how the series would have evolved without the law.
 
-### 35. Interpret the traffic-law coefficient with its timing
+### 36. Interpret the traffic-law coefficient with its timing
 
 > **Previous**  A curved trend changes the projected path and needs evidence too.  
 > **Next**  How sensitive is the fitted law difference to the assumed time path?  
@@ -617,7 +636,7 @@ Refit the traffic model without its linear trend, retaining the same month contr
 
 **Practice:** Refit the traffic model without its linear trend, retaining the same month controls, other regressors and 108 months. Compare the law slopes and explain the changed time-path assumption. Keep your commands, log, output and interpretation.
 
-### 36. Interpret the traffic-law coefficient with its timing: explanation
+### 37. Interpret the traffic-law coefficient with its timing: explanation
 
 > **Previous**  The exercise keeps the same 108 months and changes only the trend term.  
 > **Next**  How should we handle a law that starts partway through a month?  
@@ -636,7 +655,7 @@ Same 108 months and remaining regressors.
 
 The models impose different time-path assumptions.
 
-### 37. Reconstruct the timing before defending the estimate
+### 38. Reconstruct the timing before defending the estimate
 
 > **Previous**  Dropping the trend raises the seat belt slope from 0.095 to 0.130.  
 > **Next**  When could seasonal indicators absorb the entire policy change?  
@@ -651,7 +670,7 @@ If enforcement began halfway through the first month, what sensitivity check wou
 
 In these data the seat belt indicator first switches on in January 1986 and the speed law indicator in May 1987. For partial exposure, compare the original coding with a start in the first full month. Keep the sample and other controls fixed.
 
-### 38. When could calendar controls absorb the entire policy?
+### 39. When could calendar controls absorb the entire policy?
 
 > **Previous**  Starting exposure in the first full month gives a check on timing.  
 > **Next**  How much policy variation remains after adjusting for the calendar?  
@@ -666,7 +685,7 @@ Can a July-onward step have a separate coefficient? What changes with several ye
 
 The step equals the sum of July through December indicators in that year. Repeated calendar months before and after a one-time adoption can separate the two patterns.
 
-### 39. Which time comparison remains after adjustment?
+### 40. Which time comparison remains after adjustment?
 
 > **Previous**  With just one year, the month indicators can reproduce a July policy step.  
 > **Next**  What should the transportation office hear about the fitted difference?  
@@ -681,7 +700,7 @@ What would very small residual variation imply for the estimated law coefficient
 
 There is little independent timing variation left. The estimate may be sensitive to the chosen trend or a few dates. Examine both the slope and its uncertainty across credible specifications.
 
-### 40. Write the evidence in three sentences
+### 41. Write the evidence in three sentences
 
 > **Previous**  With little variation left, a few dates can drive the law estimate.  
 > **Next**  What should we check after accounting for calendar patterns?  
@@ -696,7 +715,7 @@ Add a competing explanation and a source of evidence. How would you put those po
 
 With the seat belt law in force, the exponentiated fit for recorded accidents is about 10% higher. It assumes a linear trend in log accidents and recurring month effects, with unemployment, the speed law and weekend days held fixed. Travel volume could also have changed, so I would check traffic counts before attributing the difference to the law.
 
-### 41. From calendar controls to persistence
+### 42. From calendar controls to persistence
 
 > **Previous**  Report the fitted gap, the assumed trend and a competing explanation.  
 > **Week 11**  When do the effects of a shock fade, and when do they accumulate?  
@@ -713,7 +732,7 @@ After allowing for calendar patterns, how much can we still learn from the histo
 
 Further examples, practice and technical derivations for study after class.
 
-### 42. Record the time-series specification in words
+### 43. Record the time-series specification in words
 
 > **In class**  Past information may still help predict errors in the fitted time series.  
 > **Week 11**  When do the effects of a shock fade, and when do they accumulate?  
@@ -738,6 +757,6 @@ Does purchasing power rise or fall?
 
 Prices rose faster than pay. Divide the new salary by the price index relative to the base year to see what the worker can buy.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=e65c653e684f&study=5ef49f62f7f2#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=10&slide=3&v=ec6251a7b087&study=17ed69d9b213#example)
 
 **Next**  What if monthly pay rises just as fast as the cost of the basket?

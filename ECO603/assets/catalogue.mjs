@@ -1,5 +1,5 @@
 import {data,url} from './common.mjs?v=880417748f58';
-import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
+import {courseLocation} from './course-location.mjs?v=59589945340f';
 
 // Preserve bookmarks to the former index player, including a selected slide.
 // A normal course visit stays on the lecture chooser.

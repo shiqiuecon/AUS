@@ -1,4 +1,4 @@
-import {courseLocation} from './course-location.mjs?v=776a6a7a44ca';
+import {courseLocation} from './course-location.mjs?v=59589945340f';
 
 const directory=window.ECO603;
 const entry=document.querySelector('script[data-course-entry]').dataset.courseEntry;

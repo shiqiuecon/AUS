@@ -139,13 +139,13 @@ Which residuals did we use? These come from the static accident model. We alread
 
 \(I_{t-1}\): information available through the previous period. \(E[u_t\mid I_{t-1}]=0\).
 
-ARCH(1): \(\operatorname{Var}(u_t\mid I_{t-1})=\alpha_0+\alpha_1u_{t-1}^2\), with \(\alpha_0>0,\ \alpha_1\ge0\).
+Autoregressive conditional heteroskedasticity with one lag, ARCH(1) \(\operatorname{Var}(u_t\mid I_{t-1})=\alpha_0+\alpha_1u_{t-1}^2\), with \(\alpha_0>0,\ \alpha_1\ge0\).
 
 Conventional diagnostic: regress residual squares on a constant and their selected lags.
 
 Actual monthly diagnostic: \(\chi_1^2\approx0.350\), \(p\approx0.554\).
 
-[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=7&v=e65c653e684f). Can a different covariance estimate solve this problem?
+[Check the diagnosis](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=7&v=ec6251a7b087). Can a different covariance estimate solve this problem?
 
 ```text
 . estat archlm, lags(1)
@@ -260,7 +260,7 @@ Read the seat belt law row. The coefficient is still about zero point zero nine 
 
 Compare this with zero point zero one two four when we allowed only unequal variances. The slope stayed fixed. We changed how we measured uncertainty.
 
-[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=12&v=e65c653e684f). Hold the observations and equation fixed.
+[Compare actual standard errors](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=12&v=ec6251a7b087). Hold the observations and equation fixed.
 
 ```text
 . newey logacc trend i.month unem spdlaw beltlaw wkends, lag(4)
@@ -347,7 +347,7 @@ Trace the connection between the two disturbances. Does any route also reach the
 
 The earlier disturbance affects the current disturbance, but the input nodes have no common-cause connection to these disturbances in the stated graph. Does disturbance persistence alone create regressor endogeneity? What does HAC change, and which arrows does it remove?
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=16&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=16&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
 [Practice Q13.9](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.9)
 
@@ -588,7 +588,7 @@ Known intervention response: \(0.8(0.6)^h\)
 ### 31. Trace one innovation through four quarters
 
 > **Previous**  The initial response is 0.8, and each quarter carries forward 60% of it.  
-> **Next**  How can we estimate a separate response for each future quarter?  
+> **Next**  When the horizon changes, which date moves?  
 
 In the quarterly experiment inflation carries forward 0.6 of its previous value. The impact of a one-unit shock is 0.8.
 
@@ -608,9 +608,28 @@ Gap | 0.8 | 0.48 | 0.288 | 0.1728 | 0.10368
 
 The gaps are \(0.48\), \(0.288\), \(0.1728\), and \(0.10368\). The final gap is \(0.6^4=0.1296\) of the initial response. These are known values in the simulation.
 
-### 32. A local projection asks about a specified future outcome
+### 32. Keep the shock date fixed
 
 > **Previous**  The simulation rule gives a four-quarter response of about 0.104.  
+> **Next**  How can we estimate a separate response for each future quarter?  
+
+When the horizon changes, which date moves?
+
+Put the shock in the first quarter. A horizon is the number of periods we move forward from that date. At horizon zero, use the outcome in the first quarter. At horizon two, use the third quarter. Which date supplies the shock in both comparisons? The first quarter. We move the outcome date while keeping the starting date fixed.
+
+A horizon \(h\) counts periods ahead. Anchor the shock in quarter 1 of this year.
+
+Compare the outcomes in quarter 1 at \(h=0\) and quarter 3 at \(h=2\) with that same shock.
+
+[Try the quick check](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=32&v=ec6251a7b087).
+
+**Practice:** For a shock in quarter 1, which outcome belongs at horizon four?
+
+**Explanation:** Move ahead four quarters. The outcome is in quarter 1 of the following year. The shock stays in the original quarter.
+
+### 33. A local projection asks about a specified future outcome
+
+> **Previous**  Changing the horizon changes the outcome date while the shock stays at the starting date.  
 > **Next**  What does the coefficient four quarters ahead measure?  
 
 A local projection fits one regression for each horizon. Move the outcome date forward and keep the shock date fixed.
@@ -625,7 +644,7 @@ In this simulation the shock is independent of the other innovations, so we can 
 
 The horizon \(h\) counts quarters ahead. The slope \(b_h\) measures the response to a one-unit shock today.
 
-### 33. The horizon coefficient has outcome-per-shock units
+### 34. The horizon coefficient has outcome-per-shock units
 
 > **Previous**  Each local projection moves the outcome date and keeps the shock date fixed.  
 > **Next**  Which shock dates can we use if we observe only 80 quarters?  
@@ -640,7 +659,7 @@ At horizon four, the coefficient concerns inflation four quarters after the shoc
 
 Write the economic sentence before calculating: a one-unit shock is associated with a fitted difference in the outcome at a specified future date, conditional on the included information.
 
-### 34. Which rows disappear as the horizon grows?
+### 35. Which rows disappear as the horizon grows?
 
 > **Previous**  The horizon-four slope refers to one quarter’s inflation a year after the shock.  
 > **Next**  How closely does the fitted response path follow the simulation rule?  
@@ -655,7 +674,7 @@ Can the horizon-zero regression use more rows? How could we compare like with li
 
 The last usable shock is in quarter 76. Horizon zero can use all 80. Restrict all horizons to the same 76 shock dates to separate horizon changes from sample changes.
 
-### 35. Inspect the estimated path without forcing it to match the truth
+### 36. Inspect the estimated path without forcing it to match the truth
 
 > **Previous**  Quarter 76 is the last shock date with an outcome four quarters later.  
 > **Next**  How can the estimated response be negative when the true one is positive?  
@@ -666,7 +685,7 @@ The plotted points and SEs come from the Stata regressions at horizons zero thro
 
 This is not a reason to select a different random seed after seeing an inconvenient result. The simulation helps us learn that sampling uncertainty remains even with a correctly identified constructed shock. At longer horizons, fewer usable observations and greater unexplained variation can make the path less precise. Report that uncertainty instead of drawing a smooth curve that hides the actual estimates.
 
-### 36. Read the horizon-four output honestly
+### 37. Read the horizon-four output honestly
 
 > **Previous**  Each plotted estimate comes from its own regression and can miss the known path.  
 > **Next**  Why might errors from neighboring projections move together?  
@@ -693,7 +712,7 @@ F4.inflation | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
 ------------------------------------------------------------------------------
 ```
 
-### 37. Future-outcome errors can overlap across dates
+### 38. Future-outcome errors can overlap across dates
 
 > **Previous**  Sampling variation can put the estimate on the opposite side of zero.  
 > **Next**  Which shock enters both two-quarter forecast errors?  
@@ -714,7 +733,7 @@ Illustration: \(w_t=v_{t+1}+v_{t+2}\)
 
 \(w_{t+1}=v_{t+2}+v_{t+3}\): shared \(v_{t+2}\)
 
-### 38. Where do overlapping errors come from?
+### 39. Where do overlapping errors come from?
 
 > **Previous**  Forecasts made one quarter apart can be affected by the same future shock.  
 > **Next**  What changes when we want an interval for the entire response path?  
@@ -729,7 +748,7 @@ Which innovation can enter both forecast errors even with independent shocks?
 
 Both forecasts can include the innovation at \(t+2\). Account for the resulting dependence when estimating uncertainty. Other dynamics can add further dependence.
 
-### 39. Pointwise intervals do not cover an entire response path at the same rate
+### 40. Pointwise intervals do not cover an entire response path at the same rate
 
 > **Previous**  Both forecasts include the shock two quarters after the first forecast date.  
 > **Next**  What changes if we hold expectations fixed after a shock?  
@@ -747,7 +766,7 @@ Nine independent coverage events
 
 Nearby horizons share observations. Use a simultaneous band for the path and the covariance of the estimates for a sum.
 
-### 40. Controlling a mechanism can change the response being studied
+### 41. Controlling a mechanism can change the response being studied
 
 > **Previous**  Pointwise intervals alone do not give the same coverage for the whole path.  
 > **Next**  How does the timing of a control affect what it can explain?  
@@ -762,9 +781,9 @@ New application: expectations mediate a shock and also respond to other news.
 
 Post-shock controls can change the target and create selection.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=40&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=41&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 41. Initial information and post-shock information have different roles
+### 42. Initial information and post-shock information have different roles
 
 > **Previous**  Expectations can carry part of the effect and also respond to other news.  
 > **Next**  Which paths run through expectations after the shock?  
@@ -779,7 +798,7 @@ A variable known before the shock can help account for the state of the economy 
 
 Write a time line for the shock, controls and outcome.
 
-### 42. DAG practice: expectations after a shock
+### 43. DAG practice: expectations after a shock
 
 > **Previous**  Information known before the shock can help describe the initial economy.  
 > **Next**  Why might controlling for expectations open a path through other news?  
@@ -788,13 +807,13 @@ Expectations respond to the shock and influence later inflation. Trace this mech
 
 A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=42&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&mode=class&page=43&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 [Practice Q13.10](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=13&q=13.10)
 
 **Practice:** A shock changes expectations and future inflation. Other news affects expectations and future inflation. Explain why adding current expectations can remove a mechanism and also create an alternative route, even if the shock initially had no common cause with the news.
 
-### 43. DAG practice: expectations after a shock: explanation
+### 44. DAG practice: expectations after a shock: explanation
 
 > **Previous**  The diagram traces how both the shock and other news can shape expectations.  
 > **Next**  How does a shock estimated from real data differ from a simulated one?  
@@ -807,7 +826,7 @@ The adjusted shock coefficient therefore does not automatically identify a direc
 
 Expectations lie on \(s_t\rightarrow M\rightarrow\pi_{t+h}\), so conditioning on them blocks part of the shock’s response. They also form a collider on \(s_t\rightarrow M\leftarrow U\rightarrow\pi_{t+h}\). Conditioning can open the route through other news. The adjusted shock coefficient therefore does not automatically identify a direct response. An observed reduction in its size is compatible with several stories. State the target, the control’s timing and the additional assumptions needed to separate mediation from selection or mediator–outcome confounding.
 
-### 44. Distinguish an estimated shock from a known innovation
+### 45. Distinguish an estimated shock from a known innovation
 
 > **Previous**  Holding expectations fixed can block one mechanism and introduce selection.  
 > **Next**  How do we decide what to revise in a time-series model?  
@@ -822,7 +841,7 @@ Known simulated shock: observed by construction.
 
 Estimated empirical shock: identification and first-step uncertainty need separate arguments.
 
-### 45. Choose among the three changes using the application
+### 46. Choose among the three changes using the application
 
 > **Previous**  A measured shock needs evidence that it isolates the intended variation.  
 > **Next**  How does a one-time inflation shock differ from a permanent law change?  
@@ -837,7 +856,7 @@ For omitted predictable dynamics, reconsider the conditional-mean equation and i
 
 None automatically solves policy endogeneity or shock mismeasurement.
 
-### 46. Compare a known response with a noisy estimate
+### 47. Compare a known response with a noisy estimate
 
 > **Previous**  The choice depends on what the model misses and what we want to estimate.  
 > **Next**  What do the quarterly interval and the monthly law estimate each tell us?  
@@ -854,7 +873,7 @@ Use lab_12.do. Compare the known response at four quarters with its estimated in
 
 **Practice:** Monthly accidents under a permanent law. Reopen traffic.csv, declare the monthly date and add lagged log accidents to the original controls. With a four-month covariance window, compare the immediate and stable long-run log contrasts.
 
-### 47. Compare a known response with a noisy estimate: explanation
+### 48. Compare a known response with a noisy estimate: explanation
 
 > **Previous**  The cost shock occurs once, while the law stays in force over time.  
 > **Next**  What new comparisons become possible when we follow several units over time?  
@@ -873,7 +892,7 @@ Monthly accidents, permanent law. Here the lag coefficient is \(0.332658\) and t
 
 Stable-model long-run log contrast \(0.097719\), approximate SE \(0.019357\).
 
-### 48. From time-series methods to repeated units and instruments
+### 49. From time-series methods to repeated units and instruments
 
 > **Previous**  The quarterly interval misses the truth, while the law contrast assumes stability.  
 > **Week 14**  What do tax changes within a state tell us about traffic deaths?  
@@ -890,7 +909,7 @@ Repeated observations can help account for stable differences between states. An
 
 Further examples, practice and technical derivations for study after class.
 
-### 49. HAC estimates covariance of regressor-error scores across dates
+### 50. HAC estimates covariance of regressor-error scores across dates
 
 > **In class**  Repeated observations let us separate stable unit differences from changes.  
 > **Next**  What happens if the accident study uses eight months instead of four?  
@@ -909,7 +928,7 @@ Approximate coefficient covariance: \(Q^{-1}SQ^{-1}/T\).
 
 Newey–West estimates a weighted, truncated version using fitted residuals.
 
-### 50. Choose an uncertainty statement for repeated months
+### 51. Choose an uncertainty statement for repeated months
 
 > **Previous**  The covariance formula uses products of regressors and errors at different dates.  
 > **Next**  How much does widening the window change the law coefficient’s standard error?  
@@ -924,7 +943,7 @@ Change the Newey–West bandwidth from four to eight months without changing the
 
 **Practice:** Change the Newey–West bandwidth from four to eight months without changing the conditional-mean model or observations. Verify the identical coefficient and compare the SEs. Keep your commands, log, output and interpretation.
 
-### 51. Choose an uncertainty statement for repeated months: explanation
+### 52. Choose an uncertainty statement for repeated months: explanation
 
 > **Previous**  Keeping the same equation and dates isolates the change in the covariance window.  
 > **Next**  What problem does each of the three methods address?  
@@ -943,7 +962,7 @@ HAC SE, four versus eight months: \(0.018898\) versus \(0.021580\).
 
 The bandwidth changes estimated uncertainty, not the conditional-mean regressors.
 
-### 52. Exit check: connect the model, estimate and SE
+### 53. Exit check: connect the model, estimate and SE
 
 > **Previous**  The standard error rises from about 0.0189 to 0.0216 in this sample.  
 > **Next**  Which part of the accident regression does Newey–West preserve?  
@@ -966,7 +985,7 @@ A policy effect still needs an assignment argument.
 
 **Explanation:** Adding a lag changes the mean equation and may change the sample and coefficients. Newey–West keeps OLS coefficients on the same equation and sample, while changing their estimated covariance. lag(4) here reaches four months. Prais–Winsten uses an AR(1) error model to transform the fit and may change coefficients and SEs. None of these changes, by itself, creates an exogenous policy comparison.
 
-### 53. Recall what HAC preserves
+### 54. Recall what HAC preserves
 
 > **Previous**  None of the three methods alone establishes why a law took effect.  
 > **Next**  Which outcome belongs in a projection four quarters ahead?  
@@ -981,7 +1000,7 @@ Newey–West retains the OLS coefficient on the same equation and sample while c
 
 Before comparing the results, say which concern motivates each operation.
 
-### 54. A horizon
+### 55. A horizon
 
 > **Previous**  On the same data, Newey–West retains the least squares coefficients.  
 > **Next**  What would make that four-quarter comparison causal?  
@@ -996,7 +1015,7 @@ Keep the shock date fixed and move the outcome date forward by h observation per
 
 **Practice:** In quarterly local projections \(Y_{t+h}=a_h+b_h\,shock_t+\text{controls}+u_{t+h}\), what does \(b_4\) describe?
 
-### 55. A horizon: explanation
+### 56. A horizon: explanation
 
 > **Previous**  The horizon counts quarters forward from the date of the shock.  
 > **Next**  How many years does the simulation’s eight-lag window span?  
@@ -1007,7 +1026,7 @@ It describes the outcome association or response four quarters, one year, after 
 
 It describes the outcome association or response four quarters, one year, after a unit shock, conditional on the specification. A causal impulse-response interpretation requires valid shock identification and controls. The regression form alone does not provide it.
 
-### 56. A HAC lag has calendar meaning
+### 57. A HAC lag has calendar meaning
 
 > **Previous**  A causal response requires a credible shock measure and appropriate controls.  
 > **Next**  Does a smaller shock coefficient prove that expectations carry the effect?  
@@ -1022,7 +1041,7 @@ The simulation uses quarterly data and Newey–West lag eight, allowing contribu
 
 The appropriate window depends on the dependence structure and the asymptotic justification, and a finite-sample analysis should inspect plausible choices.
 
-### 57. Mediation is not proven
+### 58. Mediation is not proven
 
 > **Previous**  Eight quarterly lags allow for dependence up to two years apart.  
 > **Next**  What else could account for the change in the shock coefficient?  
@@ -1037,7 +1056,7 @@ Trace the mediated route and the route through other news. A coefficient differe
 
 **Practice:** A shock coefficient becomes smaller after adding current expectations. Does this prove that expectations mediate the causal effect?
 
-### 58. Mediation is not proven: explanation
+### 59. Mediation is not proven: explanation
 
 > **Previous**  The observed change in the coefficient calls for an explanation of the pathway.  
 > **Week 14**  What do tax changes within a state tell us about traffic deaths?  
@@ -1058,6 +1077,6 @@ Will both approximate 95% intervals exclude zero?
 
 The fitted policy coefficient stays the same. Accounting for dependence across months widens this interval enough to include zero.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=e65c653e684f&study=5ef49f62f7f2#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=13&slide=6&v=ec6251a7b087&study=17ed69d9b213#example)
 
 **Next**  What stays the same across all three accident regressions?

@@ -310,7 +310,7 @@ Hiring districts  \(\mathrm{ATT}=E[Y(1)-Y(0)\mid D=1]\)
 
 Overlap  \(0<P(D=1\mid C)<1\)
 
-Exchangeability  \((Y(1),Y(0))\perp D\mid C\)
+Exchangeability  \((Y(1),Y(0))\perp D\mid C\)  Within each background group \(C\), hiring \(D\) gives no further information about potential scores.
 
 \(E[Y(1)\mid C]=E[Y(1)\mid D=1,C]\)
 
@@ -318,7 +318,7 @@ Consistency \(Y=Y(D)\) gives \(E[Y(1)\mid D=1,C]=E[Y\mid D=1,C]\).
 
 Average the gaps  \(\mathrm{ATE}=E_C[E(Y\mid D=1,C)-E(Y\mid D=0,C)]\).
 
-[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=16&v=e65c653e684f). Which districts count more in the average?
+[Change the target population](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=16&v=ec6251a7b087). Which districts count more in the average?
 
 ### 17. Which group gains more on average?
 
@@ -368,7 +368,7 @@ The weighted difference is \((6+2)/2=4\). If a funding shock drives both hiring 
 ### 20. Read the data before fitting a line
 
 > **Previous**  We weight comparable within-group differences by the target group shares.  
-> **Next**  How can we draw our assumptions about staffing and scores?  
+> **Next**  What could hiring more teachers change first?  
 
 Start with axes, units, range and unusual observations.
 
@@ -382,12 +382,92 @@ The range of the data also limits what we can learn. The observed ratios run fro
 
 **Explanation:** No. A line can summarize the average pattern even when individual districts lie above and below it. Those differences tell us that staffing alone does not fully explain scores.
 
-### 21. Use a DAG to make the causal story visible
+### 21. From a scatterplot to one arrow
 
 > **Previous**  Districts with similar staffing ratios can still have very different scores.  
-> **Next**  Which path could link staffing and scores even if hiring had no effect?  
+> **Next**  Could hiring affect scores without an arrow directly to scores?  
 
-A directed acyclic graph (DAG) shows proposed causes. A path can follow arrows in either direction. An open path can carry an association. A blocked path cannot.
+What could hiring more teachers change first?
+
+Our scatterplot shows what varies across districts. What would have to happen for a smaller class to improve a score? Start with two boxes. Each box is a node, a variable that can take different values. Draw an arrow from hiring to teacher attention. Read it aloud. We assume that hiring can change attention directly. The arrow says nothing about how large that change is. Could the scatterplot alone tell us which way to draw it?
+
+Each node stands for a variable, such as the number of teachers hired or minutes of attention per pupil.
+
+An arrow proposes a direct causal link in this model. Its length and direction tell us neither the size nor the sign of the effect.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=21&v=ec6251a7b087).
+
+**Practice:** Draw the first arrow. Would smaller classes prove it belongs there?
+
+**Explanation:** Hiring points to attention. Seeing smaller classes alone tells us nothing about how teachers actually use their time.
+
+### 22. One step or several steps?
+
+> **Previous**  An arrow records a causal assumption that the scatterplot alone cannot establish.  
+> **Next**  Which hiring decision can respond to this year’s score?  
+
+Could hiring affect scores without an arrow directly to scores?
+
+Now add a test score. Follow the arrows from hiring through attention to the score. We call this a directed path because we follow every arrow forward. Attention is a parent of the score. The score is its child. These words mean one arrow apart. Hiring is also an ancestor of the score, and the score is a descendant of hiring. Notice the missing arrow. In this model, hiring can still matter, but only through attention.
+
+A directed path follows arrows forward. Two nodes linked by one arrow are adjacent.
+
+A parent points to a child. Attention is a parent of the score.
+
+An ancestor can reach a descendant by one or more forward steps. Hiring reaches the score through attention.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=22&v=ec6251a7b087).
+
+**Practice:** Select a node. Is hiring a parent of the score here?
+
+**Explanation:** No. It is an ancestor. Add a direct arrow only if there is a mechanism beyond attention.
+
+### 23. Can feedback fit in a DAG?
+
+> **Previous**  A missing direct arrow still allows an effect through intermediate variables.  
+> **Next**  Which arrows show how a grant can improve scores?  
+
+Which hiring decision can respond to this year’s score?
+
+Suppose low scores lead the district to hire again. Try adding an arrow from the score back to the original hiring decision. Following the arrows now brings us back to our starting point. That is a directed cycle. A directed acyclic graph, or DAG, rules out these loops. How could we keep the feedback story? Give next year's hiring its own node. A later score can affect a future decision without changing a decision in the past.
+
+A directed cycle returns to its starting node by following arrows forward.
+
+A directed acyclic graph (DAG) has arrows and no directed cycles.
+
+Use separate nodes for hiring before the test and hiring after the test.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=23&v=ec6251a7b087).
+
+**Practice:** Try both return arrows. Which one respects the calendar?
+
+**Explanation:** A score can affect next year’s hiring. An arrow back to the original hiring decision would close a directed loop.
+
+### 24. Draw the grant story
+
+> **Previous**  Dating the decisions lets us draw feedback without a directed cycle.  
+> **Next**  How can we draw our assumptions about staffing and scores?  
+
+A grant pays for teachers and books. Both can improve scores. What arrows does this story require?
+
+Let's draw one from scratch. A district receives a grant. The grant pays for more teachers and also buys books. Both the extra teachers and the books can raise scores. Choose a cause first, then its direct effect. Repeat until every sentence has a place in your graph. Should the grant point straight to scores? If those are the only two ways the money helps, both are already drawn. An extra arrow would make a new claim.
+
+Assume these are the only two ways the grant works.
+
+Start with the grant. Draw one arrow for each direct link.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=ec6251a7b087).
+
+**Practice:** Draw the graph, then explain why there is no separate grant-to-score arrow.
+
+**Explanation:** The grant points to teachers and to books. Teachers and books each point to scores. Another direct arrow would assert an additional mechanism.
+
+### 25. Use a DAG to make the causal story visible
+
+> **Previous**  Two directed paths can carry the effect of the same grant.  
+> **Next**  Why might districts that hire more teachers also have higher scores?  
+
+Return to district staffing. We now allow a direct staffing effect and a second explanation involving prior support.
 
 The two mechanisms can also be drawn. A node is a variable: X represents staffing, Y the score and C prior support. An arrow from C to X says that support enters the staffing mechanism. An arrow from C to Y says that support also enters the learning mechanism. The arrow from X to Y represents the proposed staffing effect. An absent arrow is an assumption that there is no additional direct mechanism between those variables in this model.
 
@@ -395,15 +475,53 @@ This is a directed acyclic graph, abbreviated DAG. Directed means that arrows ha
 
 Each node represents a variable. An arrow represents a proposed direct causal link.
 
-Directed: arrows have a direction. Acyclic: no directed loop.
+Acyclic means no directed loop. A path is open if it can transmit association. A block stops that route.
 
-Missing arrows and independent background inputs are assumptions.
+Assume no hidden common causes beyond those drawn. A missing arrow rules out a direct link in this model.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=21&v=e65c653e684f). Trace the paths and explain why each one is open or blocked.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=ec6251a7b087). Trace the paths and explain why each one is open or blocked.
 
-### 22. Trace a path one connection at a time
+### 26. Trace a path in either direction
 
 > **Previous**  Each arrow in the diagram represents a proposed direct causal link.  
+> **Next**  Can a ten-point score gap disappear within each support group?  
+
+Why might districts that hire more teachers also have higher scores?
+
+A path joins two variables by a sequence of links. When we look for possible associations, we can walk against an arrow. Try walking from hiring back to prior support and then forward to scores. Two arrows leave the same cause. We call that shape a fork. Even if hiring has no effect, a comparison can pick up the influence of support. Tracing an arrow backward does not reverse what it means.
+
+A path links distinct nodes. You may trace a link in either direction when looking for possible associations.
+
+In a fork, two arrows leave a common cause. Walking backward along one arrow never reverses its causal meaning.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=26&v=ec6251a7b087).
+
+**Practice:** Trace the path from hiring through prior support to scores. Is it directed from hiring to scores?
+
+**Explanation:** No. The first arrow points into hiring. Prior support could help districts hire and also help pupils learn.
+
+### 27. Compare districts with the same support
+
+> **Previous**  A fork can connect hiring to scores even if hiring has no causal effect.  
+> **Next**  Which path could link staffing and scores even if hiring had no effect?  
+
+Can a ten-point score gap disappear within each support group?
+
+Here are eight districts. The four with less support score sixty each. The four with more support score eighty each. Three of the four districts that hire have more support. Only one of the four that do not hire has more support. Compare the two averages. Now hold support fixed. That is what conditioning means here. Within either support group, the score gap disappears. The ten point gap came entirely from mixing the groups in different proportions.
+
+All four low-support districts score 60. All four high-support districts score 80. Three high-support districts and one low-support district hire.
+
+Conditioning here means comparing districts at the same support level. It changes the comparison and leaves the arrows intact.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=27&v=ec6251a7b087).
+
+**Practice:** Calculate each hiring group’s average. Repeat within each support level.
+
+**Explanation:** Hiring gives \((60+3\times80)/4=75\). No hiring gives \((3\times60+80)/4=65\). Both within-group gaps are zero.
+
+### 28. Trace a path one connection at a time
+
+> **Previous**  A control for the common cause can remove a gap created by the mix of districts.  
 > **Next**  How do we draw the roles of past achievement and tutoring?  
 
 Follow the connections first. Then check which way each arrow points.
@@ -418,9 +536,9 @@ Staffing affects scores
 Prior support affects both
 \(X\leftarrow C\rightarrow Y\)
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=22&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 23. Draw the story before naming the path
+### 29. Draw the story before naming the path
 
 > **Previous**  The path through prior support starts with an arrow into staffing.  
 > **Next**  What changes when we compare districts with the same prior support?  
@@ -435,10 +553,10 @@ Draw only the four direct arrows in the story. Start at hiring and trace each pa
 
 Past achievement points to both hiring and scores. Hiring points to tutoring, which points to scores. The route through past achievement starts with an incoming arrow.
 
-### 24. A common cause creates a backdoor comparison
+### 30. A common cause creates a backdoor comparison
 
 > **Previous**  Past achievement comes before hiring, while tutoring can change afterward.  
-> **Next**  What if staffing affects scores through teacher attention?  
+> **Next**  If more attention explains the entire gain, what does fixing attention remove?  
 
 Check the two routes separately. Holding prior support fixed closes the backdoor path and leaves the staffing arrow open.
 
@@ -450,11 +568,30 @@ Compare at fixed \(C\): block \(X\leftarrow C\rightarrow Y\)
 
 Conditioning changes who we compare. An intervention changes how a variable is determined.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=24&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 25. An intermediate mechanism is a mediator
+### 31. Keep the mechanism in the comparison
 
 > **Previous**  Holding support fixed blocks the path through that common cause.  
+> **Next**  What if staffing affects scores through teacher attention?  
+
+If more attention explains the entire gain, what does fixing attention remove?
+
+Now replace the common cause with a chain. Suppose hiring adds two minutes of attention per pupil. Each extra minute raises the score by three points. Assume there is no other effect of hiring. How much does the score change? Follow the arrows forward. Two times three gives six points. Now hold attention fixed. The six points disappear from this comparison too. This time we have removed the very effect we wanted to measure.
+
+Hiring adds 2 minutes of attention per pupil. Each minute adds 3 points. Assume these effects add up and hiring has no other route to scores.
+
+The total effect allows attention to change. Fixing attention blocks this chain.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=ec6251a7b087).
+
+**Practice:** Predict the score gain, then hold attention fixed. Is this the same reason the gap fell in the fork?
+
+**Explanation:** The total gain is \(2\times3=6\) points. At fixed attention the direct effect is zero by assumption. In the fork we removed a difference that preceded hiring.
+
+### 32. An intermediate mechanism is a mediator
+
+> **Previous**  Closing a chain can remove an effect that belongs in the answer.  
 > **Next**  How would freezing tutoring hours affect the gain from hiring?  
 
 A variable caused by staffing can carry part of its effect.
@@ -467,9 +604,9 @@ Mediated route: \(X\rightarrow M\rightarrow Y\)
 
 Total effect allows the mediator to respond.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=25&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=32&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 26. What does holding tutoring fixed remove?
+### 33. What does holding tutoring fixed remove?
 
 > **Previous**  The total effect includes any change that works through attention.  
 > **Next**  Why might preparation and need be related among scholarship recipients?  
@@ -484,7 +621,7 @@ Now imagine a rule that freezes tutoring at its old level.
 
 The total gain is \(2\times3=6\). Under the freeze the gain is zero in this model. Including tutoring as a control changes the question and may require additional assumptions.
 
-### 27. Selection can create a relationship
+### 34. Selection can create a relationship
 
 > **Previous**  Freezing tutoring hours removes the gain that passes through tutoring.  
 > **Next**  What happens when two arrows point into scholarship selection?  
@@ -507,7 +644,7 @@ Without strong preparation
 With strong preparation
 \(\Pr(N=1\mid P=1,S=1)=\tfrac12\)
 
-### 28. A shared consequence behaves differently
+### 35. A shared consequence behaves differently
 
 > **Previous**  An award rule can link two traits that were independent among applicants.  
 > **Next**  How could admitting students on either of two criteria link those traits?  
@@ -522,9 +659,9 @@ Collider: \(P\rightarrow S\leftarrow N\)
 
 The collider blocks this path until we select scholarship recipients.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=28&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 29. Can admission create an association?
+### 36. Can admission create an association?
 
 > **Previous**  Selecting recipients opens the path through the award decision.  
 > **Next**  What if we select applicants who have an award record?  
@@ -549,10 +686,10 @@ Lower need | 25 | 0
 
 With high need, 25 of 50 are motivated. Without high need, all 25 are. Admission is the common consequence we selected on.
 
-### 30. Selecting a consequence can also open the route
+### 37. Selecting a consequence can also open the route
 
 > **Previous**  Admission can link need and motivation even if they started out independent.  
-> **Next**  How do we draw a policy that sets the staffing ratio?  
+> **Next**  What does a record tell us about the award decision?  
 
 An award \(S\) can leave a record \(R\). A variable we reach by following arrows forward is a descendant. What if we select applicants with records?
 
@@ -564,11 +701,68 @@ Select the record indicator rather than scholarship status. Information about a 
 
 Conditioning on a collider descendant can open its path.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=30&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=37&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 31. An intervention graph changes a different object
+### 38. Select an award or select its record
 
 > **Previous**  A record can reveal selection and open the same path indirectly.  
+> **Next**  Does opening a collider guarantee that the whole path is open?  
+
+What does a record tell us about the award decision?
+
+Return to the four scholarship applicants. Before you click, predict the share with financial need in each preparation group. Now select recipients. The two arrows meet at the award decision, so we have conditioned on a collider. Every recipient without strong preparation has need. Only half of the well prepared recipients have need. What if only recipients appear in the records? Selecting a record gives away the decision. The path opens even though we never used the award column.
+
+Each pair of preparation and need values occurs once. Either trait qualifies the applicant. A record exists exactly when an award is made.
+
+A collider has two incoming arrowheads on this path. Conditioning on the collider or its descendant opens this path.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=38&v=ec6251a7b087).
+
+**Practice:** Compute the share with need among applicants without and with strong preparation, first for all four, then for recorded applicants.
+
+**Explanation:** All applicants give \(1/2\) and \(1/2\). The records give \(1/1\) and \(1/2\). Selection links the traits even though neither causes the other.
+
+### 39. Check every interior node
+
+> **Previous**  Selecting records can have the same consequence as selecting recipients.  
+> **Next**  What if grades affect scores directly as well?  
+
+Does opening a collider guarantee that the whole path is open?
+
+Let's trace a longer path from tutoring to scores. Prior grades influence tutoring and admission. Financial need also affects admission and can influence scores. Find the two arrows that meet at admission. This collider blocks our path until we select on it or one of its descendants. Now select admitted students. Is the path still open if we also hold prior grades fixed? No. Prior performance is a common cause here. One block anywhere along a path is enough.
+
+Interior nodes lie between the endpoints. At a collider, both path arrows point in. It blocks unless we condition on it or a descendant.
+
+At any other interior node, conditioning blocks the path. One block anywhere is enough.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=39&v=ec6251a7b087).
+
+**Practice:** Select admission. Then hold grades fixed. Finally, try holding only need fixed.
+
+**Explanation:** Admission alone opens the path. Grades or need blocks it. Classify each node using the two arrows on the path you are tracing.
+
+### 40. From one path to all paths
+
+> **Previous**  Opening the admission collider does not override a block at prior grades.  
+> **Next**  How do we draw a policy that sets the staffing ratio?  
+
+What if grades affect scores directly as well?
+
+What if prior grades also directly affect later scores? Add that arrow. We now have two paths to check. Admission still blocks the longer path when nobody is selected. The shorter path through grades stays open. Hold grades fixed. Both paths are now blocked. When every path between two variables is blocked given our controls, we say the variables are d-separated. If the graph correctly describes how the data are generated, this implies conditional independence. An open path permits an association without guaranteeing one.
+
+Trace every path between tutoring and scores. One open path permits an association. Effects along different paths can cancel.
+
+When all paths are blocked, the endpoints are d-separated. The model implies conditional independence. Within each control group, knowing tutoring tells us nothing more about the distribution of scores.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=40&v=ec6251a7b087).
+
+**Practice:** Add the grades-to-score arrow. Which control blocks both routes, even among admitted students?
+
+**Explanation:** Prior grades. The longer route can also be blocked at need, but that leaves the short fork open. The claim assumes the graph includes the relevant shared causes.
+
+### 41. An intervention graph changes a different object
+
+> **Previous**  D-separation requires every path to be blocked given the chosen controls.  
 > **Next**  How might language needs affect both staffing and scores?  
 
 The policy removes incoming staffing arrows rather than selecting a subgroup.
@@ -581,12 +775,12 @@ Intervention: replace the assignment mechanism.
 
 Conditioning: compare within an observed subgroup.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=31&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=41&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 32. Why the observed groups might differ
+### 42. Why the observed groups might differ
 
 > **Previous**  Setting the ratio removes the arrows into staffing in the policy graph.  
-> **Next**  How could we compare conviction risks at the same level of enforcement?  
+> **Next**  Which comparison keeps the gain through attendance?  
 
 Could a difference that predates hiring influence both staffing and scores?
 
@@ -602,9 +796,49 @@ Here \(Z\) is a possible confounder because it may cause both \(X\) and \(Y\).
 
 \(X\leftarrow Z\rightarrow Y\): an alternative explanation
 
-### 33. Law and order: identify the conviction comparison
+### 43. Choose controls for a total effect
 
 > **Previous**  The share of English learners could affect both hiring and test scores.  
+> **Next**  How can a survey distort the apparent return to training?  
+
+Which comparison keeps the gain through attendance?
+
+Suppose tutoring can now raise scores by improving attendance. We want its total effect, including the gain through attendance. First trace every path that starts with an arrow into tutoring. These are the backdoor paths. A sufficient rule is to block all of them without using any descendant of tutoring. Try prior grades alone. Then add attendance. Can you see which part of the effect you would lose? An estimator is the rule we use to calculate an estimate. It is unbiased if, across repeated samples, it gives the right answer on average. A valid adjustment set alone cannot guarantee this.
+
+The backdoor criterion is a sufficient rule for an adjustment set, the variables we hold fixed. Block every path starting with an arrow into tutoring and include no descendant of tutoring.
+
+Keep the attendance path open. We also need tutoring variation within groups.
+
+An estimator is a calculation rule. Unbiased means it gives the target on average across repeated samples.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=43&v=ec6251a7b087).
+
+**Practice:** Try grades, admission and attendance, alone and together. Why does a valid graph alone fail to guarantee an unbiased estimate?
+
+**Explanation:** Grades alone suffice here. Attendance is a descendant on the causal path. Unbiased means correct on average over repeated samples. The graph alone cannot ensure that property of an estimator.
+
+### 44. Draw a training program from words
+
+> **Previous**  Grades close both backdoors while keeping the attendance mechanism intact.  
+> **Next**  How could we compare conviction risks at the same level of enforcement?  
+
+Prior pay affects enrollment and later pay. Training raises skills, which raise pay. Enrollment and later pay affect survey response.
+
+Try a new story without looking at the solution. Prior earnings influence both training enrollment and later pay. Training improves skills, which raise pay. Enrollment and pay also determine who answers a survey. Draw only these direct links. Then choose a comparison for the total effect of training on pay. What changes if you can see only survey respondents? Even after you account for prior earnings, selecting respondents can create a new association between training and pay.
+
+Treat training as enrollment. Assume only the direct links stated above.
+
+Target the total effect of enrollment on later pay. Compare a complete dataset with a file containing only respondents.
+
+[Try the interactive graph](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=44&v=ec6251a7b087).
+
+**Practice:** Draw all six links. Choose controls with full data. Try the same plan for respondents alone.
+
+**Explanation:** Prior pay points to enrollment and later pay. Enrollment points to skills, then skills to later pay. Enrollment and later pay point to response. Hold prior pay fixed and keep the skills path. Selecting respondents opens the response collider.
+
+### 45. Law and order: identify the conviction comparison
+
+> **Previous**  Selection on survey response can open a path that prior pay cannot block.  
 > **Next**  Would holding arrest risk fixed block every path into conviction?  
 
 Try the same path check in law enforcement. Which cause of conviction risk also helps explain time spent in crime?
@@ -619,9 +853,9 @@ Target: \(\text{conviction probability}\rightarrow\text{criminal time}\)
 
 Ask which variable closes every backdoor route.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=33&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=45&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 34. Which path survives control for arrest?
+### 46. Which path survives control for arrest?
 
 > **Previous**  In this graph, every backdoor path from conviction goes through enforcement.  
 > **Next**  What changes if the question is about arrest risk instead?  
@@ -636,7 +870,7 @@ Trace the route that avoids arrest. Would controlling for arrest alone close it?
 
 Conviction ← enforcement ← background → criminal time stays open. Enforcement lies on that route. An arrest control misses it.
 
-### 35. Changing the target can change the required controls
+### 47. Changing the target can change the required controls
 
 > **Previous**  The path through enforcement and background factors bypasses arrest.  
 > **Next**  How can we check one control against two different policy questions?  
@@ -653,9 +887,9 @@ Remaining route: \(A\leftarrow U\rightarrow Y\)
 
 A control plan is specific to the chosen explanatory variable.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=35&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=47&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
-### 36. DAG practice: conviction and arrest
+### 48. DAG practice: conviction and arrest
 
 > **Previous**  An unobserved factor can affect both arrest risk and time spent in crime.  
 > **Next**  Why does adjusting for enforcement work for only one of the two targets?  
@@ -666,13 +900,13 @@ In the law-and-order model, hold enforcement fixed. Which backdoor route from ar
 
 Name the target comparison first. Trace each route through the relevant variables and say whether it is directed, blocked or open under the stated conditioning. Use the diagram controls to test your proposed explanation before opening the worked reasoning.
 
-[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=36&v=e65c653e684f). Try an available control and trace which routes open or close.
+[Open the DAG](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&mode=class&page=48&v=ec6251a7b087). Try an available control and trace which routes open or close.
 
 [Practice Q01.3](https://shiqiuecon.github.io/AUS/ECO603/practice.html?week=1&q=01.3)
 
 **Practice:** In the law-and-order model, hold enforcement fixed. Which backdoor route from arrest probability to criminal time remains open? Explain why the same enforcement adjustment can be enough for the drawn conviction comparison but insufficient for arrest.
 
-### 37. DAG practice: conviction and arrest: explanation
+### 49. DAG practice: conviction and arrest: explanation
 
 > **Previous**  Each comparison starts by tracing arrows into its proposed cause.  
 > **Next**  How would we explain the hiring study to the ministry?  
@@ -685,7 +919,7 @@ For conviction, every drawn backdoor starts through enforcement, so conditioning
 
 For arrest, the route \(A\leftarrow U\rightarrow Y\) remains open because unobserved background affects both arrest probability and criminal time. Holding enforcement fixed does not block that route. For conviction, every drawn backdoor starts through enforcement, so conditioning on enforcement blocks those routes in this stated graph. The result is specific to the chosen explanatory variable and assumed arrows. If the real conviction process had another unmeasured parent affecting the outcome, that control set could also be insufficient.
 
-### 38. Before estimating, state what the data can answer
+### 50. Before estimating, state what the data can answer
 
 > **Previous**  The path from arrest through shared background remains open.  
 > **Next**  What can a grant lottery tell us if some winners decline?  
@@ -700,7 +934,7 @@ Return to the school districts. What prior difference could affect both teacher 
 
 **Explanation:** Our target is the specified population of school districts represented by a justified sampling design. The intervention hires comparable teachers to reduce students per teacher from 22 to 20 at fixed enrollment, with the test-score outcome defined for the same period. Prior family resources could affect both staffing choices and learning. Random allocation of a funded hiring offer, with implementation and spillovers checked, could help identify the effect of that offer.
 
-### 39. What could make the evidence stronger?
+### 51. What could make the evidence stronger?
 
 > **Previous**  A study needs a clear policy and a way to rule out competing explanations.  
 > **Next**  How do we check district records and missing values in Stata?  
@@ -715,7 +949,7 @@ Would dropping the two winners who declined preserve the lottery comparison?
 
 The randomized comparison estimates the effect of the offer under consistent offers and no interference. Acceptance may depend on staffing problems. Dropping decliners breaks the original comparison.
 
-### 40. Audit the school observations before estimating
+### 52. Audit the school observations before estimating
 
 > **Previous**  Keeping the lottery groups intact lets us study the effect of the offer.  
 > **Next**  What do the school file and the Stata log establish?  
@@ -740,7 +974,7 @@ log close
 
 **Practice:** Use schools.csv in Stata. Verify the number of districts, inspect score, str, el and income, and count districts with recorded el above 20. Save your commands and output. Explain which sampling and causal claims cannot be verified merely by these counts.
 
-### 41. Audit the school observations before estimating: explanation
+### 53. Audit the school observations before estimating: explanation
 
 > **Previous**  The count must exclude districts with a missing English learner share.  
 > **Next**  Would a credible California result apply to schools in another country?  
@@ -755,7 +989,7 @@ There are 420 district observations. The variables are district test score, stud
 
 **Practice:** What did the log verify about the districts? Name one factor that could still influence both teacher hiring and scores.
 
-### 42. Would the result apply in a new setting?
+### 54. Would the result apply in a new setting?
 
 > **Previous**  The log verifies district summaries but leaves the sampling process open.  
 > **Next**  What evidence should the ministry seek before funding more teachers?  
@@ -772,7 +1006,7 @@ Use these checks to propose a local study. Specify which schools we would study,
 
 **Explanation:** For example, study school-level learning gains after a funded reduction in the staffing ratio. Compare funded schools with schools whose lack of funding gives a credible estimate of what would otherwise have happened. If struggling schools are selected for funding, the comparison must address their different expected progress.
 
-### 43. Write the ministry’s first paragraph
+### 55. Write the ministry’s first paragraph
 
 > **Previous**  Local staffing rules and student needs can affect how well results travel.  
 > **Week 2**  How can a line summarize the link between staffing and scores?  
@@ -791,7 +1025,7 @@ The file describes district averages. Compare otherwise similar districts with d
 
 Further examples, practice and technical derivations for study after class.
 
-### 44. Diagnose the claim
+### 56. Diagnose the claim
 
 > **In class**  The funding rule could explain why some districts hired more teachers.  
 > **Next**  When would a lottery help more than adding districts?  
@@ -806,7 +1040,7 @@ Pick a prior factor, such as family resources, that could affect both staffing a
 
 **Explanation:** Districts with lower student–teacher ratios have higher fitted scores in these data. A causal staffing effect would require a defensible comparison addressing factors such as family resources and staffing responses to student needs.
 
-### 45. What would convince you next?
+### 57. What would convince you next?
 
 > **Previous**  A test of the slope leaves possible common causes unresolved.  
 > **Week 2**  How can a line summarize the link between staffing and scores?  
@@ -825,7 +1059,7 @@ Choose an improvement by asking which concern it addresses. Better measurement c
 
 ## Worked example · Who received extra teachers?
 
-**Class slide 24**  Use the common-cause diagram again. This time a district’s starting score helps explain both hiring and later scores.
+**Class slide 30**  Use the common-cause diagram again. This time a district’s starting score helps explain both hiring and later scores.
 
 Districts with low starting scores hire more teachers. Starting scores also predict later scores. Let S denote starting scores, H hiring and Y later scores.
 
@@ -833,6 +1067,6 @@ Which path might make hiring look harmful?
 
 Start with the reason each district hired teachers. If low scores led to hiring and also predict later scores, compare districts with similar starting scores.
 
-[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=13&v=e65c653e684f&study=5ef49f62f7f2#example)
+[Work through the example](https://shiqiuecon.github.io/AUS/ECO603/lesson.html?meeting=01&slide=19&v=ec6251a7b087&study=17ed69d9b213#example)
 
-**Next**  What if staffing affects scores through teacher attention?
+**Next**  If more attention explains the entire gain, what does fixing attention remove?
